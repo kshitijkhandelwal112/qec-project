@@ -108,3 +108,78 @@ Everything below the line "Plan" was written and committed before either run.
 
 **HYPOTHESIS (before running):** chance. The five misses are all close to 2 standard
 errors and point in both directions.
+
+**Results of E1.2 (SIMULATED).** Both runs at git commit
+`a1fd524b4c15b05e4224a87e947813add48ee1b1` (clean tree), Python 3.14.7, numpy 2.5.4.
+
+- **Run A** (`results/phase1_classical_mc_seed20261112.*`, seed 20261112, 111,404,989
+  shots): PASS, no point disagrees, smallest p-value 0.019. **2 of 36** intervals miss
+  the formula (1.8 expected), and they are different points from E1.1 (repetition n=3
+  at p=0.2 and Hamming at p=0.5).
+- **Run B** (`results/phase1_classical_mc_recheck10x.*`, seed 20261113, 210,492,840
+  shots): PASS by the rule fixed above, smallest p-value 0.011 against a threshold of 0.002.
+
+| code | d | p | shots | failures | rate | 95% Wilson interval | formula | p-value | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| repetition n=3 | 3 | 0.02 | 10000000 | 11565 | 1.1565e-03 | [1.1356e-03, 1.1778e-03] | 1.1840e-03 | 0.011 | formula outside 95% interval |
+| repetition n=5 | 5 | 0.02 | 128834110 | 10145 | 7.8745e-05 | [7.7227e-05, 8.0292e-05] | 7.7619e-05 | 0.149 |  |
+| repetition n=7 | 7 | 0.05 | 51658730 | 9970 | 1.9300e-04 | [1.8925e-04, 1.9682e-04] | 1.9358e-04 | 0.769 |  |
+| repetition n=7 | 7 | 0.2 | 10000000 | 333935 | 3.3393e-02 | [3.3282e-02, 3.3505e-02] | 3.3344e-02 | 0.384 |  |
+| repetition n=7 | 7 | 0.3 | 10000000 | 1260515 | 1.2605e-01 | [1.2585e-01, 1.2626e-01] | 1.2604e-01 | 0.883 |  |
+
+By the decision rule, the E1.1 misses are attributed to chance. Four of the five
+rechecked points moved back onto the formula with 10 times the data.
+
+**One point still needs an answer.** Repetition n=3 at p=0.02 was low in E1.1
+(-2.1 standard errors) and low again in Run B (-2.5), though normal in Run A (-0.2).
+Pooling the three runs for this point gives 13,855 failures in 12,000,000 shots,
+rate 1.1546e-03 against the formula 1.1840e-03: -3.0 standard errors, exact p-value
+0.003. That pooled number was computed after choosing the point because it looked
+low, so it overstates the evidence, but it is too small to leave alone.
+
+## E1.3 Decisive check of repetition n=3 at p=0.02 (2026-11-11)
+
+**Unplanned, added after E1.2.** The plan below was written before the run. Unlike
+the E1.2 plan (committed in `a1fd524` before its runs), it was not committed on its
+own first, so the order rests on this log.
+
+- One point: repetition n=3, p=0.02, **200,000,000 shots**, seed 20261114, output tag
+  `recheck200x`. Same code as E1.2 (commit `a1fd524`).
+- Expected failures 236,800, standard error about 487. If the true rate were the
+  pooled estimate above (2.5% below the formula), the result would sit about 12
+  standard errors low.
+- **Decision rule, fixed now:** if the exact p-value is below 0.002, the discrepancy
+  is real and Phase 1 is marked INCOMPLETE until it is explained. Otherwise the low
+  values in E1.1 and Run B are attributed to chance, and the pooled estimate over all
+  four runs is reported alongside.
+
+**Result of E1.3 (SIMULATED).** Git commit `a1fd524b4c15b05e4224a87e947813add48ee1b1`
+(clean tree), Python 3.14.7, numpy 2.5.4. Files: `results/phase1_classical_mc_recheck200x.*`.
+
+| code | d | p | shots | failures | rate | 95% Wilson interval | formula | p-value |
+|---|---|---|---|---|---|---|---|---|
+| repetition n=3 | 3 | 0.02 | 200000000 | 236628 | 1.1831e-03 | [1.1784e-03, 1.1879e-03] | 1.1840e-03 | 0.725 |
+
+No discrepancy: 236,628 failures against 236,800 expected (-0.35 standard errors).
+A rate 2.5% below the formula is excluded; the interval's lower end is 0.5% below it.
+By the decision rule, the low values in E1.1 and Run B are attributed to chance.
+
+Pooled over all four runs for this point: 250,483 failures in 212,000,000 shots, rate
+1.18152e-03, 95% Wilson interval [1.17691e-03, 1.18616e-03], formula 1.18400e-03,
+exact p-value 0.295.
+
+## Phase 1 summary across E1.1 to E1.3
+
+- 633,302,818 simulated shots in four runs with four different seeds. Every run
+  passed the rule fixed before it ran. (SIMULATED)
+- Across the 77 simulated points of E1.1 and E1.2, 8 of the 95% intervals missed the
+  formula, where 3.85 are expected. That many or more has probability 3.8% by chance.
+  The excess came from E1.1; the replication had 2 of 36. (SIMULATED)
+- What the runs do and do not show: they show no detectable error in the sampler,
+  decoder or formulas at the 0.5% level for the one point tested hardest, and at the
+  level of each point's interval elsewhere. They do not prove the code is free of
+  errors smaller than those intervals.
+- Honest reading of the follow-up: it was triggered by looking at the data. E1.1 alone
+  already met the phase's exit criterion; E1.2 and E1.3 were done because the number
+  of borderline misses was higher than expected, and they are reported whichever way
+  they came out.

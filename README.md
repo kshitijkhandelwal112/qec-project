@@ -12,7 +12,7 @@ A repository for simulating, testing, and evaluating quantum error correction co
 | Phase | Topic | Status |
 |-------|-------|--------|
 | 0 | Foundations: GF(2) linear algebra, confidence intervals | done |
-| 1 | Classical error correction (repetition, Hamming) | not started |
+| 1 | Classical error correction (repetition, Hamming) | done |
 | 2 | Quantum basics in NumPy | not started (one H·H = I test exists) |
 | 3 | Noise models | not started |
 | 4 | First quantum codes (3-qubit, Shor) | not started |
@@ -29,14 +29,27 @@ pip install -e .
 pytest
 ```
 
+## Results so far
+
+Phase 1: the simulated block error rate of the repetition codes (n = 3, 5, 7) and of
+Hamming(7,4) on a bit-flip channel matches the exact formulas (SIMULATED; details and
+caveats in `logs/experiment_log.md`, entries E1.1 to E1.3).
+
+![Phase 1 result](figures/phase1_classical_mc.png)
+
+```bash
+python scripts/phase1_classical_mc.py    # about 25 s; rewrites results/ and figures/
+```
+
 ## Layout
 
-- `src/qec/` library code (`gf2.py`, `stats.py` so far)
+- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `provenance.py`, `plotting.py` so far)
+- `scripts/` experiments that write to `results/` (raw CSV + JSON metadata) and `figures/`
 - `tests/` pytest tests, written before the code they test
 - `docs/study/` one study note per phase
 - `logs/learning_log.md` what each phase covered and verified, with the real pytest output
 - `logs/decisions.md` non-obvious decisions (what, why, alternative)
-- `logs/experiment_log.md` simulation runs (empty until the first Monte Carlo experiment)
+- `logs/experiment_log.md` every simulation run: plan fixed in advance, settings, seed, commit, results, caveats
 
 ## Claim labels
 

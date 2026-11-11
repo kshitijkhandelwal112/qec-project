@@ -1,0 +1,2 @@
+code,n,k,d,p,shots,failures,rate,wilson_low,wilson_high,formula,expected_failures,p_value,inside_wilson,below_target,disagrees
+repetition n=3,3,1,3,0.02,200000000,236628,0.00118314,0.0011783853262536661,0.001187913835590233,0.0011839999999999629,236799.99999999258,0.7245837048410149,True,False,False

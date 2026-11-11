@@ -50,3 +50,42 @@ yet; the study note is docs/study/phase0.md._
 - The three statistics references in the study note are recalled from memory and need checking.
 ## Next Step
 - Phase 1: repetition code and Hamming(7,4) with syndrome decoding; Monte Carlo logical error rate against the analytic majority-vote formula.
+
+# 2026-11-11, Phase 1 (Classical error correction: repetition and Hamming codes)
+_Entry written by Claude Code as part of the AI-built prototype (PLAN.md). Kshitij has
+not studied it yet; the study note is docs/study/phase1.md._
+
+**Milestone status: COMPLETE** (exit criterion: simulated and analytic error rates
+agree within the stated uncertainty across a range of p). One caveat is recorded under
+"Unclear": the first run had more borderline misses than expected, which was followed
+up and attributed to chance.
+## Learned
+- A linear code is the null space of a parity-check matrix H; the syndrome H r depends only on the error. (ESTABLISHED)
+- `src/qec/classical.py`: `LinearCode` (encode, syndrome, lookup-table decoder, exact block error rate), `repetition_code`, `hamming_7_4`, `majority_vote`, `sample_bit_flips`, `count_block_errors`.
+- Majority vote over n bits fails with probability P(at least (n+1)/2 flips); for n = 3 this is 3p² - 2p³. Hamming(7,4) fails with probability 1 - (1-p)^7 - 7p(1-p)^6. (DERIVED)
+- For small p the failure rate goes like p^(t+1) for a code that corrects t errors. (DERIVED)
+- `stats.binomial_two_sided_p_value` (exact test), `src/qec/provenance.py` (run metadata), `src/qec/plotting.py` (figure style).
+## Verified
+- Tests were written first and failed before the implementation existed (`ImportError: cannot import name 'provenance'`, 2 collection errors). All 80 passed on the first run of the implementation.
+- Final full run (real output, Python 3.14.7, pytest 9.2.0):
+  ```
+  tests/test_classical.py .......................                          [ 28%]
+  tests/test_gates.py .                                                    [ 30%]
+  tests/test_gf2.py .....................                                  [ 56%]
+  tests/test_provenance.py ....                                            [ 61%]
+  tests/test_stats.py ...............................                      [100%]
+
+  ============================== 80 passed in 3.08s ==============================
+  ```
+- Without sampling (DERIVED, exhaustive over all error patterns): the syndrome decoder equals majority vote on every word for n = 3, 5, 7; repetition decoding fails exactly when (n+1)/2 or more bits flip; Hamming decoding succeeds exactly for 0 or 1 flips; the exact error rate equals the binomial-tail formulas to 1e-12.
+- Hand cases: Hamming encodes 1011 as 0110011; flipping position 5 gives syndrome 101.
+- With sampling (SIMULATED, logs/experiment_log.md E1.1 to E1.3): 633,302,818 shots over four seeds; every run passed the rule fixed before it ran. Main run: 36 points, smallest p-value 0.019 against a threshold of 0.00028.
+- Negative control: the same test rejects two deliberately wrong formulas (`test_monte_carlo_rejects_deliberately_wrong_formulas`).
+## Unclear
+- E1.1 had 5 of 36 95% intervals missing the formula (1.8 expected, 3.2% chance). The follow-ups were not planned in advance. They came out clean (replication: 2 of 36; the one persistent point: 236,628 failures against 236,800 expected in 2e8 shots), so the misses are attributed to chance, but a follow-up chosen after seeing data is weaker evidence than a planned one.
+- The E1.3 plan was written before its run but not committed separately, so its timing is not provable from git.
+- Three points (repetition n=5 at p=0.01; n=7 at p=0.01 and 0.02) have fewer than 1000 failures. They agree with the formula but are weak checks.
+- The lookup-table decoder needs 2^(n-k) rows and was only exercised up to n = 7.
+- `plotting.py` and the experiment script have no unit tests; the script was smoke-tested by hand and the figure was inspected by eye.
+## Next Step
+- Phase 2: statevector simulator in NumPy (gates, tensor products, measurement, Pauli algebra), building on the existing H·H = I test.
