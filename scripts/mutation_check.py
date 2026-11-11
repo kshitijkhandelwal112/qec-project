@@ -75,6 +75,22 @@ MUTATIONS = [
      "(sv.H, 0), (sv.H, 3), (sv.H, 6)]", "(sv.H, 0), (sv.H, 3)]"),
     ("ancilla circuit: a CNOT from the wrong qubit", "codes.py",
      "(sv.CNOT, [1, 4]), (sv.CNOT, [2, 4])])", "(sv.CNOT, [0, 4]), (sv.CNOT, [2, 4])])"),
+    # Phase 5
+    ("commutation_matrix: x and z halves not swapped", "stabilizer.py",
+     "return gf2.matmul(a, _swap_halves(b).T)", "return gf2.matmul(a, b.T)"),
+    ("in_group: always says yes", "stabilizer.py",
+     "return gf2.rank(extended) == gf2.rank(matrix)", "return gf2.rank(extended) >= gf2.rank(matrix)"),
+    ("css_check_matrix: accepts checks that anticommute", "stabilizer.py",
+     "if gf2.matmul(hx, hz.T).any():", "if False:"),
+    ("distance: counts stabilizers as logical operators", "stabilizer.py",
+     "if not commutation_matrix(row, matrix).any() and gf2.rank(np.vstack([matrix, row])) > rank:",
+     "if not commutation_matrix(row, matrix).any():"),
+    ("logical_operators: remaining strings are not adjusted", "stabilizer.py",
+     "candidates[i] = other ^ fix", "candidates[i] = other"),
+    ("Steane encoding: a CNOT to the wrong qubit", "codes.py",
+     "(1, (2, 5, 6))", "(1, (2, 4, 6))"),
+    ("encode: stored qubit placed on the wrong wire", "codes.py",
+     "state[1 << (self.n - 1 - self.data_qubit)] = b", "state[1 << self.data_qubit] = b"),
 ]
 
 

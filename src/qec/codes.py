@@ -25,7 +25,7 @@ import math
 
 import numpy as np
 
-from qec import noise, pauli
+from qec import noise, pauli, stabilizer
 from qec import statevector as sv
 
 
@@ -48,12 +48,13 @@ def random_qubit_state(rng):
 class StabilizerCode:
     """A code encoding one qubit into n, with a minimum-weight lookup decoder."""
 
-    def __init__(self, name, stabilizers, logical_x, logical_z, encoding_circuit):
+    def __init__(self, name, stabilizers, logical_x, logical_z, encoding_circuit, data_qubit=0):
         self.name = name
         self.stabilizers = list(stabilizers)
         self.logical_x = logical_x
         self.logical_z = logical_z
         self.encoding_circuit = list(encoding_circuit)
+        self.data_qubit = data_qubit   # where the encoding circuit expects the qubit to be stored
         self.n = len(self.stabilizers[0])
         # Binary form (see pauli.label_to_xz), as integer arrays for matrix products.
         self._stab_x = np.array([pauli.label_to_xz(s)[0] for s in self.stabilizers], dtype=np.int64)
@@ -157,8 +158,15 @@ class StabilizerCode:
     # -- on the statevector simulator --------------------------------------
 
     def encode(self, qubit_state):
-        """Encoded n-qubit state for a single-qubit state (a, b)."""
-        state = np.kron(np.asarray(qubit_state, dtype=complex), sv.zero_state(self.n - 1))
+        """Encoded n-qubit state for a single-qubit state (a, b).
+
+        The qubit is placed on `data_qubit`, every other qubit starts in |0>,
+        and the encoding circuit is applied.
+        """
+        a, b = np.asarray(qubit_state, dtype=complex)
+        state = np.zeros(2**self.n, dtype=complex)
+        state[0] = a                                         # |00...0>
+        state[1 << (self.n - 1 - self.data_qubit)] = b       # the same with the data qubit set to 1
         return sv.apply_circuit(state, self.encoding_circuit)
 
     def measure_syndrome(self, state, rng):
@@ -210,6 +218,34 @@ def shor_code():
         logical_x="ZIIZIIZII",
         logical_z="XXXIIIIII",
         encoding_circuit=encoding,
+    )
+
+
+def steane_code():
+    """Steane's 7-qubit code, [[7,1,3]]: the CSS code built from the Hamming(7,4) code.
+
+    The three rows of the Hamming check matrix are used twice: as X-type checks
+    and as Z-type checks. That works because any two rows overlap on an even
+    number of positions. Logical X and Z are X and Z on all seven qubits.
+
+    Encoding circuit: the stored qubit sits on qubit 2 and is first spread over
+    qubits 2, 4, 5 (the support of a weight-3 logical X). Then each X-type check
+    is "switched on" by a Hadamard on one of its qubits (0, 1 or 3, each of which
+    belongs to that check only) and CNOTs from it to the rest of the check.
+    """
+    hamming = [[0, 0, 0, 1, 1, 1, 1],
+               [0, 1, 1, 0, 0, 1, 1],
+               [1, 0, 1, 0, 1, 0, 1]]
+    encoding = [(sv.CNOT, [2, 4]), (sv.CNOT, [2, 5]), (sv.H, 3), (sv.H, 1), (sv.H, 0)]
+    for pivot, others in ((3, (4, 5, 6)), (1, (2, 5, 6)), (0, (2, 4, 6))):
+        encoding += [(sv.CNOT, [pivot, other]) for other in others]
+    return StabilizerCode(
+        name="Steane 7-qubit code",
+        stabilizers=stabilizer.css_stabilizers(hamming, hamming),
+        logical_x="XXXXXXX",
+        logical_z="ZZZZZZZ",
+        encoding_circuit=encoding,
+        data_qubit=2,
     )
 
 

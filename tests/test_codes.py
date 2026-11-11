@@ -392,3 +392,160 @@ def test_negative_controls(three, shor):
     failures = shor.sample_failures(noise.depolarizing(p), shots, np.random.default_rng([20261111, 4, 61]))
     assert stats.binomial_two_sided_p_value(failures, shots, shor.exact_logical_error_rate(noise.depolarizing(p))) >= 0.01
     assert stats.binomial_two_sided_p_value(failures, shots, wrong) < 0.001
+
+
+# ===========================================================================
+# Added in Phase 5: the Steane [[7,1,3]] code.
+#
+# Verification plan (written before the implementation existed)
+#   - Hand-computed: |0_L> is an equal mix of the 8 words spanned by the rows of
+#     the Hamming check matrix; |1_L> is the same with every bit flipped.
+#   - The encoding circuit against an independent construction: project |0000000>
+#     with (I + S) for each X-type stabilizer S.
+#   - Exhaustive through the simulator: all 21 single-qubit Pauli errors corrected;
+#     the algebraic failure rule matches simulation for every error of weight 1
+#     and 2 (210 errors) and 100 random ones.
+#   - Derived by hand before running: 147 of the 189 weight-2 errors defeat a
+#     minimum-weight decoder (21 XX + 21 YY + 21 ZZ + 84 of the 126 mixed ones),
+#     so the logical error rate starts as 147 (p/3)^2.
+#   - ESTABLISHED: a Hadamard on every qubit acts as a Hadamard on the stored qubit.
+# ===========================================================================
+
+from qec import gf2, stabilizer  # noqa: E402
+
+HAMMING = np.array([[0, 0, 0, 1, 1, 1, 1],
+                    [0, 1, 1, 0, 0, 1, 1],
+                    [1, 0, 1, 0, 1, 0, 1]])
+
+
+@pytest.fixture(scope="module")
+def steane():
+    return codes.steane_code()
+
+
+def test_steane_definition(steane):
+    assert steane.n == 7
+    assert steane.stabilizers == ["IIIXXXX", "IXXIIXX", "XIXIXIX", "IIIZZZZ", "IZZIIZZ", "ZIZIZIZ"]
+    checks = stabilizer.check_matrix(steane.stabilizers)
+    assert stabilizer.all_commute(checks)
+    assert stabilizer.num_logical_qubits(checks) == 1
+    assert stabilizer.distance(checks) == 3
+    logicals = stabilizer.check_matrix([steane.logical_x, steane.logical_z])
+    assert not stabilizer.commutation_matrix(checks, logicals).any()
+    assert np.array_equal(stabilizer.commutation_matrix(logicals), [[0, 1], [1, 0]])
+
+
+def test_steane_encoding_by_hand(steane):
+    even_words = {tuple((np.array(mask) @ HAMMING) % 2) for mask in itertools.product([0, 1], repeat=3)}
+    assert len(even_words) == 8
+    expected_zero = np.zeros(128, dtype=complex)
+    expected_one = np.zeros(128, dtype=complex)
+    for word in even_words:
+        expected_zero[int("".join(map(str, word)), 2)] = 1 / np.sqrt(8)
+        flipped = [1 - bit for bit in word]
+        expected_one[int("".join(map(str, flipped)), 2)] = 1 / np.sqrt(8)
+    assert np.allclose(steane.encode(sv.basis_state("0")), expected_zero)
+    assert np.allclose(steane.encode(sv.basis_state("1")), expected_one)
+
+
+def test_steane_circuit_matches_the_projector_construction(steane):
+    # |0_L> is what is left of |0000000> after projecting onto "every X check says +1".
+    state = sv.zero_state(7)
+    for label in steane.stabilizers[:3]:
+        state = (state + pauli.apply_pauli(state, label)) / 2
+    state = state / np.linalg.norm(state)
+    assert sv.equal_up_to_global_phase(state, steane.encode(sv.basis_state("0")))
+
+
+def test_steane_encoded_states_and_logical_operators(steane):
+    rng = np.random.default_rng(20)
+    psi = random_qubit(rng)
+    encoded = steane.encode(psi)
+    assert abs(np.linalg.norm(encoded) - 1) < 1e-12
+    for label in steane.stabilizers:
+        assert pauli.pauli_expectation(encoded, label) == pytest.approx(1.0)
+    assert sv.equal_up_to_global_phase(pauli.apply_pauli(encoded, steane.logical_x), steane.encode(sv.X @ psi))
+    assert sv.equal_up_to_global_phase(pauli.apply_pauli(encoded, steane.logical_z), steane.encode(sv.Z @ psi))
+
+
+def test_steane_hadamard_on_every_qubit_is_a_logical_hadamard(steane):
+    rng = np.random.default_rng(21)
+    psi = random_qubit(rng)
+    state = steane.encode(psi)
+    for qubit in range(7):
+        state = sv.apply_gate(state, sv.H, qubit)
+    assert sv.equal_up_to_global_phase(state, steane.encode(sv.H @ psi))
+
+
+def test_steane_syndromes(steane):
+    singles = list(single_qubit_errors(7))
+    syndromes = [steane.syndrome_of(error) for error in singles]
+    assert len(set(syndromes)) == 21 and (0,) * 6 not in syndromes   # all different, all detected
+    for error in singles + list(two_qubit_errors(7)):
+        assert steane.syndrome_of(error) == syndrome_by_letters(steane, error)
+    # An X error is located by the Z checks exactly as in the classical Hamming code:
+    # the Z-check part of the syndrome spells the position (counting from 1) in binary.
+    for qubit in range(7):
+        z_part = steane.syndrome_of("I" * qubit + "X" + "I" * (6 - qubit))[3:]
+        assert int("".join(map(str, z_part)), 2) == qubit + 1
+
+
+def test_steane_corrects_every_single_qubit_pauli_error(steane):
+    rng = np.random.default_rng(22)
+    errors = list(single_qubit_errors(7))
+    assert len(errors) == 21
+    for error in errors:
+        encoded = steane.encode(random_qubit(rng))
+        recovered, syndrome, _ = steane.recover(pauli.apply_pauli(encoded, error), rng)
+        assert any(syndrome), error
+        assert fidelity(recovered, encoded) == pytest.approx(1.0), error
+
+
+def test_steane_corrects_an_arbitrary_single_qubit_error(steane):
+    rng = np.random.default_rng(23)
+    for trial in range(21):
+        encoded = steane.encode(random_qubit(rng))
+        damaged = sv.apply_gate(encoded, random_unitary(rng), trial % 7)
+        recovered, _, _ = steane.recover(damaged, rng)
+        assert fidelity(recovered, encoded) == pytest.approx(1.0), trial
+
+
+def test_steane_failure_rule_matches_simulation(steane):
+    rng = np.random.default_rng(24)
+    errors = list(single_qubit_errors(7)) + list(two_qubit_errors(7))
+    assert len(errors) == 21 + 189
+    errors += ["".join(rng.choice(list("IXYZ"), size=7)) for _ in range(100)]
+    for error in errors:
+        assert steane.is_logical_error(error) == failed_in_simulation(steane, error, rng), error
+
+
+def test_steane_failing_patterns_by_weight(steane):
+    counts = steane.count_failing_patterns_by_weight()
+    assert len(counts) == 8
+    assert counts[:3] == [0, 0, 147]          # 147 derived by hand before running
+    assert sum(counts) < 4**7
+    # leading term 147 (p/3)^2
+    assert steane.exact_logical_error_rate(noise.depolarizing(1e-5)) == pytest.approx(147 / 9 * 1e-10, rel=1e-3, abs=0)
+    for p in (0.001, 0.02, 0.3):
+        polynomial = sum(c * (p / 3) ** w * (1 - p) ** (7 - w) for w, c in enumerate(counts))
+        assert steane.exact_logical_error_rate(noise.depolarizing(p)) == pytest.approx(polynomial, rel=1e-9, abs=0)
+
+
+def test_steane_pseudo_threshold(steane):
+    crossing = codes.pseudo_threshold(steane, noise.depolarizing)
+    assert 0.01 < crossing < 0.2
+    assert steane.exact_logical_error_rate(noise.depolarizing(crossing / 2)) < crossing / 2
+    assert steane.exact_logical_error_rate(noise.depolarizing(crossing * 1.5)) > crossing * 1.5
+
+
+def test_steane_monte_carlo(steane):
+    threshold = 0.01 / 3
+    for i, p in enumerate((0.02, 0.1)):
+        shots = 300_000
+        failures = steane.sample_failures(noise.depolarizing(p), shots, np.random.default_rng([20261111, 5, i]))
+        expected = steane.exact_logical_error_rate(noise.depolarizing(p))
+        assert stats.binomial_two_sided_p_value(failures, shots, expected) >= threshold
+    shots, p = 600, 0.15   # slow path: every shot on the simulator
+    failures = codes.count_failures_by_simulation(steane, noise.depolarizing(p), shots, np.random.default_rng([20261111, 5, 9]))
+    expected = steane.exact_logical_error_rate(noise.depolarizing(p))
+    assert stats.binomial_two_sided_p_value(failures, shots, expected) >= threshold
