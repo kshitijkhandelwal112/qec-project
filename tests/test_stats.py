@@ -261,6 +261,44 @@ def test_clopper_pearson_coverage_is_never_below_nominal():
 
 
 # ---------------------------------------------------------------------------
+# Exact two-sided binomial test (added in Phase 1 to compare simulation with theory)
+# ---------------------------------------------------------------------------
+
+def test_two_sided_p_value_hand_cases():
+    # Three fair coins. Seeing 0 heads: the smaller tail is P(X <= 0) = 1/8, doubled = 1/4.
+    assert stats.binomial_two_sided_p_value(0, 3, 0.5) == pytest.approx(0.25)
+    assert stats.binomial_two_sided_p_value(3, 3, 0.5) == pytest.approx(0.25)
+    # Seeing 1 head: the smaller tail is P(X <= 1) = 1/2, doubled = 1 (never above 1).
+    assert stats.binomial_two_sided_p_value(1, 3, 0.5) == pytest.approx(1.0)
+
+
+def test_two_sided_p_value_when_the_expected_probability_is_zero():
+    assert stats.binomial_two_sided_p_value(0, 100, 0.0) == 1.0
+    assert stats.binomial_two_sided_p_value(1, 100, 0.0) == 0.0
+
+
+def test_two_sided_p_value_agrees_with_the_clopper_pearson_interval():
+    # ESTABLISHED: the Clopper-Pearson interval is exactly the set of p that this
+    # test does not reject, so "p_value >= alpha" and "p inside the interval" must agree.
+    alpha = 0.05
+    for n in (10, 40):
+        for k in range(n + 1):
+            low, high = stats.clopper_pearson_interval(k, n, 1 - alpha)
+            for p in [i / 50 for i in range(51)]:
+                if min(abs(p - low), abs(p - high)) < 1e-9:
+                    continue  # exactly on an endpoint: rounding decides, skip
+                not_rejected = stats.binomial_two_sided_p_value(k, n, p) >= alpha
+                assert not_rejected == (low <= p <= high), (k, n, p)
+
+
+def test_two_sided_p_value_validates_arguments():
+    with pytest.raises(ValueError):
+        stats.binomial_two_sided_p_value(11, 10, 0.5)
+    with pytest.raises(ValueError):
+        stats.binomial_two_sided_p_value(1, 10, 1.5)
+
+
+# ---------------------------------------------------------------------------
 # Argument validation shared by all intervals
 # ---------------------------------------------------------------------------
 

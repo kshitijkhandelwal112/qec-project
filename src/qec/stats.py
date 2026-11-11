@@ -82,6 +82,18 @@ def binomial_tail(k, n, p):
     return min(1.0, max(0.0, 1.0 - binomial_cdf(k - 1, n, p)))
 
 
+def binomial_two_sided_p_value(k, n, p):
+    """Exact test of the claim "the true failure probability is p" after seeing k failures in n shots.
+
+    Returns 2 * min(P(X <= k), P(X >= k)) for X ~ Binomial(n, p), capped at 1.
+    A small value means k is surprisingly far from n * p, in either direction.
+    This is the test whose non-rejected values of p form the Clopper-Pearson interval.
+    """
+    _check_counts(k, n)
+    _check_probability(p)
+    return min(1.0, 2 * min(binomial_cdf(k, n, p), binomial_tail(k, n, p)))
+
+
 # ---------------------------------------------------------------------------
 # Confidence intervals for a binomial proportion
 # ---------------------------------------------------------------------------
