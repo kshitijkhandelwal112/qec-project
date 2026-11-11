@@ -8,4 +8,6 @@ Modules are added phase by phase (see PLAN.md):
   plotting    - shared figure style                                (Phase 1)
   statevector - gates, states, measurement                         (Phase 2)
   pauli       - Pauli strings: products, commutation, expectation  (Phase 2)
+  noise       - Pauli noise channels: exact action and sampling    (Phase 3)
+  experiment  - compare counts with theory, save results           (Phase 3)
 """

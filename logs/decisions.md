@@ -148,3 +148,64 @@ Pure states are enough for the plan's Phase 2 list. Whether Phase 3 needs densit
 matrices or only random Pauli sampling is decided there.
 
 **Schedule.** Phases 0, 1 and 2 were all finished on day 1 (2026-11-11), as planned.
+
+## Phase 3 (2026-11-11)
+
+**D3.1 A channel is a plain dictionary from Pauli label to probability, in the order I, X, Y, Z.**
+Why: it can be printed and checked by eye, and a sampled error is just the position
+of the label. Alternative: a `Channel` class or Kraus operators as the primary form.
+
+**D3.2 depolarizing(p) means X, Y, Z with probability p/3 each.**
+Why: it is the convention Stim documents, which Phases 5 to 10 depend on.
+Alternative: "replace by a random state with probability L". The relation L = 4p/3
+is derived in the study note and tested.
+
+**D3.3 Density matrices exist only as an exact reference in tests (up to 3 qubits).**
+Simulations sample one Pauli per shot. Why: sampling is what scales, and the tests
+show the two pictures agree.
+
+**D3.4 Experiment E3.1 turns each sampled Pauli into "flip / no flip" by rule instead
+of simulating every shot.**
+Why: 42 million statevector shots in pure Python would take hours. The rule is
+verified exactly against the simulator, and a slow end-to-end test (5,000 shots) is
+kept. Stated in the experiment log.
+
+**D3.5 New module `qec.experiment` for comparison, summary and results files.**
+Why: the Phase 1 script had this logic inline and untested. It is now tested and
+reused. The Phase 1 script is left as it was, as the record of what ran.
+
+**D3.6 The follow-up trigger is fixed in code before any run.**
+`summarise` asks for a replication when the chance of the observed number of 95%
+misses is below 1%. Why: in Phase 1 the decision to follow up was made after seeing
+the data; a rule set in advance removes that judgement call.
+
+**D3.7 Phase 0 code changed: binomial tails are summed directly, away from the mean.**
+Why: the old version computed small tails as "1 minus almost 1", which returned 0 for
+tails below about 1e-16, and it needed up to n/2 terms. The new version keeps
+relative precision and needs a few standard deviations' worth of terms. This closes
+the Phase 0 "Unclear" item about Clopper-Pearson at large counts (now checked against
+SciPy up to n = 1e7). Earlier logged p-values are unaffected: they were all above
+0.008, where the old method was accurate.
+
+**D3.8 Calibration check E3.2 was run although no single run's rule asked for it.**
+Why: the two planned runs each stayed inside their own rule, but together (and with
+the Phase 1 follow-ups) 12 of 106 intervals missed, a 0.7% event. A problem in the
+samplers would undermine every later Monte Carlo result, and 6,000 repeats can
+decide the question where a few dozen points cannot. Alternative: accept each run's
+own verdict.
+
+**D3.9 Stim's built-in help was read in this phase; Stim was not run for any result.**
+Why: honesty rule 3 forbids inventing API behaviour, and the noise conventions and
+parameter names in `docs/noise_models.md` had to be right. Stim is still introduced
+in Phase 5.
+
+**D3.10 The mutation check now plants 17 bugs across Phases 0 to 3 and runs the whole suite for each.**
+
+**D3.11 Comparisons of tiny numbers use `abs=0`.**
+`pytest.approx` adds a default absolute tolerance of 1e-12, which silently accepts 0
+for any expected value below that. Found when a new test passed against code that
+returned 0. One Phase 0 comparison had the same weakness (the code was right; the
+test could not have shown otherwise). Seven Phase 1 comparisons were tightened from
+`abs=1e-12` to `rel=1e-9, abs=1e-18`.
+
+**Schedule.** Phase 3 was finished on day 1 (2026-11-11); the plan has it on day 2.

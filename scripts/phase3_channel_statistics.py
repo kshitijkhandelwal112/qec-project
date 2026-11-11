@@ -144,10 +144,11 @@ def plot(rows, info, figure_path):
                  x=0.012, ha="left", fontsize=12.5, color=plotting.TEXT, fontweight="bold")
     fig.supxlabel(
         f"{summary['points']} counts of {rows[0]['shots']:,} shots each, seed {info['seed']}. "
-        f"Agreement test: {summary['verdict']} ({summary['points_that_disagree']} counts disagree). "
+        f"Agreement test: {summary['verdict']} ({summary['points_that_disagree']} counts disagree).\n"
         f"{summary['wilson_intervals_missing_expected']} of {summary['points_with_random_outcome']} "
-        f"95% intervals miss the theory (about {summary['wilson_misses_expected_by_chance']:.1f} expected by chance).\n"
-        f"The 95% intervals are smaller than the dots. The {certain} counts with theory 0 are not in the lower panels.",
+        f"95% intervals miss the theory (about {summary['wilson_misses_expected_by_chance']:.1f} expected by chance). "
+        f"The 95% intervals are smaller than the dots.\n"
+        f"The {certain} counts with theory 0 are not in the lower panels.",
         x=0.012, ha="left", fontsize=8.5, color=plotting.TEXT_SECONDARY)
     figure_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(figure_path, dpi=160, facecolor=fig.get_facecolor())

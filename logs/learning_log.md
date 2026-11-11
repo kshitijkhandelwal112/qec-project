@@ -138,3 +138,71 @@ not studied it yet; the study note is docs/study/phase2.md._
 - No density matrices yet; mixed states are left to Phase 3.
 ## Next Step
 - Phase 3: bit-flip and depolarizing channels in NumPy, plus written definitions of code-capacity, phenomenological and circuit-level noise.
+
+
+# 2026-11-11, Phase 3 (Noise models)
+_Entry written by Claude Code as part of the AI-built prototype (PLAN.md). Kshitij has
+not studied it yet; the study note is docs/study/phase3.md._
+
+**Milestone status: COMPLETE** (exit criterion: sampled channel statistics match
+theory). The written definitions of the three noise levels are in docs/noise_models.md.
+## Learned
+- A Pauli channel is a table of probabilities for I, X, Y, Z. X and Y flip a 0/1 measurement; Z and Y flip a +/- measurement. (DERIVED, tested against the simulator)
+- depolarizing(p) applies X, Y, Z with probability p/3 each, so it flips a measurement with probability 2p/3 and scrambles the state completely at p = 3/4. (DERIVED)
+- Two-qubit depolarizing gives each qubit depolarizing(4p/5), but the two errors are correlated. (DERIVED)
+- Applying one random Pauli per shot gives, on average, exactly the channel's action on a density matrix. (DERIVED, tested)
+- Code-capacity, phenomenological and circuit-level noise: what each allows to fail and which phase uses which. (ESTABLISHED terminology)
+- `src/qec/noise.py` (channels, exact action, sampling) and `src/qec/experiment.py` (comparison with theory, run summary, results files).
+## Verified
+- Tests were written first and failed before the implementation existed (`ImportError: cannot import name 'noise'`, 2 collection errors).
+- Final full run (real output, Python 3.14.7, pytest 9.2.0):
+  ```
+  tests/test_classical.py .......................                          [ 14%]
+  tests/test_experiment.py ........                                        [ 19%]
+  tests/test_gates.py ...........                                          [ 25%]
+  tests/test_gf2.py .....................                                  [ 38%]
+  tests/test_noise.py .........................                            [ 53%]
+  tests/test_pauli.py ...............                                      [ 63%]
+  tests/test_provenance.py ....                                            [ 65%]
+  tests/test_statevector.py .......................                        [ 79%]
+  tests/test_stats.py .................................                    [100%]
+
+  ============================= 163 passed in 2.93s ==============================
+  ```
+- Mutation check (real output of `python scripts/mutation_check.py`, run on the final code):
+  ```
+  CAUGHT | rref: also clears the pivot row itself | 1 failed in 0.29s
+  CAUGHT | wilson_interval: wrong constant in the half-width | 1 failed, 24 passed in 0.78s
+  CAUGHT | binomial tails: stop summing far too early | 1 failed, 13 passed in 0.31s
+  CAUGHT | Hamming code: one wrong entry in the check matrix | 1 failed, 1 passed in 0.29s
+  CAUGHT | count_block_errors: compares with the received word | 1 failed, 19 passed in 0.34s
+  CAUGHT | apply_gate: forget to move the axes back | 1 failed, 73 passed in 0.90s
+  CAUGHT | sample_bitstrings: reversed qubit order | 1 failed, 127 passed, 1 skipped in 1.35s
+  CAUGHT | project: forget to renormalise | 1 failed, 123 passed, 1 skipped in 1.18s
+  CAUGHT | T gate: wrong angle | 1 failed, 33 passed in 0.82s
+  CAUGHT | Pauli product: wrong sign for XY | 1 failed, 92 passed in 1.04s
+  CAUGHT | paulis_commute: parity inverted | 1 failed, 95 passed in 1.05s
+  CAUGHT | depolarizing: p/4 per Pauli instead of p/3 | 1 failed, 63 passed in 0.90s
+  CAUGHT | two_qubit_depolarizing: p/16 instead of p/15 | 1 failed, 64 passed in 0.89s
+  CAUGHT | has_z: treats X as a phase flip | 1 failed, 80 passed in 0.92s
+  CAUGHT | sample_codes: ignores the probabilities | 1 failed, 82 passed in 0.91s
+  CAUGHT | summarise: no Bonferroni correction | 1 failed, 25 passed in 0.78s
+  CAUGHT | summarise: counts certain outcomes as possible chance misses | 1 failed, 28 passed in 0.81s
+  17 of 17 planted bugs were caught
+  ```
+- Without sampling: Kraus completeness; bit flip, phase flip and depolarizing on |0> and |+> by hand; Bloch-vector shrink factors; depolarizing as mixing with I/2 at 4p/3; two-qubit depolarizing marginal 4p/5 and full scrambling at 15/16.
+- With sampling (SIMULATED, logs/experiment_log.md): E3.1, 42 counts of 1,000,000 shots, PASS by the rule fixed in advance (smallest p-value 0.0088, threshold 0.00024); the 14 counts with theory 0 were exactly 0. E3.2, 6,000 calibration repeats: CALIBRATED (mean z² 1.011, 1.004, 1.025; 300 of 6,000 intervals miss).
+- Negative control: "depolarizing(p) flips with probability p" is rejected by the tests.
+## Corrections to earlier phases
+- Phase 0 code: `binomial_tail` and `binomial_cdf` returned 0 for tails below about 1e-16 and were slow for large counts. Rewritten and tested (decision D3.7). No earlier logged number changes.
+- Phase 0 test: one `binomial_pmf` comparison (n = 500, k = 499) could not fail because of a default tolerance. Fixed; the code passes the stricter test.
+- Phase 1 tests: seven exact-formula comparisons tightened (decision D3.11). All pass.
+- Phase 0 "Unclear" item resolved: Clopper-Pearson and the tails now agree with SciPy up to n = 10,000,000.
+## Unclear
+- Across E1.1 to E3.1, 12 of 106 95% intervals missed the theory (5.3 expected, a 0.7% event). E3.2 found the samplers calibrated, so this is attributed to chance. E3.2 was added after seeing the data and covers three samplers at one setting each.
+- The threshold figures in docs/noise_models.md (about 10%, 3%, 0.5 to 1%) and its two references are recollections, marked UNVERIFIED.
+- The mapping of the phenomenological model to Stim's parameters is UNVERIFIED until Phase 7. Stim's help text was read; Stim was not run.
+- Only Pauli noise is modelled. That is a limitation of the whole project, not something to fix.
+- The two experiment scripts' plotting code has no unit tests; the figures were inspected by eye.
+## Next Step
+- Phase 4: the 3-qubit bit-flip code and the Shor 9-qubit code in NumPy under code-capacity noise; verify 3p² - 2p³ (DERIVED, then SIMULATED); demo notebook. This completes the MVP.

@@ -286,3 +286,30 @@ entry and that script are committed together before the run):
 
 **HYPOTHESIS (before running):** calibrated. Each count comes from independent draws
 of NumPy's default generator, and I could not find a mechanism for extra scatter.
+
+**Result of E3.2 (SIMULATED): CALIBRATED.** Git commit
+`704073f299e67e4c97b1dea3eed63ea8bd33024d` (clean tree), Python 3.14.7, numpy 2.5.4,
+seed 20261111, 440,000,000 random draws in 8 s. Files: `results/phase3_calibration.csv`
+(all 6,000 counts), `results/phase3_calibration.json`, `figures/phase3_calibration.png`.
+
+| Sampler | Repeats | Shots each | Expected | mean z | mean z² | Intervals that miss |
+|---|---|---|---|---|---|---|
+| A: bit flips | 2000 | 100,000 | 0.1 | +0.009 | 1.011 | 98 (4.90%) |
+| B: Pauli codes | 2000 | 100,000 | 0.2 | -0.014 | 1.004 | 95 (4.75%) |
+| C: repetition n=3 decoding | 2000 | 20,000 | 0.028 | +0.003 | 1.025 | 107 (5.35%) |
+| Limits fixed in advance | | | | within ±0.08 | 0.9 to 1.1 | 3.5% to 6.5% |
+
+All nine checks hold. Pooled, 300 of 6,000 intervals miss: 5.0%.
+
+**Reading.** The counts scatter as a binomial distribution says they should. The
+excess of borderline misses in E1.1 and E3.1 (12 of 106 over all earlier runs, a
+0.7% event) is attributed to chance.
+
+**Limits of that conclusion.**
+- The calibration covers three samplers at one setting each, with moderate
+  probabilities and 20,000 to 100,000 shots. It does not directly test the very small
+  rates and 2e7-shot counts of E1.1.
+- It was added after seeing the data. The earlier 0.7% fluctuation remains an
+  observed fact, now explained as luck by independent evidence rather than by assumption.
+- From here on the follow-up trigger inside `qec.experiment.summarise` (rerun when
+  the chance of the observed number of misses is below 1%) applies to every run.
