@@ -1,0 +1,19 @@
+# Direct dependencies, pinned to the versions this prototype was built and tested with.
+# Recorded on 2026-11-11 with Python 3.14.7 on macOS arm64 (`pip freeze` in .venv).
+#
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt && pip install -e .
+
+numpy==2.5.4
+matplotlib==3.11.2
+pytest==9.2.0
+scipy==1.18.1        # tests only: independent cross-check of the confidence intervals
+ipykernel==7.4.0     # notebooks
+
+# Used from Phase 5 on (installed and import-checked in Phase 0)
+stim==1.16.0
+pymatching==2.4.0
+sinter==1.16.0
+
+# Not listed on purpose: qiskit (2.6.2 is present in the author's .venv). It is only an
+# optional cross-check in Phase 4 and will get its own requirements-optional.txt if used.

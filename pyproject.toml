@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qec"
+version = "0.0.1"
+description = "AI-built learning prototype: quantum error correction, from basic codes to surface-code simulation"
+requires-python = ">=3.11"
+dependencies = ["numpy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets `import qec` work in tests without installing the package.
+pythonpath = ["src"]
