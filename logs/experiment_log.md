@@ -183,3 +183,106 @@ exact p-value 0.295.
   already met the phase's exit criterion; E1.2 and E1.3 were done because the number
   of borderline misses was higher than expected, and they are reported whichever way
   they came out.
+
+## E3.1 Single-qubit noise channels: sampled flip rates vs theory (2026-11-11)
+
+**Plan, fixed before the run** (docstring of `scripts/phase3_channel_statistics.py`, commit `4abdf21`):
+
+| Item | Value |
+|---|---|
+| What is simulated | a mathematical noise model on one qubit; there is no code and no decoder in this experiment |
+| Noise models | bit flip (X with probability p); phase flip (Z with probability p); depolarizing (X, Y, Z with probability p/3 each) |
+| Tests | "Z": prepare \|0>, apply the sampled Pauli, measure 0/1. "X": prepare \|+>, apply it, measure +/-. A flip is the "wrong" outcome |
+| Theory (DERIVED) | flip probability: bit flip p (Z test), 0 (X test); phase flip 0, p; depolarizing 2p/3, 2p/3 |
+| p values | 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5 |
+| Shots | 1,000,000 per count, fixed in advance; 42 counts; an independent sample for each count |
+| Metric | fraction of shots that flipped, **per shot** |
+| Uncertainty | 95% Wilson interval per count |
+| Agreement rule | a count disagrees if its exact two-sided binomial p-value < 0.01 / 42 = 2.38e-4. PASS = no count disagrees |
+| Follow-up rule | replicate once with seed + 1 if the chance of the observed number of 95% misses (among the 28 counts with a random outcome) is below 1% |
+| Seed | 20261111; count (channel i, p j, test t) uses `numpy.random.default_rng([seed, 3, i, j, t])` |
+
+**Shortcut, stated plainly:** shots are not pushed through the statevector simulator.
+Each sampled Pauli is turned into "flip / no flip" with the rule "X and Y flip the Z
+test; Z and Y flip the X test". That rule is checked exactly against the simulator in
+`tests/test_noise.py::test_which_paulis_flip_which_measurement`, and a slower
+end-to-end test through the simulator (5,000 shots) is in the same file.
+
+**Run:** git commit `4abdf216eb37c3e82017551b9ddb7b13999ef691` (clean tree), Python 3.14.7,
+numpy 2.5.4. 42,000,000 shots. Files: `results/phase3_channel_statistics.csv`,
+`results/phase3_channel_statistics.json`, `figures/phase3_channel_statistics.png`.
+
+**Result (SIMULATED): PASS by the pre-registered rule.** No count disagrees; the
+smallest p-value is 0.0088 against a threshold of 0.00024. All 14 counts whose theory
+value is 0 were exactly 0.
+
+**Caveats:**
+
+1. **4 of the 28 random-outcome intervals miss the theory; about 1.4 are expected.**
+   The chance of 4 or more is 4.9%, which is above the 1% follow-up trigger fixed in
+   advance, so this run on its own asks for no rerun.
+2. **Looking across runs changes the picture.** E1.1 and E3.1, the two planned main
+   runs, together have 9 misses in 64 intervals (3.2 expected; chance 0.44%). All
+   runs so far have 12 in 106 (5.3 expected; chance 0.68%), and the mean squared
+   standardised difference is 1.27 where 1 is expected. Neither run tripped its own
+   rule, but together this is too unusual to put down to luck without a test. See E3.2.
+3. Depolarizing(p) flips a measurement with probability 2p/3, not p. The test suite
+   contains a negative control showing that "p" is rejected.
+
+| channel | p | test | shots | count | rate | 95% Wilson interval | theory | p-value | theory inside interval |
+|---|---|---|---|---|---|---|---|---|---|
+| bit flip | 0.01 | Z | 1000000 | 9906 | 0.00991 | [0.00971, 0.01010] | 0.01000 | 0.347 | yes |
+| bit flip | 0.02 | Z | 1000000 | 20328 | 0.02033 | [0.02005, 0.02061] | 0.02000 | 0.020 | **no** |
+| bit flip | 0.05 | Z | 1000000 | 50219 | 0.05022 | [0.04979, 0.05065] | 0.05000 | 0.316 | yes |
+| bit flip | 0.1 | Z | 1000000 | 99656 | 0.09966 | [0.09907, 0.10024] | 0.10000 | 0.252 | yes |
+| bit flip | 0.2 | Z | 1000000 | 199536 | 0.19954 | [0.19875, 0.20032] | 0.20000 | 0.247 | yes |
+| bit flip | 0.3 | Z | 1000000 | 300015 | 0.30001 | [0.29912, 0.30091] | 0.30000 | 0.975 | yes |
+| bit flip | 0.5 | Z | 1000000 | 498690 | 0.49869 | [0.49771, 0.49967] | 0.50000 | 0.009 | **no** |
+| phase flip | 0.01 | X | 1000000 | 10044 | 0.01004 | [0.00985, 0.01024] | 0.01000 | 0.661 | yes |
+| phase flip | 0.02 | X | 1000000 | 19917 | 0.01992 | [0.01965, 0.02019] | 0.02000 | 0.556 | yes |
+| phase flip | 0.05 | X | 1000000 | 50368 | 0.05037 | [0.04994, 0.05080] | 0.05000 | 0.092 | yes |
+| phase flip | 0.1 | X | 1000000 | 99700 | 0.09970 | [0.09911, 0.10029] | 0.10000 | 0.318 | yes |
+| phase flip | 0.2 | X | 1000000 | 200098 | 0.20010 | [0.19932, 0.20088] | 0.20000 | 0.807 | yes |
+| phase flip | 0.3 | X | 1000000 | 298933 | 0.29893 | [0.29804, 0.29983] | 0.30000 | 0.020 | **no** |
+| phase flip | 0.5 | X | 1000000 | 500591 | 0.50059 | [0.49961, 0.50157] | 0.50000 | 0.238 | yes |
+| depolarizing | 0.01 | Z | 1000000 | 6620 | 0.00662 | [0.00646, 0.00678] | 0.00667 | 0.571 | yes |
+| depolarizing | 0.01 | X | 1000000 | 6663 | 0.00666 | [0.00651, 0.00682] | 0.00667 | 0.971 | yes |
+| depolarizing | 0.02 | Z | 1000000 | 13202 | 0.01320 | [0.01298, 0.01343] | 0.01333 | 0.254 | yes |
+| depolarizing | 0.02 | X | 1000000 | 13511 | 0.01351 | [0.01329, 0.01374] | 0.01333 | 0.123 | yes |
+| depolarizing | 0.05 | Z | 1000000 | 33549 | 0.03355 | [0.03320, 0.03390] | 0.03333 | 0.231 | yes |
+| depolarizing | 0.05 | X | 1000000 | 33285 | 0.03329 | [0.03294, 0.03364] | 0.03333 | 0.790 | yes |
+| depolarizing | 0.1 | Z | 1000000 | 66868 | 0.06687 | [0.06638, 0.06736] | 0.06667 | 0.421 | yes |
+| depolarizing | 0.1 | X | 1000000 | 67214 | 0.06721 | [0.06672, 0.06771] | 0.06667 | 0.029 | **no** |
+| depolarizing | 0.2 | Z | 1000000 | 133730 | 0.13373 | [0.13306, 0.13440] | 0.13333 | 0.244 | yes |
+| depolarizing | 0.2 | X | 1000000 | 133389 | 0.13339 | [0.13272, 0.13406] | 0.13333 | 0.871 | yes |
+| depolarizing | 0.3 | Z | 1000000 | 199679 | 0.19968 | [0.19890, 0.20046] | 0.20000 | 0.423 | yes |
+| depolarizing | 0.3 | X | 1000000 | 199786 | 0.19979 | [0.19900, 0.20057] | 0.20000 | 0.594 | yes |
+| depolarizing | 0.5 | Z | 1000000 | 333686 | 0.33369 | [0.33276, 0.33461] | 0.33333 | 0.455 | yes |
+| depolarizing | 0.5 | X | 1000000 | 333977 | 0.33398 | [0.33305, 0.33490] | 0.33333 | 0.172 | yes |
+
+The 14 counts with theory 0 (bit flip in the X test, phase flip in the Z test, at
+every p) each had 0 flips in 1,000,000 shots and are in the CSV.
+
+## E3.2 Calibration of the samplers (2026-11-11)
+
+**Unplanned.** It was added after E3.1 because of caveat 2 above, and it tests one
+question: do the counts produced by this project's samplers scatter like a binomial
+distribution, or more widely?
+
+**Plan, fixed before the run** (docstring of `scripts/phase3_calibration.py`; this
+entry and that script are committed together before the run):
+
+| Item | Value |
+|---|---|
+| Sampler A | `classical.sample_bit_flips`, p = 0.1, 100,000 bits; expected fraction 0.1 |
+| Sampler B | `noise.sample_codes` on depolarizing(0.3), 100,000 draws, count X parts; expected 0.2 |
+| Sampler C | `classical.count_block_errors`, repetition n=3, p = 0.1, 20,000 shots; expected 0.028 |
+| Repeats | 2000 independent repeats each, `default_rng([20261111, 33, sampler, repeat])` |
+| Statistics | mean z, mean z², fraction of 95% Wilson intervals that miss |
+| Pass rule | for each sampler: \|mean z\| < 0.08, 0.9 < mean z² < 1.1, 0.035 <= miss fraction <= 0.065 |
+| False alarm | a correct sampler fails one of the nine checks about 2% of the time (DERIVED from the standard deviations of the three statistics) |
+| Power | if the scatter seen so far (mean z² = 1.27) were real, mean z² would exceed the limit by about 8 standard deviations |
+| If it fails | Phase 3 is marked INCOMPLETE until the cause is found |
+
+**HYPOTHESIS (before running):** calibrated. Each count comes from independent draws
+of NumPy's default generator, and I could not find a mechanism for extra scatter.

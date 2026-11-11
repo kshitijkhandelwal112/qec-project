@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "2026-11-11T11:05:22+00:00",
+  "git_commit": "4abdf216eb37c3e82017551b9ddb7b13999ef691",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase3_channel_statistics",
+  "seed": 20261111,
+  "seeding": "numpy.random.default_rng([seed, 3, channel_index, p_index, test_index]) for each count",
+  "noise_model": "single-qubit Pauli channels: bit flip, phase flip, depolarizing (p/3 each for X, Y, Z)",
+  "metric": "fraction of shots whose measurement outcome flipped (per shot)",
+  "interval": "Wilson, 95%",
+  "shots_per_count": 1000000,
+  "p_values": [
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "agreement_rule": "a count disagrees if its exact two-sided binomial p-value < 0.01 / number of counts",
+  "follow_up_rule": "replicate with seed + 1 if the chance of the observed number of 95% misses is below 1%",
+  "seconds": 0.6,
+  "summary": {
+    "points": 42,
+    "total_shots": 42000000,
+    "bonferroni_p_value_threshold": 0.0002380952380952381,
+    "points_that_disagree": 0,
+    "smallest_p_value": 0.00881876170347379,
+    "points_with_random_outcome": 28,
+    "wilson_intervals_missing_expected": 4,
+    "wilson_misses_expected_by_chance": 1.4000000000000012,
+    "chance_of_at_least_this_many_misses": 0.04907386964171289,
+    "follow_up_required": false,
+    "verdict": "PASS"
+  }
+}
