@@ -162,18 +162,18 @@ def test_decode_always_returns_a_codeword():
 def test_three_bit_repetition_formula():
     code = classical.repetition_code(3)
     for p in P_GRID:
-        assert code.exact_block_error_rate(p) == pytest.approx(3 * p**2 - 2 * p**3, abs=1e-12)
+        assert code.exact_block_error_rate(p) == pytest.approx(3 * p**2 - 2 * p**3, rel=1e-9, abs=1e-18)
 
 
 def test_exact_error_rate_matches_the_binomial_tail_formulas():
     for p in P_GRID:
         for n in REPETITION_SIZES:
             exact = classical.repetition_code(n).exact_block_error_rate(p)
-            assert exact == pytest.approx(stats.binomial_tail((n + 1) // 2, n, p), abs=1e-12)
-            assert exact == pytest.approx(classical.repetition_failure_probability(n, p), abs=1e-12)
+            assert exact == pytest.approx(stats.binomial_tail((n + 1) // 2, n, p), rel=1e-9, abs=1e-18)
+            assert exact == pytest.approx(classical.repetition_failure_probability(n, p), rel=1e-9, abs=1e-18)
         exact = classical.hamming_7_4().exact_block_error_rate(p)
-        assert exact == pytest.approx(hamming_formula(p), abs=1e-12)
-        assert exact == pytest.approx(classical.hamming_7_4_failure_probability(p), abs=1e-12)
+        assert exact == pytest.approx(hamming_formula(p), rel=1e-9, abs=1e-18)
+        assert exact == pytest.approx(classical.hamming_7_4_failure_probability(p), rel=1e-9, abs=1e-18)
 
 
 def test_even_repetition_code_loses_half_of_the_ties():
@@ -182,13 +182,13 @@ def test_even_repetition_code_loses_half_of_the_ties():
     code = classical.repetition_code(4)
     for p in P_GRID:
         expected = stats.binomial_tail(3, 4, p) + 0.5 * stats.binomial_pmf(2, 4, p)
-        assert code.exact_block_error_rate(p) == pytest.approx(expected, abs=1e-12)
+        assert code.exact_block_error_rate(p) == pytest.approx(expected, rel=1e-9, abs=1e-18)
 
 
 def test_repetition_failure_probability_properties():
     # DERIVED by symmetry: at p = 1/2 the received word carries no information.
     for n in (1, 3, 5, 7, 21):
-        assert classical.repetition_failure_probability(n, 0.5) == pytest.approx(0.5, abs=1e-12)
+        assert classical.repetition_failure_probability(n, 0.5) == pytest.approx(0.5, rel=1e-9, abs=1e-18)
     # More repetitions help below p = 1/2 and hurt above it.
     for p in (0.01, 0.1, 0.3, 0.49):
         rates = [classical.repetition_failure_probability(n, p) for n in (1, 3, 5, 7, 9)]

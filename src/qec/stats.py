@@ -8,8 +8,8 @@ true p could plausibly be from p_hat.
 Three intervals are provided (each returns a tuple (low, high)):
   wilson_interval          - the project default. Behaves well for small k.
   clopper_pearson_interval - "exact": coverage is never below the stated level,
-                             at the price of being wider. Cost grows with
-                             min(k, n - k), so it is slow when both are huge.
+                             at the price of being wider. Slower than Wilson
+                             (it searches for each limit by bisection).
   wald_interval            - the textbook p_hat +/- z * standard error. Kept only
                              as a baseline: it collapses to (0, 0) when k = 0.
 
@@ -61,6 +61,27 @@ def binomial_pmf(k, n, p):
     return math.exp(log_pmf)
 
 
+def _sum_away_from_mean(start, step, n, p):
+    """Sum P(X = start) + P(X = start + step) + ... until the terms no longer matter.
+
+    Only call this with `start` on the far side of the mean in the direction of
+    `step`. There the terms shrink at every step, so the sum can stop as soon as
+    a term is negligible next to the total. This keeps tiny tails accurate (no
+    "1 minus almost 1") and fast (a few standard deviations' worth of terms).
+    """
+    terms = []
+    total = 0.0
+    i = start
+    while 0 <= i <= n:
+        term = binomial_pmf(i, n, p)
+        terms.append(term)
+        total += term
+        if term <= 1e-18 * total:
+            break
+        i += step
+    return math.fsum(terms)
+
+
 def binomial_cdf(k, n, p):
     """P(X <= k) for X ~ Binomial(n, p). Any integer k is allowed."""
     _check_counts(0, n)
@@ -69,17 +90,22 @@ def binomial_cdf(k, n, p):
         return 0.0
     if k >= n:
         return 1.0
-    # Sum whichever side has fewer terms (in QEC usually k << n).
-    if k + 1 <= n - k:
-        total = math.fsum(binomial_pmf(i, n, p) for i in range(0, k + 1))
-    else:
-        total = 1.0 - math.fsum(binomial_pmf(i, n, p) for i in range(k + 1, n + 1))
-    return min(1.0, max(0.0, total))
+    if k < n * p:  # below the mean: the lower tail is the small one, sum it directly
+        return min(1.0, _sum_away_from_mean(k, -1, n, p))
+    return max(0.0, 1.0 - _sum_away_from_mean(k + 1, +1, n, p))
 
 
 def binomial_tail(k, n, p):
     """P(X >= k) for X ~ Binomial(n, p). Any integer k is allowed."""
-    return min(1.0, max(0.0, 1.0 - binomial_cdf(k - 1, n, p)))
+    _check_counts(0, n)
+    _check_probability(p)
+    if k <= 0:
+        return 1.0
+    if k > n:
+        return 0.0
+    if k > n * p:  # above the mean: the upper tail is the small one, sum it directly
+        return min(1.0, _sum_away_from_mean(k, +1, n, p))
+    return max(0.0, 1.0 - _sum_away_from_mean(k - 1, -1, n, p))
 
 
 def binomial_two_sided_p_value(k, n, p):

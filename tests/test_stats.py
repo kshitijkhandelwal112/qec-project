@@ -72,7 +72,8 @@ def test_binomial_pmf_matches_exact_rational_arithmetic():
              (2000, 0, Fraction(1, 1000)), (500, 499, Fraction(9, 10))]
     for n, k, p in cases:
         exact = math.comb(n, k) * p**k * (1 - p) ** (n - k)  # a Fraction: no rounding at all
-        assert stats.binomial_pmf(k, n, float(p)) == pytest.approx(float(exact), rel=1e-9)
+        # abs=0: one case is about 1e-22, far below pytest.approx's default absolute tolerance
+        assert stats.binomial_pmf(k, n, float(p)) == pytest.approx(float(exact), rel=1e-9, abs=0)
 
 
 def test_binomial_pmf_sums_to_one():
@@ -101,6 +102,39 @@ def test_majority_of_three_fails_with_probability_3p2_minus_2p3():
     # 3 p^2 (1 - p) + p^3 = 3 p^2 - 2 p^3.  (Reused in Phases 1 and 4.)
     for p in (0.0, 0.001, 0.1, 0.25, 0.5, 0.9, 1.0):
         assert stats.binomial_tail(2, 3, p) == pytest.approx(3 * p**2 - 2 * p**3, abs=1e-12)
+
+
+def test_tiny_tails_keep_their_relative_precision():
+    # Added in Phase 3. The first version computed small tails as 1 - (almost 1),
+    # which rounds to 0. Tails are now summed directly, moving away from the mean.
+    # abs=0 switches off pytest.approx's default absolute tolerance of 1e-12, which
+    # would otherwise accept 0.0 for every number in this test.
+    assert stats.binomial_tail(20, 20, 0.05) == pytest.approx(0.05**20, rel=1e-9, abs=0)
+    assert stats.binomial_cdf(0, 20, 0.95) == pytest.approx(0.05**20, rel=1e-9, abs=0)
+    # Exact rational arithmetic for an upper and a lower tail.
+    p = Fraction(1, 10)
+    upper = sum(math.comb(30, i) * p**i * (1 - p) ** (30 - i) for i in range(25, 31))
+    assert stats.binomial_tail(25, 30, 0.1) == pytest.approx(float(upper), rel=1e-9, abs=0)
+    lower = sum(math.comb(1000, i) for i in range(0, 3)) * Fraction(1, 2) ** 1000
+    assert stats.binomial_cdf(2, 1000, 0.5) == pytest.approx(float(lower), rel=1e-9, abs=0)
+    # A small tail far from the short end of the range: P(X >= 3) for n = 1000, p = 1e-6.
+    exact = 1 - sum(math.comb(1000, i) * Fraction(1, 10**6) ** i * (1 - Fraction(1, 10**6)) ** (1000 - i)
+                    for i in range(3))
+    assert stats.binomial_tail(3, 1000, 1e-6) == pytest.approx(float(exact), rel=1e-9, abs=0)
+
+
+def test_tails_and_intervals_for_very_large_counts():
+    # Added in Phase 3: closes a Phase 0 "Unclear" item (large k and large n - k).
+    scipy_stats = pytest.importorskip("scipy.stats")
+    for k, n in [(500_000, 1_000_000), (1000, 10_000_000), (9_999_000, 10_000_000)]:
+        step = 0.001 * min(k / n, 1 - k / n)
+        for p in (k / n, k / n + step, k / n - step):
+            assert stats.binomial_cdf(k, n, p) == pytest.approx(scipy_stats.binom.cdf(k, n, p), rel=1e-7, abs=0)
+            assert stats.binomial_tail(k, n, p) == pytest.approx(scipy_stats.binom.sf(k - 1, n, p), rel=1e-7, abs=0)
+        # ESTABLISHED: the Clopper-Pearson limits are quantiles of beta distributions.
+        low, high = stats.clopper_pearson_interval(k, n)
+        assert low == pytest.approx(scipy_stats.beta.ppf(0.025, k, n - k + 1), rel=1e-7)
+        assert high == pytest.approx(scipy_stats.beta.ppf(0.975, k + 1, n - k), rel=1e-7)
 
 
 def test_binomial_functions_validate_arguments():

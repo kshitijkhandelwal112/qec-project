@@ -19,28 +19,53 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 
-# (description, file in src/qec, exact text to replace, replacement, test files to run)
-PHASE2_TESTS = ["tests/test_gates.py", "tests/test_statevector.py", "tests/test_pauli.py"]
+# (description, file in src/qec, exact text to replace, replacement)
 MUTATIONS = [
+    # Phase 0
+    ("rref: also clears the pivot row itself", "gf2.py",
+     "        others = others[others != row]\n", ""),
+    ("wilson_interval: wrong constant in the half-width", "stats.py",
+     "z**2 / (4 * n**2)", "z**2 / (2 * n**2)"),
+    ("binomial tails: stop summing far too early", "stats.py",
+     "if term <= 1e-18 * total:", "if term <= 1e-3 * total:"),
+    # Phase 1
+    ("Hamming code: one wrong entry in the check matrix", "classical.py",
+     "[0, 1, 1, 0, 0, 1, 1],", "[0, 1, 1, 0, 0, 1, 0],"),
+    ("count_block_errors: compares with the received word", "classical.py",
+     "(decoded != sent).any(axis=1)", "(decoded != received).any(axis=1)"),
+    # Phase 2
     ("apply_gate: forget to move the axes back", "statevector.py",
-     "    psi = np.moveaxis(psi, list(range(k)), targets)\n", "", PHASE2_TESTS),
+     "    psi = np.moveaxis(psi, list(range(k)), targets)\n", ""),
     ("sample_bitstrings: reversed qubit order", "statevector.py",
-     "shifts = np.arange(n - 1, -1, -1)", "shifts = np.arange(n)", PHASE2_TESTS),
+     "shifts = np.arange(n - 1, -1, -1)", "shifts = np.arange(n)"),
     ("project: forget to renormalise", "statevector.py",
-     "psi.reshape(-1) / np.sqrt(probability)", "psi.reshape(-1)", PHASE2_TESTS),
+     "psi.reshape(-1) / np.sqrt(probability)", "psi.reshape(-1)"),
     ("T gate: wrong angle", "statevector.py",
-     "np.exp(1j * np.pi / 4)", "np.exp(1j * np.pi / 8)", PHASE2_TESTS),
+     "np.exp(1j * np.pi / 4)", "np.exp(1j * np.pi / 8)"),
     ("Pauli product: wrong sign for XY", "pauli.py",
-     '("X", "Y"): (1, "Z")', '("X", "Y"): (3, "Z")', PHASE2_TESTS),
+     '("X", "Y"): (1, "Z")', '("X", "Y"): (3, "Z")'),
     ("paulis_commute: parity inverted", "pauli.py",
-     "return clashes % 2 == 0", "return clashes % 2 == 1", PHASE2_TESTS),
+     "return clashes % 2 == 0", "return clashes % 2 == 1"),
+    # Phase 3
+    ("depolarizing: p/4 per Pauli instead of p/3", "noise.py",
+     "return pauli_channel(p / 3, p / 3, p / 3)", "return pauli_channel(p / 4, p / 4, p / 4)"),
+    ("two_qubit_depolarizing: p/16 instead of p/15", "noise.py",
+     'else p / 15) for label in labels}', 'else p / 16) for label in labels}'),
+    ("has_z: treats X as a phase flip", "noise.py",
+     "return ((codes == 2) | (codes == 3)).astype(np.uint8)", "return ((codes == 1) | (codes == 3)).astype(np.uint8)"),
+    ("sample_codes: ignores the probabilities", "noise.py",
+     ", p=probabilities / probabilities.sum())", ")"),
+    ("summarise: no Bonferroni correction", "experiment.py",
+     "threshold = family_alpha / len(rows)", "threshold = family_alpha"),
+    ("summarise: counts certain outcomes as possible chance misses", "experiment.py",
+     "random_rows = [row for row in rows if 0.0 < row[\"expected\"] < 1.0]", "random_rows = list(rows)"),
 ]
 
 
 def main():
     missed = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for description, filename, old, new, tests in MUTATIONS:
+        for description, filename, old, new in MUTATIONS:
             copy = Path(tmp) / "copy"
             shutil.rmtree(copy, ignore_errors=True)
             ignore = shutil.ignore_patterns("*.egg-info", "__pycache__")
@@ -57,7 +82,8 @@ def main():
                                    cwd=copy, env=env, capture_output=True, text=True)
             if str(copy.resolve()) not in str(Path(probe.stdout.strip()).resolve()):
                 raise SystemExit(f"the mutated copy was not the one imported: {probe.stdout} {probe.stderr}")
-            result = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *tests],
+            # -x stops at the first failing test: one failure is enough to call the bug caught.
+            result = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "tests"],
                                     cwd=copy, env=env, capture_output=True, text=True)
             verdict = "CAUGHT" if result.returncode != 0 else "MISSED"
             missed += verdict == "MISSED"
