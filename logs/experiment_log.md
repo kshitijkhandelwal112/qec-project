@@ -439,3 +439,25 @@ above. This entry is committed before the run.
                                                    seed=[20261111, 4, 99]), "results")
   print(row)
   ```
+
+**Result of E4.2 (SIMULATED).** Git commit `d49f816468aed4fadd503409e55628ea2d060377`
+(clean tree; the library code is unchanged since `3c5da78`), Python 3.14.7, numpy 2.5.4.
+Files: `results/phase4_recheck_shor_p0005.csv`, `results/phase4_recheck_shor_p0005.json`.
+
+| code | noise | method | p | shots | failures | rate | 95% Wilson interval | prediction | p-value |
+|---|---|---|---|---|---|---|---|---|---|
+| Shor | depolarizing | fast | 0.005 | 60000000 | 19169 | 3.1948e-04 | [3.1499e-04, 3.2404e-04] | 3.2031e-04 | 0.725 |
+
+19,169 failures against 19,218.5 expected: 0.36 standard errors low. By the decision
+rule, the E4.1 point is attributed to chance. A rate 10% above the prediction is
+excluded; the interval's upper end is 1.2% above it.
+
+## Phase 4 summary
+
+- 86,347,701 simulated shots in two runs. Both passed the rule fixed before they ran. (SIMULATED)
+- The 3-qubit code's logical error rate under bit-flip noise is 3p² - 2p³: derived
+  by hand, confirmed by exact enumeration, and reproduced with every shot on the
+  statevector simulator. (DERIVED, then SIMULATED)
+- The Shor code corrects all 27 single-qubit Pauli errors and fails on 117 of the 324
+  two-qubit ones: derived by hand, confirmed by enumeration. (DERIVED)
+- E4.2 was a recheck chosen after seeing E4.1. It is reported whichever way it came out.

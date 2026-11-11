@@ -206,3 +206,65 @@ theory). The written definitions of the three noise levels are in docs/noise_mod
 - The two experiment scripts' plotting code has no unit tests; the figures were inspected by eye.
 ## Next Step
 - Phase 4: the 3-qubit bit-flip code and the Shor 9-qubit code in NumPy under code-capacity noise; verify 3p² - 2p³ (DERIVED, then SIMULATED); demo notebook. This completes the MVP.
+
+
+# 2026-11-11, Phase 4 (First quantum codes: 3-qubit bit-flip code and Shor code)
+_Entry written by Claude Code as part of the AI-built prototype (PLAN.md). Kshitij has
+not studied it yet; the study note is docs/study/phase4.md._
+
+**Milestone status: COMPLETE** (exit criterion: MVP complete; the demo notebook runs
+end to end). The MVP, Phases 0 to 4, is done.
+## Learned
+- A quantum code measures parities (stabilizers), not the data, so the stored qubit is not disturbed. An error shows up as the stabilizers it anticommutes with. (ESTABLISHED; tested)
+- A logical error is the decoder completing a logical operator. It leaves no trace in the checks. (ESTABLISHED; tested)
+- The 3-qubit code under bit-flip noise fails with probability 3p² - 2p³, like the classical repetition code. It cannot see phase flips, so under depolarizing noise it is worse than a bare qubit (about 2p). (DERIVED, then SIMULATED)
+- The Shor code corrects every single-qubit Pauli error, and any single-qubit error at all once the syndrome is measured. It fails on 117 of the 324 two-qubit errors, so its rate starts as 13p². (DERIVED; tested exhaustively)
+- For code-capacity depolarizing noise and this lookup decoder, the Shor code beats a bare qubit below p = 0.1049. (DERIVED from the exact formula)
+- `src/qec/codes.py` (`StabilizerCode`, `three_qubit_code`, `shor_code`, `measure_syndrome_with_ancillas`, `count_failures_by_simulation`, `pseudo_threshold`) and, in `pauli.py`, `label_to_xz`, `project_pauli`, `measure_pauli`.
+## Verified
+- Tests were written first and failed before the implementation existed (`ImportError: cannot import name 'codes'`). All passed on the first run of the implementation, including the count 117, which was derived by hand beforehand.
+- Final full run (real output, Python 3.14.7, pytest 9.2.0):
+  ```
+  tests/test_classical.py .......................                          [ 11%]
+  tests/test_codes.py ............................                         [ 25%]
+  tests/test_experiment.py ........                                        [ 29%]
+  tests/test_gates.py ...........                                          [ 34%]
+  tests/test_gf2.py .....................                                  [ 44%]
+  tests/test_noise.py .........................                            [ 57%]
+  tests/test_notebook.py .                                                 [ 57%]
+  tests/test_pauli.py .....................                                [ 67%]
+  tests/test_provenance.py ....                                            [ 69%]
+  tests/test_qiskit_crosscheck.py .....                                    [ 72%]
+  tests/test_statevector.py .......................                        [ 83%]
+  tests/test_stats.py .................................                    [100%]
+
+  ============================= 203 passed in 8.91s ==============================
+  ```
+- Mutation check (real output of `python scripts/mutation_check.py`, last 8 of its 25 lines; the first 17 planted bugs are those of Phases 0 to 3 and were also all caught):
+  ```
+  CAUGHT | label_to_xz: Y loses its phase-flip part | 1 failed, 131 passed, 1 skipped in 3.83s
+  CAUGHT | measure_pauli: probabilities of +1 and -1 swapped | 1 failed, 30 passed, 1 warning in 1.49s
+  CAUGHT | syndrome: X and Z parts of the stabilizers swapped | 1 failed, 29 passed in 1.49s
+  CAUGHT | decoder table: not the lightest error | 1 failed, 29 passed in 1.48s
+  CAUGHT | failure rule: only checks one logical operator | 1 failed, 38 passed in 1.55s
+  CAUGHT | Shor encoding: one Hadamard missing | 1 failed, 26 passed in 1.50s
+  CAUGHT | ancilla circuit: a CNOT from the wrong qubit | 1 failed, 31 passed in 1.58s
+  24 of 24 planted bugs were caught
+  ```
+- Exhaustive, through the simulator: all 27 single-qubit Pauli errors on the Shor code are corrected; all 64 Pauli patterns on the 3-qubit code behave as the algebraic rule says; so do all 351 errors of weight 1 or 2 and 150 random ones on the Shor code.
+- 36 random single-qubit rotations on the Shor code are corrected exactly, with random syndromes.
+- The helper-qubit circuit for the 3-qubit code gives the same syndromes as direct measurement, and Qiskit 2.6.2 gives the same state vector for that circuit (optional test, 5 cases).
+- SIMULATED (logs/experiment_log.md): E4.1, 29 points, 26,347,701 shots, PASS by the rule fixed in advance, two arms with every shot on the simulator. E4.2, 60,000,000 shots on one point, consistent with the prediction (p-value 0.72).
+- `notebooks/demo_mvp.ipynb` runs end to end in a fresh kernel (`tests/test_notebook.py`).
+## Corrections to earlier phases
+- Phase 2 left "Qiskit numbers bits from the right" UNVERIFIED. It is now checked: X on qubit 0 of two qubits is index 1 in Qiskit and index 2 here.
+- Phase 2 left the simulator's speed beyond 5 qubits UNVERIFIED. Measured here: about 0.7 ms per complete Shor-code shot on 9 qubits. Nothing in the MVP needed 17 qubits, because stabilizers are measured directly (decision D4.2).
+## Unclear
+- In E4.1 the Shor point at p = 0.005 was 3.2 standard errors high (p-value 0.0016, above the pass threshold). E4.2 found nothing there. E4.2 was chosen after seeing the data.
+- The independent, fully simulated arm for the Shor code has three points, the lowest at p = 0.05. Below that, the p² behaviour rests on the enumeration and the tests.
+- The "144 failures for a decoder that treats X and Z separately" remark is derived by hand only. No such decoder exists in the code yet.
+- Everything is code-capacity noise with perfect checks. How these codes behave with noisy measurements is not addressed.
+- The lookup decoder needs all 4^n patterns in memory and stops being usable just above n = 9.
+- The figure code in the experiment script has no unit tests; the figure was inspected by eye.
+## Next Step
+- Phase 5: stabilizer formalism and CSS codes: check-matrix representation, commutation through GF(2), the Steane [[7,1,3]] code, and a first cross-check against Stim.

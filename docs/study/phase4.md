@@ -152,6 +152,23 @@ flips and phase flips separately would fail on 144 of the weight-2 errors instea
 117, because it cannot use the fact that a Y is one error and not two. That matters
 in Phase 8, where the matching decoder works that way.
 
+## What the simulations showed (SIMULATED)
+
+Details, tables and caveats: `logs/experiment_log.md`, entries E4.1 and E4.2.
+
+- **E4.1**, 29 points and 2.6e7 shots, passed the rule fixed before the run: no point
+  disagrees with its prediction, and 2 of 29 95% intervals miss (about 1.5 expected).
+- Two of its five arms ran **every shot on the statevector simulator**: the 3-qubit
+  code under bit flips (150,000 shots per point; this is the plan's "DERIVED, then
+  SIMULATED" check of 3p² - 2p³) and the Shor code under depolarizing noise (40,000
+  shots per point).
+- The other three arms sample error patterns and apply the algebraic failure rule.
+  That rule also produced the Shor prediction, so those arms check the sampling, not
+  the decoder. The decoder is checked by the simulated arms and by the tests.
+- One point (Shor code, p = 0.005) was 3.2 standard errors high. The rules did not
+  ask for a rerun; **E4.2** reran it anyway with 60,000,000 shots, decision rule
+  written first: 19,169 failures against 19,218.5 expected. Chance.
+
 ## Check your understanding
 
 1. On the 3-qubit code, which errors give syndrome (1, 1)? List every Pauli pattern

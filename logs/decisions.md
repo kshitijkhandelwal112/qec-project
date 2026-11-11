@@ -209,3 +209,66 @@ test could not have shown otherwise). Seven Phase 1 comparisons were tightened f
 `abs=1e-12` to `rel=1e-9, abs=1e-18`.
 
 **Schedule.** Phase 3 was finished on day 1 (2026-11-11); the plan has it on day 2.
+
+## Phase 4 (2026-11-11)
+
+**D4.1 One generic `StabilizerCode` class for both codes.**
+A code is its stabilizers, two logical operators and an encoding circuit; the decoder
+is a minimum-weight lookup table built by listing all 4^n Pauli errors. Why: the
+3-qubit code and the Shor code then share every line, and Phase 5's Steane code can
+reuse it. Limit: 4^n rows, so n = 9 is about the largest it should be used for.
+
+**D4.2 Stabilizers are measured directly on the state vector (`measure_pauli`), not through helper qubits.**
+Why: the Shor code with helper qubits would need 17 qubits per shot. For the 3-qubit
+code the helper-qubit circuit is also implemented and tested to give the same result.
+Alternative: helper qubits everywhere, which is what circuit-level noise needs (Phase 7).
+
+**D4.3 The decoder minimises Pauli weight over X, Y and Z together.**
+Why: under depolarizing noise a Y is one error, not two. It fails on 117 of the 324
+weight-2 errors on the Shor code; a decoder treating bit flips and phase flips
+separately would fail on 144 (hand-derived only, not implemented). Ties between
+equally light errors are broken by listing order.
+
+**D4.4 The binary (x, z) form of a Pauli string is introduced here, one phase early.**
+`pauli.label_to_xz` and the commutation formula x1·z2 + z1·x2 are needed to classify
+all 262,144 error patterns quickly. Phase 5 builds the check-matrix formalism on it.
+The letter-based rule from Phase 2 remains the independent reference in the tests.
+
+**D4.5 Two simulation methods, reported separately.**
+"simulation": every shot on the statevector simulator. "fast": sampled pattern plus
+the algebraic failure rule. Why: full simulation is the convincing check but costs
+0.2 ms (3 qubits) to 0.7 ms (9 qubits) per shot; the fast path gives the statistics.
+The log says for each arm which of the two it is and what it can show.
+
+**D4.6 The Shor prediction is written into the experiment script as numbers.**
+Why: if it were read from the library at run time, a change in the decoder would move
+prediction and simulation together and the comparison would pass regardless.
+
+**D4.7 "Failure" in a simulated shot means overlap with the original below 1 - 1e-9, with a random stored state.**
+Why: a logical X leaves |+> unchanged and would be missed on that input. A random
+state shows any logical error except with negligible probability.
+
+**D4.8 Pseudo-threshold from the exact formula, by bisection.**
+The value 0.1049 is the root of P_fail(p) = p for the Shor code, code-capacity
+depolarizing noise and this decoder. It is not a threshold in the sense of honesty
+rule 6 (no family of code sizes is involved) and is labelled as such.
+
+**D4.9 Qiskit is used in one optional test file.**
+When and why: Phase 4, as the plan allows, as an independent simulator for the
+3-qubit code circuit (five qubits). It was already installed, so there was no heavy
+install to skip. It also verified the bit-order recollection left open in Phase 2.
+It is pinned in `requirements-optional.txt`; the test is skipped without it.
+
+**D4.10 The demo notebook is generated once and committed with its outputs; a test re-executes it.**
+`tests/test_notebook.py` runs `notebooks/demo_mvp.ipynb` in a fresh kernel, which is
+the exit criterion "runs end to end". `nbclient` and `nbformat` were added to
+`requirements.txt` for that. The notebook is plain cells and can be edited by hand.
+
+**D4.11 Recheck E4.2 although the pre-set rules did not ask for it.**
+Why: one point was 3.2 standard errors off in the regime that tests the Shor code's
+p² behaviour, and 60,000,000 fast-path shots cost seconds. Its decision rule was
+committed before it ran. My reading of the earlier lesson (D3.8) is that a cheap,
+decisive, pre-declared check is worth it; repeated reruns of a whole experiment are not.
+
+**Schedule.** Phase 4 was finished on day 1 (2026-11-11); the plan has it on day 2.
+The MVP (Phases 0 to 4) is complete.

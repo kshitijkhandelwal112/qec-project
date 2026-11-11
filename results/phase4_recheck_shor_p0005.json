@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-11-11T11:45:22+00:00",
+  "git_commit": "d49f816468aed4fadd503409e55628ea2d060377",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase4_recheck_shor_p0005",
+  "seed": [
+    20261111,
+    4,
+    99
+  ]
+}

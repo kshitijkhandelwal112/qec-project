@@ -1,0 +1,2 @@
+code,noise,method,p,shots,count,expected,rate,wilson_low,wilson_high,p_value,inside_wilson
+Shor,depolarizing,fast,0.005,60000000,19169,0.0003203079556853901,0.00031948333333333334,0.0003149932471513106,0.0003240374029155356,0.7246146414142817,True

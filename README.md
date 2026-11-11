@@ -15,9 +15,12 @@ A repository for simulating, testing, and evaluating quantum error correction co
 | 1 | Classical error correction (repetition, Hamming) | done |
 | 2 | Quantum basics in NumPy (statevector simulator, Pauli algebra) | done |
 | 3 | Noise models (definitions in `docs/noise_models.md`) | done |
-| 4 | First quantum codes (3-qubit, Shor) | not started |
+| 4 | First quantum codes (3-qubit, Shor), demo notebook | done |
 | 5-9 | Stabilizers, Stim, surface code, decoders, thresholds | not started |
 | 10-11 | One original question, write-up | not started |
+
+**The MVP (Phases 0 to 4) is complete.** The quickest tour is the demo notebook,
+[`notebooks/demo_mvp.ipynb`](notebooks/demo_mvp.ipynb), which is saved with its outputs.
 
 ## Quickstart
 
@@ -27,6 +30,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
 pytest
+pip install -r requirements-optional.txt   # optional: Qiskit cross-check test
 ```
 
 ## Results so far
@@ -44,17 +48,27 @@ entry E3.1). A separate check of 6,000 repeats found the random samplers calibra
 
 ![Phase 3 result](figures/phase3_channel_statistics.png)
 
+Phase 4: the 3-qubit bit-flip code follows 3p² - 2p³ under bit-flip noise and is worse
+than no code under depolarizing noise; the Shor code corrects every single-qubit error
+and, for code-capacity depolarizing noise with a lookup decoder, beats a bare qubit
+below p = 0.105 (DERIVED and SIMULATED, entries E4.1 and E4.2). Rings mark points where
+every shot ran on the statevector simulator.
+
+![Phase 4 result](figures/phase4_logical_error.png)
+
 ```bash
 python scripts/phase1_classical_mc.py         # about 25 s; rewrites results/ and figures/
 python scripts/phase3_channel_statistics.py   # about 5 s
 python scripts/phase3_calibration.py          # about 10 s
-python scripts/mutation_check.py              # plants 17 bugs; all should be CAUGHT
+python scripts/phase4_logical_error.py         # about 3 minutes
+python scripts/mutation_check.py              # plants 24 bugs; all should be CAUGHT
 ```
 
 ## Layout
 
-- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `noise.py`, `experiment.py`, `provenance.py`, `plotting.py` so far)
+- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `noise.py`, `codes.py`, `experiment.py`, `provenance.py`, `plotting.py` so far)
 - `scripts/` experiments that write to `results/` (raw CSV + JSON metadata) and `figures/`, and `mutation_check.py`, which plants deliberate bugs to see whether the tests notice
+- `notebooks/demo_mvp.ipynb` the MVP demo; the tests re-run it end to end
 - `tests/` pytest tests, written before the code they test
 - `docs/study/` one study note per phase; `docs/noise_models.md` defines the noise models and which phase uses which
 - `logs/learning_log.md` what each phase covered and verified, with the real pytest output
