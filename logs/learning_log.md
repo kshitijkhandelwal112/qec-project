@@ -268,3 +268,65 @@ end to end). The MVP, Phases 0 to 4, is done.
 - The figure code in the experiment script has no unit tests; the figure was inspected by eye.
 ## Next Step
 - Phase 5: stabilizer formalism and CSS codes: check-matrix representation, commutation through GF(2), the Steane [[7,1,3]] code, and a first cross-check against Stim.
+
+
+# 2026-11-11, Phase 5 (Stabilizer formalism, CSS codes, the Steane code, first use of Stim)
+_Entry written by Claude Code as part of the AI-built prototype (PLAN.md). Kshitij has
+not studied it yet; the study note is docs/study/phase5.md._
+
+**Milestone status: COMPLETE** (exit criteria: stabilizers commute, logicals commute
+with stabilizers, Steane corrects all single-qubit errors).
+## Learned
+- A Pauli string is 2n bits [ x | z ]; a list of strings is a check matrix. Two strings anticommute when x1·z2 + z1·x2 is odd. (ESTABLISHED; checked against the letter rule)
+- Rank, null space and solving over GF(2) then answer: do the checks commute, are they independent, how many qubits are stored (k = n - rank), is a string a product of checks, what are the logical operators, what is the distance.
+- A CSS code is two classical check matrices with Hx·Hzᵀ = 0. The Steane [[7,1,3]] code uses the Hamming(7,4) matrix for both, so its decoding is Hamming decoding twice. (ESTABLISHED; tested)
+- The Steane code corrects all 21 single-qubit Pauli errors and fails on 147 of the 189 two-qubit ones, so its logical error rate starts as 16.3 p². It beats a bare qubit below p = 0.0811 for code-capacity depolarizing noise and this decoder. (DERIVED)
+- `src/qec/stabilizer.py`: `check_matrix`, `commutation_matrix`, `all_commute`, `is_independent`, `num_logical_qubits`, `in_group`, `normalizer`, `logical_operators`, `distance`, `css_check_matrix`, `css_stabilizers`. `codes.steane_code`.
+- Stim basics: `PauliString`, `TableauSimulator`, `MPP` measurements, `X_ERROR`; identity is written `_`; a result of 1 means -1; `state_vector(endian="big")` matches this project's qubit order.
+## Verified
+- Tests were written first and failed before the implementation existed (`ImportError: cannot import name 'stabilizer'`, 3 collection errors). All passed on the first run of the implementation, including the count 147, derived by hand beforehand. One test case (the five-qubit code) was added after the implementation existed.
+- Final full run (real output, Python 3.14.7, pytest 9.2.0):
+  ```
+  tests/test_classical.py .......................                          [  9%]
+  tests/test_codes.py ........................................             [ 26%]
+  tests/test_experiment.py ........                                        [ 29%]
+  tests/test_gates.py ...........                                          [ 34%]
+  tests/test_gf2.py .....................                                  [ 42%]
+  tests/test_noise.py .........................                            [ 53%]
+  tests/test_notebook.py .                                                 [ 53%]
+  tests/test_pauli.py .....................                                [ 62%]
+  tests/test_provenance.py ....                                            [ 64%]
+  tests/test_qiskit_crosscheck.py .....                                    [ 66%]
+  tests/test_stabilizer.py .................                               [ 73%]
+  tests/test_statevector.py .......................                        [ 82%]
+  tests/test_stats.py .................................                    [ 96%]
+  tests/test_stim_crosscheck.py ........                                   [100%]
+
+  ============================= 240 passed in 10.41s =============================
+  ```
+- Mutation check (real output of `python scripts/mutation_check.py`, last 8 of its 32 lines; the 24 planted bugs of Phases 0 to 4 were also all caught):
+  ```
+  CAUGHT | commutation_matrix: x and z halves not swapped | 1 failed, 51 passed in 3.63s
+  CAUGHT | in_group: always says yes | 1 failed, 165 passed, 2 skipped in 4.85s
+  CAUGHT | css_check_matrix: accepts checks that anticommute | 1 failed, 173 passed, 2 skipped in 4.92s
+  CAUGHT | distance: counts stabilizers as logical operators | 1 failed, 170 passed, 2 skipped in 4.92s
+  CAUGHT | logical_operators: remaining strings are not adjusted | 1 failed, 168 passed, 2 skipped in 4.89s
+  CAUGHT | Steane encoding: a CNOT to the wrong qubit | 1 failed, 52 passed in 3.61s
+  CAUGHT | encode: stored qubit placed on the wrong wire | 1 failed, 25 passed in 1.57s
+  31 of 31 planted bugs were caught
+  ```
+- The plan's three exit checks, through GF(2): the stabilizers of the 3-qubit, Shor, Steane, [[4,2,2]] and five-qubit codes commute; the textbook logical operators commute with the stabilizers and anticommute with each other; the Steane code corrects all 21 single-qubit Pauli errors (exhaustive, through the simulator) and 21 random single-qubit rotations.
+- Known parameters reproduced: k = 1, 2, 1, 1, 1 and distance 1, 2, 3, 3, 3 for the 3-qubit, [[4,2,2]], five-qubit, Steane and Shor codes.
+- Group membership agrees with a brute-force list of all products of the generators.
+- The Steane encoding circuit agrees with the hand-written basis states, with a projector construction, and with Stim.
+- Against Stim 1.16.0: products, commutation and binary form of 200 random pairs of Pauli strings; state vectors of Bell, GHZ and 12 encoded states; expectation values; the syndromes of all 57 single-qubit errors on the three codes; the stabilizer group of each |0_L>; and one sampled result (bit-flip noise on the 3-qubit code against 3p² - 2p³, with a negative control).
+- SIMULATED (logs/experiment_log.md, E5.1): 11 points, 8,781,354 shots, PASS by the rule fixed in advance; four points with every shot on the simulator.
+## Unclear
+- `logical_operators` returns a valid pair per stored qubit, but not the lightest one, and which of the two it calls "X" is a convention. Nothing later should rely on that naming.
+- Check matrices drop signs. Any later question about which state a set of checks fixes needs signs from elsewhere.
+- The distance routine is brute force and was run only up to n = 9.
+- The remark that a decoder treating X and Z separately also fails on 147 weight-2 errors of the Steane code is derived by hand only.
+- The Stim reference (Gidney 2021, arXiv:2103.02202) is recalled from memory and marked for checking.
+- Steane against Shor is compared under one noise model and one decoder. It is not a ranking.
+## Next Step
+- Phase 6: stabilizer simulation: Stim sampling for the earlier codes, and Stim against the NumPy simulator on small random Clifford circuits.

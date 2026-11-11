@@ -461,3 +461,61 @@ excluded; the interval's upper end is 1.2% above it.
 - The Shor code corrects all 27 single-qubit Pauli errors and fails on 117 of the 324
   two-qubit ones: derived by hand, confirmed by enumeration. (DERIVED)
 - E4.2 was a recheck chosen after seeing E4.1. It is reported whichever way it came out.
+
+## E5.1 Logical error rate of the Steane code under depolarizing noise (2026-11-11)
+
+**Plan, fixed before the run** (docstring of `scripts/phase5_steane.py`, commit `69bc393`):
+
+| Item | Value |
+|---|---|
+| Code (distance) | Steane code, [[7,1,3]] |
+| Noise model | code capacity: one independent depolarizing error per data qubit (X, Y, Z with probability p/3 each); perfect encoding, syndrome measurement and recovery |
+| Rounds | 1 |
+| Decoder | minimum-weight lookup table over all Pauli errors |
+| Metric | logical error rate **per shot** |
+| Arm F ("fast") | sampled error pattern plus the algebraic failure rule; p = 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3; shots from the prediction, about 1000 expected failures, clamped to [1e6, 2e7] |
+| Arm S ("simulation") | every shot on the statevector simulator; p = 0.02 (170,000 shots) and p = 0.05, 0.1, 0.2 (40,000 shots each) |
+| Prediction | sum over w of N_w (p/3)^w (1-p)^(7-w) with N = 0, 0, 147, 693, 2226, 3822, 3675, 1725. N_2 = 147 was derived by hand; the rest come from listing all 4⁷ error patterns |
+| Uncertainty | 95% Wilson interval per point |
+| Agreement rule | a point disagrees if its exact two-sided binomial p-value < 0.01 / 11 = 9.1e-4. PASS = no point disagrees |
+| Follow-up rule | replicate with seed + 1 if the chance of the observed number of 95% misses is below 1% |
+| Seed | 20261111; point (arm a, p index j) uses `numpy.random.default_rng([seed, 5, a, j])` |
+
+**Run:** git commit `69bc39380a77aa59565b0d9aa5e6c6d91ddb8f78` (clean tree), Python 3.14.7,
+numpy 2.5.4. 8,781,354 shots, about 2 minutes. Files: `results/phase5_steane.csv`,
+`results/phase5_steane.json`, `figures/phase5_steane.png`.
+
+**Result (SIMULATED): PASS by the pre-registered rule.** No point disagrees; the
+smallest p-value is 0.23. None of the 11 intervals misses the prediction (0.55
+expected). The follow-up rule does not fire. Every point has at least 1000 failures.
+
+- **Arm S** is the independent check of the decoder: its four points, down to p = 0.02,
+  agree with the prediction built from the failing-pattern counts.
+- **Arm F** shares the failure rule with the prediction, so it checks the sampling.
+- **Exact, not sampled (DERIVED):** the Steane code's rate equals the bare qubit's at
+  p = 0.0811. For the Shor code under the same model the value is 0.1049 (E4.1).
+
+**Caveats:**
+
+1. Eleven points all inside their 95% intervals is itself a little lucky (chance about
+   57%); it is not evidence of anything beyond agreement.
+2. The comparison line for the Shor code is its exact formula from Phase 4. It was not
+   re-simulated here.
+3. Steane against Shor on this figure is not a fair ranking: 7 qubits against 9, one
+   noise model (code capacity, perfect checks), one decoder.
+4. The fully simulated arm still stops at p = 0.02. Below that, the p² behaviour rests
+   on the enumeration and the exhaustive tests.
+
+| arm | method | p | shots | failures | rate | 95% Wilson interval | prediction | p-value | prediction inside interval |
+|---|---|---|---|---|---|---|---|---|---|
+| F | fast | 0.005 | 2491354 | 1027 | 4.1223e-04 | [3.8778e-04, 4.3821e-04] | 4.0139e-04 | 0.401 | yes |
+| F | fast | 0.01 | 1000000 | 1564 | 1.5640e-03 | [1.4884e-03, 1.6434e-03] | 1.5782e-03 | 0.733 | yes |
+| F | fast | 0.02 | 1000000 | 6112 | 6.1120e-03 | [5.9611e-03, 6.2667e-03] | 6.0992e-03 | 0.873 | yes |
+| F | fast | 0.05 | 1000000 | 34353 | 3.4353e-02 | [3.3998e-02, 3.4712e-02] | 3.4361e-02 | 0.968 | yes |
+| F | fast | 0.1 | 1000000 | 115803 | 1.1580e-01 | [1.1518e-01, 1.1643e-01] | 1.1542e-01 | 0.234 | yes |
+| F | fast | 0.2 | 1000000 | 324569 | 3.2457e-01 | [3.2365e-01, 3.2549e-01] | 3.2419e-01 | 0.420 | yes |
+| F | fast | 0.3 | 1000000 | 511585 | 5.1158e-01 | [5.1061e-01, 5.1256e-01] | 5.1128e-01 | 0.538 | yes |
+| S | simulation | 0.02 | 170000 | 1026 | 6.0353e-03 | [5.6781e-03, 6.4148e-03] | 6.0992e-03 | 0.750 | yes |
+| S | simulation | 0.05 | 40000 | 1374 | 3.4350e-02 | [3.2609e-02, 3.6180e-02] | 3.4361e-02 | 1.000 | yes |
+| S | simulation | 0.1 | 40000 | 4661 | 1.1653e-01 | [1.1342e-01, 1.1971e-01] | 1.1542e-01 | 0.494 | yes |
+| S | simulation | 0.2 | 40000 | 12914 | 3.2285e-01 | [3.1829e-01, 3.2745e-01] | 3.2419e-01 | 0.571 | yes |

@@ -272,3 +272,46 @@ decisive, pre-declared check is worth it; repeated reruns of a whole experiment 
 
 **Schedule.** Phase 4 was finished on day 1 (2026-11-11); the plan has it on day 2.
 The MVP (Phases 0 to 4) is complete.
+
+## Phase 5 (2026-11-11)
+
+**D5.1 The check matrix is a plain `uint8` array with rows [ x part | z part ]; phases are dropped.**
+Why: every question this phase asks (commute, independent, in the group, logical
+operators, distance) is then a call to the Phase 0 GF(2) routines. Signs are not
+needed for those questions. Where signs matter (which state is stabilized), the tests
+use expectation values and Stim instead. Alternative: a Pauli class carrying a phase.
+
+**D5.2 `stabilizer.py` is a new module of functions; `StabilizerCode` in `codes.py` is unchanged apart from one option.**
+Why: the formalism is useful without a decoder or a simulator. `StabilizerCode` gained
+only `data_qubit`, because the Steane encoding circuit stores the qubit on wire 2.
+
+**D5.3 Logical operators are found by pairing up the strings that commute with all checks.**
+Why: it works for any stabilizer code and any k, including the non-CSS five-qubit code
+and the [[4,2,2]] code with two stored qubits. The result is valid but not unique and
+not always the lightest, and which member of a pair is called "X" is a convention.
+The tests check only the defining properties and that the textbook operators are
+generated.
+
+**D5.4 Distance by brute force over all Pauli strings in order of weight.**
+Why: correct and short. It is exponential, so it is only for the small codes here.
+
+**D5.5 The Steane code is built with the CSS routine from the Hamming(7,4) matrix of Phase 1.**
+Its encoding circuit was derived by hand (data qubit spread over a weight-3 logical X,
+then one Hadamard and three CNOTs per X check) and is verified three ways: against
+the hand-written list of basis states, against a projector construction that uses
+only the stabilizers, and against Stim.
+
+**D5.6 Stim is used here only as a second opinion, in one test file.**
+Six deterministic comparisons and one sampled result. Stim-based experiments start in
+Phase 6. Stim's conventions (identity written `_`, big-endian option for state
+vectors, result 1 meaning -1) were confirmed by running it, not assumed.
+
+**D5.7 Experiment E5.1 repeats the Phase 4 design for the Steane code, with a fully simulated point at lower p.**
+Phase 4's independent arm stopped at p = 0.05; this one includes p = 0.02 with 170,000
+shots so that the fully simulated check reaches further into the p² regime.
+
+**D5.8 The five-qubit code was added to the tests after the first green run.**
+It is the smallest code that is not CSS, so it exercises the general formulas. This
+test was written after the implementation existed (the others were written first).
+
+**Schedule.** Phase 5 was finished on day 1 (2026-11-11); the plan has it on day 3.

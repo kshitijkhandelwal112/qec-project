@@ -1,0 +1,61 @@
+{
+  "timestamp_utc": "2026-11-11T16:20:48+00:00",
+  "git_commit": "69bc39380a77aa59565b0d9aa5e6c6d91ddb8f78",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase5_steane",
+  "seed": 20261111,
+  "seeding": "numpy.random.default_rng([seed, 5, arm_index, p_index]) for each point",
+  "noise_model": "code capacity: one independent depolarizing error (p/3 each for X, Y, Z) per data qubit; perfect encoding, syndrome measurement and recovery; one round",
+  "decoder": "minimum-weight lookup table over all Pauli errors",
+  "metric": "logical error rate per shot",
+  "interval": "Wilson, 95%",
+  "shots_scale": 1.0,
+  "predicted_failing_patterns_by_weight": [
+    0,
+    0,
+    147,
+    693,
+    2226,
+    3822,
+    3675,
+    1725
+  ],
+  "library_failing_patterns_by_weight": [
+    0,
+    0,
+    147,
+    693,
+    2226,
+    3822,
+    3675,
+    1725
+  ],
+  "steane_pseudo_threshold_exact": 0.08108189622828846,
+  "shor_pseudo_threshold_exact": 0.10487746989747812,
+  "agreement_rule": "a point disagrees if its exact two-sided binomial p-value < 0.01 / number of points",
+  "follow_up_rule": "replicate with seed + 1 if the chance of the observed number of 95% misses is below 1%",
+  "seconds": 124.9,
+  "summary": {
+    "points": 11,
+    "total_shots": 8781354,
+    "bonferroni_p_value_threshold": 0.0009090909090909091,
+    "points_that_disagree": 0,
+    "smallest_p_value": 0.2338135924526013,
+    "points_with_random_outcome": 11,
+    "wilson_intervals_missing_expected": 0,
+    "wilson_misses_expected_by_chance": 0.5500000000000005,
+    "chance_of_at_least_this_many_misses": 1.0,
+    "follow_up_required": false,
+    "verdict": "PASS"
+  }
+}

@@ -10,5 +10,6 @@ Modules are added phase by phase (see PLAN.md):
   pauli       - Pauli strings: products, commutation, expectation  (Phase 2)
   noise       - Pauli noise channels: exact action and sampling    (Phase 3)
   experiment  - compare counts with theory, save results           (Phase 3)
-  codes       - 3-qubit bit-flip code, Shor code, lookup decoder   (Phase 4)
+  codes       - 3-qubit, Shor and Steane codes, lookup decoder     (Phases 4-5)
+  stabilizer  - check matrices, commutation and logicals via GF(2) (Phase 5)
 """

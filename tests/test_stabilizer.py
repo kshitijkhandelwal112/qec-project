@@ -27,6 +27,7 @@ SHOR = ["ZZIIIIIII", "IZZIIIIII", "IIIZZIIII", "IIIIZZIII", "IIIIIIZZI", "IIIIII
         "XXXXXXIII", "IIIXXXXXX"]
 STEANE = ["IIIXXXX", "IXXIIXX", "XIXIXIX", "IIIZZZZ", "IZZIIZZ", "ZIZIZIZ"]
 FOUR_TWO_TWO = ["XXXX", "ZZZZ"]
+FIVE = ["XZZXI", "IXZZX", "XIXZZ", "ZXIXZ"]   # the five-qubit code: not a CSS code
 HAMMING = [[0, 0, 0, 1, 1, 1, 1],
            [0, 1, 1, 0, 0, 1, 1],
            [1, 0, 1, 0, 1, 0, 1]]
@@ -104,7 +105,7 @@ def test_gf2_commutation_matches_the_letter_rule():
 
 
 def test_stabilizers_of_the_known_codes_commute():
-    for labels in (THREE, SHOR, STEANE, FOUR_TWO_TWO):
+    for labels in (THREE, SHOR, STEANE, FOUR_TWO_TWO, FIVE):
         assert stabilizer.all_commute(stabilizer.check_matrix(labels))
     assert not stabilizer.all_commute(stabilizer.check_matrix(["XI", "ZI"]))
     assert not stabilizer.all_commute(stabilizer.check_matrix(SHOR + ["XIIIIIIII"]))
@@ -124,7 +125,8 @@ def test_textbook_logical_operators_commute_with_the_stabilizers():
 # ---------------------------------------------------------------------------
 
 def test_rank_gives_the_number_of_logical_qubits():
-    for labels, n, k in [(THREE, 3, 1), (SHOR, 9, 1), (STEANE, 7, 1), (FOUR_TWO_TWO, 4, 2), (["XX", "ZZ"], 2, 0)]:
+    for labels, n, k in [(THREE, 3, 1), (SHOR, 9, 1), (STEANE, 7, 1), (FOUR_TWO_TWO, 4, 2), (FIVE, 5, 1),
+                         (["XX", "ZZ"], 2, 0)]:
         checks = stabilizer.check_matrix(labels)
         assert stabilizer.is_independent(checks)
         assert stabilizer.num_logical_qubits(checks) == k
@@ -177,7 +179,7 @@ def test_normalizer_has_the_right_size_and_commutes_with_everything():
 
 def test_found_logical_operators_have_the_defining_properties():
     cases = [(THREE, ["XXX", "ZII"]), (SHOR, ["ZIIZIIZII", "XXXIIIIII"]), (STEANE, ["XXXXXXX", "ZZZZZZZ"]),
-             (FOUR_TWO_TWO, ["XXII", "ZIZI", "XIXI", "ZZII"])]
+             (FOUR_TWO_TWO, ["XXII", "ZIZI", "XIXI", "ZZII"]), (FIVE, ["XXXXX", "ZZZZZ"])]
     for labels, textbook in cases:
         checks = stabilizer.check_matrix(labels)
         pairs = stabilizer.logical_operators(checks)
@@ -214,6 +216,7 @@ def test_distances_of_the_known_codes():
     assert stabilizer.distance(stabilizer.check_matrix(THREE)) == 1          # a single Z is a logical operator
     assert stabilizer.distance(stabilizer.check_matrix(FOUR_TWO_TWO)) == 2
     assert stabilizer.distance(stabilizer.check_matrix(STEANE)) == 3
+    assert stabilizer.distance(stabilizer.check_matrix(FIVE)) == 3           # ESTABLISHED: [[5,1,3]]
     assert stabilizer.distance(stabilizer.check_matrix(SHOR)) == 3
 
 
