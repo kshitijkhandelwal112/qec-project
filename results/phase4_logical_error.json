@@ -1,0 +1,81 @@
+{
+  "timestamp_utc": "2026-11-11T11:42:25+00:00",
+  "git_commit": "3c5da7836e9470608110590f1af8cb9b1e2df2c5",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase4_logical_error",
+  "seed": 20261111,
+  "seeding": "numpy.random.default_rng([seed, 4, arm_index, p_index]) for each point",
+  "noise_model": "code capacity: one independent single-qubit Pauli error per data qubit; perfect encoding, syndrome measurement and recovery; one round",
+  "decoder": "minimum-weight lookup table over all Pauli errors",
+  "metric": "logical error rate per shot",
+  "interval": "Wilson, 95%",
+  "shots_scale": 1.0,
+  "shots_rule": "fast arms: ceil(1000 / prediction) clamped to [1000000, 20000000]; simulation arms: 150000 (3-qubit) and 40000 (Shor)",
+  "predicted_failing_patterns_by_weight": {
+    "3-qubit": [
+      0,
+      6,
+      18,
+      24
+    ],
+    "Shor": [
+      0,
+      0,
+      117,
+      1437,
+      7677,
+      23949,
+      46791,
+      57519,
+      43335,
+      15783
+    ]
+  },
+  "library_failing_patterns_by_weight": {
+    "3-qubit": [
+      0,
+      6,
+      18,
+      24
+    ],
+    "Shor": [
+      0,
+      0,
+      117,
+      1437,
+      7677,
+      23949,
+      46791,
+      57519,
+      43335,
+      15783
+    ]
+  },
+  "shor_pseudo_threshold_exact": 0.10487746989747815,
+  "agreement_rule": "a point disagrees if its exact two-sided binomial p-value < 0.01 / number of points",
+  "follow_up_rule": "replicate with seed + 1 if the chance of the observed number of 95% misses is below 1%",
+  "seconds": 137.6,
+  "summary": {
+    "points": 29,
+    "total_shots": 26347701,
+    "bonferroni_p_value_threshold": 0.0003448275862068966,
+    "points_that_disagree": 0,
+    "smallest_p_value": 0.0015599681618867953,
+    "points_with_random_outcome": 29,
+    "wilson_intervals_missing_expected": 2,
+    "wilson_misses_expected_by_chance": 1.4500000000000013,
+    "chance_of_at_least_this_many_misses": 0.42921547538719634,
+    "follow_up_required": false,
+    "verdict": "PASS"
+  }
+}

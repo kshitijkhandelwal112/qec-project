@@ -313,3 +313,129 @@ excess of borderline misses in E1.1 and E3.1 (12 of 106 over all earlier runs, a
   observed fact, now explained as luck by independent evidence rather than by assumption.
 - From here on the follow-up trigger inside `qec.experiment.summarise` (rerun when
   the chance of the observed number of misses is below 1%) applies to every run.
+
+## E4.1 Logical error rate of the 3-qubit bit-flip code and the Shor code (2026-11-11)
+
+**Plan, fixed before the run** (docstring of `scripts/phase4_logical_error.py`, commit `3c5da78`):
+
+| Item | Value |
+|---|---|
+| Codes (distance) | 3-qubit bit-flip code: distance 3 against bit flips only, [[3,1,1]] as a quantum code. Shor code: [[9,1,3]] |
+| Noise model | code capacity: one independent single-qubit Pauli error per data qubit (bit flip, or depolarizing with p/3 each); perfect encoding, syndrome measurement and recovery |
+| Rounds | 1 (the syndrome is measured once and is trusted) |
+| Decoder | minimum-weight lookup table over all Pauli errors |
+| Metric | logical error rate **per shot** |
+| Methods | "simulation": every shot on the statevector simulator (random stored state, sampled errors, stabilizer measurement, correction, compare). "fast": sampled error pattern plus the algebraic failure rule |
+| Arms | A 3-qubit / bit flip / simulation (150,000 shots per point); B 3-qubit / bit flip / fast; C Shor / depolarizing / fast; D Shor / depolarizing / simulation (40,000 shots per point); E 3-qubit / depolarizing / fast |
+| Shots, fast arms | from the prediction, enough for about 1000 expected failures, clamped to [1e6, 2e7] |
+| Predictions | 3-qubit, bit flip: 3p² - 2p³ (DERIVED). The other two: sum over w of N_w (p/3)^w (1-p)^(n-w) with N = 0, 6, 18, 24 (3-qubit) and N = 0, 0, 117, 1437, 7677, 23949, 46791, 57519, 43335, 15783 (Shor). N_1 = 6 and N_2 = 117 were derived by hand; the rest come from listing all 4^n error patterns |
+| Uncertainty | 95% Wilson interval per point |
+| Agreement rule | a point disagrees if its exact two-sided binomial p-value < 0.01 / 29 = 3.45e-4. PASS = no point disagrees |
+| Follow-up rule | replicate with seed + 1 if the chance of the observed number of 95% misses is below 1% |
+| Seed | 20261111; point (arm a, p index j) uses `numpy.random.default_rng([seed, 4, a, j])` |
+
+**Run:** git commit `3c5da7836e9470608110590f1af8cb9b1e2df2c5` (clean tree), Python 3.14.7,
+numpy 2.5.4. 26,347,701 shots, about 2.5 minutes. Files: `results/phase4_logical_error.csv`,
+`results/phase4_logical_error.json`, `figures/phase4_logical_error.png`.
+
+**Result (SIMULATED): PASS by the pre-registered rule.** No point disagrees. 2 of 29
+intervals miss the prediction (about 1.45 expected; chance of 2 or more is 43%), so
+the follow-up rule does not fire.
+
+**What each arm shows:**
+
+- **Arm A** (3-qubit code, every shot simulated): the logical error rate follows
+  3p² - 2p³ at all five values of p. This is the plan's "DERIVED, then SIMULATED" check.
+- **Arm D** (Shor code, every shot simulated): agrees with the prediction built from
+  the failing-pattern counts at p = 0.05, 0.1 and 0.2. This is the independent check
+  of the decoder and of the algebraic failure rule.
+- **Arms B, C, E** (fast): agree with the predictions. For C and E the prediction and
+  the simulation share the same failure rule, so agreement there checks the sampling
+  and the bookkeeping, not the decoder.
+- **Exact, not sampled (DERIVED):** the Shor code's rate equals the bare qubit's at
+  p = 0.1049 for this noise model and decoder. The 3-qubit code under depolarizing
+  noise is above the bare qubit's rate at every p tested.
+
+**Caveats:**
+
+1. **The smallest p-value is 0.0016**, at the Shor code, fast arm, p = 0.005: 1102
+   failures where 1000.0 are expected, 3.2 standard errors high. It is above the
+   pass threshold of 0.000345. The chance that the smallest of 29 p-values is this
+   small is about 4.4%. Its neighbours do not show the same direction (p = 0.01 is
+   1.3 standard errors low, p = 0.02 is 1.7 high). The rules fixed in advance ask for
+   nothing further. Because this is the point that tests the "13 p²" behaviour most
+   directly, it is rechecked in E4.2.
+2. The independent arm D has only three points and 40,000 shots each, and its
+   lowest p is 0.05. The small-p behaviour of the Shor code is supported by the exact
+   enumeration and the tests, not by full simulation.
+3. Code-capacity noise is the most forgiving model: the checks are perfect. None of
+   these numbers says how the codes do with noisy measurements.
+4. The comparison with "no code" is fair only in the sense stated: one bare qubit
+   under the same single-qubit channel. The Shor code uses nine qubits to get there.
+5. The lookup decoder lists all 4⁹ error patterns. It cannot be used for larger codes.
+
+| arm | code | noise | method | p | shots | failures | rate | 95% Wilson interval | prediction | p-value | prediction inside interval |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 3-qubit | bit flip | simulation | 0.05 | 150000 | 1087 | 7.2467e-03 | [6.8299e-03, 7.6887e-03] | 7.2500e-03 | 1.000 | yes |
+| A | 3-qubit | bit flip | simulation | 0.1 | 150000 | 4216 | 2.8107e-02 | [2.7282e-02, 2.8955e-02] | 2.8000e-02 | 0.807 | yes |
+| A | 3-qubit | bit flip | simulation | 0.2 | 150000 | 15755 | 1.0503e-01 | [1.0349e-01, 1.0660e-01] | 1.0400e-01 | 0.192 | yes |
+| A | 3-qubit | bit flip | simulation | 0.3 | 150000 | 32616 | 2.1744e-01 | [2.1536e-01, 2.1953e-01] | 2.1600e-01 | 0.176 | yes |
+| A | 3-qubit | bit flip | simulation | 0.5 | 150000 | 75156 | 5.0104e-01 | [4.9851e-01, 5.0357e-01] | 5.0000e-01 | 0.422 | yes |
+| B | 3-qubit | bit flip | fast | 0.01 | 3355705 | 1002 | 2.9860e-04 | [2.8067e-04, 3.1766e-04] | 2.9800e-04 | 0.958 | yes |
+| B | 3-qubit | bit flip | fast | 0.02 | 1000000 | 1165 | 1.1650e-03 | [1.1000e-03, 1.2338e-03] | 1.1840e-03 | 0.593 | yes |
+| B | 3-qubit | bit flip | fast | 0.05 | 1000000 | 7218 | 7.2180e-03 | [7.0540e-03, 7.3858e-03] | 7.2500e-03 | 0.712 | yes |
+| B | 3-qubit | bit flip | fast | 0.1 | 1000000 | 28024 | 2.8024e-02 | [2.7702e-02, 2.8349e-02] | 2.8000e-02 | 0.886 | yes |
+| B | 3-qubit | bit flip | fast | 0.2 | 1000000 | 103558 | 1.0356e-01 | [1.0296e-01, 1.0416e-01] | 1.0400e-01 | 0.148 | yes |
+| B | 3-qubit | bit flip | fast | 0.3 | 1000000 | 215951 | 2.1595e-01 | [2.1515e-01, 2.1676e-01] | 2.1600e-01 | 0.906 | yes |
+| B | 3-qubit | bit flip | fast | 0.5 | 1000000 | 499606 | 4.9961e-01 | [4.9863e-01, 5.0059e-01] | 5.0000e-01 | 0.431 | yes |
+| C | Shor | depolarizing | fast | 0.005 | 3121996 | 1102 | 3.5298e-04 | [3.3275e-04, 3.7444e-04] | 3.2031e-04 | 0.002 | **no** |
+| C | Shor | depolarizing | fast | 0.01 | 1000000 | 1218 | 1.2180e-03 | [1.1515e-03, 1.2883e-03] | 1.2627e-03 | 0.212 | yes |
+| C | Shor | depolarizing | fast | 0.02 | 1000000 | 5022 | 5.0220e-03 | [4.8853e-03, 5.1625e-03] | 4.9054e-03 | 0.097 | yes |
+| C | Shor | depolarizing | fast | 0.05 | 1000000 | 28047 | 2.8047e-02 | [2.7725e-02, 2.8372e-02] | 2.8071e-02 | 0.889 | yes |
+| C | Shor | depolarizing | fast | 0.1 | 1000000 | 96884 | 9.6884e-02 | [9.6306e-02, 9.7465e-02] | 9.6755e-02 | 0.664 | yes |
+| C | Shor | depolarizing | fast | 0.2 | 1000000 | 285889 | 2.8589e-01 | [2.8500e-01, 2.8678e-01] | 2.8561e-01 | 0.535 | yes |
+| C | Shor | depolarizing | fast | 0.3 | 1000000 | 471067 | 4.7107e-01 | [4.7009e-01, 4.7205e-01] | 4.7113e-01 | 0.897 | yes |
+| D | Shor | depolarizing | simulation | 0.05 | 40000 | 1112 | 2.7800e-02 | [2.6234e-02, 2.9457e-02] | 2.8071e-02 | 0.758 | yes |
+| D | Shor | depolarizing | simulation | 0.1 | 40000 | 3988 | 9.9700e-02 | [9.6802e-02, 1.0267e-01] | 9.6755e-02 | 0.048 | **no** |
+| D | Shor | depolarizing | simulation | 0.2 | 40000 | 11439 | 2.8597e-01 | [2.8157e-01, 2.9042e-01] | 2.8561e-01 | 0.875 | yes |
+| E | 3-qubit | depolarizing | fast | 0.005 | 1000000 | 9802 | 9.8020e-03 | [9.6108e-03, 9.9970e-03] | 9.9501e-03 | 0.136 | yes |
+| E | 3-qubit | depolarizing | fast | 0.01 | 1000000 | 19892 | 1.9892e-02 | [1.9620e-02, 2.0168e-02] | 1.9801e-02 | 0.515 | yes |
+| E | 3-qubit | depolarizing | fast | 0.02 | 1000000 | 39442 | 3.9442e-02 | [3.9062e-02, 3.9825e-02] | 3.9207e-02 | 0.227 | yes |
+| E | 3-qubit | depolarizing | fast | 0.05 | 1000000 | 94994 | 9.4994e-02 | [9.4421e-02, 9.5570e-02] | 9.5111e-02 | 0.691 | yes |
+| E | 3-qubit | depolarizing | fast | 0.1 | 1000000 | 180589 | 1.8059e-01 | [1.7984e-01, 1.8134e-01] | 1.8089e-01 | 0.437 | yes |
+| E | 3-qubit | depolarizing | fast | 0.2 | 1000000 | 326979 | 3.2698e-01 | [3.2606e-01, 3.2790e-01] | 3.2711e-01 | 0.779 | yes |
+| E | 3-qubit | depolarizing | fast | 0.3 | 1000000 | 443637 | 4.4364e-01 | [4.4266e-01, 4.4461e-01] | 4.4400e-01 | 0.466 | yes |
+
+All points have at least 1000 failures.
+
+## E4.2 Recheck of the Shor code at p = 0.005 (2026-11-11)
+
+**Unplanned.** The rules of E4.1 did not ask for it. It was added because of caveat 1
+above. This entry is committed before the run.
+
+**Plan:**
+
+- One point: Shor code, depolarizing noise, p = 0.005, fast method, **60,000,000
+  shots** (about 19 times E4.1's), seed stream `numpy.random.default_rng([20261111, 4, 99])`.
+- Prediction 3.20308e-04 per shot, so about 19,218 failures expected, standard error
+  about 139. If the true rate were 10% above the prediction, as the E4.1 point
+  suggests, the count would be about 14 standard errors high.
+- **Decision rule, fixed now:** if the exact two-sided p-value is below 0.01, the
+  discrepancy is real and Phase 4 is marked INCOMPLETE until it is explained.
+  Otherwise the E4.1 point is attributed to chance.
+- The run is this snippet, executed on the unchanged code of commit `3c5da78`:
+
+  ```python
+  import numpy as np
+  from qec import codes, experiment, noise, provenance
+  shor, p, shots = codes.shor_code(), 0.005, 60_000_000
+  count = shor.sample_failures(noise.depolarizing(p), shots, np.random.default_rng([20261111, 4, 99]))
+  expected = sum(c * (p / 3) ** w * (1 - p) ** (9 - w)
+                 for w, c in enumerate((0, 0, 117, 1437, 7677, 23949, 46791, 57519, 43335, 15783)))
+  row = {"code": "Shor", "noise": "depolarizing", "method": "fast", "p": p, "shots": shots,
+         "count": count, "expected": expected, **experiment.evaluate_point(count, shots, expected)}
+  experiment.write_results("phase4_recheck_shor_p0005", [row],
+                           provenance.run_metadata(experiment="phase4_recheck_shor_p0005",
+                                                   seed=[20261111, 4, 99]), "results")
+  print(row)
+  ```

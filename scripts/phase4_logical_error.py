@@ -147,10 +147,10 @@ def plot(rows, info, figure_path):
         p_all = [r["p"] for r in rows if (r["code"], r["noise"]) in series_list]
         dense = np.geomspace(min(p_all), max(p_all), 200)
         top.plot(dense, dense, color=plotting.MUTED, linewidth=1.5, zorder=1)
-        below = column == 0  # keep the label clear of the curves: below the line on the left, above on the right
-        top.annotate("no code: fails with probability p", xy=(dense[4], dense[4]),
-                     xytext=(8, -13) if below else (-2, 16), textcoords="offset points", ha="left",
-                     va="top" if below else "bottom", fontsize=8.5, color=plotting.MUTED)
+        # Label written along the grey line, just above it (the text turns with the data).
+        top.text(dense[10], dense[10] * 1.18, "no code: fails with probability p", rotation=45,
+                 rotation_mode="anchor", transform_rotates_text=True, ha="left", va="bottom",
+                 fontsize=8.5, color=plotting.MUTED)
         handles = []
         for key in series_list:
             colour = series_colour[key]
