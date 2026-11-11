@@ -1,0 +1,4 @@
+# Optional. Only tests/test_qiskit_crosscheck.py uses it (Phase 4): an independent
+# simulator for the 3-qubit code circuit. Everything else works without it.
+#   pip install -r requirements-optional.txt
+qiskit==2.6.2

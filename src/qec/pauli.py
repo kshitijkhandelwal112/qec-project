@@ -96,3 +96,60 @@ def apply_pauli(state, label):
 def pauli_expectation(state, label):
     """Expectation value <state| P |state>, a real number between -1 and 1."""
     return float(np.vdot(state, apply_pauli(state, label)).real)
+
+
+# ---------------------------------------------------------------------------
+# Added in Phase 4
+# ---------------------------------------------------------------------------
+
+def label_to_xz(label):
+    """Binary form of a Pauli label: two 0/1 arrays (x, z), one entry per qubit.
+
+    x marks a bit-flip part and z a phase-flip part: X -> (1, 0), Z -> (0, 1),
+    Y -> (1, 1), I -> (0, 0). Two Paulis anticommute exactly when
+    x1 . z2 + z1 . x2 is odd. Phase 5 builds on this form.
+    """
+    _check(label)
+    x = np.array([letter in "XY" for letter in label], dtype=np.uint8)
+    z = np.array([letter in "ZY" for letter in label], dtype=np.uint8)
+    return x, z
+
+
+def xz_to_label(x, z):
+    """Inverse of label_to_xz."""
+    return "".join("IXZY"[int(a) + 2 * int(b)] for a, b in zip(x, z))
+
+
+def project_pauli(state, label, outcome):
+    """State after measuring the Pauli `label` and getting `outcome` (+1 or -1).
+
+    A Pauli P has eigenvalues +1 and -1, and (I + outcome * P) / 2 projects onto
+    the matching eigenspace. Returns (probability of that outcome, normalised state).
+    """
+    if outcome not in (+1, -1):
+        raise ValueError(f"the outcome of measuring a Pauli is +1 or -1, got {outcome}")
+    state = np.asarray(state, dtype=complex)
+    projected = (state + outcome * apply_pauli(state, label)) / 2
+    probability = float(np.vdot(projected, projected).real)
+    if probability < 1e-12:
+        raise ValueError(f"outcome {outcome:+d} of {label} has probability zero")
+    return probability, projected / np.sqrt(probability)
+
+
+def measure_pauli(state, label, rng):
+    """Measure the Pauli `label`: returns (random outcome +1 or -1, collapsed state).
+
+    P(+1) = (1 + <P>) / 2. If the state is already an eigenstate the outcome is
+    certain and the state does not change.
+    """
+    state = np.asarray(state, dtype=complex)
+    flipped = apply_pauli(state, label)
+    p_plus = (1 + float(np.vdot(state, flipped).real)) / 2
+    if p_plus > 1 - 1e-12:
+        outcome = +1
+    elif p_plus < 1e-12:
+        outcome = -1
+    else:
+        outcome = +1 if rng.random() < p_plus else -1
+    projected = (state + outcome * flipped) / 2
+    return outcome, projected / np.linalg.norm(projected)

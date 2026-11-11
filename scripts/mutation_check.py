@@ -59,6 +59,22 @@ MUTATIONS = [
      "threshold = family_alpha / len(rows)", "threshold = family_alpha"),
     ("summarise: counts certain outcomes as possible chance misses", "experiment.py",
      "random_rows = [row for row in rows if 0.0 < row[\"expected\"] < 1.0]", "random_rows = list(rows)"),
+    # Phase 4
+    ("label_to_xz: Y loses its phase-flip part", "pauli.py",
+     'z = np.array([letter in "ZY" for letter in label], dtype=np.uint8)',
+     'z = np.array([letter in "Z" for letter in label], dtype=np.uint8)'),
+    ("measure_pauli: probabilities of +1 and -1 swapped", "pauli.py",
+     "p_plus = (1 + float(np.vdot(state, flipped).real)) / 2", "p_plus = (1 - float(np.vdot(state, flipped).real)) / 2"),
+    ("syndrome: X and Z parts of the stabilizers swapped", "codes.py",
+     "return (x @ self._stab_z.T + z @ self._stab_x.T) % 2", "return (x @ self._stab_x.T + z @ self._stab_z.T) % 2"),
+    ("decoder table: not the lightest error", "codes.py",
+     'lightest_first = np.argsort(weight, kind="stable")', "lightest_first = np.arange(weight.size)[::-1]"),
+    ("failure rule: only checks one logical operator", "codes.py",
+     "for logical in self._logicals:", "for logical in self._logicals[:1]:"),
+    ("Shor encoding: one Hadamard missing", "codes.py",
+     "(sv.H, 0), (sv.H, 3), (sv.H, 6)]", "(sv.H, 0), (sv.H, 3)]"),
+    ("ancilla circuit: a CNOT from the wrong qubit", "codes.py",
+     "(sv.CNOT, [1, 4]), (sv.CNOT, [2, 4])])", "(sv.CNOT, [0, 4]), (sv.CNOT, [2, 4])])"),
 ]
 
 

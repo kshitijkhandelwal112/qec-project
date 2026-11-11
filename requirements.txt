@@ -9,11 +9,13 @@ matplotlib==3.11.2
 pytest==9.2.0
 scipy==1.18.1        # tests only: independent cross-check of the confidence intervals
 ipykernel==7.4.0     # notebooks
+nbclient==0.11.0     # runs notebooks/demo_mvp.ipynb in tests/test_notebook.py
+nbformat==5.11.1
 
 # Used from Phase 5 on (installed and import-checked in Phase 0)
 stim==1.16.0
 pymatching==2.4.0
 sinter==1.16.0
 
-# Not listed on purpose: qiskit (2.6.2 is present in the author's .venv). It is only an
-# optional cross-check in Phase 4 and will get its own requirements-optional.txt if used.
+# Optional extras (Qiskit, used only by tests/test_qiskit_crosscheck.py) are in
+# requirements-optional.txt. The tests that need them are skipped when they are missing.
