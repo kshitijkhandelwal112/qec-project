@@ -24,6 +24,10 @@ Everything in this block was fixed BEFORE the first real run.
 Usage:
   python scripts/phase1_classical_mc.py               # run, save results, draw the figure
   python scripts/phase1_classical_mc.py --plot-only   # redraw the figure from the saved CSV
+
+Follow-up runs (added after the first real run, see logs/experiment_log.md):
+  --tag NAME        write to phase1_classical_mc_NAME.* instead of overwriting the main result
+  --recheck CSV     only rerun the points whose 95% interval missed the formula in CSV
 """
 
 import argparse
@@ -64,14 +68,19 @@ def planned_shots(expected_rate, scale):
     return max(1, int(min(MAX_SHOTS, max(MIN_SHOTS, wanted)) * scale))
 
 
-def run(seed, scale):
+def run(seed, scale, only=None):
+    """Simulate every (code, p) point, or just the points listed in `only`."""
     codes = [classical.repetition_code(3), classical.repetition_code(5),
              classical.repetition_code(7), classical.hamming_7_4()]
-    threshold = FAMILY_ALPHA / (len(codes) * len(P_VALUES))
+    selected = [(code.name, p) for code in codes for p in P_VALUES
+                if only is None or (code.name, p) in only]
+    threshold = FAMILY_ALPHA / len(selected)
     rows = []
     for code_index, code in enumerate(codes):
         started = time.time()
         for p_index, p in enumerate(P_VALUES):
+            if (code.name, p) not in selected:
+                continue
             formula = FORMULAS[code.name](p)
             shots = planned_shots(formula, scale)
             rng = np.random.default_rng([seed, code_index, p_index])
@@ -109,14 +118,15 @@ def summarise(rows):
     }
 
 
-def write_results(rows, summary, seed, scale, results_dir):
+def write_results(rows, summary, seed, scale, results_dir, name, recheck_of=None):
     results_dir.mkdir(parents=True, exist_ok=True)
-    with open(results_dir / f"{NAME}.csv", "w", newline="") as handle:
+    with open(results_dir / f"{name}.csv", "w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
     info = provenance.run_metadata(
-        experiment=NAME,
+        experiment=name,
+        recheck_of=recheck_of,
         seed=seed,
         seeding="numpy.random.default_rng([seed, code_index, p_index]) for each point",
         noise_model="binary symmetric channel: each transmitted bit flips independently with probability p",
@@ -130,14 +140,14 @@ def write_results(rows, summary, seed, scale, results_dir):
         agreement_rule=f"a point disagrees if the exact two-sided binomial p-value < {FAMILY_ALPHA} / points",
         summary=summary,
     )
-    with open(results_dir / f"{NAME}.json", "w") as handle:
+    with open(results_dir / f"{name}.json", "w") as handle:
         json.dump(info, handle, indent=2)
         handle.write("\n")
     return info
 
 
-def read_results(results_dir):
-    with open(results_dir / f"{NAME}.csv", newline="") as handle:
+def read_results(results_dir, name):
+    with open(results_dir / f"{name}.csv", newline="") as handle:
         rows = list(csv.DictReader(handle))
     for row in rows:
         for column in INT_COLUMNS:
@@ -146,7 +156,7 @@ def read_results(results_dir):
             row[column] = float(row[column])
         for column in BOOL_COLUMNS:
             row[column] = row[column] == "True"
-    with open(results_dir / f"{NAME}.json") as handle:
+    with open(results_dir / f"{name}.json") as handle:
         info = json.load(handle)
     return rows, info
 
@@ -177,11 +187,13 @@ def plot(rows, info, figure_path):
     fig, (top, bottom) = plt.subplots(
         2, 1, figsize=(8, 8.6), sharex=True, height_ratios=[3, 1.4], layout="constrained")
     fig.set_facecolor(plotting.SURFACE)
-    code_names = list(dict.fromkeys(r["code"] for r in rows))
+    all_codes = list(FORMULAS)  # fixed order, so a code keeps its colour in every figure
+    code_names = [name for name in all_codes if any(r["code"] == name for r in rows)]
     dense_p = np.geomspace(min(P_VALUES), max(P_VALUES), 200)
     largest_z = 0.0
     handles = []
-    for i, name in enumerate(code_names):
+    for name in code_names:
+        i = all_codes.index(name)
         color = plotting.SERIES[i]
         series = [r for r in rows if r["code"] == name]
         p = np.array([r["p"] for r in series])
@@ -207,7 +219,7 @@ def plot(rows, info, figure_path):
         # Bottom panel: (simulation - formula) in units of the standard error.
         z = (rate - formula) * np.sqrt(shots / (formula * (1 - formula)))
         largest_z = max(largest_z, float(np.abs(z).max()))
-        dodge = 1 + 0.045 * (i - (len(code_names) - 1) / 2)  # side-by-side instead of on top of each other
+        dodge = 1 + 0.045 * (i - (len(all_codes) - 1) / 2)  # side-by-side instead of on top of each other
         bottom.plot(p * dodge, z, linestyle="none", color=color, zorder=3, **plotting.MARKER)
 
     for ax in (top, bottom):
@@ -236,11 +248,12 @@ def plot(rows, info, figure_path):
 
     summary = info["summary"]
     fig.suptitle("Classical codes on a bit-flip channel: simulation vs exact formulas",
-                 x=0.012, ha="left", fontsize=12.5, color=plotting.TEXT, fontweight="semibold")
+                 x=0.012, ha="left", fontsize=12.5, color=plotting.TEXT, fontweight="bold")
     top.set_title(
         f"{summary['points']} points, {summary['total_shots']:.2e} simulated shots in total, seed {info['seed']}. "
-        f"Agreement test: {summary['verdict']} "
-        f"({summary['points_that_disagree']} points disagree).",
+        f"Agreement test: {summary['verdict']} ({summary['points_that_disagree']} points disagree).\n"
+        f"{summary['wilson_intervals_missing_formula']} of {summary['points']} 95% intervals miss the formula "
+        f"(about {summary['wilson_misses_expected_by_chance']:.1f} expected by chance).",
         loc="left", fontsize=9, color=plotting.TEXT_SECONDARY)
     figure_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(figure_path, dpi=160, facecolor=fig.get_facecolor())
@@ -255,16 +268,26 @@ def main():
     parser.add_argument("--results-dir", type=Path, default=provenance.REPO_ROOT / "results")
     parser.add_argument("--figures-dir", type=Path, default=provenance.REPO_ROOT / "figures")
     parser.add_argument("--plot-only", action="store_true", help="redraw the figure from the saved results")
+    parser.add_argument("--tag", default="", help="suffix for the output file names")
+    parser.add_argument("--recheck", type=Path, default=None,
+                        help="results CSV of an earlier run: rerun only its points whose 95%% interval missed")
     args = parser.parse_args()
+    name = f"{NAME}_{args.tag}" if args.tag else NAME
 
     if not args.plot_only:
         if provenance.git_is_dirty():
             print("WARNING: the code has uncommitted changes, so the recorded git commit "
                   "does not fully describe this run.")
-        rows = run(args.seed, args.shots_scale)
-        write_results(rows, summarise(rows), args.seed, args.shots_scale, args.results_dir)
-    rows, info = read_results(args.results_dir)
-    plot(rows, info, args.figures_dir / f"{NAME}.png")
+        only = None
+        if args.recheck is not None:
+            with open(args.recheck, newline="") as handle:
+                only = {(row["code"], float(row["p"])) for row in csv.DictReader(handle)
+                        if row["inside_wilson"] == "False"}
+        rows = run(args.seed, args.shots_scale, only)
+        recheck_of = args.recheck.name if args.recheck is not None else None
+        write_results(rows, summarise(rows), args.seed, args.shots_scale, args.results_dir, name, recheck_of)
+    rows, info = read_results(args.results_dir, name)
+    plot(rows, info, args.figures_dir / f"{name}.png")
     print_table(rows)
     print(json.dumps(info["summary"], indent=2))
     print(f"git commit {info['git_commit']} (dirty: {info['git_dirty']}), versions {info['versions']}")
