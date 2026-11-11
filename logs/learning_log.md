@@ -89,3 +89,52 @@ up and attributed to chance.
 - `plotting.py` and the experiment script have no unit tests; the script was smoke-tested by hand and the figure was inspected by eye.
 ## Next Step
 - Phase 2: statevector simulator in NumPy (gates, tensor products, measurement, Pauli algebra), building on the existing H·H = I test.
+
+
+# 2026-11-11, Phase 2 (Quantum basics: statevector simulator and Pauli algebra)
+_Entry written by Claude Code as part of the AI-built prototype (PLAN.md). Kshitij has
+not studied it yet; the study note is docs/study/phase2.md._
+
+**Milestone status: COMPLETE** (exit criterion: all tests green).
+## Learned
+- A state of n qubits is a vector of 2^n complex amplitudes; gates are unitary matrices; measurement follows the Born rule and collapses the state. (ESTABLISHED)
+- `src/qec/statevector.py`: gates H, X, Y, Z, S, T, CNOT; `kron`, `basis_state`, `apply_gate`, `apply_circuit`, `operator_on`, `probabilities`, `project`, `measure`, `sample_bitstrings`, `equal_up_to_global_phase`.
+- `src/qec/pauli.py`: `pauli_matrix`, `pauli_multiply`, `paulis_commute`, `apply_pauli`, `pauli_expectation`, `weight`.
+- Two Pauli strings commute exactly when they differ (both non-identity) on an even number of qubits. (ESTABLISHED; checked against matrices)
+- CNOT copies an X error from control to target and a Z error from target to control. (ESTABLISHED; checked against matrices)
+- Project convention: qubit 0 is the leftmost bit.
+## Verified
+- Tests were written first and failed before the implementation existed (`ImportError: cannot import name 'statevector'`, 3 collection errors). All 128 passed on the first run of the implementation.
+- Final full run (real output, Python 3.14.7, pytest 9.2.0):
+  ```
+  tests/test_classical.py .......................                          [ 17%]
+  tests/test_gates.py ...........                                          [ 26%]
+  tests/test_gf2.py .....................                                  [ 42%]
+  tests/test_pauli.py ...............                                      [ 54%]
+  tests/test_provenance.py ....                                            [ 57%]
+  tests/test_statevector.py .......................                        [ 75%]
+  tests/test_stats.py ...............................                      [100%]
+
+  ============================= 128 passed in 3.56s ==============================
+  ```
+- The plan's four named tests: H² = I (your original test, unchanged, plus the library's H), Bell state, Pauli anticommutation, norm preservation (random 300-gate circuits, error below 1e-12).
+- `apply_gate` agrees with a full matrix rebuilt independently from the definition, on 13 combinations of qubit count and target order with random unitaries.
+- Sampled measurement frequencies agree with the Born rule by the exact binomial test (200,000 shots on a 3-qubit state, fixed seed).
+- Pauli label rules agree with matrices for all 16 single-qubit products and all 256 two-qubit pairs.
+- Mutation check (real output of `python scripts/mutation_check.py`, run on the final code):
+  ```
+  CAUGHT | apply_gate: forget to move the axes back | 7 failed, 42 passed in 0.66s
+  CAUGHT | sample_bitstrings: reversed qubit order | 2 failed, 47 passed in 0.52s
+  CAUGHT | project: forget to renormalise | 2 failed, 47 passed in 0.62s
+  CAUGHT | T gate: wrong angle | 2 failed, 47 passed in 0.62s
+  CAUGHT | Pauli product: wrong sign for XY | 3 failed, 46 passed in 0.67s
+  CAUGHT | paulis_commute: parity inverted | 4 failed, 45 passed in 0.62s
+  6 of 6 planted bugs were caught
+  ```
+## Unclear
+- The mutation check covers six hand-picked bugs in Phase 2 code only. It is a spot check; Phases 0 and 1 have no such check beyond Phase 1's wrong-formula control.
+- The simulator was tested up to 5 qubits. Its speed and memory at the 17 qubits Phase 4 may need are UNVERIFIED.
+- "Qiskit numbers bits from the right" is a recollection, not checked (Qiskit is reserved for Phase 4).
+- No density matrices yet; mixed states are left to Phase 3.
+## Next Step
+- Phase 3: bit-flip and depolarizing channels in NumPy, plus written definitions of code-capacity, phenomenological and circuit-level noise.

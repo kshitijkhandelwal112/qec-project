@@ -103,3 +103,48 @@ quantum codes later.
 
 **Schedule.** Phases 0 and 1 were finished on day 1 (2026-11-11). The plan puts
 Phases 0 to 2 on day 1, so Phase 2 is still due.
+
+## Phase 2 (2026-11-11)
+
+**D2.1 Qubit order: qubit 0 is the leftmost bit (most significant).**
+Why: it matches textbook kets and `np.kron(A, B)`, so hand calculations and code read
+the same. Alternative: qubit 0 as the rightmost bit, which is my recollection of
+Qiskit's convention (UNVERIFIED until Phase 4). Any cross-check against another tool
+must convert explicitly.
+
+**D2.2 Plain functions on NumPy arrays; a circuit is a list of `(gate, targets)` pairs.**
+Why: a state is just an array you can print and inspect. Alternative: `Statevector`
+and `Circuit` classes, which hide the array this phase is meant to teach.
+
+**D2.3 `apply_gate` uses tensor contraction instead of building 2^n x 2^n matrices.**
+Why: later phases need up to about 17 qubits (Shor code with ancillas), where full
+matrices are impossible. Risk: axis bookkeeping is easy to get wrong, so the tests
+rebuild the full matrix independently from the bit-level definition.
+
+**D2.4 Pauli strings are text labels ("XIZ"); a product returns `(phase, label)`.**
+Why: readable, and the letter rules can be tested one by one against matrices.
+Phase 5 will add the binary (check-matrix) form on top of GF(2). The phase is tracked
+as a power of i so the result is always exactly 1, i, -1 or -i.
+
+**D2.5 Gate constants are read-only arrays.**
+Why: they are shared by every caller; an accidental in-place edit would silently
+corrupt later results.
+
+**D2.6 Three measurement functions: `project` (chosen outcome), `measure` (one random
+qubit, returns the collapsed state), `sample_bitstrings` (all qubits, many shots).**
+Why: codes need mid-circuit measurement with collapse; experiments need many shots.
+
+**D2.7 The existing `test_hadamard_twice_is_identity` is unchanged.**
+New gate tests are appended to the same file under a marker comment.
+
+**D2.8 A mutation check was added (`scripts/mutation_check.py`).**
+Why: for the third phase in a row every test passed on the first run of the
+implementation, which says nothing about whether the tests can fail. The script
+plants six hand-picked bugs in a temporary copy. Alternative: a mutation-testing
+package; not installed, to keep dependencies small.
+
+**D2.9 No density matrices in this phase.**
+Pure states are enough for the plan's Phase 2 list. Whether Phase 3 needs density
+matrices or only random Pauli sampling is decided there.
+
+**Schedule.** Phases 0, 1 and 2 were all finished on day 1 (2026-11-11), as planned.

@@ -3,4 +3,9 @@
 Modules are added phase by phase (see PLAN.md):
   gf2    - linear algebra over GF(2)                      (Phase 0)
   stats  - binomial probabilities, confidence intervals   (Phase 0)
+  classical   - linear codes, syndrome decoding, bit-flip channel   (Phase 1)
+  provenance  - run metadata for results files                     (Phase 1)
+  plotting    - shared figure style                                (Phase 1)
+  statevector - gates, states, measurement                         (Phase 2)
+  pauli       - Pauli strings: products, commutation, expectation  (Phase 2)
 """

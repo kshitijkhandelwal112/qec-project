@@ -13,7 +13,7 @@ A repository for simulating, testing, and evaluating quantum error correction co
 |-------|-------|--------|
 | 0 | Foundations: GF(2) linear algebra, confidence intervals | done |
 | 1 | Classical error correction (repetition, Hamming) | done |
-| 2 | Quantum basics in NumPy | not started (one H·H = I test exists) |
+| 2 | Quantum basics in NumPy (statevector simulator, Pauli algebra) | done |
 | 3 | Noise models | not started |
 | 4 | First quantum codes (3-qubit, Shor) | not started |
 | 5-9 | Stabilizers, Stim, surface code, decoders, thresholds | not started |
@@ -43,8 +43,8 @@ python scripts/phase1_classical_mc.py    # about 25 s; rewrites results/ and fig
 
 ## Layout
 
-- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `provenance.py`, `plotting.py` so far)
-- `scripts/` experiments that write to `results/` (raw CSV + JSON metadata) and `figures/`
+- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `provenance.py`, `plotting.py` so far)
+- `scripts/` experiments that write to `results/` (raw CSV + JSON metadata) and `figures/`, and `mutation_check.py`, which plants deliberate bugs to see whether the tests notice
 - `tests/` pytest tests, written before the code they test
 - `docs/study/` one study note per phase
 - `logs/learning_log.md` what each phase covered and verified, with the real pytest output
