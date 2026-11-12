@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-11-12T03:04:36+00:00",
+  "git_commit": "3534516d69d60afd876c88cdc95dfcd5378ffaf7",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase6_random_clifford",
+  "seed": 20261112,
+  "circuits": 300,
+  "shots_per_circuit": 20000,
+  "seeding": "circuits: default_rng([seed, 6, 0]); chosen records: default_rng([seed, 6, 1]); Stim sampler seed = seed * 1000 + circuit index",
+  "noise_model": "none (noiseless Clifford circuits with measurements)",
+  "agreement_rule": "zero failures of the three exact checks, and no chosen-record p-value below 0.01 / number of circuits",
+  "seconds": 13.4,
+  "summary": {
+    "points": 300,
+    "total_shots": 6000000,
+    "bonferroni_p_value_threshold": 3.3333333333333335e-05,
+    "points_that_disagree": 0,
+    "smallest_p_value": 0.0017326652620411741,
+    "points_with_random_outcome": 293,
+    "wilson_intervals_missing_expected": 14,
+    "wilson_misses_expected_by_chance": 14.650000000000013,
+    "chance_of_at_least_this_many_misses": 0.6068147215230693,
+    "follow_up_required": false,
+    "verdict": "PASS",
+    "circuits": 300,
+    "state_vector_mismatches": 0,
+    "impossible_records_from_stim": 0,
+    "possible_records_never_seen": 0,
+    "circuits_with_small_support": 295,
+    "largest_number_of_possible_records": 128
+  }
+}

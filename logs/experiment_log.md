@@ -519,3 +519,138 @@ expected). The follow-up rule does not fire. Every point has at least 1000 failu
 | S | simulation | 0.05 | 40000 | 1374 | 3.4350e-02 | [3.2609e-02, 3.6180e-02] | 3.4361e-02 | 1.000 | yes |
 | S | simulation | 0.1 | 40000 | 4661 | 1.1653e-01 | [1.1342e-01, 1.1971e-01] | 1.1542e-01 | 0.494 | yes |
 | S | simulation | 0.2 | 40000 | 12914 | 3.2285e-01 | [3.1829e-01, 3.2745e-01] | 3.2419e-01 | 0.571 | yes |
+
+
+## E6.1 The three codes with Stim as the sampler (2026-11-12)
+
+**Plan, fixed before the run** (docstring of `scripts/phase6_stim_codes.py`, commit `3534516`):
+
+| Item | Value |
+|---|---|
+| Codes (distance) | 3-qubit bit-flip code (3 against X only; [[3,1,1]]), Shor [[9,1,3]], Steane [[7,1,3]] |
+| Noise model | code capacity, applied by Stim once to every code qubit: `X_ERROR(p)` or `DEPOLARIZE1(p)`; noiseless encoding and measurements |
+| Rounds | 1 |
+| Method | half of an entangled pair is stored in the code, the other half is a noiseless reference qubit. Stim samples the noise and measures every stabilizer, then X_ref·(logical X) and Z_ref·(logical Z). A shot fails if either logical check is wrong after our decoder's correction |
+| Decoder | minimum-weight lookup table over all Pauli errors |
+| Metric | logical error rate **per shot** (any logical error) |
+| p values | 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3; four arms, 36 points |
+| Shots | from the prediction, about 1000 expected failures, clamped to [1e6, 1e8] |
+| Predictions | the same exact formulas as E4.1 and E5.1 (failing-pattern counts written in the script) |
+| Uncertainty | 95% Wilson interval per point |
+| Agreement rule | a point disagrees if its exact two-sided binomial p-value < 0.01 / 36 = 2.78e-4. PASS = no point disagrees |
+| Follow-up rule | replicate with seed + 1 if the chance of the observed number of 95% misses is below 1% |
+| Seed | 20261112; point (arm a, p index j) uses Stim sampler seed 20261112·1000 + 100a + j |
+
+**Run:** git commit `3534516d69d60afd876c88cdc95dfcd5378ffaf7` (clean tree), Python 3.14.7, stim 1.16.0,
+numpy 2.5.4. 405,127,717 shots in 15 s. Files:
+`results/phase6_stim_codes.csv`, `results/phase6_stim_codes.json`, `figures/phase6_stim_codes.png`.
+
+**Result (SIMULATED): PASS by the pre-registered rule.** No point disagrees; the
+smallest p-value is 0.011. 3 of 36 intervals miss the prediction (1.8 expected;
+chance of 3 or more is 27%). The follow-up rule does not fire.
+
+- The Shor and Steane codes now agree with their exact formulas down to p = 0.001,
+  with about 1000 failures per point. Phases 4 and 5 stopped at p = 0.005.
+- The 3-qubit code follows 3p² - 2p³ over five orders of magnitude of the error rate.
+
+**Caveats:**
+
+1. **What is independent of what.** Stim supplies the error sampling and the
+   stabilizer measurements. The correction table is ours, and the predictions are
+   counts of that same table's failures. So this run shows that Stim's noise and
+   measurements, our translation of the circuits and our decoding bookkeeping are
+   consistent with the exact enumeration. It does not test the table independently;
+   the statevector arms of E4.1 and E5.1 did that.
+2. One point is below the 1000-failure target: the 3-qubit code under bit-flip noise at
+   p = 0.001 has 289 failures in 1e8 shots (300 expected). It would need 3.3e8 shots.
+3. Code-capacity noise with perfect measurements, as before.
+
+| code and noise | p | shots | failures | rate | 95% Wilson interval | prediction | p-value | prediction inside interval | note |
+|---|---|---|---|---|---|---|---|---|---|
+| 3-qubit code, bit-flip noise | 0.001 | 100000000 | 289 | 2.8900e-06 | [2.5755e-06, 3.2430e-06] | 2.9980e-06 | 0.556 | yes | below target |
+| 3-qubit code, bit-flip noise | 0.002 | 83444593 | 993 | 1.1900e-05 | [1.1183e-05, 1.2664e-05] | 1.1984e-05 | 0.841 | yes |  |
+| 3-qubit code, bit-flip noise | 0.005 | 13377927 | 996 | 7.4451e-05 | [6.9969e-05, 7.9220e-05] | 7.4750e-05 | 0.916 | yes |  |
+| 3-qubit code, bit-flip noise | 0.01 | 3355705 | 982 | 2.9264e-04 | [2.7490e-04, 3.1152e-04] | 2.9800e-04 | 0.582 | yes |  |
+| 3-qubit code, bit-flip noise | 0.02 | 1000000 | 1250 | 1.2500e-03 | [1.1826e-03, 1.3212e-03] | 1.1840e-03 | 0.058 | yes |  |
+| 3-qubit code, bit-flip noise | 0.05 | 1000000 | 7176 | 7.1760e-03 | [7.0124e-03, 7.3433e-03] | 7.2500e-03 | 0.387 | yes |  |
+| 3-qubit code, bit-flip noise | 0.1 | 1000000 | 27659 | 2.7659e-02 | [2.7339e-02, 2.7982e-02] | 2.8000e-02 | 0.039 | **no** |  |
+| 3-qubit code, bit-flip noise | 0.2 | 1000000 | 104115 | 1.0411e-01 | [1.0352e-01, 1.0472e-01] | 1.0400e-01 | 0.707 | yes |  |
+| 3-qubit code, bit-flip noise | 0.3 | 1000000 | 215406 | 2.1541e-01 | [2.1460e-01, 2.1621e-01] | 2.1600e-01 | 0.149 | yes |  |
+| 3-qubit code, depolarizing noise | 0.001 | 1000000 | 2040 | 2.0400e-03 | [1.9535e-03, 2.1304e-03] | 1.9980e-03 | 0.352 | yes |  |
+| 3-qubit code, depolarizing noise | 0.002 | 1000000 | 3964 | 3.9640e-03 | [3.8427e-03, 4.0891e-03] | 3.9920e-03 | 0.664 | yes |  |
+| 3-qubit code, depolarizing noise | 0.005 | 1000000 | 9919 | 9.9190e-03 | [9.7266e-03, 1.0115e-02] | 9.9501e-03 | 0.759 | yes |  |
+| 3-qubit code, depolarizing noise | 0.01 | 1000000 | 19737 | 1.9737e-02 | [1.9466e-02, 2.0011e-02] | 1.9801e-02 | 0.650 | yes |  |
+| 3-qubit code, depolarizing noise | 0.02 | 1000000 | 39124 | 3.9124e-02 | [3.8746e-02, 3.9506e-02] | 3.9207e-02 | 0.671 | yes |  |
+| 3-qubit code, depolarizing noise | 0.05 | 1000000 | 95088 | 9.5088e-02 | [9.4515e-02, 9.5664e-02] | 9.5111e-02 | 0.939 | yes |  |
+| 3-qubit code, depolarizing noise | 0.1 | 1000000 | 180555 | 1.8055e-01 | [1.7980e-01, 1.8131e-01] | 1.8089e-01 | 0.386 | yes |  |
+| 3-qubit code, depolarizing noise | 0.2 | 1000000 | 327012 | 3.2701e-01 | [3.2609e-01, 3.2793e-01] | 3.2711e-01 | 0.834 | yes |  |
+| 3-qubit code, depolarizing noise | 0.3 | 1000000 | 442729 | 4.4273e-01 | [4.4176e-01, 4.4370e-01] | 4.4400e-01 | 0.011 | **no** |  |
+| Shor code, depolarizing noise | 0.001 | 77146978 | 1022 | 1.3247e-05 | [1.2460e-05, 1.4085e-05] | 1.2962e-05 | 0.495 | yes |  |
+| Shor code, depolarizing noise | 0.002 | 19342902 | 963 | 4.9786e-05 | [4.6739e-05, 5.3031e-05] | 5.1699e-05 | 0.248 | yes |  |
+| Shor code, depolarizing noise | 0.005 | 3121996 | 977 | 3.1294e-04 | [2.9393e-04, 3.3319e-04] | 3.2031e-04 | 0.478 | yes |  |
+| Shor code, depolarizing noise | 0.01 | 1000000 | 1266 | 1.2660e-03 | [1.1982e-03, 1.3376e-03] | 1.2627e-03 | 0.934 | yes |  |
+| Shor code, depolarizing noise | 0.02 | 1000000 | 4779 | 4.7790e-03 | [4.6457e-03, 4.9161e-03] | 4.9054e-03 | 0.071 | yes |  |
+| Shor code, depolarizing noise | 0.05 | 1000000 | 28290 | 2.8290e-02 | [2.7967e-02, 2.8617e-02] | 2.8071e-02 | 0.185 | yes |  |
+| Shor code, depolarizing noise | 0.1 | 1000000 | 96949 | 9.6949e-02 | [9.6371e-02, 9.7530e-02] | 9.6755e-02 | 0.513 | yes |  |
+| Shor code, depolarizing noise | 0.2 | 1000000 | 286322 | 2.8632e-01 | [2.8544e-01, 2.8721e-01] | 2.8561e-01 | 0.114 | yes |  |
+| Shor code, depolarizing noise | 0.3 | 1000000 | 472142 | 4.7214e-01 | [4.7116e-01, 4.7312e-01] | 4.7113e-01 | 0.043 | **no** |  |
+| Steane code, depolarizing noise | 0.001 | 61434793 | 986 | 1.6050e-05 | [1.5079e-05, 1.7083e-05] | 1.6277e-05 | 0.673 | yes |  |
+| Steane code, depolarizing noise | 0.002 | 15411469 | 1021 | 6.6249e-05 | [6.2309e-05, 7.0439e-05] | 6.4887e-05 | 0.515 | yes |  |
+| Steane code, depolarizing noise | 0.005 | 2491354 | 966 | 3.8774e-04 | [3.6405e-04, 4.1297e-04] | 4.0139e-04 | 0.289 | yes |  |
+| Steane code, depolarizing noise | 0.01 | 1000000 | 1545 | 1.5450e-03 | [1.4699e-03, 1.6239e-03] | 1.5782e-03 | 0.411 | yes |  |
+| Steane code, depolarizing noise | 0.02 | 1000000 | 6193 | 6.1930e-03 | [6.0411e-03, 6.3487e-03] | 6.0992e-03 | 0.231 | yes |  |
+| Steane code, depolarizing noise | 0.05 | 1000000 | 34263 | 3.4263e-02 | [3.3908e-02, 3.4621e-02] | 3.4361e-02 | 0.593 | yes |  |
+| Steane code, depolarizing noise | 0.1 | 1000000 | 115385 | 1.1539e-01 | [1.1476e-01, 1.1601e-01] | 1.1542e-01 | 0.909 | yes |  |
+| Steane code, depolarizing noise | 0.2 | 1000000 | 323544 | 3.2354e-01 | [3.2263e-01, 3.2446e-01] | 3.2419e-01 | 0.167 | yes |  |
+| Steane code, depolarizing noise | 0.3 | 1000000 | 511211 | 5.1121e-01 | [5.1023e-01, 5.1219e-01] | 5.1128e-01 | 0.896 | yes |  |
+
+## E6.2 Stim against the NumPy simulator on random Clifford circuits (2026-11-12)
+
+**Plan, fixed before the run** (docstring of `scripts/phase6_random_clifford.py`, commit `3534516`):
+
+| Item | Value |
+|---|---|
+| What is compared | two simulators on the same noiseless circuits. No code, no noise, no decoder |
+| Circuits | 300 random circuits; circuit i has 2 + (i mod 5) qubits, 8n operations from H, S, X, Y, Z, CNOT, each step replaced by a measurement of a random qubit with probability 0.12, then every qubit measured |
+| Ours | exact probability of every possible measurement record, following every outcome on the statevector simulator |
+| Stim | 20,000 sampled records per circuit |
+| Check 1 (exact) | the state vector before the first measurement agrees with Stim's up to a global phase |
+| Check 2 (exact) | Stim produces no record our simulator calls impossible |
+| Check 3 (exact) | if at most 64 records are possible, Stim produces every one |
+| Check 4 (sampled) | one possible record, chosen before sampling, appears as often as predicted: exact two-sided binomial test, 95% Wilson interval |
+| Agreement rule | PASS needs zero failures of checks 1 to 3 and no check-4 p-value below 0.01 / 300 = 3.3e-5 |
+| Follow-up rule | replicate with seed + 1 if the chance of the observed number of 95% misses is below 1% |
+| Seed | 20261112 (circuits `default_rng([seed, 6, 0])`, chosen records `default_rng([seed, 6, 1])`, Stim sampler seed·1000 + i) |
+
+**Run:** git commit `3534516d69d60afd876c88cdc95dfcd5378ffaf7` (clean tree), Python 3.14.7, stim 1.16.0,
+numpy 2.5.4. 6,000,000 Stim shots in 13 s. Files: `results/phase6_random_clifford.csv`
+(one row per circuit), `results/phase6_random_clifford.json`, `figures/phase6_random_clifford.png`.
+
+**Result (SIMULATED and exact): PASS.**
+
+| Check | Result |
+|---|---|
+| 1 state vectors | 0 mismatches in 300 circuits |
+| 2 impossible records | 0 among 6,000,000 Stim records |
+| 3 possible records never produced | 0, on the 295 circuits with at most 64 possible records |
+| 4 chosen record | no circuit disagrees; smallest p-value 0.0017; 14 of 293 intervals miss (14.7 expected) |
+
+7 circuits have a single possible record; Stim produced exactly that record in all 20,000 shots.
+
+| Qubits | Circuits | Most measurements in a circuit | Most possible records |
+|---|---|---|---|
+| 2 | 60 | 9 | 8 |
+| 3 | 60 | 11 | 16 |
+| 4 | 60 | 12 | 64 |
+| 5 | 60 | 15 | 128 |
+| 6 | 60 | 20 | 128 |
+
+**Caveats:**
+
+1. The circuits are small (at most 6 qubits and 54 operations), because our side keeps all
+   2^n amplitudes and follows every measurement outcome. Agreement here says nothing
+   about either simulator's behaviour on large circuits.
+2. Check 4 tests one record per circuit. Checks 2 and 3 cover the whole set of
+   possible records but not their frequencies.
+3. The gate set is H, S, X, Y, Z, CNOT with measurements in the 0/1 basis only. No
+   resets, no other measurement bases, no noise.

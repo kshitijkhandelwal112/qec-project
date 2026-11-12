@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-11-12T03:04:22+00:00",
+  "git_commit": "3534516d69d60afd876c88cdc95dfcd5378ffaf7",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase6_stim_codes",
+  "seed": 20261112,
+  "seeding": "Stim sampler seed = seed * 1000 + 100 * arm_index + p_index",
+  "sampler": "stim (compile_sampler); noise X_ERROR or DEPOLARIZE1 applied once to every code qubit",
+  "noise_model": "code capacity; noiseless encoding and measurements; one round",
+  "decoder": "minimum-weight lookup table over all Pauli errors (qec.codes.StabilizerCode)",
+  "metric": "logical error rate per shot (any logical error)",
+  "interval": "Wilson, 95%",
+  "shots_scale": 1.0,
+  "shots_rule": "ceil(1000 / prediction) clamped to [1000000, 100000000]",
+  "agreement_rule": "a point disagrees if its exact two-sided binomial p-value < 0.01 / number of points",
+  "follow_up_rule": "replicate with seed + 1 if the chance of the observed number of 95% misses is below 1%",
+  "seconds": 14.7,
+  "summary": {
+    "points": 36,
+    "total_shots": 405127717,
+    "bonferroni_p_value_threshold": 0.0002777777777777778,
+    "points_that_disagree": 0,
+    "smallest_p_value": 0.010548880602633155,
+    "points_with_random_outcome": 36,
+    "wilson_intervals_missing_expected": 3,
+    "wilson_misses_expected_by_chance": 1.8000000000000016,
+    "chance_of_at_least_this_many_misses": 0.2679219258441001,
+    "follow_up_required": false,
+    "verdict": "PASS",
+    "points_below_target": 1
+  }
+}
