@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "2026-11-12T08:55:15+00:00",
+  "git_commit": "672839070db6b22a7b8c2b3626868e29232eee88",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase7_detection_rates",
+  "seed": 20261112,
+  "seeding": "Stim sampler seed = seed * 100000 + 70000 + point number",
+  "circuits": "stim surface_code:rotated_memory_z",
+  "distances": [
+    3,
+    5
+  ],
+  "rounds": 3,
+  "p_values": [
+    0.001,
+    0.01
+  ],
+  "sampler": "stim (compile_detector_sampler)",
+  "noise_model": "Stim's four noise arguments, one at a time and all together (see the arm column)",
+  "decoder": "none (detection events only, no logical error rate)",
+  "metric": "detection fraction per shot of one chosen detector",
+  "interval": "Wilson, 95%",
+  "shots_scale": 1.0,
+  "shots_rule": "ceil(1000 / prediction) clamped to [100000, 2000000]; 100000 where the prediction is 0",
+  "agreement_rule": "a point disagrees if its exact two-sided binomial p-value < 0.01 / number of points",
+  "follow_up_rule": "replicate with seed + 1 if the chance of the observed number of 95% misses is below 1%",
+  "exact_detection_probability_all_four": [
+    {
+      "distance": 3,
+      "rounds": 3,
+      "p": 0.001,
+      "detectors": 24,
+      "mean": 0.01228490038359222,
+      "smallest": 0.005045610539804124,
+      "largest": 0.018077509847507334
+    },
+    {
+      "distance": 3,
+      "rounds": 3,
+      "p": 0.01,
+      "detectors": 24,
+      "mean": 0.10968616049766307,
+      "smallest": 0.04860204120689787,
+      "largest": 0.15480629289889808
+    },
+    {
+      "distance": 5,
+      "rounds": 3,
+      "p": 0.001,
+      "detectors": 72,
+      "mean": 0.014013435947436752,
+      "smallest": 0.005045610539804124,
+      "largest": 0.020642285766956925
+    },
+    {
+      "distance": 5,
+      "rounds": 3,
+      "p": 0.01,
+      "detectors": 72,
+      "mean": 0.12311877530175952,
+      "smallest": 0.04860204120689787,
+      "largest": 0.1728280372927733
+    }
+  ],
+  "seconds": 25.4,
+  "summary": {
+    "points": 240,
+    "total_shots": 58161218,
+    "bonferroni_p_value_threshold": 4.1666666666666665e-05,
+    "points_that_disagree": 0,
+    "smallest_p_value": 0.00901436568649215,
+    "points_with_random_outcome": 232,
+    "wilson_intervals_missing_expected": 7,
+    "wilson_misses_expected_by_chance": 11.60000000000001,
+    "chance_of_at_least_this_many_misses": 0.9472525163637922,
+    "follow_up_required": false,
+    "verdict": "PASS",
+    "points_below_target": 0
+  }
+}
