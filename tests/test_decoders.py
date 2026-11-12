@@ -405,6 +405,45 @@ def test_union_find_by_hand():
     assert uf.decode(np.array([0, 0, 0, 0])).tolist() == [[0] * 9]
 
 
+def test_union_find_is_not_always_lightest_an_example():
+    # Three fired checks: {0,1,3,4}, {3,6} and {4,5,7,8}. Two errors explain them (qubits 3 and 7,
+    # or 4 and 6). Our union-find merges all three into one cluster, which then reaches the
+    # boundary; peeling returns three qubits, and the result differs from the lightest
+    # correction by the logical operator {0,4,7}. (Observed on 2026-11-12, then pinned.)
+    task = problem(3, "X")
+    syndrome = np.array([1, 0, 1, 1])
+    lightest = decoder("lookup", 3, "X").decode(syndrome)[0]
+    matched = decoder("mwpm", 3, "X").decode(syndrome)[0]
+    grown = decoder("uf", 3, "X").decode(syndrome)[0]
+    assert np.flatnonzero(lightest).tolist() == [3, 7] and np.flatnonzero(matched).tolist() == [4, 6]
+    assert np.flatnonzero(grown).tolist() == [0, 3, 4]
+    assert task.logical_flips(lightest) == task.logical_flips(matched) != task.logical_flips(grown)
+    # Different corrections, same effect: {3,7} and {4,6} differ by the X check {3,4,6,7}.
+    z_task = problem(3, "Z")
+    assert (lightest ^ matched).tolist() == z_task.checks[2].tolist()
+
+
+def test_break_even_points_are_pinned():
+    # p below which the encoded qubit fails less often than a bare one; computed 2026-11-12.
+    x3, z3 = decoders.surface_problems(3)
+    x5, _ = decoders.surface_problems(5)
+
+    def bit_flip(task, kind, d):
+        counts = decoders.failing_counts(task, decoder(kind, d, "X"))
+        return decoders.break_even(lambda p: decoders.rate_from_counts(counts, p, 1 - p), high=0.4)
+
+    def depolarizing(counts):
+        return decoders.break_even(lambda p: decoders.rate_from_counts(counts, p / 3, 1 - p))
+
+    assert bit_flip(x3, "lookup", 3) == pytest.approx(0.07528, abs=1e-5)
+    assert bit_flip(x3, "uf", 3) == pytest.approx(0.06460, abs=1e-5)
+    assert bit_flip(x5, "lookup", 5) == pytest.approx(0.08262, abs=1e-5)
+    assert bit_flip(x5, "uf", 5) == pytest.approx(0.06764, abs=1e-5)
+    assert depolarizing(FULL_LOOKUP_COUNTS) == pytest.approx(0.08985, abs=1e-5)
+    assert depolarizing(SEPARATE_COUNTS) == pytest.approx(0.08278, abs=1e-5)
+    assert depolarizing(UNION_FIND_PAULI_COUNTS) == pytest.approx(0.07771, abs=1e-5)
+
+
 def test_union_find_handles_no_shots_and_repeated_syndromes():
     uf = decoder("uf", 3, "X")
     assert uf.decode(np.zeros((0, 4), dtype=np.uint8)).shape == (0, 9)

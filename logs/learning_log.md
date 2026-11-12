@@ -475,3 +475,88 @@ events; detector and qubit counts match the derived formulas for d = 3, 5, 7).
 - References still to be verified by Kshitij: Dennis et al. arXiv:quant-ph/0110143, Fowler et al. arXiv:1208.0928.
 ## Next Step
 - Phase 8: decoders. Lookup table for the distance-3 surface code under code-capacity noise against PyMatching (MWPM) on the same samples; say clearly where the two can be compared.
+
+# 2026-11-12, Phase 8 (Decoders: lookup table, MWPM, union-find)
+_Entry written by Claude Code as part of the AI-built prototype (PLAN.md). Kshitij has
+not studied it yet; the study note is docs/study/phase8.md._
+
+**Milestone status: COMPLETE** (exit criterion: MWPM matches lookup where both apply).
+The optional union-find decoder was also built and validated on all errors of weight
+up to (d-1)/2 for d = 3, 5, 7.
+## Learned
+- A decoder maps a syndrome to a correction and cannot avoid failing: for one kind of error it fails on exactly half of all error patterns, whatever it does. Its job is to fail on the unlikely ones. (DERIVED, tested)
+- In a CSS code X errors and Z errors can be decoded apart. Each data qubit is then an edge between the one or two checks that see it, and decoding means pairing up the fired checks: minimum-weight perfect matching. (ESTABLISHED)
+- For the rotated surface code, two lightest corrections for the same syndrome never differ by a logical operator (logical operators have odd weight, checks even). So every minimum-weight decoder has the same effect. (DERIVED, tested on every syndrome for d = 3 and 5)
+- Union-find decoding: grow clusters around fired checks, then peel. Simpler, not always lightest. (ESTABLISHED idea; our numbers are for our simple version)
+- Decoding X and Z apart counts a Y error twice; the full Pauli lookup counts it once and is a different decoder.
+- Stim turns a circuit into a list of error mechanisms, and PyMatching turns that list into a weighted graph.
+- `src/qec/decoders.py`: `Problem`, `LookupDecoder`, `MatchingDecoder`, `UnionFindDecoder`, exact failure counts (`failing_counts`, `pauli_failing_counts`), `stim_matching`, `count_stim_failures`. `surface.stabilizer_code(3)`.
+## Verified
+- Tests first: 79 tests were written before `decoders.py` existed; first run `ImportError: cannot import name 'decoders'`. Two of them held placeholders for numbers that only a listing of all patterns can give. On the first run that got past two slips of mine (see "Problems found"), all 77 others passed, including every hand-derived prediction: 256 of 512 patterns fail for any decoder; N_2 = 18 with exactly the 18 predicted pairs, for both letters; the eight weight-3 logical operators; 144 for separate decoding of Pauli errors; MWPM equal to the lookup on every syndrome for d = 3 and 5; Stim's error list (7 entries, two doubled); the weighted matcher equal to the lookup up to p = 0.3 and different at p = 0.36.
+- 20 tests were added afterwards: 18 before the experiments ran (pinned counts, distance-5 counts with an independent count of N_3 = 292, `class_weights`, union-find details) and 2 after (one pinned union-find example, pinned break-even points).
+- Earlier hand results now confirmed by code: decoding X and Z apart fails on 144 weight-2 errors of the Shor code and 147 of the Steane code (listed as "hand-derived only" since Phase 5).
+- Final full run (real output, Python 3.14.7, pytest 9.2.0):
+  ```
+  tests/test_classical.py .......................                          [  4%]
+  tests/test_clifford.py ........                                          [  6%]
+  tests/test_codes.py ........................................             [ 14%]
+  tests/test_decoders.py ................................................. [ 24%]
+  ..................................................                       [ 34%]
+  tests/test_experiment.py ........                                        [ 35%]
+  tests/test_gates.py ...........                                          [ 37%]
+  tests/test_gf2.py .....................                                  [ 42%]
+  tests/test_noise.py .........................                            [ 47%]
+  tests/test_notebook.py .                                                 [ 47%]
+  tests/test_pauli.py .....................                                [ 51%]
+  tests/test_provenance.py ....                                            [ 52%]
+  tests/test_qiskit_crosscheck.py .....                                    [ 53%]
+  tests/test_stabilizer.py .................                               [ 56%]
+  tests/test_statevector.py .......................                        [ 61%]
+  tests/test_stats.py .................................                    [ 68%]
+  tests/test_stim_crosscheck.py ........                                   [ 69%]
+  tests/test_stim_tools.py ........                                        [ 71%]
+  tests/test_surface.py .................................................. [ 81%]
+  ......................................................................   [ 95%]
+  tests/test_tableau.py .......................                            [100%]
+  
+  ============================= 498 passed in 43.49s =============================
+  ```
+- Mutation check (real output of `python scripts/mutation_check.py`, last 16 of its 69 lines; the 53 planted bugs of Phases 0 to 7 were also all caught):
+  ```
+  CAUGHT | stabilizer_code: logical X and Z swapped | 1 failed, 142 passed in 11.73s
+  CAUGHT | syndrome_index: last check most significant | 1 failed, 1 passed in 0.38s
+  CAUGHT | surface_problems: X errors paired with the X checks | 1 failed in 0.38s
+  CAUGHT | code_problems: X errors paired with the logical operator made of X | 1 failed, 2 passed in 0.71s
+  CAUGHT | LookupDecoder: ties between logical classes never reported | 1 failed, 16 passed in 1.24s
+  CAUGHT | MatchingDecoder: checks given to PyMatching in the wrong order | 1 failed, 19 passed in 1.23s
+  CAUGHT | UnionFindDecoder: clusters grow a whole edge per step | 1 failed, 30 passed in 1.24s
+  CAUGHT | UnionFindDecoder: peeling does not pass the defect to the parent | 1 failed, 20 passed in 1.23s
+  CAUGHT | failures: looks at the error only, ignoring the correction | 1 failed, 24 passed in 1.24s
+  CAUGHT | failing_counts: counts the successes | 1 failed, 24 passed in 1.25s
+  CAUGHT | class_weights: weight of the upper block of qubits forgotten | 1 failed, 30 passed in 1.51s
+  CAUGHT | pauli_failures: needs both letters to fail | 1 failed, 65 passed in 4.56s
+  CAUGHT | rate_from_counts: wrong power for the unaffected qubits | 1 failed, 36 passed in 3.27s
+  CAUGHT | break_even: bisection goes the wrong way | 1 failed, 36 passed in 3.28s
+  CAUGHT | count_stim_failures: counts the correct predictions | 1 failed, 94 passed in 6.59s
+  68 of 68 planted bugs were caught
+  ```
+- Exact, lookup against MWPM: for all 16 (d = 3) and 4096 (d = 5) syndromes of both letters, PyMatching's correction explains the syndrome, has the lowest weight and has the lookup's logical effect. No syndrome has lightest corrections in both logical classes.
+- Exact, union-find: a valid correction for every syndrome (d = 3, 5) and for sampled syndromes at d = 7; every error of weight up to (d-1)/2 corrected for d = 3, 5 (both letters) and d = 7 (X errors, 19,650 patterns). MWPM passes the same test.
+- Exact failure counts by listing all 2^9, 4^9 and 2^25 patterns; for d = 5, N_3 = 292 also follows from an independent count (three qubits out of one of the 52 weight-5 logical operators).
+- SIMULATED (logs/experiment_log.md): E8.1, 81 points in 10 series, 181,021,936 sampled errors, PASS, and MWPM gave the lookup's verdict on every shot. E8.2, 18 points, 336,170,970 Stim shots, PASS.
+## Problems found
+- Two slips in my code, both caught by the first test run: the weight-0 row of the lookup table could not be reshaped, and adding a signed and an unsigned integer array silently produced floats (a new form of the known uint8 gotcha).
+- One wrong expectation in a test: `break_even` with its default range cannot find a crossing that sits exactly at the upper end (0.5). The test now passes a wider range; the function follows `codes.pseudo_threshold`.
+- The first union-find peeling rule was not the published one (decision D8.4). It was replaced before any result was recorded, and the two versions give different numbers.
+- A smoke run of E8.1 at 1% of the shots showed one sample 3.2 standard errors low. Two fresh seeds with 2,000,000 shots each agreed with the prediction; the real run was started with unchanged rules and that point came out normal (experiment log, E8.1, caveat 6).
+## Unclear
+- Everything is code capacity. How the decoders compare with noisy checks is not known from this phase.
+- Union-find: ours has no weighted growth and an arbitrary tree; a full implementation may do better. Its X and Z counts differ only through the order in which qubits are visited. Its speed was not measured.
+- The full Pauli lookup breaks ties between equally heavy Pauli errors by listing order: it wins 50 weight-2 errors and loses 38 against separate decoding. Another order would give another table.
+- None of the decoders is the best possible one (which would add up the probabilities of all errors in a class).
+- E8.1's predictions come from the decoders being run; the independent content is the hand-derived counts and the exhaustive tests.
+- The d = 3 and d = 5 curves for minimum-weight decoding of bit flips cross at p = 0.0925 (exact). That is two distances and no fit: not a threshold estimate.
+- PyMatching also offers "correlated matching" (`enable_correlations`), which is meant to use the link between X and Z errors. Seen in the function signature only; not used.
+- References to be verified by Kshitij: Higgott arXiv:2105.13082; Higgott and Gidney arXiv:2303.15933; Delfosse and Nickerson arXiv:1709.06218.
+## Next Step
+- Phase 9: thresholds. Sinter sweep over d = 3, 5, 7 and p with rounds = d, circuit-level noise, MWPM from Stim's error list; crossing from a documented fit with bootstrap uncertainty.

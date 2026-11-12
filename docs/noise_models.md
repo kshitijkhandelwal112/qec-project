@@ -43,13 +43,16 @@ single-qubit channels. Stim's help for `DEPOLARIZE2` states maximal mixing at 93
   error from a single-qubit channel with parameter p.
 - **What is assumed perfect:** encoding, every gate, and the syndrome measurement.
   Because the syndrome can be trusted, one round of measurement is enough.
-- **In this repo:** `noise.sample_codes(noise.depolarizing(p), (shots, n), rng)`.
+- **In this repo:** `noise.sample_codes(noise.depolarizing(p), (shots, n), rng)`, or,
+  through a Stim circuit, `surface.memory_circuit(d, 1, before_round_data_depolarization=p)`
+  (one round; each basis then sees flips with probability 2p/3).
 - **Used in:**
   - Phase 1, in its classical form (bit flips on a classical codeword).
   - Phase 4: the 3-qubit bit-flip code and the Shor code.
   - Phase 5: the Steane code. Its "corrects every single-qubit error" test is
     exhaustive, so it uses the error set of this model without sampling.
-  - Phase 8: the lookup-table decoder against MWPM on the distance-3 surface code.
+  - Phase 8: lookup, MWPM and union-find decoders on the surface code, distance 3
+    and 5 (E8.1 with the NumPy sampler, E8.2 through Stim's circuit).
 
 ## Level 2: phenomenological noise
 
@@ -73,7 +76,7 @@ single-qubit channels. Stim's help for `DEPOLARIZE2` states maximal mixing at 93
   is tested in `tests/test_surface.py`, and the firing rates are SIMULATED in E7.1.)
 - With only `before_round_data_depolarization` and one round, the same circuit is
   code-capacity noise: one error per data qubit, then perfect checks. (DERIVED from
-  the same inspection; not yet used.)
+  the same inspection; used and SIMULATED in E8.2.)
 
 ## Level 3: circuit-level noise
 

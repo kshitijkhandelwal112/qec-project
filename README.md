@@ -19,7 +19,8 @@ A repository for simulating, testing, and evaluating quantum error correction co
 | 5 | Stabilizer formalism, CSS codes, Steane code, first Stim cross-checks | done |
 | 6 | Stabilizer simulation: Stim sampling, random Clifford circuits, own tableau simulator | done |
 | 7 | Surface code: layout, Stim's memory circuits, detectors | done |
-| 8-9 | Decoders, thresholds | not started |
+| 8 | Decoders: lookup table, MWPM (PyMatching), union-find | done |
+| 9 | Thresholds | not started |
 | 10-11 | One original question, write-up | not started |
 
 **The MVP (Phases 0 to 4) is complete.** The quickest tour is the demo notebook,
@@ -84,6 +85,18 @@ events only: no decoder and no logical error rate yet.
 
 ![Phase 7 result](figures/phase7_detection_rates.png)
 
+Phase 8: decoders for the surface code at code capacity (one error per data qubit,
+perfect checks). For one kind of error at a time, MWPM (PyMatching) and our
+minimum-weight lookup table are the same decoder in effect: equal on every syndrome
+at distance 3 and 5, and on every one of 1.8×10⁸ sampled errors. Our simple union-find
+decoder makes 17% more logical errors at distance 3 and 56% more at distance 5 for
+small p. Under depolarizing noise the full lookup table, which counts Y once, makes 9%
+fewer logical errors than decoding X and Z separately (entry E8.1; all rates agree
+with exact predictions). MWPM built from Stim's error list reproduces the exact rates
+too (entry E8.2). No noisy checks yet: that is Phase 9.
+
+![Phase 8 result](figures/phase8_decoders.png)
+
 ```bash
 python scripts/phase1_classical_mc.py         # about 25 s; rewrites results/ and figures/
 python scripts/phase3_channel_statistics.py   # about 5 s
@@ -94,12 +107,14 @@ python scripts/phase6_stim_codes.py            # about 20 s
 python scripts/phase6_random_clifford.py       # about 15 s
 python scripts/phase7_detection_rates.py       # about 30 s
 python scripts/phase7_layout_figure.py         # redraws the layout figure (no simulation)
-python scripts/mutation_check.py              # plants 53 bugs; all should be CAUGHT
+python scripts/phase8_decoders.py              # about 2.5 minutes
+python scripts/phase8_stim_matching.py         # about 15 s
+python scripts/mutation_check.py              # plants 68 bugs; all should be CAUGHT
 ```
 
 ## Layout
 
-- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `noise.py`, `codes.py`, `stabilizer.py`, `clifford.py`, `stim_tools.py`, `tableau.py`, `surface.py`, `experiment.py`, `provenance.py`, `plotting.py` so far)
+- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `noise.py`, `codes.py`, `stabilizer.py`, `clifford.py`, `stim_tools.py`, `tableau.py`, `surface.py`, `decoders.py`, `experiment.py`, `provenance.py`, `plotting.py` so far)
 - `scripts/` experiments that write to `results/` (raw CSV + JSON metadata) and `figures/`, and `mutation_check.py`, which plants deliberate bugs to see whether the tests notice
 - `notebooks/demo_mvp.ipynb` the MVP demo; the tests re-run it end to end
 - `tests/` pytest tests, written before the code they test

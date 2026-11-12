@@ -721,3 +721,183 @@ Exact firing probabilities with all four settings at p (DERIVED by enumeration, 
 4. Distance 3 and 5, 3 rounds, Z basis, two values of p. Nothing is claimed beyond that.
 5. Before the real run the script was smoke-tested once with 0.1% of the shots, with
    output written outside the repository. That output is not a result and was not kept.
+
+## E8.1 Three decoders and the full lookup on the same sampled errors (2026-11-12)
+
+**Plan, fixed before the run** (docstring of `scripts/phase8_decoders.py`, commit `dbc4f1b`):
+
+| Item | Value |
+|---|---|
+| Code | rotated surface code, distance 3 and 5, one round |
+| Noise | code capacity, perfect checks: bit flip (X with probability p) or depolarizing (X, Y, Z with p/3 each) |
+| Sampler | `qec.noise.sample_codes` (NumPy); no Stim |
+| Decoders | lookup per letter (ours); MWPM (PyMatching 2.4.0 from the check matrix, equal weights); union-find (ours); full Pauli lookup with Y counted once (ours, distance 3 only) |
+| Arms | A: d = 3, bit flip (3 decoders). B: d = 3, depolarizing (4 decoders). C: d = 5, bit flip (3 decoders) |
+| Same samples | one set of sampled errors per arm and p, given to every decoder of the arm; every decoder called on every shot |
+| p values | A, B: 0.001 0.002 0.005 0.01 0.02 0.05 0.1 0.2 0.3. C: 0.01 0.02 0.05 0.1 0.2 0.3 |
+| Metric | logical error rate per shot (depolarizing: logical X or Z or both) |
+| Predictions | exact, from the number of failing patterns of each weight, written into the script as numbers (see below) |
+| Predicted exactly | MWPM and the lookup give the same verdict on every shot |
+| Shots | ceil(1000 / smallest prediction in the arm), between 1e6 and 1e8 |
+| Agreement rule | ten series; a point disagrees if its exact two-sided binomial p-value is below (0.01 / 10) / (points in the series); PASS also needs 0 shots judged differently by MWPM and the lookup |
+| Follow-up rule | per series: replicate with seed + 1 if the chance of the observed number of 95% misses is below 1% |
+| Seed | 20261112; arm a, p index j uses `default_rng([seed, 8, a, j])` |
+
+Failing error patterns by weight (DERIVED by listing all patterns; pinned in `tests/test_decoders.py`):
+
+| Used for | N_0, N_1, ... |
+|---|---|
+| d = 3, one letter, lookup and MWPM | 0, 0, 18, 56, 57, 69, 28, 18, 9, 1 |
+| d = 3, X errors, union-find | 0, 0, 21, 49, 63, 63, 35, 15, 9, 1 |
+| d = 3, Pauli errors, full lookup | 0, 0, 132, 1592, 7692, 23424, 46716, 58104, 43380, 15568 |
+| d = 3, Pauli errors, letters apart, lookup and MWPM | 0, 0, 144, 1576, 7704, 23424, 46656, 58152, 43416, 15536 |
+| d = 3, Pauli errors, letters apart, union-find | 0, 0, 153, 1581, 7713, 23373, 46611, 58239, 43443, 15495 |
+| d = 5, one letter, lookup and MWPM | 0, 0, 0, 292, 4333, 25814, 88170, ... (26 numbers, in the script) |
+| d = 5, X errors, union-find | 0, 0, 0, 473, 5103, 25562, 90331, ... (26 numbers, in the script) |
+
+Derived by hand before the run: N_2 = 18 (one letter) and N_2 = 144 (letters apart).
+
+**Run:** git commit `dbc4f1bac819f96787cb546a9486ffee747687c1` (clean tree), Python 3.14.7, numpy 2.5.4,
+pymatching 2.4.0. 181,021,936 sampled errors, 637,366,875 decoder verdicts, 137 s. Files:
+`results/phase8_decoders.csv` (one row per arm, decoder and p), `results/phase8_decoders.json`,
+`figures/phase8_decoders.png`. One run; no reruns.
+
+**Result (SIMULATED): PASS.** No point disagrees with its prediction in any of the ten
+series (smallest p-value 0.0099; threshold per series 1.1e-4 or 1.7e-4). 4 of 81 95%
+intervals miss; no series triggers a follow-up. MWPM judged 0 shots differently from
+the lookup. Every point had at least 1000 expected failures.
+
+Arm A, distance 3, bit flip. Failures (rate; predicted):
+
+| p | Shots | Lookup | MWPM | Union-find | Shots where union-find and lookup differ |
+|---|---|---|---|---|---|
+| 0.001 | 55,772,141 | 1,018 (1.825e-05; 1.793e-05) | 1,018 | 1,167 (2.092e-05; 2.090e-05) | 149 |
+| 0.002 | 13,997,451 | 1,012 (7.230e-05; 7.144e-05) | 1,012 | 1,184 (8.459e-05; 8.322e-05) | 174 |
+| 0.005 | 2,265,972 | 959 (4.232e-04; 4.413e-04) | 959 | 1,107 (4.885e-04; 5.129e-04) | 148 |
+| 0.01 | 1,000,000 | 1,745 (1.745e-03; 1.731e-03) | 1,745 | 1,991 (1.991e-03; 2.004e-03) | 278 |
+| 0.02 | 1,000,000 | 6,634 (6.634e-03; 6.656e-03) | 6,634 | 7,692 (7.692e-03; 7.649e-03) | 1,124 |
+| 0.05 | 1,000,000 | 36,924 (3.692e-02; 3.686e-02) | 36,924 | 41,500 (4.150e-02; 4.149e-02) | 5,830 |
+| 0.1 | 1,000,000 | 119,358 (1.194e-01; 1.197e-01) | 119,358 | 130,292 (1.303e-01; 1.306e-01) | 18,616 |
+| 0.2 | 1,000,000 | 308,315 (3.083e-01; 3.085e-01) | 308,315 | 320,958 (3.210e-01; 3.215e-01) | 43,891 |
+| 0.3 | 1,000,000 | 438,440 (4.384e-01; 4.385e-01) | 438,440 | 445,039 (4.450e-01; 4.446e-01) | 58,461 |
+
+Arm B, distance 3, depolarizing. Failures (rate; predicted):
+
+| p | Shots | Full lookup | Lookup, letters apart | MWPM | Union-find |
+|---|---|---|---|---|---|
+| 0.001 | 68,385,364 | 985 (1.440e-05; 1.462e-05) | 1,059 (1.549e-05; 1.595e-05) | 1,059 | 1,127 (1.648e-05; 1.694e-05) |
+| 0.002 | 17,147,417 | 1,060 (6.182e-05; 5.832e-05) | 1,102 (6.427e-05; 6.357e-05) | 1,102 | 1,176 (6.858e-05; 6.752e-05) |
+| 0.005 | 2,768,286 | 1,017 (3.674e-04; 3.612e-04) | 1,101 (3.977e-04; 3.934e-04) | 1,101 | 1,171 (4.230e-04; 4.175e-04) |
+| 0.01 | 1,000,000 | 1,374 (1.374e-03; 1.424e-03) | 1,520 (1.520e-03; 1.547e-03) | 1,520 | 1,602 (1.602e-03; 1.641e-03) |
+| 0.02 | 1,000,000 | 5,531 (5.531e-03; 5.525e-03) | 5,961 (5.961e-03; 5.984e-03) | 5,961 | 6,301 (6.301e-03; 6.332e-03) |
+| 0.05 | 1,000,000 | 31,713 (3.171e-02; 3.151e-02) | 34,005 (3.401e-02; 3.378e-02) | 34,005 | 35,650 (3.565e-02; 3.555e-02) |
+| 0.1 | 1,000,000 | 108,041 (1.080e-01; 1.078e-01) | 113,885 (1.139e-01; 1.138e-01) | 113,885 | 118,798 (1.188e-01; 1.187e-01) |
+| 0.2 | 1,000,000 | 312,227 (3.122e-01; 3.114e-01) | 322,165 (3.222e-01; 3.215e-01) | 322,165 | 330,829 (3.308e-01; 3.303e-01) |
+| 0.3 | 1,000,000 | 501,273 (5.013e-01; 5.007e-01) | 508,788 (5.088e-01; 5.089e-01) | 508,788 | 516,816 (5.168e-01; 5.169e-01) |
+
+Arm C, distance 5, bit flip. Failures (rate; predicted):
+
+| p | Shots | Lookup | MWPM | Union-find | Shots where union-find and lookup differ |
+|---|---|---|---|---|---|
+| 0.01 | 3,685,305 | 980 (2.659e-04; 2.714e-04) | 980 | 1,547 (4.198e-04; 4.227e-04) | 599 |
+| 0.02 | 1,000,000 | 2,065 (2.065e-03; 2.011e-03) | 2,065 | 3,130 (3.130e-03; 3.019e-03) | 1,165 |
+| 0.05 | 1,000,000 | 24,478 (2.448e-02; 2.453e-02) | 24,478 | 33,373 (3.337e-02; 3.347e-02) | 11,715 |
+| 0.1 | 1,000,000 | 123,565 (1.236e-01; 1.244e-01) | 123,565 | 149,834 (1.498e-01; 1.505e-01) | 48,591 |
+| 0.2 | 1,000,000 | 371,677 (3.717e-01; 3.711e-01) | 371,677 | 392,917 (3.929e-01; 3.926e-01) | 119,912 |
+| 0.3 | 1,000,000 | 481,049 (4.810e-01; 4.808e-01) | 481,049 | 485,369 (4.854e-01; 4.852e-01) | 153,402 |
+
+Wilson intervals for every point are in the CSV file.
+
+**What the comparison shows** (exact ratios of the predicted rates; the samples agree with them):
+
+- Lookup and MWPM are the same decoder in effect: identical verdict on all 181,021,936 sampled errors.
+- Union-find against minimum weight, bit flip: 17% more logical errors at d = 3 for
+  p = 0.001 (ratio 1.166), 56% more at d = 5 for p = 0.01 (ratio 1.558); the gap
+  closes towards p = 0.3 (1.014 and 1.009).
+- Decoding the letters apart against the full lookup, depolarizing, d = 3: 9% more
+  logical errors at p = 0.001 (ratio 1.091), 1.6% more at p = 0.3.
+
+**Caveats:**
+
+1. The predictions were computed from the same decoders that were run. Agreement
+   with them checks the sampling and the bookkeeping, not the decoders. The decoders
+   are checked in the tests (hand-derived N_2 = 18 and 144, minimum weight on every
+   syndrome, valid corrections).
+2. Series in one arm share their samples, so the 81 points are not 81 independent
+   tests, and the lookup and MWPM series are the same numbers twice. All four
+   intervals that miss are in arm C, three of them at p = 0.1 on one sample.
+3. The union-find numbers describe our simple implementation (decision D8.4). The
+   bit-flip arms use X errors; for Z errors our union-find has other counts.
+4. Code capacity only: one error per data qubit and perfect checks. Nothing here
+   says how the decoders compare with noisy checks.
+5. The full lookup resolves ties between Pauli errors of equal weight by listing
+   order; another order would give other counts than 132, 1592, ...
+6. Smoke test before the real run: 1% of the shots, same seeds, output outside the
+   repository. It showed one sample with z = -3.2 for the three letters-apart
+   decoders (arm B, p = 0.3, 10,000 shots; p-value 0.001 to 0.002). I checked the
+   prediction with two fresh seeds and 2,000,000 shots each (z = +0.55 and -0.43),
+   took the smoke value as chance, and changed nothing. In the real run that point
+   has p-values 0.83 (lookup and MWPM) and 0.84 (union-find). The smoke output is not a result and was not kept.
+
+## E8.2 MWPM built from Stim's error list, at code capacity (2026-11-12)
+
+**Plan, fixed before the run** (docstring of `scripts/phase8_stim_matching.py`, commit `dbc4f1b`):
+
+| Item | Value |
+|---|---|
+| Code | rotated surface code, distance 3 |
+| Circuits | Stim memory circuits, ONE round, `before_round_data_depolarization` = p and no other noise; Z basis and X basis |
+| Noise model | code capacity: depolarizing(p) on every data qubit before the round; perfect checks and read-out. Each basis sees flips with probability q = 2p/3 |
+| Sampler | Stim (`compile_detector_sampler`) |
+| Decoder | MWPM: PyMatching 2.4.0 built from `circuit.detector_error_model(decompose_errors=True)`; edges weighted by log((1 - P)/P) |
+| Metric | logical error rate per shot; one kind of logical error per basis (Z basis: logical X errors; X basis: logical Z errors) |
+| p values | 0.001 0.002 0.005 0.01 0.02 0.05 0.1 0.2 0.3 (18 points) |
+| Prediction | sum over w of N_w q^w (1 - q)^(9 - w), N = 0, 0, 18, 56, 57, 69, 28, 18, 9, 1; valid because this matcher has the lookup's logical effect on all 16 syndromes for every p in the list (tested) |
+| Shots | ceil(1000 / prediction), between 1e6 and 2e8 |
+| Agreement rule | a point disagrees if its exact two-sided binomial p-value is below 0.01 / 18 = 5.6e-4 |
+| Follow-up rule | replicate with seed + 1 if the chance of the observed number of 95% misses is below 1% |
+| Seed | 20261112; Stim seed = seed × 100000 + 80000 + 100 × basis number + p index |
+
+**Run:** git commit `dbc4f1bac819f96787cb546a9486ffee747687c1` (clean tree), Python 3.14.7, stim 1.16.0,
+pymatching 2.4.0. 336,170,970 Stim shots in 13 s. Files: `results/phase8_stim_matching.csv`,
+`results/phase8_stim_matching.json`, `figures/phase8_stim_matching.png`. One run; no reruns.
+
+**Result (SIMULATED): PASS.** No point disagrees (smallest p-value 0.014). 1 of 18 95%
+intervals misses (0.9 expected by chance); no follow-up. Every point had at least
+1000 expected failures. Distance 3, 1 round, per shot:
+
+| Basis | p | Shots | Failures | Rate | 95% Wilson interval | Predicted | p-value |
+|---|---|---|---|---|---|---|---|
+| Z | 0.001 | 125,324,610 | 923 | 7.365e-06 | 6.905e-06 to 7.856e-06 | 7.979e-06 | 0.014 |
+| Z | 0.002 | 31,412,573 | 969 | 3.085e-05 | 2.897e-05 to 3.285e-05 | 3.183e-05 | 0.335 |
+| Z | 0.005 | 5,065,353 | 1,045 | 2.063e-04 | 1.942e-04 to 2.192e-04 | 1.974e-04 | 0.161 |
+| Z | 0.01 | 1,282,949 | 1,001 | 7.802e-04 | 7.334e-04 to 8.301e-04 | 7.795e-04 | 0.983 |
+| Z | 0.02 | 1,000,000 | 3,004 | 3.004e-03 | 2.899e-03 to 3.113e-03 | 3.037e-03 | 0.554 |
+| Z | 0.05 | 1,000,000 | 17,378 | 1.738e-02 | 1.712e-02 to 1.764e-02 | 1.753e-02 | 0.251 |
+| Z | 0.1 | 1,000,000 | 61,180 | 6.118e-02 | 6.071e-02 to 6.165e-02 | 6.119e-02 | 0.957 |
+| Z | 0.2 | 1,000,000 | 183,978 | 1.840e-01 | 1.832e-01 to 1.847e-01 | 1.843e-01 | 0.362 |
+| Z | 0.3 | 1,000,000 | 308,824 | 3.088e-01 | 3.079e-01 to 3.097e-01 | 3.085e-01 | 0.416 |
+| X | 0.001 | 125,324,610 | 1,028 | 8.203e-06 | 7.716e-06 to 8.720e-06 | 7.979e-06 | 0.384 |
+| X | 0.002 | 31,412,573 | 1,005 | 3.199e-05 | 3.008e-05 to 3.403e-05 | 3.183e-05 | 0.883 |
+| X | 0.005 | 5,065,353 | 1,010 | 1.994e-04 | 1.875e-04 to 2.121e-04 | 1.974e-04 | 0.760 |
+| X | 0.01 | 1,282,949 | 967 | 7.537e-04 | 7.077e-04 to 8.027e-04 | 7.795e-04 | 0.304 |
+| X | 0.02 | 1,000,000 | 3,012 | 3.012e-03 | 2.907e-03 to 3.121e-03 | 3.037e-03 | 0.655 |
+| X | 0.05 | 1,000,000 | 17,557 | 1.756e-02 | 1.730e-02 to 1.782e-02 | 1.753e-02 | 0.834 |
+| X | 0.1 | 1,000,000 | 60,998 | 6.100e-02 | 6.053e-02 to 6.147e-02 | 6.119e-02 | 0.416 |
+| X | 0.2 | 1,000,000 | 184,413 | 1.844e-01 | 1.837e-01 to 1.852e-01 | 1.843e-01 | 0.835 |
+| X | 0.3 | 1,000,000 | 308,555 | 3.086e-01 | 3.077e-01 to 3.095e-01 | 3.085e-01 | 0.817 |
+
+**Caveats:**
+
+1. One round with perfect checks. This shows that the pipeline circuit -> error list
+   -> PyMatching is wired correctly in a case with a known answer. It says nothing
+   about its performance with noisy checks (Phase 9).
+2. Each basis counts one kind of logical error, so these rates are lower than those
+   of E8.1's depolarizing arm, which counts any logical error.
+3. The weighted matcher is a different decoder from the equal-weight one. They have
+   the same logical effect here only because p <= 0.3; above p = 0.34 they differ
+   (derived by hand, tested at p = 0.36).
+4. Distance 3 only. For distance 5 the same equality was tested per syndrome at
+   p = 0.01, not sampled.
+5. A smoke test with 1% of the shots was run before the real run, with output outside
+   the repository; it is not a result and was not kept.

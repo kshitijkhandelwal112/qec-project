@@ -421,3 +421,68 @@ E7.1 records commit `6728390`. The tests added later (equivalent rows and column
 CNOT order) do not touch the library or the script.
 
 **Schedule.** Phase 7 was finished on day 2 (2026-11-12); the plan has it on day 3.
+
+## Phase 8 (2026-11-12)
+
+**D8.1 Decoding is organised as "one kind of error at a time" (`decoders.Problem`), and every decoder returns a correction.**
+Why: MWPM and union-find work on one letter of a CSS code. With the same input
+(syndrome) and output (qubits to flip) for all three, they can be compared like for
+like, and a correction can be checked directly (does it explain the syndrome, how
+heavy is it). Alternative: only predicted flips of the observable, as Stim does; that
+is used for Stim's route only.
+
+**D8.2 A lookup decoder per letter was written; the full Pauli lookup of Phase 4 stays as a fourth, separate decoder.**
+PLAN.md asks that "MWPM matches lookup where both apply". They both apply to one
+letter at a time. For Pauli errors with Y the Phase 4 table is a different decoder
+(Y counted once) and is reported as such, not forced to agree.
+
+**D8.3 "Matches" is tested per syndrome and exhaustively, not only through sampled rates.**
+For every syndrome (16 at d = 3, 4096 at d = 5, both letters): PyMatching's correction
+explains the syndrome, has the lookup's weight, and has the lookup's logical effect.
+A parity argument that ties can never matter was written into the test file before
+anything was run.
+
+**D8.4 The optional union-find decoder was built, in a simple form.**
+All odd clusters grow together by half an edge; there is no "smallest cluster first"
+rule; the peeling tree is found breadth-first, rooted at one boundary edge per
+cluster. A first version rooted every boundary edge of a cluster at one shared
+boundary node. It was replaced before any result was recorded, because the published
+peeling rule uses one root per cluster. The choice changes the numbers: the first
+version failed on 24 weight-2 errors at d = 3 (both letters) where the final one
+fails on 21 (X) and 18 (Z); at d = 5 the first version disagreed with the lookup on
+530 of 4096 syndromes, the final one on 692 (X) and 609 (Z). I chose by fidelity to
+the published rule, not by these numbers, and did not compare the two versions'
+logical error rates at d = 5.
+
+**D8.5 Distance 5 was added to the comparison, with exact predictions.**
+PLAN.md names d = 3. At d = 3 the decoders barely differ, and the per-letter lookup,
+MWPM and union-find all run at d = 5. Exact failure counts there come from counting
+all 2^25 error patterns by syndrome, logical parity and weight (`class_weights`),
+about a second per letter.
+
+**D8.6 E8.1 samples errors with the project's NumPy sampler, not with Stim.**
+Why: the comparison with the full lookup under depolarizing noise needs the X part
+and the Z part of the same shot. Stim's generated memory circuits show one basis at
+a time. Stim's route has its own experiment (E8.2).
+
+**D8.7 E8.1's pass rule is applied per series, with the 1% split over the ten series.**
+Decoders in one arm see the same samples, so their points are dependent; points
+within one series are independent, which the follow-up rule needs.
+
+**D8.8 E8.2 was added: Stim's route to MWPM, run where an exact answer exists.**
+Phase 9 will use circuit -> error list -> PyMatching with no exact answer to compare
+with. At code capacity the answer is known.
+
+**D8.9 Two matchers are kept apart: `MatchingDecoder` (equal weights) and `stim_matching` (weights from probabilities).**
+They are different decoders. For d = 3 at code capacity they first differ at
+p = 0.34 (derived by hand before running, then tested at p = 0.36).
+
+**D8.10 The distance-3 surface code is a `StabilizerCode` with an empty encoding circuit.**
+Only its algebraic methods are used (table, failure rule, exact rate). `encode()` would
+not produce a code state.
+
+**D8.11 Two tests were added after the experiments' code commit.**
+E8.1 and E8.2 record commit `dbc4f1b`. The later tests pin one union-find example and
+the break-even points; they do not touch the library or the scripts.
+
+**Schedule.** Phase 8 was finished on day 2 (2026-11-12); the plan has it on day 4.
