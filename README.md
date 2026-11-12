@@ -17,7 +17,8 @@ A repository for simulating, testing, and evaluating quantum error correction co
 | 3 | Noise models (definitions in `docs/noise_models.md`) | done |
 | 4 | First quantum codes (3-qubit, Shor), demo notebook | done |
 | 5 | Stabilizer formalism, CSS codes, Steane code, first Stim cross-checks | done |
-| 6-9 | Stim simulation, surface code, decoders, thresholds | not started |
+| 6 | Stabilizer simulation: Stim sampling, random Clifford circuits, own tableau simulator | done |
+| 7-9 | Surface code, decoders, thresholds | not started |
 | 10-11 | One original question, write-up | not started |
 
 **The MVP (Phases 0 to 4) is complete.** The quickest tour is the demo notebook,
@@ -64,18 +65,27 @@ The project's own Pauli algebra, states and syndromes agree with Stim.
 
 ![Phase 5 result](figures/phase5_steane.png)
 
+Phase 6: with Stim as the sampler, all three codes agree with their exact formulas
+down to p = 0.001 (36 points, 4×10⁸ shots, entry E6.1). On 300 random Clifford
+circuits Stim and the NumPy simulator agree exactly on states and on which measurement
+records are possible (entry E6.2). The repo also has its own small stabilizer simulator.
+
+![Phase 6 result](figures/phase6_stim_codes.png)
+
 ```bash
 python scripts/phase1_classical_mc.py         # about 25 s; rewrites results/ and figures/
 python scripts/phase3_channel_statistics.py   # about 5 s
 python scripts/phase3_calibration.py          # about 10 s
 python scripts/phase4_logical_error.py         # about 3 minutes
 python scripts/phase5_steane.py                # about 2.5 minutes
-python scripts/mutation_check.py              # plants 31 bugs; all should be CAUGHT
+python scripts/phase6_stim_codes.py            # about 20 s
+python scripts/phase6_random_clifford.py       # about 15 s
+python scripts/mutation_check.py              # plants 40 bugs; all should be CAUGHT
 ```
 
 ## Layout
 
-- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `noise.py`, `codes.py`, `stabilizer.py`, `experiment.py`, `provenance.py`, `plotting.py` so far)
+- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `noise.py`, `codes.py`, `stabilizer.py`, `clifford.py`, `stim_tools.py`, `tableau.py`, `experiment.py`, `provenance.py`, `plotting.py` so far)
 - `scripts/` experiments that write to `results/` (raw CSV + JSON metadata) and `figures/`, and `mutation_check.py`, which plants deliberate bugs to see whether the tests notice
 - `notebooks/demo_mvp.ipynb` the MVP demo; the tests re-run it end to end
 - `tests/` pytest tests, written before the code they test

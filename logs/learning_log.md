@@ -330,3 +330,69 @@ with stabilizers, Steane corrects all single-qubit errors).
 - Steane against Shor is compared under one noise model and one decoder. It is not a ranking.
 ## Next Step
 - Phase 6: stabilizer simulation: Stim sampling for the earlier codes, and Stim against the NumPy simulator on small random Clifford circuits.
+
+
+# 2026-11-12, Phase 6 (Stabilizer simulation: Stim sampling, random Clifford circuits, tableau simulator)
+_Entry written by Claude Code as part of the AI-built prototype (PLAN.md). Kshitij has
+not studied it yet; the study note is docs/study/phase6.md._
+
+**Milestone status: COMPLETE** (exit criterion: agreement checks pass). The optional
+tableau simulator was also built.
+## Learned
+- A state reached with Clifford gates and measurements is fixed by n signed Pauli strings; gates rewrite the list, so it can be simulated without 2^n amplitudes. (ESTABLISHED)
+- Every measurement in such a circuit is certain or exactly 50/50, so all possible records are equally likely, each with probability 2^-(number of coin flips). (ESTABLISHED; tested)
+- With an entangled reference qubit, one Stim shot shows any logical error (X, Y or Z).
+- `src/qec/clifford.py` (random circuits with measurements, exact record distribution), `src/qec/stim_tools.py` (translation to Stim, memory circuit, Stim sampling decoded by our table), `src/qec/tableau.py` (our own stabilizer simulator).
+## Verified
+- Tests for `clifford` and `stim_tools` were written first and failed before the implementation existed (`ImportError: cannot import name 'stim_tools'`); all passed on the first run of the implementation. The same holds for the first 20 tableau tests. Three more tableau tests were written afterwards (see "Problems found").
+- Final full run (real output, Python 3.14.7, pytest 9.2.0):
+  ```
+  tests/test_classical.py .......................                          [  8%]
+  tests/test_clifford.py ........                                          [ 11%]
+  tests/test_codes.py ........................................             [ 25%]
+  tests/test_experiment.py ........                                        [ 28%]
+  tests/test_gates.py ...........                                          [ 32%]
+  tests/test_gf2.py .....................                                  [ 39%]
+  tests/test_noise.py .........................                            [ 48%]
+  tests/test_notebook.py .                                                 [ 49%]
+  tests/test_pauli.py .....................                                [ 56%]
+  tests/test_provenance.py ....                                            [ 58%]
+  tests/test_qiskit_crosscheck.py .....                                    [ 59%]
+  tests/test_stabilizer.py .................                               [ 65%]
+  tests/test_statevector.py .......................                        [ 74%]
+  tests/test_stats.py .................................                    [ 86%]
+  tests/test_stim_crosscheck.py ........                                   [ 88%]
+  tests/test_stim_tools.py ........                                        [ 91%]
+  tests/test_tableau.py .......................                            [100%]
+
+  ============================= 279 passed in 22.06s =============================
+  ```
+- Mutation check (real output of `python scripts/mutation_check.py`, last 10 of its 41 lines; the 31 planted bugs of Phases 0 to 5 were also all caught):
+  ```
+  CAUGHT | record_distribution: probabilities not multiplied along a branch | 1 failed, 1 passed in 0.11s
+  CAUGHT | failed_shots: needs both logical checks to be wrong | 1 failed, 2 passed in 0.84s
+  CAUGHT | memory_circuit: logical X paired with Z on the reference | 1 failed, 1 passed in 0.46s
+  CAUGHT | table_logical_flips: the two answers swapped | 1 failed, 248 passed, 2 skipped in 10.54s
+  CAUGHT | tableau CNOT: sign rule wrong | 1 failed, 1 passed in 0.10s
+  CAUGHT | tableau Y gate: sign rule wrong | 1 failed, 15 passed in 0.10s
+  CAUGHT | tableau phase rule: Y times something has the wrong sign | 1 failed in 0.09s
+  CAUGHT | tableau measurement: certain outcomes always reported as 0 | 1 failed, 1 passed in 0.09s
+  CAUGHT | tableau measurement: other rows not updated after a random outcome | 1 failed, 1 passed in 0.09s
+  40 of 40 planted bugs were caught
+  ```
+- Exact, against Stim: state vectors of 40 random measurement-free circuits; Stim's syndromes and the failure verdict for every error of weight 1 and 2 on the 3-qubit, Shor and Steane codes (each inserted by hand, no randomness).
+- Tableau simulator, exact: hand-derived gate rules with signs; stabilizers after 60 random circuits have expectation +1 on our state vector and in Stim; on 150 random circuits with measurements every tested possible record can be followed with the right probability, and impossible records are refused.
+- SIMULATED (logs/experiment_log.md): E6.1, 36 points, 405,127,717 Stim shots, PASS; Shor and Steane agree with their exact formulas down to p = 0.001. E6.2, 300 random circuits, zero exact mismatches, sampled check PASS (14 of 293 intervals miss, 14.7 expected).
+## Problems found
+- The planted-bug check caught a gap in my own tests: a wrong sign rule in the tableau simulator (products starting with Y) passed all 276 tests. A survey showed only about 1 random circuit in 300 exercises that rule. Three tests were added after the implementation (decision D6.8). The implementation was correct and unchanged.
+- One of those new tests first produced an integer-overflow warning (unsigned bits passed where the rule subtracts); the test now passes signed integers.
+- While writing these logs, a formatting slip put literal backslash-n sequences into the README and this log. Both files were restored from the previous commit and rewritten before committing.
+## Unclear
+- E6.1 is not an independent test of the decoder table: the table is ours on both sides. Only the sampling and measurements are Stim's.
+- Our side of E6.2 stops at 6 qubits and 54 operations. Agreement there says nothing about large circuits.
+- The gate set is H, S, X, Y, Z, CNOT with 0/1 measurements. Resets, other measurement bases and noise inside random circuits were not compared.
+- The tableau simulator is slow (pure Python loops) and was tested up to 6 qubits. It is for understanding, not for experiments.
+- The planted-bug check covers 40 hand-picked bugs. It found one gap; there may be others it does not probe.
+- The Aaronson-Gottesman reference (arXiv:quant-ph/0406196) is recalled from memory and marked for checking.
+## Next Step
+- Phase 7: the surface code: Stim-generated rotated memory circuits; derive the qubit and detector counts first, then verify them for d = 3, 5, 7, and check that a noiseless run gives no detection events.

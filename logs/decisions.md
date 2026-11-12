@@ -315,3 +315,52 @@ It is the smallest code that is not CSS, so it exercises the general formulas. T
 test was written after the implementation existed (the others were written first).
 
 **Schedule.** Phase 5 was finished on day 1 (2026-11-11); the plan has it on day 3.
+
+## Phase 6 (2026-11-12)
+
+**D6.1 One circuit format for three simulators: a list of (name, targets), with "M" for a measurement.**
+Why: the statevector simulator, the tableau simulator and the translation to Stim all
+read the same list, so a comparison cannot be spoiled by two different descriptions
+of "the same" circuit.
+
+**D6.2 Our side of the comparison is the exact distribution of measurement records, not samples.**
+`clifford.record_distribution` follows every outcome on the statevector simulator.
+Why: it allows exact checks (no impossible record, every possible record seen)
+alongside the sampled one. Cost: it is exponential, so circuits stop at 6 qubits.
+
+**D6.3 Logical errors are detected in Stim with an entangled reference qubit.**
+Why: Stim returns measurement results, not errors, and a single prepared state shows
+only one kind of logical error. With the reference qubit one shot shows any of them,
+which matches the failure definition used in Phases 4 and 5. The decoder's correction
+is not applied as gates; its effect on the two final checks is computed from the table.
+Alternative: two separate experiments, one per measurement basis.
+
+**D6.4 E6.1 uses our lookup table on Stim's samples, and says so.**
+The predictions are counts of that same table's failures, so the run tests the
+sampling, the circuit translation and the bookkeeping, not the table.
+
+**D6.5 E6.2 tests one record per circuit, chosen before sampling.**
+Why: one count per circuit gives 300 independent tests that fit the existing pass
+rule. All records of a circuit would be dependent counts. The exact checks cover the
+full set of possible records.
+
+**D6.6 The shot cap for Stim runs is 1e8 per point (it was 2e7 for NumPy sampling).**
+Why: Stim sampled about a million shots of these circuits in 0.03 s, so reaching 1000
+failures at p = 0.001 costs seconds.
+
+**D6.7 The optional tableau simulator was written, after the required results were committed.**
+Why: it shows how a stabilizer simulator works and brings signs back in after Phase 5
+dropped them. It is written for clarity and is not used in any experiment. E6.1 and
+E6.2 record commit `3534516`, which does not contain it; they do not use it.
+
+**D6.8 Three tableau tests were written after the implementation, because the planted-bug check found a gap.**
+A wrong sign rule for products starting with Y survived 276 tests. Only about 1 random
+circuit in 300 exercises it. Added: the rule against Pauli products for all 16 pairs,
+a 9-gate circuit found by search with a negative control, and 150 longer random
+circuits in place of 30. The implementation was correct and did not change.
+
+**D6.9 The planted-bug script now runs a module's own test file first.**
+Why: with 40 bugs and a 20-second suite it had become slow. A bug its own tests miss
+is still run against everything.
+
+**Schedule.** Phase 6 was finished on day 2 (2026-11-12); the plan has it on day 3.

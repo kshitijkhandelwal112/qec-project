@@ -12,4 +12,7 @@ Modules are added phase by phase (see PLAN.md):
   experiment  - compare counts with theory, save results           (Phase 3)
   codes       - 3-qubit, Shor and Steane codes, lookup decoder     (Phases 4-5)
   stabilizer  - check matrices, commutation and logicals via GF(2) (Phase 5)
+  clifford    - random Clifford circuits, exact measurement records  (Phase 6)
+  stim_tools  - translation to Stim, Stim sampling with our decoder  (Phase 6)
+  tableau     - our own stabilizer simulator (signed stabilizers)    (Phase 6)
 """

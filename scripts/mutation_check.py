@@ -91,6 +91,27 @@ MUTATIONS = [
      "(1, (2, 5, 6))", "(1, (2, 4, 6))"),
     ("encode: stored qubit placed on the wrong wire", "codes.py",
      "state[1 << (self.n - 1 - self.data_qubit)] = b", "state[1 << self.data_qubit] = b"),
+    # Phase 6
+    ("record_distribution: probabilities not multiplied along a branch", "clifford.py",
+     "record + (outcome,), probability * p_outcome))", "record + (outcome,), probability))"),
+    ("failed_shots: needs both logical checks to be wrong", "stim_tools.py",
+     "return (x_check | z_check).astype(bool)", "return (x_check & z_check).astype(bool)"),
+    ("memory_circuit: logical X paired with Z on the reference", "stim_tools.py",
+     'products.append(_product(code.logical_x) + f"*X{reference}")',
+     'products.append(_product(code.logical_x) + f"*Z{reference}")'),
+    ("table_logical_flips: the two answers swapped", "codes.py",
+     "return tuple(_anticommutes(x, z, logical).astype(np.uint8) for logical in self._logicals)",
+     "return tuple(_anticommutes(x, z, logical).astype(np.uint8) for logical in self._logicals[::-1])"),
+    ("tableau CNOT: sign rule wrong", "tableau.py",
+     "& (self.x[:, b] ^ self.z[:, a] ^ 1)", "& (self.x[:, b] ^ self.z[:, a])"),
+    ("tableau Y gate: sign rule wrong", "tableau.py",
+     "self.r ^= self.x[:, a] ^ self.z[:, a]", "self.r ^= self.x[:, a]"),
+    ("tableau phase rule: Y times something has the wrong sign", "tableau.py",
+     "np.where((x1 == 1) & (z1 == 1), z2 - x2,", "np.where((x1 == 1) & (z1 == 1), x2 - z2,"),
+    ("tableau measurement: certain outcomes always reported as 0", "tableau.py",
+     "outcome = int(self.r[scratch])", "outcome = 0"),
+    ("tableau measurement: other rows not updated after a random outcome", "tableau.py",
+     "if i != p and self.x[i, a]:", "if False:"),
 ]
 
 
@@ -115,8 +136,15 @@ def main():
             if str(copy.resolve()) not in str(Path(probe.stdout.strip()).resolve()):
                 raise SystemExit(f"the mutated copy was not the one imported: {probe.stdout} {probe.stderr}")
             # -x stops at the first failing test: one failure is enough to call the bug caught.
-            result = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "tests"],
-                                    cwd=copy, env=env, capture_output=True, text=True)
+            # The module's own test file is tried first (if it exists); only if that
+            # passes are all the tests run.
+            command = [sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"]
+            own_tests = f"tests/test_{filename}"
+            result = None
+            if (copy / own_tests).exists():
+                result = subprocess.run(command + [own_tests], cwd=copy, env=env, capture_output=True, text=True)
+            if result is None or result.returncode == 0:
+                result = subprocess.run(command + ["tests"], cwd=copy, env=env, capture_output=True, text=True)
             verdict = "CAUGHT" if result.returncode != 0 else "MISSED"
             missed += verdict == "MISSED"
             print(f"{verdict} | {description} | {result.stdout.strip().splitlines()[-1]}")
