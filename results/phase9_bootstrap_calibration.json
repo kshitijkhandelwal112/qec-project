@@ -1,0 +1,54 @@
+{
+  "timestamp_utc": "2026-11-12T16:22:19+00:00",
+  "git_commit": "9dea56ac6a963f7d1fcdd85249a50659b6bfef53",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase9_bootstrap_calibration",
+  "seed": 20261112,
+  "seeding": "part k (A = 0, B = 1), experiment i: default_rng([seed, 9, 4, k, i]) for the data and the redraws",
+  "data": "synthetic binomial counts from curves with a known crossing; no circuit is simulated",
+  "estimators": "A: threshold.pair_crossing (quadratic in log-log); B: threshold.scaling_fit",
+  "interval": "95% percentile interval of the bootstrap redraws",
+  "rule": "CALIBRATED if in both parts the coverage count is consistent with 95% (exact binomial p-value >= 0.005) and the mean bootstrap sd is within 15% of the spread of the estimates",
+  "scale": 1.0,
+  "workers": 10,
+  "seconds": 20.6,
+  "summary": {
+    "A": {
+      "experiments": 400,
+      "with_an_estimate": 399,
+      "covered": 382,
+      "coverage": 0.9573934837092731,
+      "coverage_p_value": 0.5900543829934299,
+      "spread_of_estimates": 0.00014630083787137106,
+      "bootstrap_sd_over_spread": 0.9930722228909985,
+      "mean_estimate_minus_truth": -1.1941157531332285e-05,
+      "standard_error_of_that_mean": 7.324202876361239e-06,
+      "redraws_without_answer": 813,
+      "ok": true
+    },
+    "B": {
+      "experiments": 200,
+      "with_an_estimate": 200,
+      "covered": 191,
+      "coverage": 0.955,
+      "coverage_p_value": 0.9094196173617071,
+      "spread_of_estimates": 2.4221544872693613e-05,
+      "bootstrap_sd_over_spread": 1.052964550460421,
+      "mean_estimate_minus_truth": 3.8008188841913426e-08,
+      "standard_error_of_that_mean": 1.7127218630295904e-06,
+      "redraws_without_answer": 0,
+      "ok": true
+    },
+    "verdict": "CALIBRATED"
+  }
+}
