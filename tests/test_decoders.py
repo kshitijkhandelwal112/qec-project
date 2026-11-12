@@ -665,3 +665,99 @@ def test_sampled_depolarizing_failures_match_the_exact_rates():
     code = surface.stabilizer_code(3)
     full_exact = code.exact_logical_error_rate(noise.depolarizing(p))
     assert stats.binomial_two_sided_p_value(int(code.failures(sampled).sum()), shots, full_exact) > 0.001
+
+
+# ---------------------------------------------------------------- sets of faults (added in Phase 9)
+#
+# Plan, written before the code existed. Stim lists a circuit's error mechanisms
+# ("faults"): each has a probability, the detectors it fires and whether it flips
+# the observable, and they happen independently. So the probability that the
+# decoder fails is a sum over SETS of faults:
+#     P(fail) = sum over sets S on which the decoder is wrong of
+#               prod_{i in S} P_i * prod_{k not in S} (1 - P_k).
+# Listing all sets up to some size gives a lower bound; adding the chance of
+# more faults than that gives an upper bound. With noisy checks this is the only
+# exact statement about the logical error rate that we have.
+#   - Code capacity, d = 3: Stim merges qubits 0, 1 and qubits 7, 8, so there are
+#     7 faults, not 9. Summing over all 2^7 sets must still give the exact rate
+#     of Phase 8, sum_w N_w q^w (1-q)^(9-w), although "number of faults" is not
+#     "number of flipped qubits".
+#   - Number of faults for probabilities 0.1 and 0.2: 0.72, 0.26, 0.02 by hand.
+#   - d = 3, three rounds, every operation noisy, p = 0.001. Prediction: no
+#     single fault fools the matcher (the circuit keeps distance 3), and some
+#     pairs do (two faults of a three-fault logical error look like the third).
+#   - Sampled failures at that p must lie between the two bounds.
+
+def test_fault_list_for_code_capacity_noise():
+    p = 0.03
+    q = 2 * p / 3
+    probabilities, detectors, observables = decoders.fault_list(code_capacity_circuit(3, "z", p))
+    assert sorted(probabilities) == pytest.approx([q] * 5 + [2 * q * (1 - q)] * 2, abs=1e-12)
+    assert detectors.shape == (7, 8) and observables.shape == (7, 1)
+    assert set(detectors.sum(axis=1).tolist()) <= {1, 2}
+    assert observables.sum() == 2
+
+
+def test_fault_number_distribution():
+    assert decoders.fault_number_distribution(np.array([0.1, 0.2]), 2) == pytest.approx([0.72, 0.26, 0.02])
+    assert decoders.fault_number_distribution(np.array([0.1, 0.2]), 4) == pytest.approx([0.72, 0.26, 0.02, 0, 0])
+    equal = decoders.fault_number_distribution(np.full(12, 0.07), 5)
+    assert equal == pytest.approx([stats.binomial_pmf(k, 12, 0.07) for k in range(6)], rel=1e-12)
+
+
+@pytest.mark.parametrize("basis", ["z", "x"])
+@pytest.mark.parametrize("p", [0.01, 0.1, 0.3])
+def test_all_fault_sets_together_give_the_exact_code_capacity_rate(basis, p):
+    q = 2 * p / 3
+    exact = decoders.rate_from_counts(LOOKUP_COUNTS, q, 1 - q)
+    terms = decoders.fault_set_terms(code_capacity_circuit(3, basis, p), max_weight=7)
+    assert [term["weight"] for term in terms] == list(range(8))
+    assert [term["sets"] for term in terms] == [math.comb(7, w) for w in range(8)]
+    assert terms[0]["failing"] == 0 and terms[1]["failing"] == 0
+    assert math.fsum(term["probability"] for term in terms) == pytest.approx(exact, rel=1e-12)
+
+
+def test_failure_bounds_bracket_the_exact_rate_and_close_in():
+    p = 0.05
+    q = 2 * p / 3
+    exact = decoders.rate_from_counts(LOOKUP_COUNTS, q, 1 - q)
+    circuit = code_capacity_circuit(3, "z", p)
+    probabilities, _, _ = decoders.fault_list(circuit)
+    previous = (0.0, 1.0)
+    for max_weight in (1, 2, 3, 4):
+        lower, upper = decoders.failure_bounds(circuit, max_weight)
+        assert lower <= exact * (1 + 1e-12) and exact <= upper * (1 + 1e-12)
+        more_faults = 1 - math.fsum(decoders.fault_number_distribution(probabilities, max_weight))
+        assert upper - lower == pytest.approx(more_faults, rel=1e-9)
+        assert previous[0] <= lower and upper <= previous[1]
+        previous = (lower, upper)
+    assert decoders.failure_bounds(circuit, 1)[0] == 0.0
+    assert decoders.failure_bounds(circuit, 7) == pytest.approx((exact, exact), rel=1e-12)
+
+
+@pytest.mark.parametrize("basis", ["z", "x"])
+def test_one_fault_never_fools_the_matcher_at_distance_three_with_noisy_checks(basis):
+    circuit = surface.memory_circuit(3, 3, basis=basis, p=0.001)
+    probabilities, detectors, observables = decoders.fault_list(circuit)
+    number = len(probabilities)
+    assert detectors.shape == (number, 24) and observables.shape == (number, 1)
+    assert (detectors.sum(axis=1) + observables.sum(axis=1) > 0).all()     # every listed fault does something
+    terms = decoders.fault_set_terms(circuit, max_weight=2)
+    assert [term["sets"] for term in terms] == [1, number, number * (number - 1) // 2]
+    assert terms[0]["failing"] == 0
+    assert terms[1]["failing"] == 0            # predicted: one fault is always corrected
+    assert terms[2]["failing"] > 0             # predicted: two faults can look like one
+    assert 0 < terms[2]["probability"] < 1e-2
+
+
+def test_sampled_failures_with_noisy_checks_lie_between_the_exact_bounds():
+    circuit = surface.memory_circuit(3, 3, basis="z", p=0.001)
+    lower, upper = decoders.failure_bounds(circuit, max_weight=3)
+    assert 0 < lower < upper < 1.15 * lower                                # tight enough to mean something
+    shots = 4_000_000
+    failures = decoders.count_stim_failures(circuit, shots, seed=20261112)
+    assert stats.binomial_cdf(failures, shots, lower) > 1e-4               # not clearly below the lower bound
+    assert stats.binomial_tail(failures, shots, upper) > 1e-4              # not clearly above the upper bound
+    # Negative control: bounds that are off by a factor 1.5 would be rejected.
+    assert stats.binomial_tail(failures, shots, lower / 1.5) < 1e-6
+    assert stats.binomial_cdf(failures, shots, 1.5 * upper) < 1e-6

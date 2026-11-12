@@ -345,3 +345,54 @@ def test_intervals_validate_arguments(interval):
     for bad_confidence in (0.0, 1.0):
         with pytest.raises(ValueError):
             fn(1, 10, bad_confidence)
+
+
+# ---------------------------------------------------------------------------
+# Two samples: Fisher's exact test (added in Phase 9)
+# ---------------------------------------------------------------------------
+# Plan, written before the code existed. Two samplers give k1 failures in n1
+# shots and k2 in n2. If both have the same failure probability, then given the
+# total K = k1 + k2, every way of placing the K failures among the n1 + n2 shots
+# is equally likely, so k1 follows the hypergeometric distribution
+#     P(k1 = k) = C(n1, k) C(n2, K - k) / C(n1 + n2, K).
+# The two-sided p-value adds up all outcomes that are no more likely than the
+# observed one. Hand case: n1 = n2 = 4, K = 4: P = 1, 16, 36, 16, 1 over 70.
+
+def test_two_sample_p_value_hand_cases():
+    assert stats.two_sample_p_value(3, 4, 1, 4) == pytest.approx(34 / 70)
+    assert stats.two_sample_p_value(4, 4, 0, 4) == pytest.approx(2 / 70)
+    assert stats.two_sample_p_value(2, 4, 2, 4) == pytest.approx(1.0)
+    assert stats.two_sample_p_value(0, 5, 0, 9) == 1.0
+    assert stats.two_sample_p_value(5, 5, 9, 9) == 1.0
+
+
+def test_two_sample_p_value_does_not_depend_on_the_order_or_on_what_is_called_a_failure():
+    reference = stats.two_sample_p_value(7, 40, 19, 55)
+    assert stats.two_sample_p_value(19, 55, 7, 40) == pytest.approx(reference, rel=1e-12)
+    assert stats.two_sample_p_value(33, 40, 36, 55) == pytest.approx(reference, rel=1e-12)
+
+
+def test_two_sample_p_value_agrees_with_scipy():
+    scipy_stats = pytest.importorskip("scipy.stats")
+    import random
+    generator = random.Random(20261112)
+    for _ in range(200):
+        n1, n2 = generator.randint(1, 60), generator.randint(1, 60)
+        k1, k2 = generator.randint(0, n1), generator.randint(0, n2)
+        theirs = scipy_stats.fisher_exact([[k1, n1 - k1], [k2, n2 - k2]])[1]
+        assert stats.two_sample_p_value(k1, n1, k2, n2) == pytest.approx(theirs, rel=1e-7), (k1, n1, k2, n2)
+
+
+def test_two_sample_p_value_with_a_million_shots():
+    # Large counts: close to the normal approximation with the pooled rate.
+    pooled = 200_900 / 2_000_000
+    z = 900 / math.sqrt(2 * 1_000_000 * pooled * (1 - pooled))
+    normal = math.erfc(z / math.sqrt(2))
+    assert stats.two_sample_p_value(100_000, 1_000_000, 100_900, 1_000_000) == pytest.approx(normal, rel=0.02)
+    assert stats.two_sample_p_value(100_000, 1_000_000, 104_000, 1_000_000) < 1e-15
+
+
+def test_two_sample_p_value_validates_arguments():
+    for bad in [(5, 4, 1, 4), (-1, 4, 1, 4), (1, 4, 1, 0)]:
+        with pytest.raises(ValueError):
+            stats.two_sample_p_value(*bad)

@@ -18,5 +18,7 @@ Modules are added phase by phase (see PLAN.md):
   surface     - rotated surface code layout, Stim memory circuits,   (Phase 7)
                 detection events and single errors
   decoders    - lookup, MWPM (PyMatching) and union-find decoders    (Phase 8)
-                for one kind of error on a CSS code; exact failure counts
+                for one kind of error on a CSS code; exact failure counts;
+                sets of faults and exact bounds with noisy checks (Phase 9)
+  threshold   - Sinter sweeps, per-round rates, crossing fits, bootstrap  (Phase 9)
 """

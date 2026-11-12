@@ -396,3 +396,86 @@ def count_stim_failures(circuit, shots, seed, batch_size=250_000):
         failed += int((matching.decode_batch(detectors) != observables).any(axis=1).sum())
         remaining -= batch
     return failed
+
+
+# ---------------------------------------------------------------- sets of faults (Phase 9)
+
+def fault_list(circuit):
+    """Stim's independent error mechanisms ("faults") of a circuit, as arrays.
+
+    Returns (probabilities, detectors, observables): fault i happens with
+    probability probabilities[i], fires the detectors with a 1 in detectors[i]
+    and flips the observables with a 1 in observables[i]. Faults with the same
+    effect are already merged by Stim. A shot's detection events are the XOR of
+    the rows of the faults that happened.
+    """
+    probabilities, detectors, observables = [], [], []
+    for instruction in circuit.detector_error_model().flattened():
+        if instruction.type != "error":
+            continue
+        fired = np.zeros(circuit.num_detectors, dtype=np.uint8)
+        flipped = np.zeros(circuit.num_observables, dtype=np.uint8)
+        for target in instruction.targets_copy():
+            if target.is_relative_detector_id():
+                fired[target.val] ^= 1
+            elif target.is_logical_observable_id():
+                flipped[target.val] ^= 1
+        probabilities.append(instruction.args_copy()[0])
+        detectors.append(fired)
+        observables.append(flipped)
+    return (np.array(probabilities), np.array(detectors).reshape(len(probabilities), circuit.num_detectors),
+            np.array(observables).reshape(len(probabilities), circuit.num_observables))
+
+
+def fault_number_distribution(probabilities, up_to):
+    """P(exactly w of the independent faults happen) for w = 0 .. up_to."""
+    chances = np.zeros(up_to + 1)
+    chances[0] = 1.0
+    for probability in probabilities:
+        shifted = chances[:-1] * probability
+        chances *= 1 - probability
+        chances[1:] += shifted
+    return chances.tolist()
+
+
+def fault_set_terms(circuit, max_weight, batch_size=200_000):
+    """Try every set of at most `max_weight` faults on the decoder stim_matching(circuit).
+
+    One entry per set size w: how many sets there are, on how many the decoder
+    predicts the observable wrongly, and the probability that exactly such a
+    failing set of faults happens (all other faults not happening).
+    """
+    probabilities, detectors, observables = fault_list(circuit)
+    matching = stim_matching(circuit)
+    odds = probabilities / (1 - probabilities)
+    no_fault = float(np.prod(1 - probabilities))
+    number = len(probabilities)
+    terms = []
+    for weight in range(max_weight + 1):
+        failing, parts = 0, []
+        sets = itertools.combinations(range(number), weight)
+        while True:
+            chunk = list(itertools.islice(sets, batch_size))
+            if not chunk:
+                break
+            members = np.array(chunk, dtype=np.int64).reshape(len(chunk), weight)
+            fired = (detectors[members].sum(axis=1) % 2).astype(bool)
+            flipped = observables[members].sum(axis=1) % 2
+            wrong = (matching.decode_batch(fired) != flipped).any(axis=1)
+            failing += int(wrong.sum())
+            parts.append(float(odds[members][wrong].prod(axis=1).sum()))
+        terms.append({"weight": weight, "sets": math.comb(number, weight), "failing": failing,
+                      "probability": no_fault * math.fsum(parts)})
+    return terms
+
+
+def failure_bounds(circuit, max_weight):
+    """(lower, upper) bounds on the logical error rate per shot of stim_matching(circuit). Exact, no sampling.
+
+    lower = probability of the failing sets of at most `max_weight` faults;
+    upper = lower + probability that more than `max_weight` faults happen.
+    """
+    lower = math.fsum(term["probability"] for term in fault_set_terms(circuit, max_weight))
+    probabilities, _, _ = fault_list(circuit)
+    more = 1 - math.fsum(fault_number_distribution(probabilities, max_weight))
+    return lower, lower + max(0.0, more)

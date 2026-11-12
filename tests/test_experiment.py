@@ -101,3 +101,55 @@ def test_markdown_table():
     assert table.splitlines() == ["| code | p | count |", "|---|---|---|", "| a | 0.1 | 3 |", "| b | 0.25 | 12 |"]
     formatted = experiment.markdown_table(rows, ["code", "p"], formats={"p": "{:.3f}"})
     assert formatted.splitlines()[2] == "| a | 0.100 |"
+
+
+# ---------------------------------------------------------------- added in Phase 9
+# Two kinds of point that have no single predicted probability:
+#   - a prediction given as two bounds (lower <= true rate <= upper): the point
+#     disagrees if the count is surprisingly low for `lower` or surprisingly high
+#     for `upper`; the two one-sided p-values are combined as 2 * min, capped at 1;
+#   - two samples that should have the same rate (Fisher's exact test).
+
+def test_evaluate_bounds():
+    inside = experiment.evaluate_bounds(count=1000, shots=100_000, lower=0.0099, upper=0.0101)
+    assert inside["p_value"] == 1.0 and inside["inside_wilson"] is True
+    assert inside["expected"] == pytest.approx(0.01) and inside["rate"] == pytest.approx(0.01)
+    low = experiment.evaluate_bounds(count=800, shots=100_000, lower=0.0099, upper=0.0101)
+    assert low["p_value"] == pytest.approx(2 * stats.binomial_cdf(800, 100_000, 0.0099), rel=1e-9)
+    assert low["p_value"] < 1e-8 and low["inside_wilson"] is False
+    high = experiment.evaluate_bounds(count=1300, shots=100_000, lower=0.0099, upper=0.0101)
+    assert high["p_value"] == pytest.approx(2 * stats.binomial_tail(1300, 100_000, 0.0101), rel=1e-9)
+    assert high["inside_wilson"] is False
+    # The Wilson interval only has to touch the range between the bounds.
+    touching = experiment.evaluate_bounds(count=1050, shots=100_000, lower=0.0099, upper=0.0101)
+    assert touching["wilson_low"] < 0.0101 < touching["rate"] and touching["inside_wilson"] is True
+    # Rows of this kind can go through summarise().
+    assert experiment.summarise([dict(inside, shots=100_000), dict(touching, shots=100_000)])["verdict"] == "PASS"
+    assert experiment.summarise([dict(inside, shots=100_000), dict(low, shots=100_000)])["verdict"] == "FAIL"
+
+
+def test_compare_counts_hand_case():
+    point = experiment.compare_counts(3, 4, 1, 4)
+    assert (point["rate_a"], point["rate_b"]) == (0.75, 0.25)
+    assert point["p_value"] == pytest.approx(34 / 70)
+    assert point["agree_at_5_percent"] is True
+    assert experiment.compare_counts(400, 1000, 300, 1000)["agree_at_5_percent"] is False
+
+
+def test_summarise_comparisons():
+    same = experiment.compare_counts(5000, 10_000, 5000, 10_000)
+    two_sigma = experiment.compare_counts(5000, 10_000, 5150, 10_000)      # p about 0.03
+    assert 0.01 < two_sigma["p_value"] < 0.05
+    summary = experiment.summarise_comparisons([dict(same) for _ in range(19)] + [dict(two_sigma)])
+    assert summary["points"] == 20 and summary["verdict"] == "PASS"
+    assert summary["bonferroni_p_value_threshold"] == pytest.approx(0.01 / 20)
+    assert summary["points_that_disagree"] == 0 and summary["points_below_5_percent"] == 1
+    assert summary["expected_below_5_percent_by_chance"] == pytest.approx(1.0)
+    assert summary["follow_up_required"] is False
+    assert summary["smallest_p_value"] == pytest.approx(two_sigma["p_value"])
+    rows = [dict(same) for _ in range(19)] + [experiment.compare_counts(5000, 10_000, 6000, 10_000)]
+    summary = experiment.summarise_comparisons(rows)
+    assert summary["verdict"] == "FAIL" and summary["points_that_disagree"] == 1
+    assert [row["disagrees"] for row in rows] == [False] * 19 + [True]
+    summary = experiment.summarise_comparisons([dict(two_sigma) for _ in range(20)])
+    assert summary["verdict"] == "PASS" and summary["follow_up_required"] is True

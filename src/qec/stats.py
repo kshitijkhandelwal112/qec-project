@@ -120,6 +120,68 @@ def binomial_two_sided_p_value(k, n, p):
     return min(1.0, 2 * min(binomial_cdf(k, n, p), binomial_tail(k, n, p)))
 
 
+def _log_choose(n, k):
+    return math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+
+
+def two_sample_p_value(k1, n1, k2, n2):
+    """Fisher's exact test of the claim "both samples have the same failure probability".
+
+    Sample 1 has k1 failures in n1 shots, sample 2 has k2 in n2. If the claim is
+    true then, given the total K = k1 + k2, the failures are spread over the
+    n1 + n2 shots at random, and
+        P(k1 = k) = C(n1, k) * C(n2, K - k) / C(n1 + n2, K)      (hypergeometric).
+    Returns the total probability of all outcomes that are no more likely than
+    the observed one. Added in Phase 9 to compare two samplers.
+    """
+    _check_counts(k1, n1)
+    _check_counts(k2, n2)
+    total = k1 + k2
+    low, high = max(0, total - n2), min(total, n1)
+    log_all = _log_choose(n1 + n2, total)
+
+    def log_pmf(k):
+        return _log_choose(n1, k) + _log_choose(n2, total - k) - log_all
+
+    # The probabilities rise up to the mode and fall after it. On each side, find
+    # where they drop to the observed one, and add up the tail beyond that point.
+    limit = log_pmf(k1) + 1e-7          # a tiny allowance, so that exact ties count
+    mode = min(max(((total + 1) * (n1 + 1)) // (n1 + n2 + 2), low), high)
+
+    def edge(inner, outer):
+        """The outcome nearest to the mode, between `inner` (at the mode) and `outer`, that is unlikely enough."""
+        if log_pmf(outer) > limit:
+            return None
+        while abs(outer - inner) > 1:
+            middle = (inner + outer) // 2
+            if log_pmf(middle) <= limit:
+                outer = middle
+            else:
+                inner = middle
+        return inner if log_pmf(inner) <= limit else outer
+
+    def tail(start, step):
+        terms, running, k = [], 0.0, start
+        while low <= k <= high:
+            term = math.exp(log_pmf(k))
+            terms.append(term)
+            running += term
+            if term <= 1e-18 * running:
+                break
+            k += step
+        return math.fsum(terms)
+
+    lower_edge, upper_edge = edge(mode, low), edge(mode, high)
+    if lower_edge is not None and lower_edge == upper_edge:      # the observed outcome is the most likely one
+        return 1.0
+    p_value = 0.0
+    if lower_edge is not None:
+        p_value += tail(lower_edge, -1)
+    if upper_edge is not None:
+        p_value += tail(upper_edge, +1)
+    return min(1.0, p_value)
+
+
 # ---------------------------------------------------------------------------
 # Confidence intervals for a binomial proportion
 # ---------------------------------------------------------------------------

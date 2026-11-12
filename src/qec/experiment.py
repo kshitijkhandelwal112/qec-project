@@ -27,6 +27,65 @@ def evaluate_point(count, shots, expected, confidence=0.95):
     }
 
 
+def evaluate_bounds(count, shots, lower, upper, confidence=0.95):
+    """Like evaluate_point, for a prediction given as a range: lower <= true probability <= upper.
+
+    The p-value is 2 * min(P(X <= count) if the probability were `lower`,
+    P(X >= count) if it were `upper`), capped at 1: small only when the count is
+    surprisingly low for the lower bound or surprisingly high for the upper one.
+    "expected" is the middle of the range; "inside_wilson" says whether the
+    Wilson interval touches the range. (Added in Phase 9.)
+    """
+    low, high = stats.wilson_interval(count, shots, confidence)
+    one_sided = min(stats.binomial_cdf(count, shots, lower), stats.binomial_tail(count, shots, upper))
+    return {
+        "rate": count / shots,
+        "wilson_low": low,
+        "wilson_high": high,
+        "expected": (lower + upper) / 2,
+        "p_value": min(1.0, 2 * one_sided),
+        "inside_wilson": bool(low <= upper and high >= lower),
+    }
+
+
+def compare_counts(count_a, shots_a, count_b, shots_b):
+    """Two samples that should have the same failure probability (Fisher's exact test). (Added in Phase 9.)"""
+    p_value = stats.two_sample_p_value(count_a, shots_a, count_b, shots_b)
+    return {
+        "rate_a": count_a / shots_a,
+        "rate_b": count_b / shots_b,
+        "p_value": p_value,
+        "agree_at_5_percent": bool(p_value >= 0.05),
+    }
+
+
+def summarise_comparisons(rows, family_alpha=0.01, follow_up_below=0.01):
+    """summarise() for rows made by compare_counts. Also adds a "disagrees" entry to every row.
+
+    Pass rule: a pair disagrees if its p-value is below family_alpha / (number of
+    pairs). Follow-up rule: about 5% of pairs fall below 0.05 by chance; if the
+    number that do would happen with probability below `follow_up_below`, the
+    run asks for a replication.
+    """
+    limit = family_alpha / len(rows)
+    for row in rows:
+        row["disagrees"] = bool(row["p_value"] < limit)
+    below = sum(not row["agree_at_5_percent"] for row in rows)
+    chance = stats.binomial_tail(below, len(rows), 0.05)
+    disagreements = sum(row["disagrees"] for row in rows)
+    return {
+        "points": len(rows),
+        "bonferroni_p_value_threshold": limit,
+        "points_that_disagree": disagreements,
+        "smallest_p_value": min(row["p_value"] for row in rows),
+        "points_below_5_percent": below,
+        "expected_below_5_percent_by_chance": 0.05 * len(rows),
+        "chance_of_at_least_this_many": chance,
+        "follow_up_required": bool(chance < follow_up_below),
+        "verdict": "PASS" if disagreements == 0 else "FAIL",
+    }
+
+
 def summarise(rows, family_alpha=0.01, confidence=0.95, follow_up_below=0.01):
     """Judge a whole run. Also adds a "disagrees" entry to every row.
 
