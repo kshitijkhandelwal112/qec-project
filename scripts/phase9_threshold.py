@@ -354,7 +354,7 @@ def plot(rows, info, figure_path):
                Line2D([], [], color=plotting.MUTED, marker="s", linestyle="none", label="X basis"),
                Line2D([], [], color=plotting.MUTED, marker="o", markerfacecolor="none", linestyle="none",
                       label="open: seeded sample")]
-    ax.legend(handles=handles, loc="center right", frameon=False, fontsize=8, labelcolor=plotting.TEXT_SECONDARY)
+    ax.legend(handles=handles, loc="upper right", frameon=False, fontsize=8, labelcolor=plotting.TEXT_SECONDARY)
     ax.set_title("Crossing of neighbouring distances, with 95% bootstrap intervals", loc="left", fontsize=9.5,
                  color=plotting.TEXT_SECONDARY)
 
