@@ -610,3 +610,32 @@ cannot be regenerated shot for shot; with the raw files every estimate can be re
 without sampling.
 
 **Schedule.** Phase 9 was finished on day 2 (2026-11-12); the plan has it on day 4.
+
+## Phase 10 (2026-11-13)
+
+**D10.1 The question of Phase 10: does correlated matching beat plain MWPM on the same shots, and is the gain caused by the link between X and Z errors?**
+Why: it follows directly from Phase 9 (caveat 7 of E9.3: one decoder, without
+correlations); it has a clear baseline (the Phase 9 decoder on the same shots), an
+exact check at distance 3 (sets of faults, as in E9.1), and a control experiment with
+a prediction that can fail (a noise model with the same error rates but no link, in
+which plain MWPM must do exactly as well and correlated matching should gain nothing).
+Alternatives not taken: the plan's own candidate (lookup, MWPM and union-find under a
+changed noise model): our union-find and lookup work at code capacity only, so it
+would repeat Phase 8 with another channel; the X-against-Z asymmetry and the
+dependence on the number of rounds: no control experiment as clean.
+The direction of the main effect is expected (PyMatching's documentation calls the
+method more accurate), so no novelty is claimed; the plan says which parts are
+"expected", which are "reproduced" and which are new to this repo only.
+
+**D10.2 `docs/experiment_plan.md` is committed alone, before any Phase 10 code.**
+The git history then shows that hypotheses, rules, shots and cuts were fixed first.
+Before writing it I read only the signatures and documentation of PyMatching's
+`enable_correlations` option and Sinter's list of decoders; nothing was decoded.
+
+**D10.3 Both decoders see the same shots, and the comparison is paired.**
+The test is McNemar's exact test on the shots where exactly one decoder fails, and
+the main number is the ratio of failure counts with a delta-method interval. Two
+independent samples would need many more shots to see the same difference.
+
+**D10.4 The shots of part B were chosen from E9.3's plain-MWPM rates; the p values of part A come from a pilot that runs the baseline decoder only.**
+No correlated failure count is looked at before the main run.
