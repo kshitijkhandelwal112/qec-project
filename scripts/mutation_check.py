@@ -7,7 +7,8 @@ which is what we want. MISSED means the tests cannot see that bug.
 This is a spot check with a handful of hand-picked bugs, not proof that the tests
 catch every possible mistake.
 
-Usage:  python scripts/mutation_check.py
+Usage:  python scripts/mutation_check.py              # every planted bug
+        python scripts/mutation_check.py surface.py   # only the bugs planted in that file
 """
 
 import os
@@ -112,13 +113,46 @@ MUTATIONS = [
      "outcome = int(self.r[scratch])", "outcome = 0"),
     ("tableau measurement: other rows not updated after a random outcome", "tableau.py",
      "if i != p and self.x[i, a]:", "if False:"),
+    # Phase 7
+    ("rotated_layout: X and Z squares swapped", "surface.py",
+     "is_x = (i + j) % 2 == 1 ", "is_x = (i + j) % 2 == 0 "),
+    ("rotated_layout: two-qubit X checks on the wrong sides", "surface.py",
+     "if is_x and i in (0, d):", "if is_x and j in (0, d):"),
+    ("logical_labels: logical Z on a column instead of a row", "surface.py",
+     '"Z" if y == 1 else "I" for _, y in layout.data', '"Z" if x == 1 else "I" for x, _ in layout.data'),
+    ("expected_counts: too many detectors", "surface.py",
+     '"detectors": rounds * measure,', '"detectors": rounds * measure + measure // 2,'),
+    ("circuit_counts: takes Stim's num_qubits as the number of qubits", "surface.py",
+     '"qubits": len(used),', '"qubits": circuit.num_qubits,'),
+    ("checks_from_circuit: control and target mixed up", "surface.py",
+     "if control in measure:", "if target in measure:"),
+    ("memory_circuit: p does not reach the reset noise", "surface.py",
+     "settings = {name: p for name in NOISE_ARGUMENTS}", "settings = {name: p for name in NOISE_ARGUMENTS[:3]}"),
+    ("noise_locations: a two-qubit error split into two single ones", "surface.py",
+     "size = _NOISE_GROUP[name]", "size = 1"),
+    ("fault_paulis: two-qubit depolarizing with p/16", "surface.py",
+     "p / 15", "p / 16"),
+    ("with_fault: the error is placed at the end of the circuit", "surface.py",
+     "flat[:position].without_noise() + fault + flat[position + 1:].without_noise()",
+     "flat[:position].without_noise() + flat[position + 1:].without_noise() + fault"),
+    ("run_once: accepts random detectors", "surface.py",
+     "if (detectors != detectors[0]).any() or (observables != observables[0]).any():", "if False:"),
+    ("count_detection_events: only the last batch is counted", "surface.py",
+     "counts += sampler.sample(batch).sum(axis=0)", "counts = sampler.sample(batch).sum(axis=0)"),
+    ("detection_probabilities: probabilities added, no odd-number rule", "surface.py",
+     "keep *= 1 - 2 * flip_chance", "keep *= 1 - flip_chance"),
 ]
 
 
 def main():
+    only = set(sys.argv[1:])
+    unknown = only - {filename for _, filename, _, _ in MUTATIONS}
+    if unknown:
+        raise SystemExit(f"no planted bugs for {sorted(unknown)}")
+    chosen = [mutation for mutation in MUTATIONS if not only or mutation[1] in only]
     missed = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for description, filename, old, new in MUTATIONS:
+        for description, filename, old, new in chosen:
             copy = Path(tmp) / "copy"
             shutil.rmtree(copy, ignore_errors=True)
             ignore = shutil.ignore_patterns("*.egg-info", "__pycache__")
@@ -148,7 +182,7 @@ def main():
             verdict = "CAUGHT" if result.returncode != 0 else "MISSED"
             missed += verdict == "MISSED"
             print(f"{verdict} | {description} | {result.stdout.strip().splitlines()[-1]}")
-    print(f"{len(MUTATIONS) - missed} of {len(MUTATIONS)} planted bugs were caught")
+    print(f"{len(chosen) - missed} of {len(chosen)} planted bugs were caught")
     return 1 if missed else 0
 
 

@@ -15,4 +15,6 @@ Modules are added phase by phase (see PLAN.md):
   clifford    - random Clifford circuits, exact measurement records  (Phase 6)
   stim_tools  - translation to Stim, Stim sampling with our decoder  (Phase 6)
   tableau     - our own stabilizer simulator (signed stabilizers)    (Phase 6)
+  surface     - rotated surface code layout, Stim memory circuits,   (Phase 7)
+                detection events and single errors
 """
