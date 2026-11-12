@@ -1,0 +1,187 @@
+{
+  "timestamp_utc": "2026-11-12T14:37:23+00:00",
+  "git_commit": "24ab2f958f137783c5b79f1019db0c7ecdb4f385",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase9_pilot",
+  "purpose": "pilot: chooses the p values and fit windows of the main run; not used in any estimate",
+  "seed": null,
+  "seeding": "none: Sinter draws its seeds from the operating system",
+  "code": "rotated surface code",
+  "distances": [
+    3,
+    5,
+    7,
+    9,
+    11
+  ],
+  "rounds": "equal to the distance",
+  "circuits": "stim surface_code:rotated_memory_z and _x with all four noise settings = p",
+  "noise_model": "circuit level: depolarizing after every Clifford gate, flip before measurement and after reset, depolarizing on the data qubits before every round, all with probability p",
+  "decoder": "MWPM: pymatching from circuit.detector_error_model(decompose_errors=True), run by sinter",
+  "metric": "logical error rate per shot (d rounds), one kind of logical error per basis",
+  "interval": "Wilson, 95%",
+  "shots_scale": 1.0,
+  "workers": 10,
+  "seconds": 99.5,
+  "settings_for_main_run": {
+    "step": 0.0002,
+    "half_width": 0.15,
+    "windows": {
+      "per_shot": {
+        "pairs": {
+          "3_5": {
+            "rough_crossings": {
+              "z": [
+                0.005932953180989908
+              ],
+              "x": [
+                0.005902974529555563
+              ]
+            },
+            "centre": 0.0059179638552727355,
+            "window": [
+              0.005,
+              0.007
+            ]
+          },
+          "5_7": {
+            "rough_crossings": {
+              "z": [
+                0.007204662546535002
+              ],
+              "x": [
+                0.006719917220160911
+              ]
+            },
+            "centre": 0.006962289883347956,
+            "window": [
+              0.0058,
+              0.0082
+            ]
+          },
+          "7_9": {
+            "rough_crossings": {
+              "z": [
+                0.008059634631888047
+              ],
+              "x": [
+                0.00715799643800542
+              ]
+            },
+            "centre": 0.007608815534946733,
+            "window": [
+              0.0064,
+              0.0088
+            ]
+          },
+          "9_11": {
+            "rough_crossings": {
+              "z": [
+                0.007611123227912712
+              ],
+              "x": [
+                0.007186333204774153
+              ]
+            },
+            "centre": 0.007398728216343433,
+            "window": [
+              0.0062,
+              0.0086
+            ]
+          }
+        },
+        "scaling": [
+          0.005,
+          0.0088
+        ]
+      },
+      "per_round": {
+        "pairs": {
+          "3_5": {
+            "rough_crossings": {
+              "z": [
+                0.01190490944898613
+              ],
+              "x": [
+                0.011445425918357321
+              ]
+            },
+            "centre": 0.011675167683671725,
+            "window": [
+              0.0098,
+              0.0136
+            ]
+          },
+          "5_7": {
+            "rough_crossings": {
+              "z": [
+                0.011935831053232341
+              ],
+              "x": [
+                0.010602519839507154
+              ]
+            },
+            "centre": 0.011269175446369748,
+            "window": [
+              0.0094,
+              0.013
+            ]
+          },
+          "7_9": {
+            "rough_crossings": {
+              "z": [
+                0.011089736363417944
+              ],
+              "x": [
+                0.010021752177840135
+              ]
+            },
+            "centre": 0.010555744270629039,
+            "window": [
+              0.0088,
+              0.0122
+            ]
+          },
+          "9_11": {
+            "rough_crossings": {
+              "z": [
+                0.009983081446858099
+              ],
+              "x": [
+                0.009273608471086341
+              ]
+            },
+            "centre": 0.00962834495897222,
+            "window": [
+              0.008,
+              0.0112
+            ]
+          }
+        },
+        "scaling": [
+          0.008,
+          0.0136
+        ]
+      }
+    },
+    "distance_11_core_seconds_per_million_shots": 134.23957015203632,
+    "include_distance_11": true,
+    "cost_by_distance": {
+      "3": 0.7508239004746429,
+      "5": 6.246098883479135,
+      "7": 22.684058894894406,
+      "9": 59.11040615989623,
+      "11": 134.23957015203632
+    }
+  }
+}

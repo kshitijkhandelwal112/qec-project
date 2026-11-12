@@ -1,0 +1,153 @@
+{
+  "timestamp_utc": "2026-11-12T14:35:36+00:00",
+  "git_commit": "24ab2f958f137783c5b79f1019db0c7ecdb4f385",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase9_low_p_check",
+  "seed": 20261112,
+  "seeding": "seeded sampler: Stim seed = seed * 100000 + 91000 + 100 * basis_number + 10 * p_index + chunk (8 chunks per point); Sinter takes no seed",
+  "code": "rotated surface code",
+  "distance": 3,
+  "rounds": 3,
+  "circuits": "stim surface_code:rotated_memory_z and _x with all four noise settings = p",
+  "noise_model": "circuit level: depolarizing after every Clifford gate, flip before measurement and after reset, depolarizing on the data qubits before every round, all with probability p",
+  "decoder": "MWPM: pymatching from circuit.detector_error_model(decompose_errors=True), weighted edges",
+  "metric": "logical error rate per shot (3 rounds), one kind of logical error per basis",
+  "prediction": "exact bounds from all sets of at most 3 faults (decoders.failure_bounds), written into the script as numbers and recomputed at run time",
+  "fault_sets": {
+    "z": {
+      "faults": 219,
+      "pairs": 23871,
+      "failing_singles": 0,
+      "failing_pairs": 3483
+    },
+    "x": {
+      "faults": 221,
+      "pairs": 24310,
+      "failing_singles": 0,
+      "failing_pairs": 3870
+    }
+  },
+  "interval": "Wilson, 95%",
+  "shots_scale": 1.0,
+  "workers": 10,
+  "agreement_rule": "sample against bounds: 2 * min(lower tail at the lower bound, upper tail at the upper bound) < 0.01 / 12 disagrees; Sinter against seeded: Fisher's exact test < 0.01 / 6 disagrees",
+  "follow_up_rule": "replicate with seed + 1 if the chance of the observed number of 95% misses, or of pairs below 0.05, is below 1%",
+  "seconds": 74.9,
+  "comparisons": [
+    {
+      "basis": "z",
+      "p": 0.0002,
+      "shots_sinter": 400000000,
+      "count_sinter": 12624,
+      "shots_seeded": 400000000,
+      "count_seeded": 12617,
+      "rate_a": 3.156e-05,
+      "rate_b": 3.15425e-05,
+      "p_value": 0.9698737926903861,
+      "agree_at_5_percent": true,
+      "disagrees": false
+    },
+    {
+      "basis": "z",
+      "p": 0.0005,
+      "shots_sinter": 100000000,
+      "count_sinter": 19531,
+      "shots_seeded": 100000000,
+      "count_seeded": 19699,
+      "rate_a": 0.00019531,
+      "rate_b": 0.00019699,
+      "p_value": 0.39909581536616345,
+      "agree_at_5_percent": true,
+      "disagrees": false
+    },
+    {
+      "basis": "z",
+      "p": 0.001,
+      "shots_sinter": 40000000,
+      "count_sinter": 30810,
+      "shots_seeded": 40000000,
+      "count_seeded": 30727,
+      "rate_a": 0.00077025,
+      "rate_b": 0.000768175,
+      "p_value": 0.740883693783486,
+      "agree_at_5_percent": true,
+      "disagrees": false
+    },
+    {
+      "basis": "x",
+      "p": 0.0002,
+      "shots_sinter": 400000000,
+      "count_sinter": 14362,
+      "shots_seeded": 400000000,
+      "count_seeded": 14181,
+      "rate_a": 3.5905e-05,
+      "rate_b": 3.54525e-05,
+      "p_value": 0.28667498855195667,
+      "agree_at_5_percent": true,
+      "disagrees": false
+    },
+    {
+      "basis": "x",
+      "p": 0.0005,
+      "shots_sinter": 100000000,
+      "count_sinter": 22089,
+      "shots_seeded": 100000000,
+      "count_seeded": 21945,
+      "rate_a": 0.00022089,
+      "rate_b": 0.00021945,
+      "p_value": 0.49553183163530945,
+      "agree_at_5_percent": true,
+      "disagrees": false
+    },
+    {
+      "basis": "x",
+      "p": 0.001,
+      "shots_sinter": 40000000,
+      "count_sinter": 34973,
+      "shots_seeded": 40000000,
+      "count_seeded": 34862,
+      "rate_a": 0.000874325,
+      "rate_b": 0.00087155,
+      "p_value": 0.6770930939143159,
+      "agree_at_5_percent": true,
+      "disagrees": false
+    }
+  ],
+  "summary": {
+    "verdict": "PASS",
+    "bounds": {
+      "points": 12,
+      "total_shots": 2160000000,
+      "bonferroni_p_value_threshold": 0.0008333333333333334,
+      "points_that_disagree": 0,
+      "smallest_p_value": 0.44341286491411236,
+      "points_with_random_outcome": 12,
+      "wilson_intervals_missing_expected": 0,
+      "wilson_misses_expected_by_chance": 0.6000000000000005,
+      "chance_of_at_least_this_many_misses": 1.0,
+      "follow_up_required": false,
+      "verdict": "PASS"
+    },
+    "pairs": {
+      "points": 6,
+      "bonferroni_p_value_threshold": 0.0016666666666666668,
+      "points_that_disagree": 0,
+      "smallest_p_value": 0.28667498855195667,
+      "points_below_5_percent": 0,
+      "expected_below_5_percent_by_chance": 0.30000000000000004,
+      "chance_of_at_least_this_many": 1.0,
+      "follow_up_required": false,
+      "verdict": "PASS"
+    }
+  }
+}
