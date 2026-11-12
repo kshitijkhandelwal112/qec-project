@@ -246,3 +246,53 @@ seed + 1 is run and both are reported.
    TWIN circuit, the paired test and the interval for R; planted bugs for each.
 3. E10.1, then E10.2, then E10.3; each: commit code, run on a clean tree, commit results.
 4. Study note, logs, README, project state.
+
+## 12. Amendments
+
+Each amendment is its own commit, made after the plan above was first committed. The
+text above is not edited.
+
+### Amendment 1 (2026-11-13): after the unit tests ran, before E10.1
+
+**What the unit tests showed** (`tests/test_correlated.py`; all exact, nothing sampled
+except where the test says so):
+
+1. The basis of H0 holds exactly at distances 3 and 5: the fired Z-type detectors
+   together with the observable have the same probabilities in DEP and TWIN, and the
+   plain decoder's matching graph is the same.
+2. H1 holds in miniature: on all 65,536 syndromes of TWIN at distance 3 with 2 rounds,
+   correlated matching predicts what plain MWPM predicts. In DEP some syndromes differ.
+3. **Not expected:** under CIRCUIT noise at distance 3 with 3 rounds, *one fault alone*
+   can fool correlated matching. At p = 0.001: 6 of 219 single faults in the Z basis and
+   4 of 221 in the X basis. At p = 0.01: 0 (Z) and 6 (X). Plain MWPM is fooled by none.
+   The same faults fail with Sinter's own `pymatching-correlated` decoder, so this is
+   not our wiring. Each is one part of the two-qubit noise after a CNOT (probability
+   about p / 15). Under DEP and TWIN no single fault fools either decoder.
+   My test had predicted 0 ("expected, not derived"). That expectation was wrong.
+
+**What follows from 3** (DERIVED): when a single fault can cause a failure, the failure
+probability has a part proportional to p. Plain MWPM at distance 3 fails only from two
+faults on, so its failure probability goes like p². For small enough p the correlated
+decoder must therefore be **worse** than plain at distance 3 under CIRCUIT noise.
+
+**What does not change:** no hypothesis, rule, p value or shot number above. H3 ("fewer
+failures at every point") is now expected to be contradicted at distance 3 and small p.
+It stays as written and the rule decides. This amendment records that the expectation
+changed before E10.1 and why.
+
+**What is added** (exact enumeration only; no sampling is added):
+
+- E10.1 also reports, per decoder, the number of single faults that fool it and their
+  total probability.
+- E10.1 gets a second exact part, "fewer faults than the distance should need":
+  (a) CIRCUIT, distances 3, 5, 7, rounds = distance, both bases, p = 0.0002, 0.0005,
+  0.001, 0.002, 0.003, 0.004, 0.006, 0.008, 0.01: how many single faults fool each
+  decoder (the number depends on p, as seen above).
+  (b) CIRCUIT, distance 5, 5 rounds, both bases, p = 0.001 and 0.004: how many pairs of
+  faults fool each decoder (about 1.4 million pairs each).
+  Expectation for plain MWPM (HYPOTHESIS; Stim's circuits are built to keep the full
+  distance): none in (a) and none in (b). For correlated matching I state no
+  expectation, having just been wrong.
+- A fifth question, prompted by this finding and therefore **exploratory**: at distance
+  3 under CIRCUIT noise, below which p is correlated matching worse than plain? It is
+  answered from E10.1's exact bounds at its three p values, without new sampling.
