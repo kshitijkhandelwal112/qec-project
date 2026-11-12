@@ -19,9 +19,11 @@ Everything here estimates where curves of FINITE size cross. Whether that is
 "the threshold" depends on how far the crossings still move with d.
 """
 
+import json
 import math
 import multiprocessing
 import time
+from pathlib import Path
 
 import numpy as np
 import sinter
@@ -103,24 +105,53 @@ def collect(tasks, num_workers, max_shots=None, resume_path=None, print_progress
     return sorted(rows, key=lambda row: (row["basis"], row["distance"], row["p"]))
 
 
+def batch_size(num_detectors):
+    """Shots per batch for the seeded sampler: at most 250,000, and at most 5e7 detector values in memory."""
+    return min(250_000, max(1, 50_000_000 // max(1, num_detectors)))
+
+
 def _seeded_row(point):
     basis, distance, rounds, p, shots, stim_seed = point
     started = time.time()
-    count = decoders.count_stim_failures(surface.memory_circuit(distance, rounds, basis=basis, p=p), shots, stim_seed)
+    circuit = surface.memory_circuit(distance, rounds, basis=basis, p=p)
+    count = decoders.count_stim_failures(circuit, shots, stim_seed, batch_size=batch_size(circuit.num_detectors))
     return {"basis": basis, "distance": distance, "rounds": rounds, "p": p, "shots": shots, "stim_seed": stim_seed,
             "count": count, "seconds": time.time() - started}
 
 
-def seeded_sweep(points, num_workers):
+def seeded_sweep(points, num_workers, checkpoint_path=None):
     """Our own pipeline (decoders.count_stim_failures) on points (basis, distance, rounds, p, shots, stim_seed).
 
-    Repeatable: the same seeds give the same counts (same machine and Stim version).
+    Repeatable: the same seeds give the same counts (same machine, Stim version and batch size).
+    With `checkpoint_path` every finished point is added to that file (one JSON
+    object per line), and points already in the file are not sampled again.
     """
     points = [tuple(point) for point in points]
-    if num_workers <= 1:
-        return [_seeded_row(point) for point in points]
-    with multiprocessing.get_context("spawn").Pool(num_workers) as pool:
-        return pool.map(_seeded_row, points, chunksize=1)
+    done = {}
+    if checkpoint_path is not None and Path(checkpoint_path).exists():
+        for line in Path(checkpoint_path).read_text().splitlines():
+            row = json.loads(line)
+            done[_point_of(row)] = row
+    todo = [point for point in points if point not in done]
+
+    def finished(row):
+        done[_point_of(row)] = row
+        if checkpoint_path is not None:
+            with open(checkpoint_path, "a") as handle:
+                handle.write(json.dumps(row) + "\n")
+
+    if num_workers <= 1 or len(todo) <= 1:
+        for point in todo:
+            finished(_seeded_row(point))
+    else:
+        with multiprocessing.get_context("spawn").Pool(min(num_workers, len(todo))) as pool:
+            for row in pool.imap_unordered(_seeded_row, todo, chunksize=1):
+                finished(row)
+    return [done[point] for point in points]
+
+
+def _point_of(row):
+    return (row["basis"], row["distance"], row["rounds"], row["p"], row["shots"], row["stim_seed"])
 
 
 # ---------------------------------------------------------------- crossing of two curves

@@ -457,3 +457,30 @@ def test_collect_with_a_checkpoint_file_does_not_sample_twice(tmp_path):
     # Asking for more shots continues from the file instead of starting again.
     third, = threshold.collect(make(), num_workers=1, max_shots=30_000, resume_path=checkpoint)
     assert third["shots"] == 30_000 and third["count"] >= first["count"]
+
+
+def test_seeded_batches_stay_small_for_large_circuits():
+    # Added before the main sweep: 250,000 shots of a distance-11 circuit (1320 detectors) would need
+    # 330 MB per worker. Small circuits keep the batch size the earlier runs used.
+    assert threshold.batch_size(24) == 250_000
+    assert threshold.batch_size(120) == 250_000
+    assert threshold.batch_size(1320) == 37_878
+
+
+def test_seeded_sweep_with_a_checkpoint_file_keeps_finished_points(tmp_path):
+    # Added before the main sweep (which takes most of an hour): finished points are written to a
+    # file as they complete and are not sampled again.
+    import json
+    checkpoint = tmp_path / "seeded.jsonl"
+    points = [("z", 3, 3, 0.01, 20_000, 11), ("x", 3, 3, 0.01, 20_000, 12), ("z", 5, 5, 0.008, 5_000, 13)]
+    first = threshold.seeded_sweep(points[:2], num_workers=2, checkpoint_path=checkpoint)
+    lines = [json.loads(line) for line in checkpoint.read_text().splitlines()]
+    assert sorted(line["stim_seed"] for line in lines) == [11, 12]
+    # Mark the stored result of the first point, to see that it is read back and not sampled again.
+    lines[[line["stim_seed"] for line in lines].index(11)]["count"] = -5
+    checkpoint.write_text("".join(json.dumps(line) + "\n" for line in lines))
+    second = threshold.seeded_sweep(points, num_workers=2, checkpoint_path=checkpoint)
+    assert [row["stim_seed"] for row in second] == [11, 12, 13]                 # in the order asked for
+    assert second[0]["count"] == -5 and second[1]["count"] == first[1]["count"]
+    assert second[2]["count"] == threshold.seeded_sweep(points[2:], num_workers=1)[0]["count"]
+    assert len(checkpoint.read_text().splitlines()) == 3

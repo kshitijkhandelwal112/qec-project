@@ -206,7 +206,7 @@ MUTATIONS = [
     ("collect: counts the shots that were decoded correctly", "threshold.py",
      '"count": stat.errors,', '"count": stat.shots - stat.errors,'),
     ("seeded_sweep: every point uses seed 0", "threshold.py",
-     "basis=basis, p=p), shots, stim_seed)", "basis=basis, p=p), shots, 0)"),
+     "count_stim_failures(circuit, shots, stim_seed, batch_size", "count_stim_failures(circuit, shots, 0, batch_size"),
     ("fit_log_curve: points outside the window are used too", "threshold.py",
      "    inside = _inside(p, window)\n    if inside.sum() <= degree:",
      "    inside = np.ones(p.size, dtype=bool)\n    if inside.sum() <= degree:"),
