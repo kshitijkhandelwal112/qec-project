@@ -374,28 +374,67 @@ def break_even(rate, low=1e-6, high=0.5):
 
 # ---------------------------------------------------------------- Stim's route
 
-def stim_matching(circuit):
+def stim_matching(circuit, correlated=False):
     """PyMatching decoder built from a Stim circuit's list of error mechanisms.
 
     Unlike MatchingDecoder, the edges are weighted: an error mechanism of
     probability P gets weight log((1 - P) / P), so likelier errors are cheaper.
-    Its decode_batch takes detection events and returns predicted observable flips.
+    Use predict(matching, detection events) to get predicted observable flips.
+
+    correlated=True prepares the graph for PyMatching's correlated matching
+    (Phase 10): errors that fire detectors of both kinds, such as a Y error, are
+    remembered as linked pairs of edges. Decoding must then be asked for it too:
+    predict(matching, events, correlated=True).
     """
-    return pymatching.Matching.from_detector_error_model(circuit.detector_error_model(decompose_errors=True))
+    return pymatching.Matching.from_detector_error_model(circuit.detector_error_model(decompose_errors=True),
+                                                         enable_correlations=correlated)
 
 
-def count_stim_failures(circuit, shots, seed, batch_size=250_000):
+def predict(matching, detectors, correlated=False):
+    """Predicted observable flips for detection events (one row per shot).
+
+    correlated=True: two-pass correlated matching. Match once; make the other
+    half of every linked error implied by that answer cheaper; match again.
+    """
+    return matching.decode_batch(detectors, enable_correlations=correlated)
+
+
+def count_stim_failures(circuit, shots, seed, batch_size=250_000, correlated=False):
     """Sample the circuit with Stim, decode with stim_matching, count wrong predictions of the observable."""
-    matching = stim_matching(circuit)
+    matching = stim_matching(circuit, correlated)
     sampler = circuit.compile_detector_sampler(seed=seed)
     failed = 0
     remaining = shots
     while remaining > 0:
         batch = min(batch_size, remaining)
         detectors, observables = sampler.sample(batch, separate_observables=True)
-        failed += int((matching.decode_batch(detectors) != observables).any(axis=1).sum())
+        failed += int((predict(matching, detectors, correlated) != observables).any(axis=1).sum())
         remaining -= batch
     return failed
+
+
+def count_paired_failures(circuit, shots, seed, batch_size=250_000):
+    """Decode the same sampled shots with plain and with correlated matching (Phase 10).
+
+    The shots are those of count_stim_failures with the same seed and batch size.
+    Returns counts: "plain" and "correlated" (wrong predictions of each decoder),
+    "both", "only_plain", "only_correlated" (which decoder was wrong on a shot), "shots".
+    """
+    plain, correlated = stim_matching(circuit), stim_matching(circuit, correlated=True)
+    sampler = circuit.compile_detector_sampler(seed=seed)
+    both = only_plain = only_correlated = 0
+    remaining = shots
+    while remaining > 0:
+        batch = min(batch_size, remaining)
+        detectors, observables = sampler.sample(batch, separate_observables=True)
+        plain_wrong = (predict(plain, detectors) != observables).any(axis=1)
+        correlated_wrong = (predict(correlated, detectors, correlated=True) != observables).any(axis=1)
+        both += int((plain_wrong & correlated_wrong).sum())
+        only_plain += int((plain_wrong & ~correlated_wrong).sum())
+        only_correlated += int((correlated_wrong & ~plain_wrong).sum())
+        remaining -= batch
+    return {"shots": shots, "plain": both + only_plain, "correlated": both + only_correlated, "both": both,
+            "only_plain": only_plain, "only_correlated": only_correlated}
 
 
 # ---------------------------------------------------------------- sets of faults (Phase 9)
@@ -438,15 +477,15 @@ def fault_number_distribution(probabilities, up_to):
     return chances.tolist()
 
 
-def fault_set_terms(circuit, max_weight, batch_size=200_000):
-    """Try every set of at most `max_weight` faults on the decoder stim_matching(circuit).
+def fault_set_terms(circuit, max_weight, batch_size=200_000, correlated=False):
+    """Try every set of at most `max_weight` faults on the decoder stim_matching(circuit, correlated).
 
     One entry per set size w: how many sets there are, on how many the decoder
     predicts the observable wrongly, and the probability that exactly such a
     failing set of faults happens (all other faults not happening).
     """
     probabilities, detectors, observables = fault_list(circuit)
-    matching = stim_matching(circuit)
+    matching = stim_matching(circuit, correlated)
     odds = probabilities / (1 - probabilities)
     no_fault = float(np.prod(1 - probabilities))
     number = len(probabilities)
@@ -461,7 +500,7 @@ def fault_set_terms(circuit, max_weight, batch_size=200_000):
             members = np.array(chunk, dtype=np.int64).reshape(len(chunk), weight)
             fired = (detectors[members].sum(axis=1) % 2).astype(bool)
             flipped = observables[members].sum(axis=1) % 2
-            wrong = (matching.decode_batch(fired) != flipped).any(axis=1)
+            wrong = (predict(matching, fired, correlated) != flipped).any(axis=1)
             failing += int(wrong.sum())
             parts.append(float(odds[members][wrong].prod(axis=1).sum()))
         terms.append({"weight": weight, "sets": math.comb(number, weight), "failing": failing,
@@ -469,13 +508,13 @@ def fault_set_terms(circuit, max_weight, batch_size=200_000):
     return terms
 
 
-def failure_bounds(circuit, max_weight):
-    """(lower, upper) bounds on the logical error rate per shot of stim_matching(circuit). Exact, no sampling.
+def failure_bounds(circuit, max_weight, correlated=False):
+    """(lower, upper) bounds on the logical error rate per shot of stim_matching(circuit, correlated). Exact, no sampling.
 
     lower = probability of the failing sets of at most `max_weight` faults;
     upper = lower + probability that more than `max_weight` faults happen.
     """
-    lower = math.fsum(term["probability"] for term in fault_set_terms(circuit, max_weight))
+    lower = math.fsum(term["probability"] for term in fault_set_terms(circuit, max_weight, correlated=correlated))
     probabilities, _, _ = fault_list(circuit)
     more = 1 - math.fsum(fault_number_distribution(probabilities, max_weight))
     return lower, lower + max(0.0, more)

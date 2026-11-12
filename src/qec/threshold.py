@@ -77,9 +77,12 @@ def binomial_sigma(count, shots):
 
 # ---------------------------------------------------------------- sampling
 
-def task(circuit, max_shots=None, **metadata):
-    """A Sinter task: decode `circuit` with PyMatching built from the same error list as decoders.stim_matching."""
-    return sinter.Task(circuit=circuit, decoder="pymatching",
+def task(circuit, max_shots=None, decoder="pymatching", **metadata):
+    """A Sinter task: decode `circuit` with PyMatching built from the same error list as decoders.stim_matching.
+
+    decoder="pymatching-correlated" asks for Sinter's own route to correlated matching (Phase 10).
+    """
+    return sinter.Task(circuit=circuit, decoder=decoder,
                        detector_error_model=circuit.detector_error_model(decompose_errors=True),
                        json_metadata=metadata, collection_options=sinter.CollectionOptions(max_shots=max_shots))
 
@@ -119,6 +122,29 @@ def _seeded_row(point):
             "count": count, "seconds": time.time() - started}
 
 
+def _paired_row(point):
+    model, basis, distance, rounds, p, shots, stim_seed = point
+    started = time.time()
+    circuit = surface.noise_model_circuit(model, distance, rounds, basis, p)
+    counts = decoders.count_paired_failures(circuit, shots, stim_seed, batch_size=batch_size(circuit.num_detectors))
+    return {"model": model, "basis": basis, "distance": distance, "rounds": rounds, "p": p, "stim_seed": stim_seed,
+            **counts, "seconds": time.time() - started}
+
+
+def _paired_point_of(row):
+    return (row["model"], row["basis"], row["distance"], row["rounds"], row["p"], row["shots"], row["stim_seed"])
+
+
+def paired_sweep(points, num_workers, checkpoint_path=None):
+    """Plain and correlated matching on the same shots (decoders.count_paired_failures), Phase 10.
+
+    Points are (model, basis, distance, rounds, p, shots, stim_seed) with a model of
+    surface.NOISE_MODELS. For the model "circuit" the shots, and so the "plain"
+    counts, are those of seeded_sweep with the same seeds. Checkpoints as in seeded_sweep.
+    """
+    return _sweep(points, _paired_row, _paired_point_of, num_workers, checkpoint_path)
+
+
 def seeded_sweep(points, num_workers, checkpoint_path=None):
     """Our own pipeline (decoders.count_stim_failures) on points (basis, distance, rounds, p, shots, stim_seed).
 
@@ -126,26 +152,30 @@ def seeded_sweep(points, num_workers, checkpoint_path=None):
     With `checkpoint_path` every finished point is added to that file (one JSON
     object per line), and points already in the file are not sampled again.
     """
+    return _sweep(points, _seeded_row, _point_of, num_workers, checkpoint_path)
+
+
+def _sweep(points, row_of, point_of, num_workers, checkpoint_path):
     points = [tuple(point) for point in points]
     done = {}
     if checkpoint_path is not None and Path(checkpoint_path).exists():
         for line in Path(checkpoint_path).read_text().splitlines():
             row = json.loads(line)
-            done[_point_of(row)] = row
+            done[point_of(row)] = row
     todo = [point for point in points if point not in done]
 
     def finished(row):
-        done[_point_of(row)] = row
+        done[point_of(row)] = row
         if checkpoint_path is not None:
             with open(checkpoint_path, "a") as handle:
                 handle.write(json.dumps(row) + "\n")
 
     if num_workers <= 1 or len(todo) <= 1:
         for point in todo:
-            finished(_seeded_row(point))
+            finished(row_of(point))
     else:
         with multiprocessing.get_context("spawn").Pool(min(num_workers, len(todo))) as pool:
-            for row in pool.imap_unordered(_seeded_row, todo, chunksize=1):
+            for row in pool.imap_unordered(row_of, todo, chunksize=1):
                 finished(row)
     return [done[point] for point in points]
 

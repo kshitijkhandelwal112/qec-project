@@ -154,6 +154,53 @@ def memory_circuit(distance, rounds, basis="z", p=0.0, **noise):
                                   **settings)
 
 
+NOISE_MODELS = ("circuit", "dep", "twin")
+# Noise instructions that tie several errors together in a way uncorrelated_twin does not undo.
+_LINKED_NOISE = ("DEPOLARIZE2", "PAULI_CHANNEL_1", "PAULI_CHANNEL_2", "Y_ERROR", "E", "ELSE_CORRELATED_ERROR",
+                 "HERALDED_ERASE", "HERALDED_PAULI_CHANNEL_1")
+
+
+def uncorrelated_twin(circuit):
+    """The circuit with every DEPOLARIZE1(p) replaced by X_ERROR(2p/3) and Z_ERROR(2p/3).
+
+    Depolarizing noise gives a qubit an X part (X or Y) with probability 2p/3 and a
+    Z part (Z or Y) with probability 2p/3, and both at once (Y) with p/3. The twin
+    keeps the two probabilities and makes the parts independent, so the link
+    between X and Z errors is gone (both at once: (2p/3)^2). Used as the control
+    experiment of Phase 10. Circuits with other linked noise are refused.
+    """
+    twin = stim.Circuit()
+    for instruction in circuit:
+        if isinstance(instruction, stim.CircuitRepeatBlock):
+            twin.append(stim.CircuitRepeatBlock(instruction.repeat_count, uncorrelated_twin(instruction.body_copy())))
+        elif instruction.name == "DEPOLARIZE1":
+            p = instruction.gate_args_copy()[0]
+            twin.append("X_ERROR", instruction.targets_copy(), 2 * p / 3)
+            twin.append("Z_ERROR", instruction.targets_copy(), 2 * p / 3)
+        elif instruction.name in _LINKED_NOISE:
+            raise ValueError(f"no uncorrelated twin is defined for circuits with {instruction.name}")
+        else:
+            twin.append(instruction)
+    return twin
+
+
+def noise_model_circuit(model, distance, rounds, basis, p):
+    """The memory circuit under one of the three noise models of Phase 10 (docs/experiment_plan.md).
+
+    "circuit": everything is noisy with the same p (the model of Phase 9).
+    "dep":     depolarizing noise on the data qubits before every round, every
+               measurement result flipped with probability p; perfect gates and resets.
+    "twin":    "dep" with independent X and Z errors (uncorrelated_twin).
+    """
+    if model == "circuit":
+        return memory_circuit(distance, rounds, basis, p=p)
+    if model in ("dep", "twin"):
+        circuit = memory_circuit(distance, rounds, basis, p=0.0, before_round_data_depolarization=p,
+                                 before_measure_flip_probability=p)
+        return uncorrelated_twin(circuit) if model == "twin" else circuit
+    raise ValueError(f"unknown noise model {model!r}; choose from {NOISE_MODELS}")
+
+
 def qubit_coordinates(circuit):
     """{Stim's qubit index: (x, y)} as declared in the circuit."""
     return {index: (int(x), int(y)) for index, (x, y) in circuit.get_final_qubit_coordinates().items()}

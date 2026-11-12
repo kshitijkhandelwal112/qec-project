@@ -59,6 +59,18 @@ def compare_counts(count_a, shots_a, count_b, shots_b):
     }
 
 
+def paired_verdict(only_first, only_second, limit):
+    """Does the second decoder fail less often than the first on the same shots?
+
+    "supported" if McNemar's exact p-value is below `limit` and the second
+    decoder has fewer failures, "contradicted" if below and it has more,
+    otherwise "undecided".
+    """
+    if stats.paired_p_value(only_first, only_second) >= limit or only_first == only_second:
+        return "undecided"
+    return "supported" if only_first > only_second else "contradicted"
+
+
 def summarise_comparisons(rows, family_alpha=0.01, follow_up_below=0.01):
     """summarise() for rows made by compare_counts. Also adds a "disagrees" entry to every row.
 

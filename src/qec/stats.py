@@ -186,6 +186,36 @@ def two_sample_p_value(k1, n1, k2, n2):
 # Confidence intervals for a binomial proportion
 # ---------------------------------------------------------------------------
 
+def paired_p_value(only_first, only_second):
+    """McNemar's exact test for two decoders run on the same shots.
+
+    only_first / only_second: shots on which only the first / only the second
+    decoder failed. If the two are equally good, each such shot is "only first"
+    with probability 1/2. Two-sided exact binomial p-value; 1 if no such shot.
+    """
+    if only_first < 0 or only_second < 0:
+        raise ValueError("counts must not be negative")
+    if only_first + only_second == 0:
+        return 1.0
+    return binomial_two_sided_p_value(only_first, only_first + only_second, 0.5)
+
+
+def paired_ratio_interval(both, only_first, only_second, confidence=0.95):
+    """(ratio, low, high): failures of the first decoder divided by those of the second, same shots.
+
+    ratio = (both + only_first) / (both + only_second). The standard error of
+    log(ratio) is sqrt((only_first + only_second) / (first x second)): shots on
+    which both fail do not blur the ratio (delta method; derivation in
+    docs/study/phase10.md). (nan, nan, nan) if either decoder never failed.
+    """
+    first, second = both + only_first, both + only_second
+    if first == 0 or second == 0:
+        return (math.nan, math.nan, math.nan)
+    ratio = first / second
+    factor = math.exp(z_score(confidence) * math.sqrt((only_first + only_second) / (first * second)))
+    return (ratio, ratio / factor, ratio * factor)
+
+
 def wald_interval(k, n, confidence=0.95):
     """Normal-approximation interval p_hat +/- z * sqrt(p_hat (1 - p_hat) / n), clipped to [0, 1].
 
