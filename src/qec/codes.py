@@ -108,6 +108,17 @@ class StabilizerCode:
             failed |= _anticommutes(x, z, logical)
         return failed.astype(np.uint8)
 
+    def syndrome_index(self, bits):
+        """Syndrome bits, one row per shot, as table positions (first stabilizer = most significant bit)."""
+        return np.asarray(bits, dtype=np.int64) @ self._syndrome_weights
+
+    def table_logical_flips(self):
+        """For every table position: does the stored correction anticommute with
+        logical X, and with logical Z? Returns two 0/1 arrays."""
+        x = noise.has_x(self._table).astype(np.int64)
+        z = noise.has_z(self._table).astype(np.int64)
+        return tuple(_anticommutes(x, z, logical).astype(np.uint8) for logical in self._logicals)
+
     # -- the same, one labelled error at a time ----------------------------
 
     def syndrome_of(self, error):
