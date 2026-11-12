@@ -33,6 +33,8 @@ from dataclasses import dataclass
 import numpy as np
 import stim
 
+from qec import codes, stabilizer
+
 # Stim's four noise settings for generated circuits (see docs/noise_models.md).
 NOISE_ARGUMENTS = (
     "after_clifford_depolarization",     # DEPOLARIZE1 after every H, DEPOLARIZE2 after every CNOT
@@ -97,6 +99,21 @@ def logical_labels(layout):
     logical_x = "".join("X" if x == 1 else "I" for x, _ in layout.data)
     logical_z = "".join("Z" if y == 1 else "I" for _, y in layout.data)
     return logical_x, logical_z
+
+
+def stabilizer_code(distance=3):
+    """The rotated surface code as a codes.StabilizerCode, with the full lookup decoder of Phase 4.
+
+    Distance 3 only: that decoder lists all 4^n Pauli errors. There is no
+    encoding circuit, so only the algebraic methods work (syndromes, the
+    decoder table, exact and sampled failure rates), not encode().
+    """
+    if distance != 3:
+        raise ValueError("the full lookup table is only feasible for distance 3 (9 data qubits)")
+    layout = rotated_layout(distance)
+    logical_x, logical_z = logical_labels(layout)
+    return codes.StabilizerCode(name="surface code d=3", stabilizers=stabilizer.css_stabilizers(*parity_matrices(layout)),
+                                logical_x=logical_x, logical_z=logical_z, encoding_circuit=[])
 
 
 def expected_counts(distance, rounds):

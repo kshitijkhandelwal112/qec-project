@@ -17,4 +17,6 @@ Modules are added phase by phase (see PLAN.md):
   tableau     - our own stabilizer simulator (signed stabilizers)    (Phase 6)
   surface     - rotated surface code layout, Stim memory circuits,   (Phase 7)
                 detection events and single errors
+  decoders    - lookup, MWPM (PyMatching) and union-find decoders    (Phase 8)
+                for one kind of error on a CSS code; exact failure counts
 """
