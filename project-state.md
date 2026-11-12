@@ -1,6 +1,6 @@
 # Project state: qec-project
 
-Snapshot written on 2026-11-12 by Claude Code, after Phase 8 (first written after
+Snapshot written on 2026-11-12 by Claude Code, after Phase 9 (first written after
 Phase 6 at commit `6dcc28d`). Check it against `git log`; it may be older than the repo.
 Purpose: let a fresh session continue without the previous chat.
 
@@ -8,13 +8,17 @@ Purpose: let a fresh session continue without the previous chat.
 
 - **Project:** AI-built prototype of "QEC: From Basic Codes to Surface-Code Simulation
   and Decoder Comparison", built phase by phase from `PLAN.md` (12 phases, 0 to 11).
-- **Done:** Phases 0 to 8. The MVP (0-4) is complete. No milestone is marked INCOMPLETE.
-- **Next:** Phase 9 (thresholds; last phase of the target tier). Then 10, 11 (stretch tier).
-- **Schedule:** two days used of about five (plan: Phases 0-7 by end of day 3, 8-9 on day 4).
-- **Git:** 27 commits on `main` once the Phase 8 docs commit is in, 22 ahead of
+- **Done:** Phases 0 to 9. The MVP (0-4) and the target tier (5-9) are complete. No
+  milestone is marked INCOMPLETE. Phase 9 ended **without a threshold value**: the
+  crossings still move with the distance (section 3), and the rule fixed before the run
+  forbids calling any of them a threshold estimate.
+- **Next:** Phase 10 (one original question; `docs/experiment_plan.md` must be written
+  first), then Phase 11 (write-up). Both are the stretch tier.
+- **Schedule:** two days used of about five (plan: Phases 8-9 on day 4, 10-11 on day 5).
+- **Git:** 35 commits on `main` once the Phase 9 docs commit is in, 30 ahead of
   `origin/main`. **Nothing has been pushed.**
-- **Health check:** `pytest` gives 498 passed (about 44 s); `python scripts/mutation_check.py`
-  ends with "68 of 68 planted bugs were caught".
+- **Health check:** `pytest` gives 578 passed (about 55 s); `python scripts/mutation_check.py`
+  ends with "91 of 91 planted bugs were caught".
 - **Environment:** Python 3.14.7 in `.venv`; numpy 2.5.4, scipy 1.18.1, matplotlib 3.11.2,
   pytest 9.2.0, stim 1.16.0, pymatching 2.4.0, sinter 1.16.0, nbclient 0.11.0
   (`requirements.txt`); qiskit 2.6.2 optional (`requirements-optional.txt`).
@@ -37,6 +41,8 @@ Per-phase routine that has been followed since Phase 1:
    chance of the observed number of 95% misses is below 1%). Keep every run in the log.
    Smoke-test a script with `--shots-scale 0.01 --seed 1` and output outside the repo:
    with the default seed the smoke run previews the first shots of the real sample.
+   Do not edit `src/` or `scripts/` while an experiment runs (D9.12). Long runs: in the
+   background under `caffeinate -i`, with checkpoint files and `--resume`.
 4. **Docs.** `docs/study/phaseN.md` (prerequisites, plain-language idea, worked example,
    3 questions with answers, pitfalls); entry in `logs/learning_log.md` with the real
    pytest output; decisions in `logs/decisions.md` (what, why, alternative); README
@@ -62,6 +68,7 @@ Wilson interval, per-shot or per-round, seed, versions, commit.
 | 6 | `clifford.py`, `stim_tools.py`, `tableau.py` | Stim agrees with our simulators on 300 random circuits; Stim-sampled codes match exact formulas to p = 0.001 (E6.1, E6.2); own tableau simulator |
 | 7 | `surface.py` | rotated surface code: own layout matches Stim's circuits; 2d² - 1 qubits and r(d² - 1) detectors confirmed for d = 3, 5, 7; no events without noise; detector firing rates match predictions (E7.1) |
 | 8 | `decoders.py`, `surface.stabilizer_code` | lookup, MWPM (PyMatching) and own union-find at code capacity; MWPM equals the minimum-weight lookup on every syndrome (d = 3, 5) and every sampled shot; exact failure counts; Stim's route to MWPM checked (E8.1, E8.2) |
+| 9 | `threshold.py`, fault-set bounds in `decoders.py`, `stats.two_sample_p_value` | circuit-level noise, rounds = d, MWPM, d = 3 to 11: pipeline agrees with exact bounds at d = 3 (E9.1); neighbouring distances cross at p = 0.0062 to 0.0078 per shot and 0.0123 to 0.0103 per round (Z basis), still moving with d; scaling fit rejected (chi-square/dof 86); no threshold estimate claimed (E9.3); bootstrap intervals calibrated on synthetic data (E9.4) |
 
 Exact reference numbers (code-capacity noise, minimum-weight lookup decoder; DERIVED):
 
@@ -87,14 +94,32 @@ Surface-code memory experiment, distance d, r rounds (DERIVED, confirmed on Stim
 d² data qubits, d² - 1 measure qubits, r(d² - 1) + d² measurements, r(d² - 1)
 detectors ((d² - 1)/2 in time slice 0 and in slice r, d² - 1 in each slice between).
 
+Phase 9, circuit-level noise (all four Stim settings = p), rounds = d, MWPM from Stim's
+error list. DERIVED, distance 3, 3 rounds: 219 faults (Z basis; 221 in X), no single
+fault fails, 3,483 of 23,871 pairs fail (X: 3,870 of 24,310); failure probability at
+p = 0.0002 between 3.1470e-5 and 3.1521e-5 (Z), at 0.001 between 7.63e-4 and 7.92e-4.
+SIMULATED (E9.3, Sinter sample, 1,000,000 shots per point, 95% bootstrap intervals,
+statistical only): p at which neighbouring distances cross:
+
+| Pair | Z, per shot | Z, per round | X, per shot | X, per round |
+|---|---|---|---|---|
+| 3, 5 | 0.00624 | 0.01228 | 0.00613 | 0.01152 |
+| 5, 7 | 0.00740 | 0.01168 | 0.00677 | 0.01068 |
+| 7, 9 | 0.00759 | 0.01089 | 0.00700 | 0.00983 |
+| 9, 11 | 0.00777 | 0.01029 | 0.00705 | 0.00932 |
+
+Each interval is about ±0.00005. HYPOTHESIS only: a common limit, if there is one, lies
+between the last per-shot and per-round values. Failure rates per shot at p = 0.001
+(Z, 1e7 shots): 7.7e-4, 1.3e-4, 1.7e-5, 2.4e-6, 3.0e-7 for d = 3 to 11.
+
 ## 4. Architecture
 
-`src/qec/` (about 2,800 lines), in dependency order:
+`src/qec/` (about 3,350 lines), in dependency order:
 
 | Module | Role |
 |---|---|
 | `gf2` | linear algebra over GF(2) on `uint8` arrays |
-| `stats` | binomial pmf/cdf/tail, Wald/Wilson/Clopper-Pearson, exact two-sided test |
+| `stats` | binomial pmf/cdf/tail, Wald/Wilson/Clopper-Pearson, exact two-sided test, `two_sample_p_value` (Fisher's exact test, standard library only) |
 | `classical` | `LinearCode` from a parity-check matrix, lookup decoder, bit-flip Monte Carlo |
 | `statevector` | gates as read-only matrices, `apply_gate` by tensor contraction, measurement |
 | `pauli` | labels like `"XIZ"`: product, commutation, expectation, `label_to_xz`, `measure_pauli` |
@@ -105,8 +130,9 @@ detectors ((d² - 1)/2 in time slice 0 and in slice r, d² - 1 in each slice bet
 | `stim_tools` | translation to Stim; memory circuit with a reference qubit; Stim sampling + our decoder |
 | `tableau` | our own stabilizer simulator (signed stabilizers); for understanding only |
 | `surface` | `rotated_layout(d)` (data, x_checks, z_checks by coordinate), `parity_matrices`, `logical_labels`, `memory_circuit(d, rounds, basis, p, **noise)` wrapping Stim's generator, `circuit_counts`, `checks_from_circuit`, `detector_table`, `sample_detectors`, `count_detection_events`, `noise_locations`, `with_fault`, `run_once`, `detection_probabilities` |
-| `decoders` | `Problem(name, checks, logical)` = one kind of error on a CSS code; `surface_problems(d)`, `code_problems(code)`; `LookupDecoder`, `MatchingDecoder` (PyMatching, equal weights), `UnionFindDecoder` (own), all with `decode(syndromes) -> corrections`; `failures`, `failing_counts`, `class_weights`, `pauli_failures`, `pauli_failing_counts`, `rate_from_counts`, `break_even`; `stim_matching(circuit)`, `count_stim_failures(circuit, shots, seed)` |
-| `experiment`, `provenance`, `plotting` | run summary and results files; run metadata; figure style |
+| `decoders` | `Problem(name, checks, logical)` = one kind of error on a CSS code; `surface_problems(d)`, `code_problems(code)`; `LookupDecoder`, `MatchingDecoder` (PyMatching, equal weights), `UnionFindDecoder` (own), all with `decode(syndromes) -> corrections`; `failures`, `failing_counts`, `class_weights`, `pauli_failures`, `pauli_failing_counts`, `rate_from_counts`, `break_even`; `stim_matching(circuit)`, `count_stim_failures(circuit, shots, seed)`; exact bounds with noisy checks: `fault_list(circuit)`, `fault_number_distribution`, `fault_set_terms(circuit, max_weight)`, `failure_bounds(circuit, max_weight)` (usable at d = 3 with 3 rounds: 1.7 million triples) |
+| `threshold` | `per_shot_rate` / `per_round_rate` / `per_round_sigma`; Sinter: `task`, `sweep_tasks(distances, p_values, bases, max_shots)` (rounds = d), `collect(tasks, num_workers, resume_path)`; seeded: `seeded_sweep(points, num_workers, checkpoint_path)`, `batch_size`; estimators: `fit_log_curve`, `pair_crossing(first, second, window)`, `grid_crossings`, `scaling_curve`, `scaling_fit`; uncertainty: `bootstrap_counts`, `bootstrap`, `percentile_interval`, `bootstrap_estimates(...)` (returns name -> value, low, high, sd, failed) |
+| `experiment`, `provenance`, `plotting` | run summary and results files (`evaluate_bounds`, `compare_counts`, `summarise_comparisons` since Phase 9); run metadata; figure style |
 
 Conventions that everything relies on:
 
@@ -133,12 +159,17 @@ Conventions that everything relies on:
   set of errors). Different decoders; equal in effect at d = 3 code capacity up to p = 0.3.
 - **Seeds:** `numpy.random.default_rng([seed, phase, ...])` per point; base seed 20261111
   (Phases 1-5) or 20261112 (Phases 6-8). Stim seeds: seed·1000 + ... (Phase 6),
-  seed·100000 + 70000 + point (Phase 7), seed·100000 + 80000 + 100·basis + p index (Phase 8).
+  seed·100000 + 70000 + point (Phase 7), seed·100000 + 80000 + 100·basis + p index (Phase 8),
+  seed·100000 + 92000 + 1000·basis + 100·distance index + p index (E9.3). **Sinter takes no seed.**
+- **Per shot / per round:** a shot has d rounds; `threshold.per_round_rate` solves
+  s = (1 - (1 - 2e)^d) / 2. Every Phase 9 number says which one it is.
 - **Figure colours follow the series:** blue = 3-qubit/bit-flip, orange = 3-qubit/depolarizing,
   aqua = Shor, yellow = Steane (`plotting.SERIES` in order). In Phase 7 figures: blue =
   X-type check, orange = Z-type check (layout); the five noise arms take the first
   five colours (E7.1). In Phase 8: blue = lookup, orange ring = MWPM, aqua = union-find,
   yellow = full lookup. Every result figure has a "simulation minus prediction" panel.
+  In Phase 9: the five distances take the first five colours; in the crossing panel
+  blue = per shot, orange = per round, circle = Z, square = X, open = seeded sample.
 
 ## 5. Key decisions (full list in `logs/decisions.md`)
 
@@ -166,6 +197,14 @@ Conventions that everything relies on:
   cluster); its numbers describe this implementation.
 - **D8.7** When decoders share samples, the pass rule is applied per series with the
   1% split over the series.
+- **D9.x** (Phase 9) Every fit point is sampled twice, by Sinter (unseeded) and by our
+  seeded pipeline, and compared with Fisher's exact test. A pilot with its own shots
+  chooses p values and fit windows by a written rule; its counts enter no estimate.
+  Two estimators (pair crossing: quadratic in log-log; scaling fit), both tested on
+  curves with a known answer before any data. Uncertainty by redrawing the counts
+  (2000 times). The script reads the git commit before sampling starts (D9.12).
+- **D9.16** A headline rule fixed before the run decides whether a number may be called
+  a threshold estimate. It said no; no threshold value is claimed anywhere.
 
 ## 6. Experiments on record (`logs/experiment_log.md`, `results/`, `figures/`)
 
@@ -181,32 +220,23 @@ Conventions that everything relies on:
 | E7.1 | surface-code detector firing rates, 5 noise settings, d = 3 and 5, 5.8e7 shots | PASS (detection events only, no decoder) |
 | E8.1 | lookup, MWPM, union-find and full lookup on the same 1.8e8 sampled errors, d = 3 and 5, code capacity | PASS; MWPM = lookup on every shot |
 | E8.2 | MWPM from Stim's error list, d = 3, one round, 3.4e8 Stim shots | PASS |
+| E9.1 | d = 3, 3 rounds, circuit-level noise: Sinter and seeded samples against exact bounds from all sets of up to three faults, 2.16e9 shots | PASS |
+| E9.2 | pilot sweep, d = 3 to 11, 1.4e7 shots (Sinter) | sets the p values and windows of E9.3; not used in estimates |
+| E9.3 | threshold sweep, d = 3 to 11, rounds = d, both bases, 1.284e9 shots, 93 minutes | Sinter vs seeded PASS (0 of 440 disagree); crossings move with d; scaling fit chi-square/dof 86; NOT a threshold estimate by the pre-set rule |
+| E9.4 | bootstrap intervals on synthetic data with a known crossing | CALIBRATED (382 of 399 and 191 of 200 intervals contain the truth) |
 
 ## 7. Pending work
 
-**Phase 9: thresholds.** Sinter sweep over d and p, rounds = d, circuit-level
-depolarizing noise (`surface.memory_circuit(d, d, p=p)`), MWPM. Honesty rule 6: at
-least d = 3, 5, 7, about 1000 failures per point near the crossing, crossing from a
-documented fit with bootstrap uncertainty, per-shot vs per-round stated. Long runs go
-in the background with checkpoints. Compare with Kshitij's recollection of about 1%
-(UNVERIFIED).
-- The decoding pipeline exists and is tested at code capacity:
-  `decoders.stim_matching(circuit)` and `decoders.count_stim_failures(circuit, shots, seed)`
-  (about 3e7 shots per second for d = 3, one round, p = 0.001). Sinter itself has not been used
-  yet; its API is recalled, not exercised (`sinter.Task`, `sinter.collect` with
-  `decoders=["pymatching"]`, `save_resume_filepath` for checkpoints).
-- A cross-check worth having: for one (d, p), sinter's failure count against
-  `count_stim_failures` on the same circuit (different samples, so compare statistically).
-- With rounds = d there is no exact answer to compare with. The only anchors are the
-  code-capacity results of Phase 8 and the detection-rate predictions of Phase 7.
-- The memory experiment in one basis counts one kind of logical error. State which
-  basis, or run both.
-- First look at the scale (exact, code capacity, bit flip, minimum weight): the d = 3
-  and d = 5 curves cross at p = 0.0925. That is not a threshold estimate.
-
 **Phase 10: one original question.** Write `docs/experiment_plan.md` before running
 anything (hypothesis, baseline, variables, noise model, decoder, metric, uncertainty
-plan). Candidate: decoder comparison under a changed noise model. No novelty claims.
+plan). No novelty claims. Candidates that Phase 9 left open (all would reuse
+`threshold.py`, the windows rule and the Sinter-plus-seeded design):
+- Does PyMatching's correlated matching (`enable_correlations`) move the crossings?
+- Why does the X-basis experiment cross at lower p than the Z-basis one?
+- How do the crossings depend on the number of rounds (rounds = d was a choice)?
+- Decoder comparison under a changed noise model (the original candidate).
+Cost guide from E9.2/E9.3: core-seconds per million shots near the crossing are about
+1 (d = 3), 6 (5), 23 (7), 59 (9), 134 (11); the full E9.3 took 93 minutes on 10 cores.
 
 **Phase 11: write-up.** `REPORT.md`, final README, reproduce-everything script, demo
 notebook covering all phases, limitations list.
@@ -218,10 +248,25 @@ notebook covering all phases, limitations list.
   arXiv:quant-ph/0110143; Fowler et al. arXiv:1208.0928; Gidney (Stim)
   arXiv:2103.02202; Aaronson and Gottesman arXiv:quant-ph/0406196.
 - **UNVERIFIED numbers:** the threshold figures in `docs/noise_models.md` (about 10%,
-  3%, 0.5-1%).
+  3%, 0.5-1%). Our own crossings stand next to them there, clearly separated.
 - **Phases 0-6 and 8 are code-capacity noise** with perfect syndrome measurement.
-  Phase 7 introduced circuit-level noise but measured detection events only. There is
-  no logical error rate with noisy checks yet (Phase 9).
+  Phase 7 measured detection events only. Phase 9 is the only phase with logical error
+  rates under circuit-level noise.
+- **No threshold value.** Distances up to 11 do not settle the crossing; per shot and
+  per round still differ by 0.0025 for the largest pair. No extrapolation in 1/d was
+  made (it would be an estimator chosen after seeing the data).
+- **Phase 9 intervals are statistical only** (window, fitted curve and set of distances
+  are not included), and the scaling-fit intervals belong to a model that does not fit.
+- **The X basis fails more often and crosses at lower p than the Z basis** (13% more
+  failures at d = 3, E9.1). Not explained; HYPOTHESIS: the same asymmetry as the X-type
+  squares firing more often (two extra H gates), see below.
+- **The scaling-fit formula** (rate = a + b x + c x², x = (p - p_th) d^(1/nu)) is recalled
+  from Wang, Harrington and Preskill 2003 (arXiv:quant-ph/0207088, ID recalled, UNVERIFIED).
+- **Half of E9.3 (the Sinter sample) cannot be regenerated shot for shot.**
+- **Not tests-first in Phase 9:** `threshold.batch_size` and the checkpoint file of
+  `seeded_sweep` (written together with their tests, D9.13).
+- **E9.1 checks the decoder pipeline at distance 3 only.** For larger distances the
+  only checks are Sinter against seeded (two samplers, same decoder).
 - **Union-find is our own simple version.** No weighted growth, arbitrary peeling
   tree, X and Z counts differ through qubit order, speed not measured. A first
   version with another peeling rule gave different numbers (D8.4).
@@ -282,3 +327,15 @@ notebook covering all phases, limitations list.
   union-find cluster that never stops growing): the check would hang.
 - A smoke run with the default seed sees the first shots of the real sample. One such
   run showed a 3.2-sigma point that turned out to be chance; use another seed.
+- `sinter.collect` has no seed argument; two runs give different counts. `max_shots`
+  gives exactly that many shots. Pass the detector error model to `sinter.Task`
+  explicitly (`threshold.task` does).
+- A script that records "git dirty" at the end reports edits made while it ran. Read
+  the commit at the start, and do not edit code during a run.
+- Sampling distance 11 with 11 rounds: keep batches small (`threshold.batch_size`).
+- Two neighbouring grid points cannot place a crossing: with 1,000,000 shots the
+  order of two curves at one p can differ between two samples (study note, example 3).
+- Curves that seem to meet in one point on a log plot may not: look at chi-square.
+- A legend placed by "center right" can hide data; check every panel after a real run.
+- I once wrote a number I had not computed into a log ("58 of 60", really 51 of 60).
+  Paste numbers from output or generate tables from the result files by script.

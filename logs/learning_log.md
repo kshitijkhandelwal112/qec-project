@@ -560,3 +560,105 @@ up to (d-1)/2 for d = 3, 5, 7.
 - References to be verified by Kshitij: Higgott arXiv:2105.13082; Higgott and Gidney arXiv:2303.15933; Delfosse and Nickerson arXiv:1709.06218.
 ## Next Step
 - Phase 9: thresholds. Sinter sweep over d = 3, 5, 7 and p with rounds = d, circuit-level noise, MWPM from Stim's error list; crossing from a documented fit with bootstrap uncertainty.
+
+# 2026-11-12, Phase 9 (Thresholds: circuit-level noise, Sinter sweep, crossings)
+_Entry written by Claude Code as part of the AI-built prototype (PLAN.md). Kshitij has
+not studied it yet; the study note is docs/study/phase9.md._
+
+**Milestone status: COMPLETE as to the plan's tasks; the threshold value is open.**
+The plan gives Phase 9 no exit line. Its tasks were all carried out: Sinter sweep with
+rounds = d, circuit-level noise and MWPM; raw data with metadata; plot with error bars;
+crossings from documented fits with bootstrap uncertainty for five distances (rule 6
+asks for three) and at least 4,469 failures in every fitted point (rule 6 asks for
+1000); per shot and per round both stated; comparison with the "around 1%"
+recollection. **No threshold value is claimed:** by the rule fixed before the run the
+crossings have not settled. That is a finding of the phase and is not hidden.
+## Learned
+- A threshold is a statement about distances going to infinity. What a simulation gives is where the curves of finite distances cross, and whether that crossing has stopped moving. (ESTABLISHED idea; here it had not stopped)
+- A shot of distance d has d rounds. The failure rate per shot s and per round e are linked by s = (1 - (1 - 2e)^d) / 2. Their curves cross at different p. (DERIVED, tested against a listing of all outcomes)
+- With noisy checks there is no formula for the failure rate, but faults are independent, so summing over all sets of up to three faults gives exact lower and upper bounds at small p. (DERIVED; 219 faults at distance 3 with 3 rounds, no single fault fails, 3,483 of 23,871 pairs fail)
+- Sinter runs sweeps on all cores and saves counts as it goes. It takes no seed.
+- Two ways to estimate a crossing: a local quadratic fit in log-log for two distances, and one scaling formula for all distances whose chi-square says whether the curves meet in one point.
+- The bootstrap: redraw every count, repeat the whole estimate, take the middle 95%. It measures sampling noise only.
+- `src/qec/threshold.py` (rates, Sinter tasks, seeded sweep, both estimators, bootstrap); `decoders.fault_list`, `fault_set_terms`, `failure_bounds`; `stats.two_sample_p_value`; `experiment.evaluate_bounds`, `compare_counts`, `summarise_comparisons`.
+## Verified
+- Tests first: 80 new tests (60 in `tests/test_threshold.py`, 12 in `test_decoders.py`, 5 in `test_stats.py`, 3 in `test_experiment.py`). Hand-derived predictions that held on the first run include the per-round formula against all outcomes, the pair crossing on the exact Phase 8 curves (0.0925160, off by about 1e-6), and Fisher's test against SciPy on 200 tables.
+- Not tests-first: `threshold.batch_size` and the checkpoint file of `seeded_sweep` were written together with their tests (decision D9.13).
+- Final full run (real output, Python 3.14.7, pytest 9.2.0):
+  ```
+  tests/test_classical.py .......................                          [  3%]
+  tests/test_clifford.py ........                                          [  5%]
+  tests/test_codes.py ........................................             [ 12%]
+  tests/test_decoders.py ................................................. [ 20%]
+  ..............................................................           [ 31%]
+  tests/test_experiment.py ...........                                     [ 33%]
+  tests/test_gates.py ...........                                          [ 35%]
+  tests/test_gf2.py .....................                                  [ 38%]
+  tests/test_noise.py .........................                            [ 43%]
+  tests/test_notebook.py .                                                 [ 43%]
+  tests/test_pauli.py .....................                                [ 47%]
+  tests/test_provenance.py ....                                            [ 47%]
+  tests/test_qiskit_crosscheck.py .....                                    [ 48%]
+  tests/test_stabilizer.py .................                               [ 51%]
+  tests/test_statevector.py .......................                        [ 55%]
+  tests/test_stats.py ......................................               [ 62%]
+  tests/test_stim_crosscheck.py ........                                   [ 63%]
+  tests/test_stim_tools.py ........                                        [ 64%]
+  tests/test_surface.py .................................................. [ 73%]
+  ......................................................................   [ 85%]
+  tests/test_tableau.py .......................                            [ 89%]
+  tests/test_threshold.py ................................................ [ 97%]
+  ............                                                             [100%]
+  
+  ============================= 578 passed in 52.74s =============================
+  ```
+- Mutation check (real output of `python scripts/mutation_check.py`, last 24 of its 92 lines: the 23 planted bugs of Phase 9 and the total; the 68 of Phases 0 to 8 were also all caught):
+  ```
+  CAUGHT | two_sample_p_value: only the lower tail is added | 1 failed, 33 passed in 1.72s
+  CAUGHT | evaluate_bounds: the upper bound is tested against the lower one | 1 failed, 8 passed in 0.08s
+  CAUGHT | summarise_comparisons: no Bonferroni correction | 1 failed, 10 passed in 0.08s
+  CAUGHT | fault_list: flips of the observable dropped | 1 failed, 99 passed in 7.50s
+  CAUGHT | fault_number_distribution: the chance of no fault is not reduced | 1 failed, 100 passed in 7.51s
+  CAUGHT | fault_set_terms: forgets that the other faults must not happen | 1 failed, 101 passed in 7.40s
+  CAUGHT | failure_bounds: upper bound equal to the lower bound | 1 failed, 107 passed in 7.63s
+  CAUGHT | per_shot_rate: factor 2 forgotten | 1 failed in 0.57s
+  CAUGHT | per_round_rate: simply divides by the number of rounds | 1 failed, 26 passed in 0.58s
+  CAUGHT | per_round_sigma: slope without the division by rounds | 1 failed, 30 passed in 0.58s
+  CAUGHT | task: the error list is not decomposed | 1 failed, 52 passed in 5.48s
+  CAUGHT | sweep_tasks: always three rounds | 1 failed, 52 passed in 5.45s
+  CAUGHT | collect: counts the shots that were decoded correctly | 1 failed, 54 passed in 5.88s
+  CAUGHT | seeded_sweep: every point uses seed 0 | 1 failed, 51 passed in 5.35s
+  CAUGHT | fit_log_curve: points outside the window are used too | 1 failed, 33 passed in 0.58s
+  CAUGHT | fit_log_curve: error bars ignored | 1 failed, 33 passed in 0.59s
+  CAUGHT | curve_crossing: several crossings accepted | 1 failed, 36 passed in 0.59s
+  CAUGHT | scaling_curve: distance to the power nu instead of 1/nu | 1 failed, 44 passed in 3.89s
+  CAUGHT | scaling_fit: chi-square adds misfits without squaring | 1 failed, 46 passed in 3.85s
+  CAUGHT | bootstrap_counts: nothing is redrawn | 1 failed, 40 passed in 0.60s
+  CAUGHT | percentile_interval: wrong percentiles | 1 failed, 42 passed in 0.59s
+  CAUGHT | bootstrap_estimates: the per-round conversion is skipped | 1 failed, 48 passed in 4.75s
+  CAUGHT | bootstrap_estimates: points outside the window are kept | 1 failed, 49 passed in 5.07s
+  91 of 91 planted bugs were caught
+  ```
+- Exact against sampled (E9.1, PASS): distance 3, 3 rounds, both bases, p = 0.0002, 0.0005, 0.001; 12 samples with 2.16e9 shots, from Sinter and from our seeded pipeline, all inside the exact bounds (smallest p-value 0.44).
+- Two samplers against each other (E9.3, PASS): 0 of 440 fit points disagree; 21 p-values below 0.05 where 22 are expected.
+- Bootstrap intervals on synthetic data with a known crossing (E9.4, CALIBRATED): 382 of 399 (pair crossing) and 191 of 200 (scaling fit) contain the truth; bootstrap standard deviation over actual spread 0.99 and 1.05.
+- SIMULATED (E9.3, 1.284e9 shots, distances 3 to 11, rounds = d, seed 20261112, commit `87a6b14`): neighbouring distances cross at p = 0.00624, 0.00740, 0.00759, 0.00777 per shot and 0.01228, 0.01168, 0.01089, 0.01029 per round (Z basis, Sinter sample; intervals about ±0.00005, statistical only). Scaling fit of all five distances: 0.007167 with chi-square/dof 86.4. By the pre-set rule this is not a threshold estimate.
+## Problems found
+- **I wrote a number into the decisions log that I had not computed** ("58 of 60" for the bootstrap coverage; the test's real figure was 51 of 60). Found on re-reading, corrected, and the question was turned into a recorded experiment (E9.4). This breaks the spirit of honesty rule 1 and is listed here for that reason.
+- The planted-bug check found a test gap: "bootstrap_estimates: points outside the window are kept" was MISSED on the first run. A test was added; then all were caught.
+- One wrong expectation in a test of mine (`grid_crossings`: ratios 1.1 and 0.9 are not symmetric in log; changed to 1.25 and 0.8). One test of the per-round conversion was redesigned before it ran, after working out on paper that per-shot and per-round curves do not cross at the same p.
+- The pilot would have recorded "uncommitted changes" because I edited library files while it ran. The edits were set aside until it finished; the main script now reads the commit before sampling (D9.12).
+- The figure of E9.3 had a legend over one data point. Redrawn from the saved results; no number changed (D9.18).
+- In the study note I first wrote that no neighbouring intervals overlap. One pair does (X basis, per shot, pairs 7, 9 and 9, 11); corrected before the commit.
+- The time guess in the docstring of the E9.4 script (3 minutes) was wrong: it took 21 s.
+## Unclear
+- **The threshold itself.** Per shot the crossings rise with d, per round they fall, and the two still differ by 0.0025 for the largest pair. Whether and where they meet is not shown. The range 0.0078 to 0.0103 (Z basis) is a HYPOTHESIS.
+- Why the scaling formula fails so clearly (chi-square/dof 41 to 156; 6 to 56 without distance 3): too small distances, too wide a window, or a formula that needs correction terms. Not investigated.
+- Why the X-basis experiment fails more often (about 13% at distance 3) and crosses at lower p. HYPOTHESIS: the X-type checks need two extra H gates. Not tested.
+- The per-round rate treats all rounds alike. The first and last rounds differ; how much this matters at d = 3 is not measured.
+- Whether more rounds than d, or larger distances, would settle the crossing. Distance 13 would cost roughly twice distance 11 per shot (a guess from the trend 59, 134 core-seconds per million shots).
+- The intervals leave out the choice of window, fitted curve and distances.
+- E9.1 checks the pipeline at distance 3 only.
+- References to be verified by Kshitij: Wang, Harrington and Preskill 2003 (scaling formula; arXiv:quant-ph/0207088 recalled); the "around 1%" figure for circuit-level noise.
+## Next Step
+- Phase 10: one original question. First write `docs/experiment_plan.md` (hypothesis, baseline, variables, noise model, decoder, metric, uncertainty plan), then run. Candidates are listed in `project-state.md`, section 7.

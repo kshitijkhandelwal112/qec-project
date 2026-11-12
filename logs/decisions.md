@@ -486,3 +486,127 @@ E8.1 and E8.2 record commit `dbc4f1b`. The later tests pin one union-find exampl
 the break-even points; they do not touch the library or the scripts.
 
 **Schedule.** Phase 8 was finished on day 2 (2026-11-12); the plan has it on day 4.
+
+## Phase 9 (2026-11-12)
+
+**D9.1 An exact check with noisy checks was added (E9.1): bounds from sets of faults.**
+Why: Phase 9 uses circuit -> error list -> PyMatching where no formula exists, and
+project-state listed "no exact answer to compare with" as a weakness. Stim's faults are
+independent, so every set of at most three of them can be given to the decoder
+(`decoders.fault_set_terms`, 1.7 million sets at distance 3, about 3 s). That gives a
+lower and an upper bound that are 0.2% to 4% apart for p from 0.0002 to 0.001.
+Alternative: only compare Sinter with our own pipeline, which shows that two programs
+agree but not that either is right.
+
+**D9.2 The sweep is sampled twice: by Sinter, and by our own seeded pipeline.**
+PLAN.md asks for a Sinter sweep and, in rule 5, for a seed. Sinter 1.16.0 has no seed
+argument (its source never mentions one), so a Sinter run cannot be repeated shot for
+shot. The seeded sample (`threshold.seeded_sweep`) is an independent second sample of
+every fit point; the two are compared point by point with Fisher's exact test.
+Sinter's sample is the primary one, as PLAN.md says. Alternatives: Sinter alone, or a
+custom sampler inside Sinter (its workers would still need distinct seeds).
+
+**D9.3 Sinter is given the error list explicitly.**
+By default Sinter builds it with `approximate_disjoint_errors=True` as well. For these
+circuits the two lists are equal (tested), but passing ours makes Sinter's decoder the
+one that `decoders.stim_matching` builds and that E8.2 and E9.1 checked.
+
+**D9.4 Fixed number of shots per point; Sinter's `max_errors` is not used.**
+Why: stopping when enough failures have been seen makes the number of shots depend on
+the data, and the binomial intervals and tests assume it does not. Near the crossing a
+million shots give 15,000 or more failures anyway. Cost: points at small p and large
+distance have few failures; they are marked and used in no estimate.
+
+**D9.5 A pilot (E9.2) chose the p values and fit windows, by a rule written before it ran.**
+Where the curves cross was not known (the 1% recollection is UNVERIFIED). The rule is
+in `scripts/phase9_pilot.py`. The pilot's counts are not used in any estimate, so the
+choice of window and the estimate do not share noise. Alternative: one wide sweep with
+windows chosen after looking at it.
+
+**D9.6 Two estimators: pair crossings and a scaling fit. Both were library code before the pilot ran.**
+Pair crossing: quadratic in log-log for each of two neighbouring distances, inside a
+window of 15% on each side; simple, and it shows how the crossing moves with distance.
+On the exact code-capacity curves of Phase 8 it is off by 1e-6 (0.001%). Scaling fit:
+rate = a + b x + c x², x = (p - p_th) d^(1/nu), all distances at once; this is the
+"documented fit with at least three distances" of rule 6 and the form I recall from
+the literature (Wang, Harrington and Preskill 2003; UNVERIFIED reference). Its
+chi-square says whether the form describes the data.
+
+**D9.7 Per shot and per round are both analysed, and the wording of the result was fixed in advance.**
+A shot has d rounds. If each round flips the stored bit with chance e, the shot fails
+with (1 - (1 - 2e)^d)/2, roughly d times e. So per shot the larger code is charged for
+its extra rounds, and the per-shot curves cross at a smaller p than the per-round
+curves. I found this on paper while writing a test (my first version of the test
+assumed both cross at the same p) and the pilot confirmed it: about 0.006 to 0.0075
+per shot, 0.012 to 0.0095 per round. The script therefore states before the run:
+the scaling fit (Z basis, Sinter, per shot) is reported as "the crossing of these five
+curves" and is called a threshold estimate only if chi-square/dof < 2 and the two
+largest pairs agree. Alternative: report one of the two definitions only.
+
+**D9.8 Uncertainty: every count is redrawn as Binomial(shots, count/shots), 2000 times, and the whole estimate is repeated.**
+95% percentile interval. A unit test checks that such intervals contain the true
+crossing in at least 51 of 60 synthetic experiments; it got exactly 51, which is low
+for a 95% interval, so a larger calibration was made a recorded experiment (E9.4, see
+the experiment log). The interval covers sampling noise only: not the model, the
+window or the set of distances.
+
+**D9.9 The two bases are analysed separately; no combined logical error rate.**
+A memory experiment in one basis sees one kind of logical error. Combining them would
+need both kinds in the same shot, which Stim's generated circuits do not give.
+
+**D9.10 Distance 11 is included.**
+PLAN.md says "add 9 if affordable". The pilot rule allowed 11 at up to 150
+core-seconds per million shots; it cost 134. Five distances give four pairs, which is
+what shows the drift.
+
+**D9.11 `stats.two_sample_p_value` is written with the standard library only; `threshold.py` uses SciPy.**
+`stats.py` promises to use only the standard library, so Fisher's test sums the two
+tails directly (checked against `scipy.stats.fisher_exact` on 200 tables).
+`threshold.scaling_fit` uses `scipy.optimize.least_squares`: the first use of SciPy in
+the library (it was already in `requirements.txt`).
+
+**D9.12 The main script reads the git commit and the "dirty" flag before sampling starts.**
+Earlier scripts read them at the end. During the pilot I edited library files; the
+pilot would have recorded "dirty" although it ran the committed code. I set the edits
+aside (`git stash`) until it finished, so its record is correct, and changed the main
+script. Rule from now on: do not edit `src/` or `scripts/` while an experiment runs.
+
+**D9.13 Two small additions were not written tests-first.**
+`threshold.batch_size` (memory limit for distance 11) and the checkpoint file of
+`seeded_sweep` were written together with their tests, after E9.1 and the pilot.
+Neither changes what earlier runs computed (distance 3 keeps its batch size; tested).
+
+**D9.14 E9.1's bounds are written into the script as numbers and recomputed at run time (D4.6).**
+The script stops if the library no longer reproduces them.
+
+**D9.15 The points outside the fit windows are sampled by Sinter only.**
+They are for the figure and are used in no estimate.
+
+**D9.16 The result of Phase 9 is the list of crossings, and no threshold value is claimed.**
+The rule written into the main script before the run allowed the words "threshold
+estimate" only if the scaling fit had chi-square/dof below 2 and the intervals of the
+two largest pairs overlapped. The run gave 86 and no overlap (Z basis, Sinter, per
+shot), so the rule decides: the README, the study note and the figure give the
+crossings and how they move. A range "between the per-shot and per-round crossings of
+the largest pair" is given only as a HYPOTHESIS. Alternative not taken: quote the
+scaling fit without distance 3 (chi-square/dof 6 to 56, still not a fit), or
+extrapolate the crossings in 1/d (a new estimator chosen after seeing the data).
+
+**D9.17 The rule was written for the Z basis; the X basis is reported next to it.**
+In the X basis, per shot, the intervals of the pairs 7, 9 and 9, 11 overlap. The rule
+would still fail there on chi-square (41), and per round the same pairs are 0.0005
+apart. This is reported in E9.3 and not used to soften D9.16.
+
+**D9.18 The figure of E9.3 was redrawn once from the saved results.**
+The legend of the crossing panel covered one data point (X basis, per round, pair
+9, 11). Only the legend position changed (`--plot-only`, commit `618d76e`); the counts
+and estimates are those of the run at commit `87a6b14`. Alternative: leave it, with a
+point hidden in the main figure.
+
+**D9.19 The raw counts of both samplers are kept in the repository.**
+`results/phase9_threshold_sinter_raw.csv` (1.9 MB, Sinter's own save file) and
+`results/phase9_threshold_seeded_raw.jsonl`. The sweep takes 93 minutes and half of it
+cannot be regenerated shot for shot; with the raw files every estimate can be redone
+without sampling.
+
+**Schedule.** Phase 9 was finished on day 2 (2026-11-12); the plan has it on day 4.

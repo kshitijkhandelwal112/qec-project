@@ -134,6 +134,18 @@ for the surface code with a matching decoder, all **UNVERIFIED** and for you to 
 | phenomenological | about 3% |
 | circuit level | about 0.5% to 1% |
 
+What this repo measured itself, next to those recollections (nothing more than "next
+to": the recollected figures are for whatever model and decoder their sources used):
+
+| Level | Measured here | Status |
+|---|---|---|
+| code capacity (bit-flip noise, minimum-weight decoding) | the exact curves of d = 3 and d = 5 cross at p = 0.0925 (Phase 8) | DERIVED; two distances, no fit, not a threshold estimate |
+| phenomenological | not simulated | |
+| circuit level (Stim's four settings all equal p, rounds = d, MWPM) | neighbouring distances from 3 to 11 cross at p = 0.0062 to 0.0078 per shot and 0.0123 to 0.0103 per round (Z basis; E9.3) | SIMULATED; the crossing still moves with d, so no threshold estimate is claimed |
+
+The two columns "per shot" and "per round" differ because a shot of distance d has d
+rounds (`docs/study/phase9.md`).
+
 Sources to verify (recalled from memory): Dennis, Kitaev, Landahl and Preskill,
 "Topological quantum memory" (2002), arXiv:quant-ph/0110143; Fowler, Mariantoni,
 Martinis and Cleland, "Surface codes: Towards practical large-scale quantum

@@ -901,3 +901,371 @@ intervals misses (0.9 expected by chance); no follow-up. Every point had at leas
    p = 0.01, not sampled.
 5. A smoke test with 1% of the shots was run before the real run, with output outside
    the repository; it is not a result and was not kept.
+
+## E9.1 The decoding pipeline with noisy checks, against exact bounds (2026-11-12)
+
+**Why.** From Phase 9 on, every operation is noisy and the checks are measured
+several times. No formula gives the logical error rate then. For small p an exact
+statement is still possible: Stim lists the circuit's independent faults, and every
+set of at most three faults can be given to the decoder (`decoders.fault_set_terms`).
+This run tests sampling, error list, PyMatching and counting against those bounds,
+once through Sinter and once through our seeded code.
+
+**Plan, fixed before the run** (docstring of `scripts/phase9_low_p_check.py`, commit `24ab2f9`):
+
+| Item | Value |
+|---|---|
+| Code | rotated surface code, distance 3, 3 rounds |
+| Circuits | `surface.memory_circuit(3, 3, basis, p=p)`, Z basis and X basis |
+| Noise model | circuit level: depolarizing after every Clifford gate, flip before measurement and after reset, depolarizing on the data qubits before every round, all with probability p |
+| Decoder | MWPM: PyMatching 2.4.0 from `circuit.detector_error_model(decompose_errors=True)`, weighted edges |
+| Metric | logical error rate per shot (3 rounds); one kind of logical error per basis |
+| Prediction (DERIVED) | lower bound = probability of the failing sets of at most 3 faults; upper bound = lower + probability of more than 3 faults. Written into the script as numbers before any sampling; recomputed at run time |
+| p values | 0.0002, 0.0005, 0.001 |
+| Shots | 4e8, 1e8, 4e7 per sample |
+| Samplers | Sinter 1.16.0 (no seed exists); our `count_stim_failures` in 8 seeded chunks |
+| Agreement rule | (a) 12 samples against their bounds: 2 × min(lower tail at the lower bound, upper tail at the upper bound) below 0.01 / 12 disagrees. (b) Sinter against seeded at 6 points, Fisher's exact test: below 0.01 / 6 disagrees |
+| Follow-up rule | replicate with seed + 1 if the chance of the observed number of 95% misses, or of pairs below 0.05, is below 1% |
+| Seed | 20261112; Stim seed = seed × 100000 + 91000 + 100 × basis number + 10 × p index + chunk |
+
+Fault sets (DERIVED by enumeration; singles and pairs are the same for all three p and are pinned in the script; the triples are for p = 0.0002 and change slightly with p, because the decoder's weights do):
+
+| Basis | Faults listed by Stim | Single faults that fool the decoder | Pairs that do | Triples that do |
+|---|---|---|---|---|
+| Z | 219 | 0 | 3,483 of 23,871 | 499,285 of 1,726,669 |
+| X | 221 | 0 | 3,870 of 24,310 | 514,404 of 1,774,630 |
+
+**Run:** git commit `24ab2f958f137783c5b79f1019db0c7ecdb4f385` (clean tree), Python 3.14.7, stim 1.16.0,
+pymatching 2.4.0, sinter 1.16.0, 10 workers. 2,160,000,000 shots in 75 s (16 s of it to recompute
+the bounds). Files: `results/phase9_low_p_check.csv`, `.json`, `figures/phase9_low_p_check.png`.
+One run; no reruns.
+
+**Result (SIMULATED): PASS.** No sample disagrees with its bounds (smallest p-value 0.44);
+all 12 Wilson intervals touch the allowed range. Sinter and the seeded sampler agree at
+all 6 points (smallest p-value 0.29). No follow-up. Distance 3, 3 rounds, per shot:
+
+| Sampler | Basis | p | Shots | Failures | Rate | 95% Wilson interval | Lower bound | Upper bound |
+|---|---|---|---|---|---|---|---|---|
+| sinter | Z | 0.0002 | 400,000,000 | 12,624 | 3.1560e-05 | 3.1014e-05 to 3.2115e-05 | 3.1470e-05 | 3.1521e-05 |
+| seeded | Z | 0.0002 | 400,000,000 | 12,617 | 3.1542e-05 | 3.0997e-05 to 3.2098e-05 | 3.1470e-05 | 3.1521e-05 |
+| sinter | Z | 0.0005 | 100,000,000 | 19,531 | 1.9531e-04 | 1.9259e-04 to 1.9807e-04 | 1.9470e-04 | 1.9662e-04 |
+| seeded | Z | 0.0005 | 100,000,000 | 19,699 | 1.9699e-04 | 1.9426e-04 to 1.9976e-04 | 1.9470e-04 | 1.9662e-04 |
+| sinter | Z | 0.001 | 40,000,000 | 30,810 | 7.7025e-04 | 7.6170e-04 to 7.7890e-04 | 7.6314e-04 | 7.9174e-04 |
+| seeded | Z | 0.001 | 40,000,000 | 30,727 | 7.6817e-04 | 7.5964e-04 to 7.7681e-04 | 7.6314e-04 | 7.9174e-04 |
+| sinter | X | 0.0002 | 400,000,000 | 14,362 | 3.5905e-05 | 3.5323e-05 to 3.6497e-05 | 3.5624e-05 | 3.5675e-05 |
+| seeded | X | 0.0002 | 400,000,000 | 14,181 | 3.5452e-05 | 3.4874e-05 to 3.6041e-05 | 3.5624e-05 | 3.5675e-05 |
+| sinter | X | 0.0005 | 100,000,000 | 22,089 | 2.2089e-04 | 2.1800e-04 to 2.2382e-04 | 2.2023e-04 | 2.2215e-04 |
+| seeded | X | 0.0005 | 100,000,000 | 21,945 | 2.1945e-04 | 2.1657e-04 to 2.2237e-04 | 2.2023e-04 | 2.2215e-04 |
+| sinter | X | 0.001 | 40,000,000 | 34,973 | 8.7433e-04 | 8.6521e-04 to 8.8353e-04 | 8.6215e-04 | 8.9091e-04 |
+| seeded | X | 0.001 | 40,000,000 | 34,862 | 8.7155e-04 | 8.6245e-04 to 8.8074e-04 | 8.6215e-04 | 8.9091e-04 |
+
+**Caveats:**
+
+1. The bounds come from Stim's own list of faults. The test compares Stim's circuit
+   sampler with Stim's error analysis plus PyMatching plus our counting. It would not
+   notice a mistake that the circuit generator and the error analysis share.
+2. Distance 3 and small p only. With 3.3% to 3.7% between the bounds at p = 0.001 and
+   sampling errors of 0.6% to 0.9%, the test sees mistakes of a few percent or more,
+   not subtle ones. Near the crossing (p around 0.007) more than three faults per shot
+   are common and these bounds say nothing.
+3. The X basis fails about 13% more often than the Z basis (3,870 against 3,483
+   failing pairs). Not explained here (HYPOTHESIS: the same asymmetry of the circuit
+   that makes X-type checks fire more often, Phase 7).
+4. A smoke test with 1% of the shots and seed 1 was run before the real run, with
+   output outside the repository; it is not a result and was not kept.
+
+## E9.2 Pilot sweep: where to look (2026-11-12)
+
+**Purpose.** Choose the p values and fit windows of the main run and measure what a
+shot costs. **The pilot's counts are not used in any estimate.**
+
+**Plan and rule, fixed before the pilot** (docstring of `scripts/phase9_pilot.py`, commit `24ab2f9`):
+distances 3, 5, 7, 9, 11 with rounds = distance; Z and X basis; circuit-level noise as
+in E9.1; MWPM run by Sinter (no seed); 14 values of p from 0.003 to 0.02; 100,000 shots
+per point. Rule: (1) rough crossing of neighbouring distances by a straight line in
+log-log between grid points, per shot and per round; (2) a pair gets a fit window if it
+has exactly one rough crossing in each basis: centre = mean of the two, window = centre
+× [0.85, 1.15], rounded outwards to multiples of 0.0002; (3) the scaling-fit window of a
+metric runs from the lowest window start to the highest window end; (4) the main run
+samples every multiple of 0.0002 inside any window with 1,000,000 shots per point and
+sampler; (5) distance 11 is included if it costs less than 150 core-seconds per
+million shots on average for p up to 0.012.
+
+**Run:** git commit `24ab2f958f137783c5b79f1019db0c7ecdb4f385` (clean tree), Python 3.14.7, stim 1.16.0,
+pymatching 2.4.0, sinter 1.16.0, 10 workers. 140 points, 14,000,000 shots, 100 s.
+Files: `results/phase9_pilot.csv`, `.json`. No figure. One run.
+
+Failures in 100,000 shots, per shot of d rounds (SIMULATED):
+
+| p | Z: d = 3 | 5 | 7 | 9 | 11 | X: d = 3 | 5 | 7 | 9 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.003 | 661 | 331 | 164 | 57 | 12 | 747 | 382 | 136 | 80 | 27 |
+| 0.004 | 1,129 | 742 | 460 | 215 | 127 | 1,284 | 813 | 539 | 311 | 168 |
+| 0.005 | 1,709 | 1,371 | 1,033 | 690 | 440 | 1,946 | 1,648 | 1,262 | 895 | 615 |
+| 0.006 | 2,332 | 2,366 | 1,987 | 1,569 | 1,304 | 2,613 | 2,656 | 2,380 | 2,041 | 1,807 |
+| 0.007 | 3,124 | 3,471 | 3,383 | 3,171 | 2,912 | 3,438 | 3,992 | 4,153 | 4,066 | 3,975 |
+| 0.008 | 4,055 | 4,867 | 5,343 | 5,304 | 5,580 | 4,419 | 5,531 | 6,283 | 6,982 | 7,658 |
+| 0.009 | 5,018 | 6,701 | 7,643 | 8,522 | 9,478 | 5,290 | 7,651 | 9,116 | 10,896 | 12,785 |
+| 0.010 | 5,948 | 8,382 | 10,363 | 12,169 | 14,459 | 6,440 | 9,470 | 12,414 | 15,343 | 18,684 |
+| 0.011 | 6,995 | 10,300 | 13,564 | 16,599 | 20,251 | 7,712 | 11,828 | 15,979 | 20,258 | 25,009 |
+| 0.012 | 7,845 | 12,471 | 16,558 | 21,497 | 25,984 | 8,857 | 14,354 | 19,577 | 25,521 | 31,242 |
+| 0.014 | 10,402 | 17,455 | 23,751 | 30,304 | 36,780 | 11,263 | 18,987 | 26,816 | 34,596 | 40,930 |
+| 0.016 | 12,712 | 22,027 | 30,426 | 38,298 | 43,742 | 13,682 | 23,911 | 33,771 | 41,320 | 46,339 |
+| 0.018 | 15,057 | 26,264 | 35,953 | 43,182 | 47,670 | 16,735 | 28,464 | 39,156 | 45,954 | 48,756 |
+| 0.020 | 17,295 | 30,423 | 40,590 | 46,464 | 49,338 | 19,065 | 32,487 | 42,951 | 48,099 | 49,693 |
+
+Rough crossings and the windows the rule gives (every pair had exactly one crossing in each basis):
+
+| Metric | Pair | Rough crossing, Z | Rough crossing, X | Centre | Window for the main run |
+|---|---|---|---|---|---|
+| per shot | 3, 5 | 0.00593 | 0.00590 | 0.00592 | 0.0050 to 0.0070 |
+| per shot | 5, 7 | 0.00720 | 0.00672 | 0.00696 | 0.0058 to 0.0082 |
+| per shot | 7, 9 | 0.00806 | 0.00716 | 0.00761 | 0.0064 to 0.0088 |
+| per shot | 9, 11 | 0.00761 | 0.00719 | 0.00740 | 0.0062 to 0.0086 |
+| per shot | scaling fit | | | | 0.0050 to 0.0088 |
+| per round | 3, 5 | 0.01190 | 0.01145 | 0.01168 | 0.0098 to 0.0136 |
+| per round | 5, 7 | 0.01194 | 0.01060 | 0.01127 | 0.0094 to 0.0130 |
+| per round | 7, 9 | 0.01109 | 0.01002 | 0.01056 | 0.0088 to 0.0122 |
+| per round | 9, 11 | 0.00998 | 0.00927 | 0.00963 | 0.0080 to 0.0112 |
+| per round | scaling fit | | | | 0.0080 to 0.0136 |
+
+Cost for p up to 0.012, core-seconds per million shots: 0.8 (d = 3), 6.2 (5), 22.7 (7),
+59.1 (9), 134.2 (11). Distance 11 is below the limit of 150, so it is in the main run.
+
+**What the pilot shows (a first look, not an estimate):** per shot, the rough
+crossings move up with the distance (about 0.006 to 0.0075); per round they move down
+(about 0.012 to 0.0095). The two definitions give clearly different numbers at these
+sizes. With 100,000 shots the rough crossings are uncertain by several percent (the
+Z value for the pair 7, 9 is higher than for 9, 11).
+
+**Caveats:** no seed (Sinter); no intervals for the rough crossings; the windows are
+only as good as the pilot's noise allows, which is why they are 15% wide on each side.
+Before the pilot, a short exploration at p = 0.007 (50,000 to 400,000 shots, seed 5,
+our pipeline, output on screen only) had shown rates near 3% for d = 3 to 9; it set the
+pilot's range and is not a result.
+
+## E9.3 Threshold sweep: where the curves of distances 3 to 11 cross (2026-11-12)
+
+**Question.** With noise on every operation and d rounds of checks, at which p do the
+logical-error curves of different distances cross, and has that crossing stopped moving
+with the distance?
+
+**Plan and rules, fixed before the run** (docstring of `scripts/phase9_threshold.py`, commit `87a6b14`):
+
+- Code and circuits: rotated surface code, distances 3, 5, 7, 9, 11, rounds = distance,
+  `surface.memory_circuit(d, d, basis, p=p)`, Z and X basis analysed separately.
+- Noise: circuit level, all four of Stim's settings equal p (as in E9.1).
+- Decoder: MWPM, PyMatching built from Stim's error list (checked against exact bounds in E9.1).
+- Samplers: Sinter (no seed) and our seeded pipeline, each on every fit point.
+- Fit points: p = 0.0050, 0.0052, ..., 0.0136 (44 values), 1,000,000 shots per point and
+  sampler. Other points, Sinter only, for the figure only: p = 0.001 to 0.004 with
+  10,000,000 shots, p = 0.016 and 0.02 with 200,000 shots.
+- Windows: from the pilot's rule (table in E9.2).
+- Estimates: pair crossings (quadratic in log-log inside the pair's window) and scaling
+  fits (all five distances, and without distance 3), per shot and per round.
+- Uncertainty: 2000 bootstrap redraws, 95% percentile interval. Sampling noise only.
+- Check: Sinter against seeded at 440 points, Fisher's exact test; a point DISAGREES
+  below 0.01 / 440 = 2.3e-5. Follow-up run if the number of p-values below 0.05 is
+  itself improbable (chance below 1%).
+- **Headline rule:** the scaling fit of all five distances (Z basis, Sinter, per shot) is
+  reported as "the crossing of these five curves". It may be called a threshold estimate
+  only if its chi-square/dof is below 2 AND the 95% intervals of the pairs 7, 9 and 9, 11
+  overlap. Otherwise the result is the list of crossings and how they move.
+
+**Run:** git commit `87a6b141fde1806ce874e6217dd4902bfb02bf73` (clean tree, read before sampling started),
+Python 3.14.7, numpy 2.5.4, scipy 1.18.1, stim 1.16.0, pymatching 2.4.0, sinter 1.16.0,
+10 workers, seed 20261112 (seeded sampler: Stim seed = seed × 100000 + 92000 + 1000 ×
+basis number + 100 × distance number + index of p; Sinter: none). 940 points,
+1,284,000,000 shots, 5609 s (Sinter 2983 s, seeded 2573 s, estimates 46 s).
+One run. Files: `results/phase9_threshold.csv` (all 940 points with Wilson intervals),
+`results/phase9_threshold.json` (all estimates and all 440 comparisons),
+`results/phase9_threshold_sinter_raw.csv` and `results/phase9_threshold_seeded_raw.jsonl`
+(the counts as the samplers saved them), `figures/phase9_threshold.png`.
+The figure was redrawn once from the saved results at commit `618d76e` (`--plot-only`):
+the legend of one panel covered a data point. No number changed.
+
+Failures per shot of d rounds in 1,000,000 shots, Sinter sample, every fifth fit point (SIMULATED;
+the seeded sample and the other points are in the CSV):
+
+| p | Z: d = 3 | 5 | 7 | 9 | 11 | X: d = 3 | 5 | 7 | 9 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.005 | 17,260 | 14,118 | 10,173 | 6,831 | 4,469 | 19,166 | 15,972 | 12,252 | 8,757 | 6,316 |
+| 0.006 | 23,920 | 23,085 | 19,497 | 15,729 | 12,769 | 26,794 | 26,596 | 23,691 | 20,792 | 18,016 |
+| 0.007 | 31,369 | 35,148 | 33,138 | 31,409 | 28,802 | 35,521 | 39,616 | 40,477 | 40,838 | 40,473 |
+| 0.008 | 40,419 | 49,263 | 52,320 | 54,320 | 55,830 | 44,678 | 56,005 | 63,477 | 70,008 | 76,744 |
+| 0.009 | 49,443 | 65,213 | 75,712 | 85,316 | 94,910 | 54,920 | 74,590 | 91,448 | 108,984 | 127,084 |
+| 0.010 | 59,400 | 83,737 | 103,162 | 123,014 | 144,193 | 65,671 | 95,660 | 123,344 | 153,921 | 186,498 |
+| 0.011 | 69,866 | 103,811 | 135,392 | 166,640 | 200,992 | 76,680 | 116,719 | 158,581 | 204,384 | 251,002 |
+| 0.012 | 80,196 | 125,056 | 168,072 | 213,453 | 260,049 | 87,383 | 140,738 | 196,034 | 255,327 | 313,595 |
+| 0.013 | 91,890 | 148,248 | 202,809 | 260,423 | 316,706 | 99,643 | 165,970 | 233,300 | 303,559 | 366,704 |
+
+Points outside the windows: failures in 10,000,000 shots (Sinter only, used in no estimate):
+
+| p | Z: d = 3 | 5 | 7 | 9 | 11 | X: d = 3 | 5 | 7 | 9 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.001 | 7,730 | 1,322 | 170 | 24 | 3 | 8,574 | 1,432 | 179 | 16 | 6 |
+| 0.002 | 30,124 | 10,234 | 2,781 | 704 | 187 | 33,690 | 11,364 | 3,475 | 843 | 230 |
+| 0.003 | 65,295 | 33,139 | 14,112 | 5,459 | 2,071 | 73,998 | 37,532 | 16,911 | 6,937 | 2,802 |
+| 0.004 | 113,632 | 75,776 | 43,090 | 23,144 | 11,892 | 127,202 | 85,745 | 51,891 | 30,168 | 16,639 |
+
+Ten of these (d = 7 at 0.001; d = 9 and 11 at 0.001 and 0.002; each basis) have fewer
+than 1000 failures, down to 3 in 10,000,000 (Z, d = 11, p = 0.001: rate 3.0e-7, Wilson
+1.0e-7 to 8.8e-7). Every point used in an estimate has at least
+4,469 failures.
+
+**Check, Sinter against seeded: PASS.** 0 of 440 points disagree.
+Smallest p-value 0.0015 (limit 2.3e-5). 21 p-values are below 0.05;
+22 are expected by chance (chance of at least 21: 0.62). No follow-up run was
+required. The two samples also give the same estimates within their noise: of the 24
+pairs of estimates below, the largest difference is 1.98 combined bootstrap standard deviations
+(X, per shot, pair 5, 7), and one of 24 exceeds 1.96.
+
+**Estimates** (SIMULATED): the p at which the curves cross, with 95% bootstrap intervals
+(statistical only).
+
+| Metric | Estimate | Z, Sinter | Z, seeded | X, Sinter | X, seeded |
+|---|---|---|---|---|---|
+| per shot | pair 3, 5 | 0.00624 [0.00619, 0.00629] | 0.00618 [0.00612, 0.00623] | 0.00613 [0.00608, 0.00618] | 0.00617 [0.00611, 0.00622] |
+| per shot | pair 5, 7 | 0.00740 [0.00735, 0.00745] | 0.00739 [0.00734, 0.00744] | 0.00677 [0.00672, 0.00682] | 0.00670 [0.00666, 0.00675] |
+| per shot | pair 7, 9 | 0.00759 [0.00754, 0.00765] | 0.00762 [0.00757, 0.00767] | 0.00700 [0.00696, 0.00705] | 0.00705 [0.00701, 0.00709] |
+| per shot | pair 9, 11 | 0.00777 [0.00773, 0.00782] | 0.00775 [0.00769, 0.00780] | 0.00705 [0.00701, 0.00709] | 0.00707 [0.00703, 0.00711] |
+| per shot | scaling fit, all five | 0.00717 [0.00716, 0.00717] | 0.00717 [0.00716, 0.00717] | 0.00669 [0.00668, 0.00669] | 0.00669 [0.00669, 0.00670] |
+| per shot | scaling fit, without 3 | 0.00750 [0.00749, 0.00751] | 0.00750 [0.00749, 0.00751] | 0.00689 [0.00688, 0.00690] | 0.00690 [0.00689, 0.00691] |
+| per round | pair 3, 5 | 0.01228 [0.01222, 0.01233] | 0.01226 [0.01220, 0.01231] | 0.01152 [0.01147, 0.01158] | 0.01153 [0.01147, 0.01158] |
+| per round | pair 5, 7 | 0.01168 [0.01163, 0.01173] | 0.01172 [0.01167, 0.01177] | 0.01068 [0.01064, 0.01073] | 0.01071 [0.01066, 0.01076] |
+| per round | pair 7, 9 | 0.01089 [0.01083, 0.01094] | 0.01085 [0.01080, 0.01090] | 0.00983 [0.00979, 0.00987] | 0.00987 [0.00982, 0.00991] |
+| per round | pair 9, 11 | 0.01029 [0.01024, 0.01033] | 0.01032 [0.01028, 0.01037] | 0.00932 [0.00927, 0.00936] | 0.00926 [0.00921, 0.00930] |
+| per round | scaling fit, all five | 0.01121 [0.01120, 0.01121] | 0.01121 [0.01120, 0.01121] | 0.01024 [0.01023, 0.01024] | 0.01024 [0.01023, 0.01024] |
+| per round | scaling fit, without 3 | 0.01088 [0.01087, 0.01089] | 0.01088 [0.01087, 0.01089] | 0.00987 [0.00986, 0.00988] | 0.00987 [0.00986, 0.00988] |
+
+Scaling fits: how well one formula describes all the curves.
+
+| Metric | Distances | Basis | Sample | Points | nu | chi-square / dof |
+|---|---|---|---|---|---|---|
+| per shot | all five | Z | sinter | 100 | 1.29 | 86.4 |
+| per shot | all five | Z | seeded | 100 | 1.29 | 86.4 |
+| per shot | all five | X | sinter | 100 | 1.20 | 41.4 |
+| per shot | all five | X | seeded | 100 | 1.20 | 45.4 |
+| per shot | 5 to 11 | Z | sinter | 80 | 1.27 | 10.4 |
+| per shot | 5 to 11 | Z | seeded | 80 | 1.26 | 9.4 |
+| per shot | 5 to 11 | X | sinter | 80 | 1.17 | 6.2 |
+| per shot | 5 to 11 | X | seeded | 80 | 1.17 | 7.4 |
+| per round | all five | Z | sinter | 145 | 1.60 | 91.7 |
+| per round | all five | Z | seeded | 145 | 1.59 | 90.7 |
+| per round | all five | X | sinter | 145 | 1.48 | 155.9 |
+| per round | all five | X | seeded | 145 | 1.49 | 154.8 |
+| per round | 5 to 11 | Z | sinter | 116 | 1.52 | 42.7 |
+| per round | 5 to 11 | Z | seeded | 116 | 1.52 | 41.9 |
+| per round | 5 to 11 | X | sinter | 116 | 1.43 | 55.2 |
+| per round | 5 to 11 | X | seeded | 116 | 1.43 | 56.4 |
+
+**Result, by the headline rule.** The crossing of the five curves (Z basis, Sinter, per
+shot) is at p = 0.007167, interval [0.007159, 0.007174]. Its chi-square/dof is 86.4,
+far above 2, and the intervals of the two largest pairs, [0.007541, 0.007646] for 7, 9
+and [0.007725, 0.007821] for 9, 11, do not overlap. **Both conditions fail, so this
+number is NOT called a threshold estimate.** The same holds per round: 0.011206
+[0.011198, 0.011214], chi-square/dof 91.7, pair intervals [0.010834, 0.010936] and
+[0.010242, 0.010333].
+
+**The result of this phase is therefore the list of crossings and how they move:**
+
+- Per shot the crossing rises with the distance: Z basis 0.00624, 0.00740, 0.00759,
+  0.00777 for the pairs 3, 5 to 9, 11; X basis 0.00613, 0.00677, 0.00700, 0.00705.
+  The steps get smaller (Z: +0.00115, +0.00020, +0.00018; X: +0.00064, +0.00023, +0.00005).
+- Per round the crossing falls: Z 0.01228, 0.01168, 0.01089, 0.01029; X 0.01152,
+  0.01068, 0.00983, 0.00932. The steps do not get smaller (Z: −0.00061, −0.00079, −0.00060).
+- One place where two neighbouring intervals overlap: X basis, per shot, pairs 7, 9 and
+  9, 11 (Sinter [0.006958, 0.007048] and [0.007007, 0.007095]; seeded [0.007005,
+  0.007088] and [0.007029, 0.007110]). The headline rule was written for the Z basis.
+  Applied to the X basis it would still fail: chi-square/dof of the X scaling fit is 41,
+  and per round the same two X pairs are 0.0005 apart.
+- The two metrics disagree by 0.0025 (Z) and 0.0023 (X) even for the largest pair.
+- The one-formula fit fails everywhere (chi-square/dof 41 to 156 with all five
+  distances; 6 to 56 without distance 3). The narrow intervals of the scaling fits
+  (±0.00001 or less) are intervals of a model that does not describe the data. They are
+  not uncertainties of a threshold.
+- The X basis crosses at lower p than the Z basis in every row of the Sinter sample (by
+  0.0001 to 0.0011). For the pair 3, 5 per shot the difference is within the noise
+  (seeded sample: 0.00001).
+
+**What can be said about the threshold.** HYPOTHESIS, not an estimate: if the per-shot
+crossings keep rising and the per-round crossings keep falling towards a common limit,
+that limit lies between the last two values, about 0.0078 and 0.0103 in the Z basis
+(0.0071 and 0.0093 in the X basis). Nothing in this run shows that they keep doing so,
+and the range is wide. Distances up to 11 with rounds = d do not pin the threshold of
+this model down better than that.
+
+**Next to the UNVERIFIED recollection** that circuit-level thresholds of the surface
+code are "around 1%": our finite-size crossings lie between 0.6% and 1.2%. That is the
+same region. It neither confirms nor contradicts the recollection, which is for
+whatever noise model and decoder its source used.
+
+**Well below the crossings the code works as hoped** (SIMULATED, Z basis, 10,000,000
+shots): at p = 0.001 the failure rate per shot is 7.7e-4, 1.3e-4, 1.7e-5, 2.4e-6, 3.0e-7
+for d = 3 to 11, about a factor 6 to 8 per step in distance (the last two rest on 24
+and 3 failures). At p = 0.004 it is 1.1e-2, 7.6e-3, 4.3e-3, 2.3e-3, 1.2e-3: less than a
+factor 2 per step.
+
+**Caveats:**
+
+1. Finite size: the crossings still move with the distance, in opposite directions for
+   the two metrics. No extrapolation to infinite distance was made.
+2. The intervals are statistical only. They do not include the choice of window, of the
+   fitted curve (quadratic in log-log) or of the distances.
+3. Each basis counts one kind of logical error. A real memory must survive both.
+4. One noise model (Stim's four settings, all equal p). Other circuit-level models give
+   other numbers.
+5. Sinter has no seed: its half of the data cannot be regenerated shot for shot. The
+   seeded half can.
+6. The per-round rate assumes every round fails alike and independently. The first and
+   last round differ, so it is a convention, more so at small d.
+7. One decoder (MWPM without correlations between X and Z errors).
+8. The windows came from a noisy pilot. For the pair 3, 5 per shot the fitted crossing
+   (0.0062) is well inside its window (0.0050 to 0.0070); all 32 pair estimates gave
+   exactly one crossing in every one of the 2000 redraws (column `failed` = 0).
+9. A simulation of a mathematical model, not a hardware measurement.
+
+## E9.4 Are the bootstrap intervals honest? (synthetic data) (2026-11-12)
+
+**Question.** E9.3 reports 95% bootstrap intervals. A unit test of such intervals
+covered the truth in 51 of 60 synthetic experiments, the lowest count the test accepts.
+Do the intervals contain the truth 95% of the time when the model is right?
+
+**Plan and rule, fixed before the run** (docstring of `scripts/phase9_bootstrap_calibration.py`,
+commit `9dea56a`): synthetic binomial counts from curves with a known crossing; no
+circuit is simulated. Part A, pair crossing: rates 0.05 (p/0.007)² and 0.05 (p/0.007)³,
+crossing at 0.007; 9 values of p from 0.006 to 0.008; 20,000 shots per point; 400
+experiments with 300 redraws each. Part B, scaling fit: p_th = 0.0067, nu = 1.4,
+a = 0.05, b = 1.5, c = 20; distances 3, 5, 7, 9; 11 values of p from 0.0055 to 0.0075;
+1,000,000 shots per point; 200 experiments with 200 redraws each. Rule: CALIBRATED if
+in both parts (a) the coverage count is consistent with 95% (exact two-sided binomial
+p-value at least 0.005) and (b) the mean bootstrap standard deviation is within 15% of
+the actual spread of the estimates.
+
+**Seen before the run:** a look at part A with other random numbers (300 experiments,
+not saved) had given 282 of 300. So part A was not a blind prediction.
+
+**Run:** git commit `9dea56ac6a963f7d1fcdd85249a50659b6bfef53` (clean tree), versions as in E9.3,
+seed 20261112 (`default_rng([seed, 9, 4, part, experiment])`), 10 workers, 20.6 s
+(the docstring guessed 3 minutes). One run. Files: `results/phase9_bootstrap_calibration.csv`, `.json`.
+
+| Part | Experiments | With an estimate | Intervals containing the truth | Coverage | p-value against 95% | Bootstrap sd / actual spread | Mean estimate − truth (± its standard error) |
+|---|---|---|---|---|---|---|---|
+| A, pair crossing | 400 | 399 | 382 | 0.957 | 0.59 | 0.993 | -1.19e-05 ± 7.3e-06 |
+| B, scaling fit | 200 | 200 | 191 | 0.955 | 0.91 | 1.053 | 3.80e-08 ± 1.7e-06 |
+
+**Verdict by the rule: CALIBRATED.**
+
+**Things the rule did not ask about, reported anyway:**
+
+- In part A one experiment of 400 gave no estimate (its two fitted curves did not cross
+  exactly once inside the window), and 813 of 119,700 redraws (0.7%) gave none. Those
+  are left out of the interval. With 20,000 shots per point this is a much noisier
+  setting than E9.3, where no redraw failed.
+- In part A the mean estimate is 1.2e-5 below the truth, 1.6 standard errors: no clear bias.
+
+**Caveat.** This says the intervals are right when the fitted model is right. In E9.3
+the scaling model is not right (chi-square/dof 41 to 156), so this run does not rescue
+those intervals. For the pair crossings the model is a local quadratic, which the
+exact curves of Phase 8 follow to 1e-6; whether the sampled curves of E9.3 do is not
+tested here.

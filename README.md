@@ -20,7 +20,7 @@ A repository for simulating, testing, and evaluating quantum error correction co
 | 6 | Stabilizer simulation: Stim sampling, random Clifford circuits, own tableau simulator | done |
 | 7 | Surface code: layout, Stim's memory circuits, detectors | done |
 | 8 | Decoders: lookup table, MWPM (PyMatching), union-find | done |
-| 9 | Thresholds | not started |
+| 9 | Thresholds: circuit-level noise, Sinter sweep, crossings with bootstrap intervals | done (no threshold estimate claimed, see below) |
 | 10-11 | One original question, write-up | not started |
 
 **The MVP (Phases 0 to 4) is complete.** The quickest tour is the demo notebook,
@@ -97,6 +97,27 @@ too (entry E8.2). No noisy checks yet: that is Phase 9.
 
 ![Phase 8 result](figures/phase8_decoders.png)
 
+Phase 9: thresholds, with noise on every operation and the checks measured d times
+(SIMULATED; distances 3 to 11, rounds = distance, MWPM, 1.28×10⁹ shots, entry E9.3).
+The curves of neighbouring distances cross between p = 0.6% and 1.2%, and **the
+crossing still moves with the distance**: per shot (d rounds) it rises from 0.0062
+(distances 3, 5) to 0.0078 (9, 11); per round it falls from 0.0123 to 0.0103 (Z basis;
+the X basis is 0.0001 to 0.0011 lower). One formula for all five curves does not fit
+(chi-square per degree of freedom 86, where about 1 would be a fit). A rule written
+before the run says when a number may be called a threshold estimate; its conditions
+are not met, so **this project does not claim a threshold value.** If both sequences
+keep moving towards a common limit, it lies between about 0.0078 and 0.0103 for this
+noise model and decoder (HYPOTHESIS). The intervals in the figure are statistical only.
+
+Checks behind this: at distance 3 the whole pipeline agrees with exact bounds computed
+from every set of up to three faults (2.2×10⁹ shots, entry E9.1); Sinter, which has no
+seed, agrees with our seeded pipeline at all 440 fit points (E9.3); the bootstrap
+intervals contain the truth about 95% of the time on synthetic data (E9.4).
+
+![Phase 9 result](figures/phase9_threshold.png)
+
+![Phase 9 exact check](figures/phase9_low_p_check.png)
+
 ```bash
 python scripts/phase1_classical_mc.py         # about 25 s; rewrites results/ and figures/
 python scripts/phase3_channel_statistics.py   # about 5 s
@@ -109,12 +130,16 @@ python scripts/phase7_detection_rates.py       # about 30 s
 python scripts/phase7_layout_figure.py         # redraws the layout figure (no simulation)
 python scripts/phase8_decoders.py              # about 2.5 minutes
 python scripts/phase8_stim_matching.py         # about 15 s
-python scripts/mutation_check.py              # plants 68 bugs; all should be CAUGHT
+python scripts/phase9_low_p_check.py           # about 75 s
+python scripts/phase9_pilot.py --report        # prints the saved pilot (without --report: re-runs it, about 100 s)
+python scripts/phase9_threshold.py --plot-only # redraws the figure; the full sweep takes about 95 minutes
+python scripts/phase9_bootstrap_calibration.py # about 20 s
+python scripts/mutation_check.py              # plants 91 bugs; all should be CAUGHT
 ```
 
 ## Layout
 
-- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `noise.py`, `codes.py`, `stabilizer.py`, `clifford.py`, `stim_tools.py`, `tableau.py`, `surface.py`, `decoders.py`, `experiment.py`, `provenance.py`, `plotting.py` so far)
+- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `noise.py`, `codes.py`, `stabilizer.py`, `clifford.py`, `stim_tools.py`, `tableau.py`, `surface.py`, `decoders.py`, `threshold.py`, `experiment.py`, `provenance.py`, `plotting.py` so far)
 - `scripts/` experiments that write to `results/` (raw CSV + JSON metadata) and `figures/`, and `mutation_check.py`, which plants deliberate bugs to see whether the tests notice
 - `notebooks/demo_mvp.ipynb` the MVP demo; the tests re-run it end to end
 - `tests/` pytest tests, written before the code they test
