@@ -18,7 +18,8 @@ A repository for simulating, testing, and evaluating quantum error correction co
 | 4 | First quantum codes (3-qubit, Shor), demo notebook | done |
 | 5 | Stabilizer formalism, CSS codes, Steane code, first Stim cross-checks | done |
 | 6 | Stabilizer simulation: Stim sampling, random Clifford circuits, own tableau simulator | done |
-| 7-9 | Surface code, decoders, thresholds | not started |
+| 7 | Surface code: layout, Stim's memory circuits, detectors | done |
+| 8-9 | Decoders, thresholds | not started |
 | 10-11 | One original question, write-up | not started |
 
 **The MVP (Phases 0 to 4) is complete.** The quickest tour is the demo notebook,
@@ -72,6 +73,17 @@ records are possible (entry E6.2). The repo also has its own small stabilizer si
 
 ![Phase 6 result](figures/phase6_stim_codes.png)
 
+Phase 7: the rotated surface code. Our own layout (below) is a valid code of distance
+3 and 5 and matches what Stim's generated circuits measure. The derived sizes hold for
+d = 3, 5, 7: 2d² - 1 qubits and r(d² - 1) detectors for r rounds. Without noise no
+detector fires. With noise, detectors fire as often as predicted for each of Stim's
+four noise settings (240 detectors, 5.8×10⁷ shots, entry E7.1). These are detection
+events only: no decoder and no logical error rate yet.
+
+![Phase 7 layout](figures/phase7_layout.png)
+
+![Phase 7 result](figures/phase7_detection_rates.png)
+
 ```bash
 python scripts/phase1_classical_mc.py         # about 25 s; rewrites results/ and figures/
 python scripts/phase3_channel_statistics.py   # about 5 s
@@ -80,12 +92,14 @@ python scripts/phase4_logical_error.py         # about 3 minutes
 python scripts/phase5_steane.py                # about 2.5 minutes
 python scripts/phase6_stim_codes.py            # about 20 s
 python scripts/phase6_random_clifford.py       # about 15 s
-python scripts/mutation_check.py              # plants 40 bugs; all should be CAUGHT
+python scripts/phase7_detection_rates.py       # about 30 s
+python scripts/phase7_layout_figure.py         # redraws the layout figure (no simulation)
+python scripts/mutation_check.py              # plants 53 bugs; all should be CAUGHT
 ```
 
 ## Layout
 
-- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `noise.py`, `codes.py`, `stabilizer.py`, `clifford.py`, `stim_tools.py`, `tableau.py`, `experiment.py`, `provenance.py`, `plotting.py` so far)
+- `src/qec/` library code (`gf2.py`, `stats.py`, `classical.py`, `statevector.py`, `pauli.py`, `noise.py`, `codes.py`, `stabilizer.py`, `clifford.py`, `stim_tools.py`, `tableau.py`, `surface.py`, `experiment.py`, `provenance.py`, `plotting.py` so far)
 - `scripts/` experiments that write to `results/` (raw CSV + JSON metadata) and `figures/`, and `mutation_check.py`, which plants deliberate bugs to see whether the tests notice
 - `notebooks/demo_mvp.ipynb` the MVP demo; the tests re-run it end to end
 - `tests/` pytest tests, written before the code they test

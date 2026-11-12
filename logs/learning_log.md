@@ -396,3 +396,82 @@ tableau simulator was also built.
 - The Aaronson-Gottesman reference (arXiv:quant-ph/0406196) is recalled from memory and marked for checking.
 ## Next Step
 - Phase 7: the surface code: Stim-generated rotated memory circuits; derive the qubit and detector counts first, then verify them for d = 3, 5, 7, and check that a noiseless run gives no detection events.
+
+# 2026-11-12, Phase 7 (Surface code: layout, Stim's memory circuits, detectors)
+_Entry written by Claude Code as part of the AI-built prototype (PLAN.md). Kshitij has
+not studied it yet; the study note is docs/study/phase7.md._
+
+**Milestone status: COMPLETE** (exit criteria: a noiseless run gives zero detection
+events; detector and qubit counts match the derived formulas for d = 3, 5, 7).
+## Learned
+- The rotated surface code of distance d: d² data qubits on a grid, d² - 1 checks (squares alternating X/Z, two-qubit checks on the sides), one stored qubit. (ESTABLISHED; our layout is tested)
+- A memory experiment runs r rounds of checks and then reads every data qubit. A detector is a set of measurements whose parity is certain without errors; there are r(d² - 1) of them. (DERIVED first, then confirmed on Stim's circuits)
+- A data error fires a pair of detectors side by side, a wrong measurement a pair one after the other in time, an error at the edge a single one. (tested)
+- What each of Stim's four noise settings adds to the circuit, and how often a detector fires because of it. (DERIVED, tested, SIMULATED)
+- `src/qec/surface.py`: our own layout (`rotated_layout`), Stim's circuit (`memory_circuit`), counts read from a circuit, one error put in by hand (`with_fault`), exact firing probabilities (`detection_probabilities`).
+## Verified
+- Tests first: 108 tests were written before `surface.py` existed and before any surface-code circuit had been generated in this project. First run: `ImportError: cannot import name 'surface'`. All 108 passed on the first run of the implementation. That includes the conventions I had only recalled (coordinates, which check type sits on which side, the observable being the top row, Stim's qubit numbering, `num_qubits` = 26, 64, 118).
+- 12 tests were added afterwards: 7 before the experiment ran (batched counting; Stim's search for the smallest undetected logical error) and 5 after it, while writing the study note (every row is the same logical Z; the order of the CNOTs). The CNOT-order test records what was read from the circuit; it is not a prediction.
+- Final full run (real output, Python 3.14.7, pytest 9.2.0):
+  ```
+  tests/test_classical.py .......................                          [  5%]
+  tests/test_clifford.py ........                                          [  7%]
+  tests/test_codes.py ........................................             [ 17%]
+  tests/test_experiment.py ........                                        [ 19%]
+  tests/test_gates.py ...........                                          [ 22%]
+  tests/test_gf2.py .....................                                  [ 27%]
+  tests/test_noise.py .........................                            [ 34%]
+  tests/test_notebook.py .                                                 [ 34%]
+  tests/test_pauli.py .....................                                [ 39%]
+  tests/test_provenance.py ....                                            [ 40%]
+  tests/test_qiskit_crosscheck.py .....                                    [ 41%]
+  tests/test_stabilizer.py .................                               [ 46%]
+  tests/test_statevector.py .......................                        [ 51%]
+  tests/test_stats.py .................................                    [ 60%]
+  tests/test_stim_crosscheck.py ........                                   [ 62%]
+  tests/test_stim_tools.py ........                                        [ 64%]
+  tests/test_surface.py .................................................. [ 76%]
+  ......................................................................   [ 94%]
+  tests/test_tableau.py .......................                            [100%]
+  
+  ============================= 399 passed in 36.60s =============================
+  ```
+- Mutation check (real output of `python scripts/mutation_check.py`, last 14 of its 54 lines; the 40 planted bugs of Phases 0 to 6 were also all caught):
+  ```
+  CAUGHT | rotated_layout: X and Z squares swapped | 1 failed, 38 passed in 0.18s
+  CAUGHT | rotated_layout: two-qubit X checks on the wrong sides | 1 failed, 38 passed in 0.18s
+  CAUGHT | logical_labels: logical Z on a column instead of a row | 1 failed, 38 passed in 0.18s
+  CAUGHT | expected_counts: too many detectors | 1 failed in 0.13s
+  CAUGHT | circuit_counts: takes Stim's num_qubits as the number of qubits | 1 failed, 3 passed in 0.14s
+  CAUGHT | checks_from_circuit: control and target mixed up | 1 failed, 51 passed in 0.31s
+  CAUGHT | memory_circuit: p does not reach the reset noise | 1 failed, 89 passed in 0.45s
+  CAUGHT | noise_locations: a two-qubit error split into two single ones | 1 failed, 98 passed in 0.94s
+  CAUGHT | fault_paulis: two-qubit depolarizing with p/16 | 1 failed, 97 passed in 0.93s
+  CAUGHT | with_fault: the error is placed at the end of the circuit | 1 failed, 82 passed in 0.40s
+  CAUGHT | run_once: accepts random detectors | 1 failed, 96 passed in 0.91s
+  CAUGHT | count_detection_events: only the last batch is counted | 1 failed, 82 passed in 0.43s
+  CAUGHT | detection_probabilities: probabilities added, no odd-number rule | 1 failed, 99 passed in 0.96s
+  53 of 53 planted bugs were caught
+  ```
+- Exact, our layout: checks commute, are independent and store one qubit (d = 3, 5, 7); lightest logical operator has weight d (d = 3 over all Pauli strings; d = 3 and 5 over X-only and Z-only strings).
+- Exact, Stim's circuit against our layout: the checks read from the CNOTs are ours (d = 3, 5, 7, both bases); after one noiseless round every measured bit equals the value of our check operator on Stim's simulated state (d = 3, 5).
+- Exact, counts: 17 / 49 / 97 qubits, r(d² - 1) detectors split as (d² - 1)/2, d² - 1, ..., (d² - 1)/2, and r(d² - 1) + d² measurements, for d = 3, 5, 7, rounds 1, 2, 3 and d, both bases.
+- Exact, no noise: no detection event and no observable flip in 2000 shots, d = 3, 5, 7, rounds 1, 2 and d, both bases; a noisy run does produce events (negative control).
+- Exact, single errors (d = 3 and 5, 3 rounds, Z basis): every X, Y, Z data error at the start of every round, every wrong measurement, every wrong reset fires exactly the detectors predicted from our layout, and flips the observable exactly when predicted.
+- Exact, firing probabilities: hand formulas for three noise settings equal the enumeration of single errors to 14 digits (d = 3, 5; p = 0.01, 0.2); the enumeration equals Stim's own error analysis to 13 digits for gate noise and for all four settings together.
+- SIMULATED (logs/experiment_log.md): E7.1, 240 detectors, 58,161,218 Stim shots, PASS (no point disagrees; 7 of 232 intervals miss, 11.6 expected).
+## Problems found
+- None in the library. Two mistakes in tests I added later: `1050 * (uint8 array)` overflowed (the known gotcha), and a call to a function name that does not exist (`pauli_product` for `pauli_multiply`). Both were fixed in the tests.
+- A first version of `with_fault` in my plan used plain Pauli gates. That cannot work: Stim reports detection events relative to the circuit as written, so an added X gate fires nothing. Errors are put in as `X_ERROR(1)` instead (decision D7.3). This was noticed while writing the implementation, before it was first run.
+- Everything passing on the first run is also what empty tests would do. The evidence that the tests have teeth is the planted-bug check: 13 bugs in `surface.py`, all caught.
+## Unclear
+- Distance 7 was not searched by our own code. Stim's search says 7, but it only considers single errors that fire at most two detectors.
+- Why the order of the CNOTs protects the distance is recalled from the literature, not derived or tested here.
+- The enumeration uses Stim to follow each single error through the circuit. Its agreement with Stim's error analysis compares two parts of Stim. The parts that do not depend on Stim's error handling are the hand formulas (three settings) and the layout tests.
+- E7.1 covers d = 3 and 5, 3 rounds, Z basis, one detector of each kind (240 of the 960 detectors in its 20 circuits).
+- X-type squares fire more often than Z-type ones under gate noise. The two extra H gates explain about 0.0027 of a 0.0037 gap by a first-order count (HYPOTHESIS); the rest is not explained.
+- The single-error tests use the Z-basis circuit only. For the X basis, counts, zero events and the comparison with Stim's error analysis are tested.
+- No decoder and no logical error rate yet. Nothing here says how well the code protects.
+- References still to be verified by Kshitij: Dennis et al. arXiv:quant-ph/0110143, Fowler et al. arXiv:1208.0928.
+## Next Step
+- Phase 8: decoders. Lookup table for the distance-3 surface code under code-capacity noise against PyMatching (MWPM) on the same samples; say clearly where the two can be compared.

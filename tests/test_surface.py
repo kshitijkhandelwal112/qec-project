@@ -191,6 +191,20 @@ def test_logical_operators_are_valid(d):
     assert not pauli.paulis_commute(logical_x, logical_z)
 
 
+@pytest.mark.parametrize("d", [3, 5])
+def test_every_row_is_the_same_logical_z_and_every_column_the_same_logical_x(d):
+    # Two operators act the same way on the stored qubit if their product is a product of checks.
+    layout = surface.rotated_layout(d)
+    matrix = stabilizer.css_check_matrix(*surface.parity_matrices(layout))
+    logical_x, logical_z = surface.logical_labels(layout)
+    for line in range(1, 2 * d, 2):
+        row = "".join("Z" if y == line else "I" for _, y in layout.data)
+        column = "".join("X" if x == line else "I" for x, _ in layout.data)
+        assert stabilizer.in_group(matrix, pauli.pauli_multiply(logical_z, row)[1])
+        assert stabilizer.in_group(matrix, pauli.pauli_multiply(logical_x, column)[1])
+    assert not stabilizer.in_group(matrix, logical_z) and not stabilizer.in_group(matrix, logical_x)
+
+
 def lightest_logical(h_other, partner, up_to):
     """Smallest set of qubits (size <= up_to) on which one Pauli letter passes every
     check of the other type and still anticommutes with the partner logical operator."""
@@ -240,6 +254,20 @@ def test_checks_read_from_stim_equal_our_layout(d, basis):
     assert {c: set(s) for c, s in z_checks.items()} == {c: set(s) for c, s in layout.z_checks.items()}
     used = set(layout.data) | set(layout.x_checks) | set(layout.z_checks)
     assert set(surface.qubit_coordinates(circuit).values()) == used
+
+
+@pytest.mark.parametrize("d", DISTANCES)
+def test_order_of_the_cnots_as_read_from_stim(d):
+    # OBSERVED, not predicted: this test was written after printing the distance-3 circuit.
+    # Offsets (dx, dy) from the measure qubit to the data qubit, y growing downwards.
+    # X-type: the last two data qubits are side by side in a row; Z-type: in a column.
+    order = {"X": [(1, 1), (-1, 1), (1, -1), (-1, -1)], "Z": [(1, 1), (1, -1), (-1, 1), (-1, -1)]}
+    layout = surface.rotated_layout(d)
+    x_checks, z_checks = surface.checks_from_circuit(surface.memory_circuit(d, rounds=1))
+    for letter, checks, ours in (("X", x_checks, layout.x_checks), ("Z", z_checks, layout.z_checks)):
+        for (cx, cy), support in checks.items():
+            expected = [(cx + dx, cy + dy) for dx, dy in order[letter] if (cx + dx, cy + dy) in ours[(cx, cy)]]
+            assert list(support) == expected
 
 
 @pytest.mark.parametrize("d", [3, 5])

@@ -364,3 +364,60 @@ Why: with 40 bugs and a 20-second suite it had become slow. A bug its own tests 
 is still run against everything.
 
 **Schedule.** Phase 6 was finished on day 2 (2026-11-12); the plan has it on day 3.
+
+## Phase 7 (2026-11-12)
+
+**D7.1 The layout is built by our own code and compared with Stim's circuit.**
+Why: PLAN.md asks for Stim-generated circuits, but wrapping the generator alone would
+verify nothing about what the circuit measures. `rotated_layout` gives check matrices
+that Phase 5's tools can test (commutation, one stored qubit, distance), and the same
+object predicts which detectors a given error fires. Alternative: trust the generator.
+
+**D7.2 Coordinates, sides and the observable copy Stim's conventions, from memory.**
+A convention cannot be derived. I wrote down what I recalled (data qubits at odd
+coordinates, X-type checks on top and bottom, observable = top row, qubit number =
+x + (2d+1)(y // 2)) and let the tests decide. All held on the first run.
+
+**D7.3 A single error is put in as an error with probability 1 (`X_ERROR(1)`), at one of Stim's own noise positions.**
+Why: Stim's detector sampler reports events relative to the circuit as written, so a
+plain X gate is not an error. Using Stim's noise positions means the tests describe
+the errors the noise model can actually produce. Alternative: simulate measurement
+records and recompute the detectors ourselves.
+
+**D7.4 Exact firing probabilities come from listing every single error (15 per CNOT), one circuit per error.**
+Why: it is the definition, with no shortcut to get wrong. It costs about 2 s for
+distance 5 with 3 rounds. Alternatives: use the fact that effects add (4 runs per
+CNOT instead of 15), or read Stim's detector error model. The second is used only in
+a test, as a cross-check; that model is introduced properly in Phase 8.
+
+**D7.5 An experiment (E7.1) was added although PLAN.md lists none for Phase 7.**
+Why: Phase 9 depends on what Stim's four noise settings do, and
+`docs/noise_models.md` carried an UNVERIFIED statement about them. E7.1 samples each
+setting alone and all four together. It reports detection fractions, not logical
+error rates.
+
+**D7.6 E7.1 tests one detector of each kind, each with its own sample.**
+Why: detectors in the same shot are correlated, and the follow-up rule (number of 95%
+misses) assumes independent points. Cost: all but one column of every sample is
+thrown away, and 240 of 960 detectors are tested. Alternative: all detectors from one
+sample per circuit, keeping only the Bonferroni rule.
+
+**D7.7 For gate noise and for all four settings, E7.1's prediction is computed at run time. This is an exception to D4.6.**
+There is no formula to write into the script. The enumeration is tested against the
+hand formulas and against Stim's error analysis, and the script says which
+predictions are formulas and which are computed.
+
+**D7.8 The distance is searched up to d = 5 only, and for d = 5 only over X-only and Z-only strings.**
+Why: the search of Phase 5 over all Pauli strings is too slow beyond 9 qubits. For a
+CSS code one letter is enough (argument in the test). d = 7 would need about 16
+million subsets per letter. Stim's `shortest_graphlike_error` (3, 5, 7) is recorded as
+a further check and labelled as Stim's.
+
+**D7.9 `mutation_check.py` accepts file names, to run only the bugs planted in those files.**
+Why: the full check now plants 53 bugs. The full run is still done at the end of a phase.
+
+**D7.10 Five tests were added after the experiment's code commit.**
+E7.1 records commit `6728390`. The tests added later (equivalent rows and columns,
+CNOT order) do not touch the library or the script.
+
+**Schedule.** Phase 7 was finished on day 2 (2026-11-12); the plan has it on day 3.

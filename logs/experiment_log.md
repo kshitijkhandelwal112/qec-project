@@ -654,3 +654,70 @@ numpy 2.5.4. 6,000,000 Stim shots in 13 s. Files: `results/phase6_random_cliffor
    possible records but not their frequencies.
 3. The gate set is H, S, X, Y, Z, CNOT with measurements in the 0/1 basis only. No
    resets, no other measurement bases, no noise.
+
+## E7.1 How often detectors fire: Stim's four noise settings (2026-11-12)
+
+**Plan, fixed before the run** (docstring of `scripts/phase7_detection_rates.py`, commit `6728390`):
+
+| Item | Value |
+|---|---|
+| Circuits | Stim `surface_code:rotated_memory_z`, distance 3 and 5, 3 rounds |
+| Decoder | none. This run counts detection events; it gives no logical error rate |
+| Arms | `data`: only `before_round_data_depolarization` = p; `measure`: only `before_measure_flip_probability` = p; `reset`: only `after_reset_flip_probability` = p; `gates`: only `after_clifford_depolarization` = p; `all`: all four = p |
+| p values | 0.001 and 0.01 |
+| Points | per circuit, the first detector (in Stim's order) of each kind: time slice 0 to 3 × check type × check weight, 12 per circuit, 240 in all. Each point has its own sample and seed |
+| Metric | detection fraction per shot of that detector |
+| Predictions, `data`/`measure`/`reset` | hand formulas with odd(q, n) = (1 - (1 - 2q)^n)/2; see the table in `docs/study/phase7.md` |
+| Predictions, `gates`/`all` | exact enumeration of every single error (`surface.detection_probabilities`), computed at run time |
+| Shots | ceil(1000 / prediction), between 1e5 and 2e6; 1e5 where the prediction is 0 |
+| Agreement rule | a point disagrees if its exact two-sided binomial p-value is below 0.01 / 240 = 4.2e-5 |
+| Follow-up rule | replicate with seed + 1 if the chance of the observed number of 95% misses is below 1% |
+| Seed | 20261112; point i uses Stim seed 20261112 × 100000 + 70000 + i |
+
+**Run:** git commit `672839070db6b22a7b8c2b3626868e29232eee88` (clean tree), Python 3.14.7, stim 1.16.0,
+numpy 2.5.4. 58,161,218 Stim shots in 25 s. Files: `results/phase7_detection_rates.csv`
+(one row per point), `results/phase7_detection_rates.json`, `figures/phase7_detection_rates.png`.
+One run; no reruns.
+
+**Result (SIMULATED): PASS.** No point disagrees. Smallest p-value 0.0090 (threshold
+4.2e-5). 7 of 232 95% intervals miss the prediction (11.6 expected by chance; chance
+of 7 or more: 0.95), so no follow-up. Every random point had at least 1000 expected events.
+
+| Arm | p | Points | Prediction (min to max) | Shots | Events | Largest abs z | Smallest p-value | Intervals missing |
+|---|---|---|---|---|---|---|---|---|
+| data | 0.001 | 24 | 0 to 0.002661 | 11,662,520 | 20,213 | 2.09 | 0.040 | 1 of 20 |
+| data | 0.01 | 24 | 0 to 0.02614 | 2,400,000 | 39,182 | 1.97 | 0.051 | 1 of 20 |
+| measure | 0.001 | 24 | 0.001 to 0.00498 | 13,077,622 | 23,932 | 2.03 | 0.042 | 1 of 24 |
+| measure | 0.01 | 24 | 0.01 to 0.04804 | 2,400,000 | 50,857 | 2.32 | 0.020 | 1 of 24 |
+| reset | 0.001 | 24 | 0.001 to 0.00498 | 13,077,622 | 23,963 | 2.66 | 0.009 | 1 of 24 |
+| reset | 0.01 | 24 | 0.01 to 0.04804 | 2,400,000 | 50,916 | 2.36 | 0.018 | 1 of 24 |
+| gates | 0.001 | 24 | 0.001066 to 0.01264 | 5,738,849 | 24,826 | 1.94 | 0.053 | 0 of 24 |
+| gates | 0.01 | 24 | 0.01061 to 0.1135 | 2,400,000 | 146,140 | 1.95 | 0.053 | 0 of 24 |
+| all | 0.001 | 24 | 0.006365 to 0.01911 | 2,604,605 | 31,492 | 2.09 | 0.038 | 1 of 24 |
+| all | 0.01 | 24 | 0.06056 to 0.1621 | 2,400,000 | 265,671 | 1.72 | 0.086 | 0 of 24 |
+
+The 8 points predicted never to fire (`data` arm, final time slice) fired 0 times in 800,000 shots.
+
+Exact firing probabilities with all four settings at p (DERIVED by enumeration, stored in the JSON file):
+
+| d | Rounds | p | Detectors | Average | Smallest | Largest |
+|---|---|---|---|---|---|---|
+| 3 | 3 | 0.001 | 24 | 0.01228 | 0.00505 | 0.01808 |
+| 3 | 3 | 0.01 | 24 | 0.10969 | 0.04860 | 0.15481 |
+| 5 | 3 | 0.001 | 72 | 0.01401 | 0.00505 | 0.02064 |
+| 5 | 3 | 0.01 | 72 | 0.12312 | 0.04860 | 0.17283 |
+
+**Caveats:**
+
+1. This is not a logical error rate and involves no decoder. It shows that the
+   generated circuits put noise where we think they do.
+2. For the `gates` and `all` arms the prediction is computed by our enumeration, which
+   uses Stim to follow each single error through the circuit. What is independent of
+   it is Stim's random sampling. For the other three arms the predictions are formulas.
+3. 240 of the 960 detectors in the 20 circuits were sampled, one of each kind. For
+   the first three arms the formula depends only on the kind. For `gates` and `all`
+   detectors of the same kind can differ by position; those were compared with the
+   exact value for that one detector only.
+4. Distance 3 and 5, 3 rounds, Z basis, two values of p. Nothing is claimed beyond that.
+5. Before the real run the script was smoke-tested once with 0.1% of the shots, with
+   output written outside the repository. That output is not a result and was not kept.

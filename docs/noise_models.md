@@ -63,9 +63,17 @@ single-qubit channels. Stim's help for `DEPOLARIZE2` states maximal mixing at 93
   uses rounds = d.
 - **Used in:** no phase of PLAN.md requires it. It is a candidate for the "changed
   noise model" of Phase 10. It is defined here because it sits between the other two.
-- UNVERIFIED until a generated circuit is inspected in Phase 7: in Stim's generated
-  circuits this model corresponds to setting only `before_round_data_depolarization`
-  and `before_measure_flip_probability`.
+- **In Stim's generated circuits** (inspected in Phase 7, Stim 1.16.0): setting only
+  `before_round_data_depolarization` and `before_measure_flip_probability` gives
+  depolarizing noise on every data qubit at the start of each round and a flip before
+  every measurement, with no gate errors, so nothing spreads. Two details differ from
+  the description above: the final read-out of the data qubits is flipped with the
+  same probability, and there is no data noise between the last round and that
+  read-out. (OBSERVED in the printed circuit; the effect of every such single error
+  is tested in `tests/test_surface.py`, and the firing rates are SIMULATED in E7.1.)
+- With only `before_round_data_depolarization` and one round, the same circuit is
+  code-capacity noise: one error per data qubit, then perfect checks. (DERIVED from
+  the same inspection; not yet used.)
 
 ## Level 3: circuit-level noise
 
@@ -82,8 +90,20 @@ single-qubit channels. Stim's help for `DEPOLARIZE2` states maximal mixing at 93
   sweep, one p for all four mechanisms) and Phase 10.
 - **In Stim:** `stim.Circuit.generated` takes `after_clifford_depolarization`,
   `before_round_data_depolarization`, `before_measure_flip_probability` and
-  `after_reset_flip_probability`. These parameter names were read from the Stim
-  1.16.0 docstring on 2026-11-11; how the circuit uses them is checked in Phase 7.
+  `after_reset_flip_probability`. What they add, as read from the circuits of Stim
+  1.16.0 in Phase 7 and confirmed by tests and by E7.1:
+
+  | Argument | Added to the circuit |
+  |---|---|
+  | `after_clifford_depolarization` | `DEPOLARIZE1` after every H, `DEPOLARIZE2` after every CNOT |
+  | `before_round_data_depolarization` | `DEPOLARIZE1` on every data qubit at the start of each round |
+  | `before_measure_flip_probability` | a flip before every measurement (measure qubits each round, data qubits at the end) |
+  | `after_reset_flip_probability` | a flip after every reset (all qubits at the start, measure qubits after each round) |
+
+  A qubit that waits while other qubits are operated on gets no error of its own; the
+  once-per-round data depolarization is the only stand-in for that. The flips are X
+  errors for 0/1 resets and measurements, Z errors for the +/- ones of the X-basis
+  experiment.
 
 ## Which phase uses which
 
