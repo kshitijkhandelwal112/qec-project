@@ -1,0 +1,172 @@
+{
+  "timestamp_utc": "2026-11-12T19:53:43+00:00",
+  "git_commit": "cbee8eee242b263e900918bcb5a5424700ff635c",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase10_pilot",
+  "plan": "docs/experiment_plan.md, section 8 (E10.2)",
+  "purpose": "pilot: cost of both decoders and the baseline's failure rates in DEP; no failure count of the correlated decoder is recorded; not used in any estimate",
+  "seed": 20261113,
+  "seeding": "cost samples: Stim seed = seed * 100000 + 20000 + point number; Sinter (DEP baseline): none",
+  "code": "rotated surface code, rounds = distance, Z basis",
+  "noise_models": "cost: circuit (all four of Stim's noise settings = p); baseline: dep (depolarizing on the data qubits before every round and flipped measurement results, both p)",
+  "decoder": "plain: pymatching from circuit.detector_error_model(decompose_errors=True); correlated (timed only): the same with enable_correlations=True",
+  "metric": "logical error rate per shot (d rounds) of the plain decoder; core-seconds per million shots",
+  "interval": "Wilson, 95%",
+  "shots_scale": 1.0,
+  "workers": 10,
+  "seconds": 34.2,
+  "cost": [
+    {
+      "distance": 3,
+      "rounds": 3,
+      "p": 0.004,
+      "shots": 100000,
+      "sampling_core_seconds_per_million_shots": 0.18148167000617832,
+      "plain_core_seconds_per_million_shots": 0.25816084002144635,
+      "correlated_core_seconds_per_million_shots": 0.8572499999718275,
+      "both_decoders_core_seconds_per_million_shots": 1.2968925099994522
+    },
+    {
+      "distance": 3,
+      "rounds": 3,
+      "p": 0.008,
+      "shots": 100000,
+      "sampling_core_seconds_per_million_shots": 0.3652637499908451,
+      "plain_core_seconds_per_million_shots": 0.6367233300989028,
+      "correlated_core_seconds_per_million_shots": 1.5658150000672322,
+      "both_decoders_core_seconds_per_million_shots": 2.56780208015698
+    },
+    {
+      "distance": 5,
+      "rounds": 5,
+      "p": 0.004,
+      "shots": 100000,
+      "sampling_core_seconds_per_million_shots": 1.1576845799572766,
+      "plain_core_seconds_per_million_shots": 2.4172304100648034,
+      "correlated_core_seconds_per_million_shots": 6.846167080075247,
+      "both_decoders_core_seconds_per_million_shots": 10.421082070097327
+    },
+    {
+      "distance": 5,
+      "rounds": 5,
+      "p": 0.008,
+      "shots": 100000,
+      "sampling_core_seconds_per_million_shots": 1.8776950000028592,
+      "plain_core_seconds_per_million_shots": 5.463287499878788,
+      "correlated_core_seconds_per_million_shots": 14.05474792001769,
+      "both_decoders_core_seconds_per_million_shots": 21.395730419899337
+    },
+    {
+      "distance": 7,
+      "rounds": 7,
+      "p": 0.004,
+      "shots": 100000,
+      "sampling_core_seconds_per_million_shots": 3.1863358299597166,
+      "plain_core_seconds_per_million_shots": 8.074487920093816,
+      "correlated_core_seconds_per_million_shots": 19.756391249975422,
+      "both_decoders_core_seconds_per_million_shots": 31.017215000028955
+    },
+    {
+      "distance": 7,
+      "rounds": 7,
+      "p": 0.008,
+      "shots": 100000,
+      "sampling_core_seconds_per_million_shots": 6.383062079985393,
+      "plain_core_seconds_per_million_shots": 18.983243750117254,
+      "correlated_core_seconds_per_million_shots": 45.65574792010011,
+      "both_decoders_core_seconds_per_million_shots": 71.02205375020276
+    },
+    {
+      "distance": 9,
+      "rounds": 9,
+      "p": 0.004,
+      "shots": 100000,
+      "sampling_core_seconds_per_million_shots": 7.0502125000348315,
+      "plain_core_seconds_per_million_shots": 17.160144579829648,
+      "correlated_core_seconds_per_million_shots": 43.89890791993821,
+      "both_decoders_core_seconds_per_million_shots": 68.10926499980269
+    },
+    {
+      "distance": 9,
+      "rounds": 9,
+      "p": 0.008,
+      "shots": 100000,
+      "sampling_core_seconds_per_million_shots": 9.920058329880703,
+      "plain_core_seconds_per_million_shots": 44.12345708988141,
+      "correlated_core_seconds_per_million_shots": 99.18180749999009,
+      "both_decoders_core_seconds_per_million_shots": 153.22532291975222
+    },
+    {
+      "distance": 11,
+      "rounds": 11,
+      "p": 0.004,
+      "shots": 100000,
+      "sampling_core_seconds_per_million_shots": 10.383929159870604,
+      "plain_core_seconds_per_million_shots": 30.646384580177255,
+      "correlated_core_seconds_per_million_shots": 76.09412123987568,
+      "both_decoders_core_seconds_per_million_shots": 117.12443497992354
+    },
+    {
+      "distance": 11,
+      "rounds": 11,
+      "p": 0.008,
+      "shots": 100000,
+      "sampling_core_seconds_per_million_shots": 13.704625419923104,
+      "plain_core_seconds_per_million_shots": 86.18278832989745,
+      "correlated_core_seconds_per_million_shots": 198.17973291996165,
+      "both_decoders_core_seconds_per_million_shots": 298.06714666978223
+    }
+  ],
+  "settings_for_main_run": {
+    "rough_per_shot_crossings_of_the_baseline_in_dep": {
+      "3_5": [
+        0.03865832594075354
+      ],
+      "5_7": [
+        0.03925674336631424
+      ]
+    },
+    "c": 0.03865832594075354,
+    "part_a_p_values": [
+      0.012,
+      0.015,
+      0.019,
+      0.023,
+      0.027,
+      0.031
+    ],
+    "estimated_minutes_by_cut": {
+      "none": 128.0163003625642,
+      "part C without distance 11": 79.9281340331727,
+      "part C without the X basis": 59.90578736012511,
+      "part B without p = 0.001": 47.36271313638713,
+      "no part C": 27.340366463339546
+    },
+    "cuts_applied": [
+      "part C without distance 11"
+    ],
+    "estimated_minutes": 79.9281340331727,
+    "correlated_over_plain_decoding_time": {
+      "d=3, p=0.004": 3.320604317450364,
+      "d=3, p=0.008": 2.4591764209802283,
+      "d=5, p=0.004": 2.832236038223476,
+      "d=5, p=0.008": 2.5725806888854956,
+      "d=7, p=0.004": 2.446767082381848,
+      "d=7, p=0.008": 2.4050551381566763,
+      "d=9, p=0.004": 2.558189863478062,
+      "d=9, p=0.008": 2.247824944857616,
+      "d=11, p=0.004": 2.482972209684238,
+      "d=11, p=0.008": 2.299527977226186
+    }
+  }
+}
