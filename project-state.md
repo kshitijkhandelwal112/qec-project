@@ -1,6 +1,6 @@
 # Project state: qec-project
 
-Snapshot written on 2026-11-12 by Claude Code, after Phase 9 (first written after
+Snapshot written on 2026-11-13 by Claude Code, after Phase 10 (first written after
 Phase 6 at commit `6dcc28d`). Check it against `git log`; it may be older than the repo.
 Purpose: let a fresh session continue without the previous chat.
 
@@ -8,17 +8,19 @@ Purpose: let a fresh session continue without the previous chat.
 
 - **Project:** AI-built prototype of "QEC: From Basic Codes to Surface-Code Simulation
   and Decoder Comparison", built phase by phase from `PLAN.md` (12 phases, 0 to 11).
-- **Done:** Phases 0 to 9. The MVP (0-4) and the target tier (5-9) are complete. No
-  milestone is marked INCOMPLETE. Phase 9 ended **without a threshold value**: the
-  crossings still move with the distance (section 3), and the rule fixed before the run
-  forbids calling any of them a threshold estimate.
-- **Next:** Phase 10 (one original question; `docs/experiment_plan.md` must be written
-  first), then Phase 11 (write-up). Both are the stretch tier.
-- **Schedule:** two days used of about five (plan: Phases 8-9 on day 4, 10-11 on day 5).
-- **Git:** 35 commits on `main` once the Phase 9 docs commit is in, 30 ahead of
+- **Done:** Phases 0 to 10. The MVP (0-4), the target tier (5-9) and the first stretch
+  phase are complete. No milestone is marked INCOMPLETE. Phase 9 ended **without a
+  threshold value**: the crossings still move with the distance (section 3), and the
+  rule fixed before the run forbids calling any of them a threshold estimate. Phase 10
+  asked one question (correlated matching against plain MWPM on the same shots) and
+  answered it: better from distance 5 on, worse at distance 3 and small p (section 3).
+- **Next:** Phase 11 (write-up), the last phase.
+- **Schedule:** three days used of about five (plan: Phases 10-11 on day 5).
+- **Git:** 50 commits on `main` once the Phase 10 docs commit is in, 45 ahead of
   `origin/main`. **Nothing has been pushed.**
-- **Health check:** `pytest` gives 578 passed (about 55 s); `python scripts/mutation_check.py`
-  ends with "91 of 91 planted bugs were caught".
+- **Health check:** `pytest` gives 620 passed (about 57 s); `python scripts/mutation_check.py`
+  ends with "109 of 109 planted bugs were caught" (about 9 minutes of computing; run it
+  under `caffeinate -i`, or the Mac may sleep).
 - **Environment:** Python 3.14.7 in `.venv`; numpy 2.5.4, scipy 1.18.1, matplotlib 3.11.2,
   pytest 9.2.0, stim 1.16.0, pymatching 2.4.0, sinter 1.16.0, nbclient 0.11.0
   (`requirements.txt`); qiskit 2.6.2 optional (`requirements-optional.txt`).
@@ -112,6 +114,49 @@ Each interval is about ±0.00005. HYPOTHESIS only: a common limit, if there is o
 between the last per-shot and per-round values. Failure rates per shot at p = 0.001
 (Z, 1e7 shots): 7.7e-4, 1.3e-4, 1.7e-5, 2.4e-6, 3.0e-7 for d = 3 to 11.
 
+**Phase 10 (one question of our own).** Plan first: `docs/experiment_plan.md` (commit
+`ee28ed2`, before any code; amendment 1 before E10.1, amendment 2 is a record written
+afterwards). Question: on the same shots, does PyMatching's correlated matching
+(`enable_correlations=True`, two passes, used as a black box) fail less often than
+plain MWPM? R = failures of plain / failures of correlated. Three noise models:
+CIRCUIT (Phase 9's), DEP (depolarizing on data qubits before each round plus flipped
+measurements) and TWIN (DEP with independent X and Z errors of 2p/3 each: same rates,
+no X-Z link). Paired statistics: McNemar's exact test and an interval for R from the
+"only one fails" counts. **Nothing is claimed new to the field.** Results:
+
+- DERIVED (E10.1, every set of up to three faults at d = 3): under CIRCUIT noise 6 of
+  219 (Z) and 4 of 221 (X) single faults fool the correlated decoder at p = 0.001, none
+  fools plain. R exact: 0.285 (p = 0.0002), 0.51 (0.0005), 0.67 to 0.71 (0.001), Z basis.
+  Under DEP correlated fails on 220 pairs of faults, plain on 280; under TWIN both on
+  the same 108.
+- SIMULATED (E10.3, 9.54e8 shots, seed 20261113, commit `9033d74`), CIRCUIT, R by distance:
+
+| Basis | p | d = 3 | 5 | 7 | 9 | 11 |
+|---|---|---|---|---|---|---|
+| Z | 0.001 | 0.67 | 1.25 | 2.18 | not run | not run |
+| Z | 0.002 | 0.88 | 1.39 | 2.18 | 3.19 | not run |
+| Z | 0.003 | 0.93 | 1.36 | 1.95 | 2.94 | 4.09 |
+| Z | 0.004 | 1.03 | 1.33 | 1.86 | 2.49 | 3.63 |
+| X | 0.001 | 0.87 | 1.29 | 1.99 | not run | not run |
+| X | 0.002 | 0.98 | 1.44 | 2.17 | 3.57 | not run |
+| X | 0.003 | 1.04 | 1.43 | 2.10 | 3.14 | 4.89 |
+| X | 0.004 | 1.05 | 1.42 | 2.01 | 2.78 | 3.92 |
+
+- Verdicts by the pre-set rules: H0 (plain same in DEP and TWIN) holds; H1 (decoders
+  identical in TWIN) holds, 0 of 90,000,000 shots differ; H2 (better in DEP) 18 of 18,
+  R 1.07 to 2.02; H3 (better at every CIRCUIT point) **false**: 29 better, 4 worse, 1
+  undecided of 34, all exceptions at d = 3; H4 (R grows with distance) 8 of 8; H5
+  (per-shot crossings higher) 1 of 6 supported, 5 without an estimate because the
+  crossing left Phase 9's window (rough values 0.0076 to 0.0088, no interval). Per round
+  the crossings are higher by 0.0011 to 0.0018 at 5 of 6 pairs. They still move with
+  the distance: **no threshold and no "threshold gain" is claimed.**
+- Post hoc, exploratory: E10.4 (Sinter's correlated decoder 13,333 failures, ours
+  13,335, in 5,000,000 shots each; and a step of R at d = 3 in DEP between p = 0.019 and
+  0.023 is reproduced by exact counting: the correlated decoder fails on 220 pairs up
+  to 0.019 and on 216 from 0.023) and E10.5 (the 34 plain counts of part B agree with
+  E9.3's independent Sinter samples; one sample, X basis, d = 7, p = 0.004, was about
+  three standard deviations low and stays in the table).
+
 ## 4. Architecture
 
 `src/qec/` (about 3,350 lines), in dependency order:
@@ -170,6 +215,25 @@ Conventions that everything relies on:
   yellow = full lookup. Every result figure has a "simulation minus prediction" panel.
   In Phase 9: the five distances take the first five colours; in the crossing panel
   blue = per shot, orange = per round, circle = Z, square = X, open = seeded sample.
+  In Phase 10: colours = p values (panel 1) or distances; filled = Z basis or DEP or
+  plain, open = X basis or TWIN or correlated.
+- **Two decoders on the same shots (Phase 10):** `decoders.stim_matching(circuit,
+  correlated=True)` and `decoders.predict(matching, detectors, correlated=True)`; the
+  flag must be given both when building and when decoding. `count_paired_failures`
+  returns shots, plain, correlated, both, only_plain, only_correlated.
+  `threshold.paired_sweep` takes points (model, basis, distance, rounds, p, shots,
+  stim_seed) and shares checkpoints with `seeded_sweep`; for the model "circuit" its
+  plain counts equal `seeded_sweep`'s with the same seeds. All new options default to
+  the Phase 9 behaviour.
+- **Noise models by name:** `surface.noise_model_circuit(model, d, rounds, basis, p)`
+  with model "circuit", "dep" or "twin"; `surface.uncorrelated_twin` rewrites
+  DEPOLARIZE1(p) as X_ERROR(2p/3) + Z_ERROR(2p/3) and refuses other noise.
+- **Paired statistics:** `stats.paired_p_value(only_first, only_second)` (McNemar,
+  exact), `stats.paired_ratio_interval(both, only_first, only_second)` (nan if a decoder
+  never fails), `experiment.paired_verdict`.
+- **Phase 10 seeds:** base 20261113. E10.1: seed·100000 + 10000 + 100·point + chunk;
+  E10.3 parts A (1) and B (2): seed·10⁷ + part·10⁶ + 1000·point + piece; part C: E9.3's
+  seeds; E10.4: seed·10⁷ + 4·10⁶ + piece.
 
 ## 5. Key decisions (full list in `logs/decisions.md`)
 
@@ -205,6 +269,15 @@ Conventions that everything relies on:
   (2000 times). The script reads the git commit before sampling starts (D9.12).
 - **D9.16** A headline rule fixed before the run decides whether a number may be called
   a threshold estimate. It said no; no threshold value is claimed anywhere.
+- **D10.x** (Phase 10) The plan is committed alone before any code; changes are
+  amendments in their own commits. Both decoders see the same shots and are compared
+  with paired statistics. A control noise model (TWIN) removes the X-Z link and keeps
+  the rates. A wrong expectation in a test is pinned as found, with its history (D10.5).
+- **D10.13** The correlated crossings were not re-estimated with new windows after they
+  fell outside Phase 9's: that would be an exploratory estimate needing its own pilot.
+- **D10.14-D10.16** Checks added after a main run are separate scripts with rules
+  committed before they run, labelled post hoc; an odd sample is checked against
+  independent data and left in its table.
 
 ## 6. Experiments on record (`logs/experiment_log.md`, `results/`, `figures/`)
 
@@ -224,22 +297,28 @@ Conventions that everything relies on:
 | E9.2 | pilot sweep, d = 3 to 11, 1.4e7 shots (Sinter) | sets the p values and windows of E9.3; not used in estimates |
 | E9.3 | threshold sweep, d = 3 to 11, rounds = d, both bases, 1.284e9 shots, 93 minutes | Sinter vs seeded PASS (0 of 440 disagree); crossings move with d; scaling fit chi-square/dof 86; NOT a threshold estimate by the pre-set rule |
 | E9.4 | bootstrap intervals on synthetic data with a known crossing | CALIBRATED (382 of 399 and 191 of 200 intervals contain the truth) |
+| E10.1 | plain and correlated matching at d = 3, every set of up to three faults, three noise models; 1.789e9 shots against the exact bounds | PASS; single faults fool correlated matching under CIRCUIT noise |
+| E10.2 | pilot: cost of both decoders, plain baseline in DEP | sets part A's p values and cuts distance 11 from part C; no correlated failure counts |
+| E10.3 | main comparison on the same shots: DEP/TWIN control, CIRCUIT at d = 3 to 11, crossings on E9.3's shots; 9.54e8 shots, 80 minutes | all checks PASS; H0, H1 hold; H2 18/18; H3 false (29/4/1 of 34); H4 8/8; H5 1 of 6, 5 without estimate |
+| E10.4 | post hoc: Sinter's correlated decoder against ours, 5e6 shots each; exact counting of up to 5 faults at d = 3 in DEP | agree (13,333 vs 13,335); the step in R is the decoder's |
+| E10.5 | post hoc, no sampling: part B's plain counts against E9.3's Sinter samples | PASS (0 of 34 disagree; one low sample noted) |
 
 ## 7. Pending work
 
-**Phase 10: one original question.** Write `docs/experiment_plan.md` before running
-anything (hypothesis, baseline, variables, noise model, decoder, metric, uncertainty
-plan). No novelty claims. Candidates that Phase 9 left open (all would reuse
-`threshold.py`, the windows rule and the Sinter-plus-seeded design):
-- Does PyMatching's correlated matching (`enable_correlations`) move the crossings?
-- Why does the X-basis experiment cross at lower p than the Z-basis one?
-- How do the crossings depend on the number of rounds (rounds = d was a choice)?
-- Decoder comparison under a changed noise model (the original candidate).
-Cost guide from E9.2/E9.3: core-seconds per million shots near the crossing are about
-1 (d = 3), 6 (5), 23 (7), 59 (9), 134 (11); the full E9.3 took 93 minutes on 10 cores.
-
 **Phase 11: write-up.** `REPORT.md`, final README, reproduce-everything script, demo
-notebook covering all phases, limitations list.
+notebook covering all phases, limitations list. Things to decide there: which scripts
+the reproduce-everything script really re-runs (E9.3 takes 93 minutes, E10.3 80; both
+have `--plot-only`, and Sinter samples cannot be redrawn shot for shot), and how the
+notebook shows Phases 5 to 10 without long runs (from the saved results).
+
+**Left open by Phases 9 and 10** (not planned; each would need its own plan first):
+- The crossings of the correlated decoder with windows from a new pilot (D10.13).
+- Why the X-basis experiment crosses at lower p than the Z-basis one.
+- How the crossings depend on the number of rounds (rounds = d was a choice).
+- Whether R keeps growing beyond distance 11, and a derivation of its growth.
+Cost guide: core-seconds per million shots near the crossing, plain decoding, are about
+1 (d = 3), 6 (5), 23 (7), 59 (9), 134 (11); sampling plus both decoders at p = 0.008:
+3, 21, 71, 153, 298 (E10.2). Correlated decoding takes 2.2 to 3.3 times as long as plain.
 
 ## 8. Open items and known weaknesses
 
@@ -255,6 +334,14 @@ notebook covering all phases, limitations list.
 - **No threshold value.** Distances up to 11 do not settle the crossing; per shot and
   per round still differ by 0.0025 for the largest pair. No extrapolation in 1/d was
   made (it would be an estimator chosen after seeing the data).
+- **Phase 10:** one run with one seed, no replication of the main run; distances up to
+  11; DEP and TWIN only in the Z basis and up to distance 7; the cause of the gain is
+  shown for data-qubit noise only (no twin model exists for gate noise); the correlated
+  crossings are mostly unmeasured (D10.13); what PyMatching does inside is my reading
+  of its output (HYPOTHESIS); the bootstrap calibration (E9.4) was not repeated for the
+  correlated decoder; whether the numbers are in the literature was not checked.
+- **Reference to be verified by Kshitij (Phase 10):** PyMatching's documentation of
+  `enable_correlations` cites a paper recalled as arXiv:1310.0863 (UNVERIFIED).
 - **Phase 9 intervals are statistical only** (window, fitted curve and set of distances
   are not included), and the scaling-fit intervals belong to a model that does not fit.
 - **The X basis fails more often and crosses at lower p than the Z basis** (13% more
@@ -339,3 +426,19 @@ notebook covering all phases, limitations list.
 - A legend placed by "center right" can hide data; check every panel after a real run.
 - I once wrote a number I had not computed into a log ("58 of 60", really 51 of 60).
   Paste numbers from output or generate tables from the result files by script.
+- zsh stops the whole command line when an unquoted pattern matches nothing ("no
+  matches found"); quote patterns, for example `grep --include='*.py'`.
+- `enable_correlations=True` must be passed twice: to
+  `pymatching.Matching.from_detector_error_model` and to `decode_batch`. Sinter's name
+  for the same decoder is `pymatching-correlated`.
+- A matching decoder's answer on a fixed set of faults can change with p (the edge
+  prices depend on p). Counts of "failing sets" are per p, and curves at small distance
+  can have real steps (E10.1, E10.4).
+- A run records whether the tree is clean: commit unfinished documents before starting
+  a follow-up run (D10.18).
+- A long check started without `caffeinate -i` can take hours by the clock: the Mac
+  slept during the final planted-bug check (2 h 8 min for 8.5 minutes of computing).
+- Windows fixed for one decoder may not contain the crossings of another. Plan a pilot
+  per decoder if the crossing is the goal.
+- One p-value of 0.009 among four tests is not a finding, but it is cheap to recheck
+  with more shots; here it led to a low sample in our own data, not to a real difference.

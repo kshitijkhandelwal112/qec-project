@@ -143,6 +143,12 @@ TWIN is the control experiment of Phase 10: a decoder that gains in DEP by using
 link between X and Z errors must gain nothing in TWIN. Neither model describes a
 device. Their job is to separate one effect.
 
+What came out (SIMULATED, E10.3; Z basis, distances 3, 5, 7, p = 0.012 to 0.031,
+5,000,000 shots per point and model): in DEP correlated matching failed less often
+than plain MWPM at 18 of 18 points (plain failures / correlated failures from 1.07 to
+2.02). In TWIN plain MWPM failed as often as in DEP, and the two decoders gave the same
+prediction on all 90,000,000 shots.
+
 ## Why the level matters
 
 Threshold numbers are only comparable within one level. A more detailed model has
@@ -163,6 +169,7 @@ to": the recollected figures are for whatever model and decoder their sources us
 | code capacity (bit-flip noise, minimum-weight decoding) | the exact curves of d = 3 and d = 5 cross at p = 0.0925 (Phase 8) | DERIVED; two distances, no fit, not a threshold estimate |
 | phenomenological | not simulated | |
 | circuit level (Stim's four settings all equal p, rounds = d, MWPM) | neighbouring distances from 3 to 11 cross at p = 0.0062 to 0.0078 per shot and 0.0123 to 0.0103 per round (Z basis; E9.3) | SIMULATED; the crossing still moves with d, so no threshold estimate is claimed |
+| the same with PyMatching's correlated matching instead of plain MWPM | per round, neighbouring distances from 3 to 9 cross 0.0011 to 0.0018 higher at the 5 of 6 pairs that have an estimate; per shot only 1 of 6 pairs has one (E10.3) | SIMULATED; the windows had been fixed for plain MWPM; the crossings still move with d; no threshold estimate |
 
 The two columns "per shot" and "per round" differ because a shot of distance d has d
 rounds (`docs/study/phase9.md`).

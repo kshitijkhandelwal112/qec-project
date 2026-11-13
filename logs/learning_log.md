@@ -662,3 +662,106 @@ crossings have not settled. That is a finding of the phase and is not hidden.
 - References to be verified by Kshitij: Wang, Harrington and Preskill 2003 (scaling formula; arXiv:quant-ph/0207088 recalled); the "around 1%" figure for circuit-level noise.
 ## Next Step
 - Phase 10: one original question. First write `docs/experiment_plan.md` (hypothesis, baseline, variables, noise model, decoder, metric, uncertainty plan), then run. Candidates are listed in `project-state.md`, section 7.
+
+# 2026-11-13, Phase 10 (One question of our own: correlated matching against plain MWPM)
+_Entry written by Claude Code as part of the AI-built prototype (PLAN.md). Kshitij has
+not studied it yet; the study note is docs/study/phase10.md._
+
+**Milestone status: COMPLETE.** The plan asks for one question written down before
+anything runs, with hypothesis, baseline, variables, noise model, decoder, metric and
+uncertainty plan in `docs/experiment_plan.md`; no promise of novelty; "reproduced"
+kept apart from "new". All of that was done (the plan is commit `ee28ed2`, alone, before
+any Phase 10 code). The question differs from the plan's candidate (MWPM, union-find
+and lookup under a changed noise model): decision D10.1 says why. **Nothing is claimed
+new to the field.** One of my six hypotheses was false and one could mostly not be
+decided; both are reported as such.
+## Learned
+- Plain MWPM decodes X errors and Z errors as two separate problems. A Y error is both at once, so the two problems are linked. Correlated matching (PyMatching's two-pass method) matches once, makes the partner edges of the errors it used cheaper, and matches again. (ESTABLISHED idea; used here as a black box)
+- To compare two decoders, decode the same shots with both and count four cases: both right, both wrong, only one wrong, only the other wrong. Only the last two counts say which is better. (McNemar's exact test; DERIVED interval for the ratio, tested on synthetic data)
+- Pairing matters: with the same ten thousand failures the interval for the ratio is two and a half times narrower than with two separate samples. (DERIVED, worked example 2)
+- A control experiment changes one thing. TWIN noise has the same X and Z error rates as DEP but no link between them; plain MWPM cannot tell the two apart (DERIVED, tested exactly), so any difference between the decoders in DEP that vanishes in TWIN comes from the link.
+- "Fewer faults than the distance should need": whether one fault (at distance 3) or two (at distance 5) can fool a decoder can be checked exactly by trying them all. When one fault is enough, the failure rate has a part proportional to p and the decoder loses at small p.
+- A matching decoder's answer on a fixed set of faults can change with p, because the edge prices depend on p. Curves at small distance can have real steps.
+- `decoders.stim_matching(..., correlated=True)`, `decoders.predict`, `decoders.count_paired_failures`; `surface.noise_model_circuit`, `surface.uncorrelated_twin`; `stats.paired_p_value`, `stats.paired_ratio_interval`; `experiment.paired_verdict`; `threshold.paired_sweep`; `threshold.task(..., decoder="pymatching-correlated")`.
+## Verified
+- Tests first: 42 new tests in `tests/test_correlated.py`, written before the code. On the first run 35 of 37 passed; the 2 failures were a wrong expectation of mine, not a bug (see Problems found). Exact tests include: DEP and TWIN give the fired Z-type detectors and the logical outcome the same probabilities; the plain matching graph is the same in both; in TWIN correlated matching equals plain MWPM on all 65,536 syndromes at distance 3 with 2 rounds.
+- Final full run (real output, Python 3.14.7, pytest 9.2.0):
+  ```
+  tests/test_classical.py .......................                          [  3%]
+  tests/test_clifford.py ........                                          [  5%]
+  tests/test_codes.py ........................................             [ 11%]
+  tests/test_correlated.py ..........................................      [ 18%]
+  tests/test_decoders.py ................................................. [ 26%]
+  ..............................................................           [ 36%]
+  tests/test_experiment.py ...........                                     [ 37%]
+  tests/test_gates.py ...........                                          [ 39%]
+  tests/test_gf2.py .....................                                  [ 43%]
+  tests/test_noise.py .........................                            [ 47%]
+  tests/test_notebook.py .                                                 [ 47%]
+  tests/test_pauli.py .....................                                [ 50%]
+  tests/test_provenance.py ....                                            [ 51%]
+  tests/test_qiskit_crosscheck.py .....                                    [ 52%]
+  tests/test_stabilizer.py .................                               [ 54%]
+  tests/test_statevector.py .......................                        [ 58%]
+  tests/test_stats.py ......................................               [ 64%]
+  tests/test_stim_crosscheck.py ........                                   [ 65%]
+  tests/test_stim_tools.py ........                                        [ 67%]
+  tests/test_surface.py .................................................. [ 75%]
+  ......................................................................   [ 86%]
+  tests/test_tableau.py .......................                            [ 90%]
+  tests/test_threshold.py ................................................ [ 98%]
+  ............                                                             [100%]
+  
+  ============================= 620 passed in 56.51s =============================
+  ```
+- Mutation check (real output of `python scripts/mutation_check.py`, last 19 of its 110 lines: the 18 planted bugs of Phase 10 and the total; the 91 of Phases 0 to 9 were also all caught):
+  ```
+  CAUGHT | uncorrelated_twin: X part with probability p/3 | 1 failed, 73 passed in 6.34s
+  CAUGHT | uncorrelated_twin: repeat blocks are copied unchanged | 1 failed, 73 passed in 6.55s
+  CAUGHT | uncorrelated_twin: two-qubit noise is let through | 1 failed, 74 passed in 6.67s
+  CAUGHT | noise_model_circuit: the twin is the dep circuit | 1 failed, 73 passed in 6.63s
+  CAUGHT | stim_matching: the graph is never prepared for correlations | 1 failed, 83 passed in 6.86s
+  CAUGHT | predict: the correlated option is not passed on | 1 failed, 83 passed in 6.83s
+  CAUGHT | count_paired_failures: 'only plain' counts every plain failure | 1 failed, 97 passed in 7.70s
+  CAUGHT | count_paired_failures: 'only correlated' counts the shared failures | 1 failed, 97 passed in 7.99s
+  CAUGHT | fault_set_terms: always the plain decoder | 1 failed, 90 passed in 7.53s
+  CAUGHT | failure_bounds: the choice of decoder is not passed on | 1 failed, 90 passed in 8.25s
+  CAUGHT | paired_p_value: one-sided | 1 failed, 101 passed in 7.81s
+  CAUGHT | paired_ratio_interval: shared failures counted as noise | 1 failed, 104 passed in 7.81s
+  CAUGHT | paired_ratio_interval: ratio upside down | 1 failed, 104 passed in 7.86s
+  CAUGHT | paired_verdict: the direction is ignored | 1 failed, 112 passed in 9.58s
+  CAUGHT | paired_verdict: the limit is ignored | 1 failed, 112 passed in 9.58s
+  CAUGHT | task: the choice of Sinter decoder is ignored | 1 failed, 111 passed in 9.05s
+  CAUGHT | paired_sweep: every point uses seed 0 | 1 failed, 108 passed in 8.27s
+  CAUGHT | paired_sweep: always the circuit model | 1 failed, 108 passed in 8.30s
+  109 of 109 planted bugs were caught
+  ```
+- Exact against sampled (E10.1, PASS): distance 3, 3 rounds, three noise models, both decoders; 24 counts from 1.789e9 shots, all inside the exact bounds from every set of up to three faults (smallest p-value 0.16). E9.1's six bounds were reproduced.
+- Same shots as Phase 9 (E10.3): the plain counts equal E9.3's seeded counts at 352 of 352 points.
+- Our correlated decoder against Sinter's own (`pymatching-correlated`): 4 points with 1,000,000 shots each in E10.3 (PASS, smallest p-value 0.0089), then 5,000,000 shots each at that point in E10.4: 13,333 and 13,335 failures.
+- Part B's plain counts against Phase 9's independent Sinter samples (E10.5, post hoc, no new sampling): PASS, 0 of 34 disagree.
+- SIMULATED (E10.3, 9.54e8 shots, rounds = d, seed 20261113, commit `9033d74`), R = failures of plain / failures of correlated on the same shots, circuit-level noise: distances 5 to 11 better at 26 of 26 points, R from 1.25 to 4.89; at p = 0.003, Z basis, R = 0.93, 1.36, 1.95, 2.94, 4.09 for d = 3 to 11. Distance 3: worse at 4 of 8 points, undecided at 1, slightly better at 3. DEP: better at 18 of 18 points; TWIN: 0 of 90,000,000 shots decoded differently.
+- DERIVED (E10.1): at distance 3 with circuit-level noise 6 of 219 single faults (Z basis, p = 0.001) fool the correlated decoder and none fools plain MWPM; exact R about 0.285 at p = 0.0002.
+## Problems found
+- **A test of mine expected that no single fault fools correlated matching at distance 3.** It was an expectation, not a derivation, and it was wrong (6 in the Z basis, 4 in the X basis at p = 0.001). The test now pins what was found, with its history (D10.5), and the plan got amendment 1 before E10.1 ran. Sinter's own correlated decoder fails on the same faults.
+- **A second wrong expectation:** that no pair of faults fools plain MWPM at distance 5. None does at p = 0.001, but 24 (Z) and 300 (X) pairs do at p = 0.004 (E10.1).
+- **Hypothesis H3 ("correlated is better at every point") is false**, as amendment 1 had come to expect: 29 better, 4 worse, 1 undecided of 34.
+- **Hypothesis H5 could not be decided at 5 of 6 pairs.** I reused Phase 9's windows, which were fixed around the plain decoder's crossings; a decoder that is better moves the crossing up and out of them. That was foreseeable and is a weakness of my plan. The windows were not changed afterwards (D10.13).
+- **The plan had no independent check of the plain counts of part B.** Found only because a follow-up (E10.4) showed that one sample of E10.3 (X basis, distance 7, p = 0.004, 1,000,000 shots) was about 3.2 standard deviations low. E10.5 then compared all 34 counts with Phase 9's samples: no disagreement, so the low sample is taken as chance. It stays in the table (D10.15).
+- R at distance 3 under DEP noise has a step between p = 0.019 and 0.023. Exact counting (E10.4) shows it is the decoder's: it fails on 220 pairs of faults up to 0.019 and on 216 from 0.023.
+- E10.4 and E10.5 are post hoc. Their rules were written and committed before they ran, but after E10.3's results were seen; the smoke run of E10.4 also showed its exact counts for up to three faults before the real run. They are labelled exploratory everywhere.
+- The figure of E10.3 had a curve above the last labelled tick. Redrawn from the saved results; no number changed (D10.17).
+- In the log draft I wrote that the gain in TWIN is "exactly zero". The sample shows that no shot was decoded differently, which is not the same; corrected before the commit.
+- A shell slip: in zsh an unquoted `--include=*.py` stopped a command ("no matches found"). No harm done; patterns are quoted now.
+- The final planted-bug check took 2 hours 8 minutes by the clock for 8.5 minutes of computing: I started it without `caffeinate` and the Mac went to sleep (the power log shows it). The result is not affected.
+## Unclear
+- **Why R grows with the distance, and how fast.** No derivation; nothing beyond distance 11.
+- **Where the crossings of the correlated decoder are.** Per shot only one of six pairs has an estimate; the rough values (0.0076 to 0.0088) have no intervals. Whether its per-shot and per-round crossings meet is as open as for plain MWPM in Phase 9.
+- **What PyMatching does inside.** My account of why one fault fools it (worked example 3) is a reading of the edges it returns: HYPOTHESIS. Whether the weakness at distance 3 belongs to the method or to this version (2.4.0) together with Stim's way of splitting errors into edges is UNVERIFIED.
+- Why the decoder's choices switch between p = 0.019 and 0.023 in DEP (HYPOTHESIS: two answers of almost equal cost).
+- Whether the cause of the gain under circuit-level noise is the same link: no twin model exists for gate noise.
+- Why the X basis gains slightly more than the Z basis at distances 9 and 11 (larger R at 5 of 5 points, the 95% intervals apart at 2).
+- The main run was not replicated with a second seed, and the bootstrap check of E9.4 was not repeated for the correlated decoder.
+- Whether these numbers are in the literature. I did not search. The reference in PyMatching's documentation is recalled as arXiv:1310.0863 (UNVERIFIED; for Kshitij to check).
+## Next Step
+- Phase 11: write-up. `REPORT.md` (method, results, limitations), final README, a reproduce-everything script, a demo notebook covering all phases, and the limitations list. The two long runs (E9.3: 93 minutes, E10.3: 80 minutes) need a decision there: re-run or redraw from the saved counts.

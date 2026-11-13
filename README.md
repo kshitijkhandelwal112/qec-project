@@ -21,7 +21,8 @@ A repository for simulating, testing, and evaluating quantum error correction co
 | 7 | Surface code: layout, Stim's memory circuits, detectors | done |
 | 8 | Decoders: lookup table, MWPM (PyMatching), union-find | done |
 | 9 | Thresholds: circuit-level noise, Sinter sweep, crossings with bootstrap intervals | done (no threshold estimate claimed, see below) |
-| 10-11 | One original question, write-up | not started |
+| 10 | One question of our own: correlated matching against plain MWPM on the same shots | done (the answer depends on the distance, see below) |
+| 11 | Write-up | not started |
 
 **The MVP (Phases 0 to 4) is complete.** The quickest tour is the demo notebook,
 [`notebooks/demo_mvp.ipynb`](notebooks/demo_mvp.ipynb), which is saved with its outputs.
@@ -118,6 +119,45 @@ intervals contain the truth about 95% of the time on synthetic data (E9.4).
 
 ![Phase 9 exact check](figures/phase9_low_p_check.png)
 
+Phase 10: one question of our own. The plan, [`docs/experiment_plan.md`](docs/experiment_plan.md),
+was written and committed before any code. Question: on the same shots, does PyMatching's
+"correlated matching" (which uses the fact that a Y error is an X and a Z error at once)
+fail less often than the plain MWPM of Phase 9? R = failures of plain / failures of
+correlated. SIMULATED unless marked; 9.5×10⁸ shots in the main run (entry E10.3).
+
+- **From distance 5 on: yes, at all 26 points we ran, and the gain grows with the
+  distance.** At p = 0.003, Z basis, R is 1.36 at distance 5, 1.95 at 7, 2.94 at 9 and
+  4.09 at 11 (X basis: 1.43, 2.10, 3.14, 4.89).
+- **At distance 3: no.** With noise on every operation, one fault alone can fool the
+  correlated decoder (6 of 219 single faults in the Z basis at p = 0.001; DERIVED by
+  trying every fault, entry E10.1), and none fools plain MWPM. At p = 0.0002 it fails
+  about 3.5 times as often as plain. It draws level somewhere between p = 0.001 and
+  0.004, depending on the basis. The hypothesis "better at every point" was therefore
+  false: 29 better, 4 worse, 1 undecided of 34 points.
+- **A control experiment says where the gain comes from.** With noise only on the data
+  qubits and the measurements, correlated matching is better at 18 of 18 points. With
+  the same error rates but the link between X and Z removed, the two decoders gave the
+  same prediction on all 90 million shots.
+- **The crossings of Phase 9 move to higher p**, per round by 0.0011 to 0.0018 at the
+  five pairs where the rule written beforehand allows an estimate. Per shot most
+  crossings left the windows fixed in Phase 9, so by that rule there is no estimate for
+  them (1 of 6 pairs). The crossings still move with the distance. **No threshold is
+  claimed, and no "threshold gain" either.**
+
+Nothing here is claimed to be new to the field; whether these numbers are published
+somewhere is UNVERIFIED. The decoder is PyMatching's, used as a black box.
+
+Checks behind this: at distance 3 all 24 sampled counts lie inside exact bounds (E10.1,
+1.8×10⁹ shots); the plain counts equal Phase 9's at 352 of 352 points sampled with the
+same seeds; Sinter's own correlated decoder agrees with ours (E10.3; and 13,333 against
+13,335 failures in 5,000,000 shots each, E10.4); the plain counts of the main part
+agree with Phase 9's independent samples at 34 of 34 points (E10.5). E10.4 and E10.5
+were added after the main run and are labelled exploratory in the log.
+
+![Phase 10 result](figures/phase10_compare.png)
+
+![Phase 10 exact comparison at distance 3](figures/phase10_exact.png)
+
 ```bash
 python scripts/phase1_classical_mc.py         # about 25 s; rewrites results/ and figures/
 python scripts/phase3_channel_statistics.py   # about 5 s
@@ -134,7 +174,12 @@ python scripts/phase9_low_p_check.py           # about 75 s
 python scripts/phase9_pilot.py --report        # prints the saved pilot (without --report: re-runs it, about 100 s)
 python scripts/phase9_threshold.py --plot-only # redraws the figure; the full sweep takes about 95 minutes
 python scripts/phase9_bootstrap_calibration.py # about 20 s
-python scripts/mutation_check.py              # plants 91 bugs; all should be CAUGHT
+python scripts/phase10_exact.py                # about 80 s
+python scripts/phase10_pilot.py --report       # prints the saved pilot (without --report: re-runs it, about 35 s)
+python scripts/phase10_compare.py --plot-only  # redraws the figure; the full run takes about 80 minutes
+python scripts/phase10_followup.py --report    # prints the saved follow-up (without --report: re-runs it, about 3 minutes)
+python scripts/phase10_crosscheck.py           # under a second; compares saved counts, no sampling
+python scripts/mutation_check.py              # plants 109 bugs; all should be CAUGHT
 ```
 
 ## Layout
@@ -143,7 +188,7 @@ python scripts/mutation_check.py              # plants 91 bugs; all should be CA
 - `scripts/` experiments that write to `results/` (raw CSV + JSON metadata) and `figures/`, and `mutation_check.py`, which plants deliberate bugs to see whether the tests notice
 - `notebooks/demo_mvp.ipynb` the MVP demo; the tests re-run it end to end
 - `tests/` pytest tests, written before the code they test
-- `docs/study/` one study note per phase; `docs/noise_models.md` defines the noise models and which phase uses which
+- `docs/study/` one study note per phase; `docs/noise_models.md` defines the noise models and which phase uses which; `docs/experiment_plan.md` is the plan of Phase 10, written before its code
 - `logs/learning_log.md` what each phase covered and verified, with the real pytest output
 - `logs/decisions.md` non-obvious decisions (what, why, alternative)
 - `logs/experiment_log.md` every simulation run: plan fixed in advance, settings, seed, commit, results, caveats

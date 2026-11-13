@@ -1513,3 +1513,464 @@ machine, one run; a rough number).
 
 **Caveats:** the rough crossing has no interval (100,000 shots per point); the cost of
 part A was estimated with CIRCUIT timings because DEP was not timed.
+
+## E10.3 Plain MWPM against correlated matching on the same shots (2026-11-13)
+
+**Questions** (`docs/experiment_plan.md`, section 1). On the same shots: (1) does
+PyMatching's correlated matching fail less often than plain MWPM? (2) Does the gain
+grow with the distance? (3) Is the gain caused by the link that Y errors make between
+X and Z? (4) Do the crossings of Phase 9 move? R = failures of plain / failures of
+correlated; above 1 means correlated is better.
+
+**Plan and rules, fixed before the run** (plan sections 6 to 8 and amendment 1; docstring
+of `scripts/phase10_compare.py`, commit `9033d74`; p values of part A and the cut of part C
+come from the pilot E10.2 by its rules):
+
+- Part A, the control: DEP and TWIN noise, Z basis, distances 3, 5, 7, rounds = distance,
+  p = 0.012, 0.015, 0.019, 0.023, 0.027, 0.031, 5,000,000 shots per point and model.
+- Part B, the main question: CIRCUIT noise (Phase 9's), Z and X basis, the shots table of
+  the plan (p = 0.001 to 0.004, distances 3 to 11 where 1000 failures are reachable).
+- Part C, the crossings: the fit points of E9.3 (p = 0.0050 to 0.0136, 44 values, 1,000,000
+  shots) sampled again with E9.3's seeds, distances 3, 5, 7, 9, both bases.
+  **Cut by the pilot's budget rule: distance 11**, so the pair 9, 11 has no crossing here.
+  Pair crossings with Phase 9's estimator and Phase 9's windows, 2000 bootstrap redraws.
+  An estimate counts only if fewer than 5% of its redraws fail; otherwise "no estimate in
+  the pre-set window" and only the rough grid crossing is given.
+- H0: plain MWPM fails equally often in DEP and TWIN (Fisher's exact test, limit 0.01 / 18).
+  H1: in TWIN the two decoders predict the same on every shot. H2: in DEP correlated is
+  better (paired exact test, limit 0.01 / 18). H3: in CIRCUIT correlated is better at
+  every point (limit 0.01 / 34; amendment 1 expected this to fail at distance 3 and small
+  p). H4: R grows with the distance (95% intervals of R at distance 3 and at the largest
+  distance do not overlap). H5: per-shot crossings lie higher with correlated matching
+  (95% bootstrap intervals do not overlap).
+- Checks: plain counts of part C equal E9.3's seeded counts; the distance-3, p = 0.001
+  counts of part B lie inside the exact bounds of E10.1 (limit 0.01 / 4); Sinter's own
+  `pymatching-correlated` decoder at distances 5 and 7, p = 0.004 (limit 0.01 / 4).
+
+**Run:** git commit `9033d742c02fa06736bb877b8a1f5422f1caffaa` (clean tree, read before sampling started),
+Python 3.14.7, stim 1.16.0, pymatching 2.4.0, sinter 1.16.0, 10 workers, seed 20261113
+(parts A and B: Stim seed = seed × 10⁷ + part × 10⁶ + 1000 × point number + piece, pieces
+of 1,000,000 shots; part C: the seeds of E9.3; Sinter: none). 954,000,000 shots
+through both decoders (180,000,000 + 422,000,000 + 352,000,000) and
+4,000,000 through Sinter; 422 points; 4785.5 s (80 minutes;
+the pilot had estimated 80). Core-seconds: part A 2,957, part B 11,276, part C 33,369.
+One run. Files: `results/phase10_compare.csv` (every point: the four paired counts,
+both rates with Wilson intervals, R with its interval, the paired p-value), `.json`,
+`results/phase10_compare_raw.jsonl` (every piece with its seed), `figures/phase10_compare.png`.
+A smoke run (0.5% of the shots, seed 1, outside the repo) only checked that the script
+works. The figure was redrawn once from the saved results (commit `0526036`: tick labels
+in one panel; no number changed).
+
+**Checks: all passed.**
+
+- Plain counts of part C equal E9.3's seeded counts at 352 of 352 points (same seeds,
+  so this shows that the shots and the plain decoder are the same as in Phase 9; it is
+  not a second independent sample).
+- Distance 3, p = 0.001, against the exact bounds of E10.1: PASS.
+
+| Basis | Decoder | Failures | Shots | Expected from the exact bounds of E10.1 | p-value |
+|---|---|---|---|---|---|
+| Z | plain | 3,805 | 5,000,000 | 3,816 to 3,959 | 0.87 |
+| Z | correlated | 5,638 | 5,000,000 | 5,545 to 5,688 | 1.00 |
+| X | plain | 4,420 | 5,000,000 | 4,311 to 4,455 | 1.00 |
+| X | correlated | 5,101 | 5,000,000 | 4,986 to 5,130 | 1.00 |
+
+- Sinter's own correlated decoder on fresh shots, CIRCUIT, p = 0.004: PASS by the
+  pre-set rule (no p-value below 0.01 / 4 = 0.0025). The smallest is 0.0089
+  (X basis, distance 7). One of four below 0.05 happens by chance with probability
+  0.19, so the follow-up rule did not ask for a replication. I rechecked this
+  point anyway, with more shots: E10.4.
+
+| Basis | d | Failures, Sinter's correlated decoder | Failures, ours (part B) | Shots each | p-value |
+|---|---|---|---|---|---|
+| Z | 5 | 5,568 | 5,674 | 1,000,000 | 0.32 |
+| Z | 7 | 2,340 | 2,282 | 1,000,000 | 0.40 |
+| X | 5 | 6,169 | 6,067 | 1,000,000 | 0.36 |
+| X | 7 | 2,655 | 2,467 | 1,000,000 | 8.9e-03 |
+
+**Part A, the control (SIMULATED): DEP and TWIN noise, Z basis, 5,000,000 shots per point and model.**
+
+| d | p | Plain fails, DEP | Plain fails, TWIN | p-value DEP = TWIN (H0) | Correlated fails, DEP | Only plain fails | Only correlated fails | R in DEP (95%) | Paired p-value (H2) | TWIN shots that differ (H1) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 0.012 | 62,080 | 61,846 | 0.51 | 57,227 | 10,999 | 6,146 | 1.085 (1.080 to 1.089) | 1.1e-304 | 0 |
+| 3 | 0.015 | 95,219 | 94,923 | 0.49 | 87,946 | 16,637 | 9,364 | 1.083 (1.079 to 1.086) | < 1e-300 | 0 |
+| 3 | 0.019 | 146,456 | 146,083 | 0.49 | 136,276 | 24,931 | 14,751 | 1.075 (1.072 to 1.078) | < 1e-300 | 0 |
+| 3 | 0.023 | 206,934 | 205,487 | 0.02 | 187,665 | 30,274 | 11,005 | 1.103 (1.100 to 1.105) | < 1e-300 | 0 |
+| 3 | 0.027 | 274,007 | 274,160 | 0.83 | 250,385 | 39,171 | 15,549 | 1.094 (1.092 to 1.096) | < 1e-300 | 0 |
+| 3 | 0.031 | 348,103 | 347,263 | 0.30 | 321,648 | 47,436 | 20,981 | 1.082 (1.081 to 1.084) | < 1e-300 | 0 |
+| 5 | 0.012 | 20,962 | 20,986 | 0.91 | 14,347 | 8,651 | 2,036 | 1.461 (1.444 to 1.478) | < 1e-300 | 0 |
+| 5 | 0.015 | 39,396 | 39,611 | 0.44 | 27,638 | 16,062 | 4,304 | 1.425 (1.413 to 1.438) | < 1e-300 | 0 |
+| 5 | 0.019 | 78,282 | 77,630 | 0.10 | 56,698 | 30,793 | 9,209 | 1.381 (1.373 to 1.389) | < 1e-300 | 0 |
+| 5 | 0.023 | 132,801 | 132,287 | 0.31 | 99,056 | 49,842 | 16,097 | 1.341 (1.335 to 1.347) | < 1e-300 | 0 |
+| 5 | 0.027 | 203,900 | 202,684 | 0.05 | 157,458 | 73,936 | 27,494 | 1.295 (1.290 to 1.299) | < 1e-300 | 0 |
+| 5 | 0.031 | 290,424 | 291,254 | 0.26 | 231,980 | 101,020 | 42,576 | 1.252 (1.248 to 1.256) | < 1e-300 | 0 |
+| 7 | 0.012 | 5,885 | 5,949 | 0.56 | 2,908 | 3,536 | 559 | 2.024 (1.963 to 2.086) | < 1e-300 | 0 |
+| 7 | 0.015 | 14,436 | 14,468 | 0.86 | 7,699 | 8,299 | 1,562 | 1.875 (1.841 to 1.910) | < 1e-300 | 0 |
+| 7 | 0.019 | 36,955 | 36,479 | 0.08 | 21,126 | 20,568 | 4,739 | 1.749 (1.730 to 1.769) | < 1e-300 | 0 |
+| 7 | 0.023 | 77,360 | 76,927 | 0.27 | 46,643 | 41,618 | 10,901 | 1.659 (1.646 to 1.671) | < 1e-300 | 0 |
+| 7 | 0.027 | 141,813 | 141,071 | 0.16 | 90,741 | 73,955 | 22,883 | 1.563 (1.554 to 1.571) | < 1e-300 | 0 |
+| 7 | 0.031 | 233,352 | 232,773 | 0.39 | 158,203 | 117,210 | 42,061 | 1.475 (1.469 to 1.481) | < 1e-300 | 0 |
+
+**Part B, the main question (SIMULATED): CIRCUIT noise, rounds = distance.**
+
+| Basis | p | d | Shots | Plain fails | Correlated fails | Both fail | Only plain | Only correlated | R (95%) | Paired p-value | H3 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Z | 0.001 | 3 | 5,000,000 | 3,805 | 5,638 | 2,821 | 984 | 2,817 | 0.675 (0.658 to 0.693) | 3.0e-202 | contradicted |
+| Z | 0.001 | 5 | 30,000,000 | 3,866 | 3,105 | 1,688 | 2,178 | 1,417 | 1.245 (1.204 to 1.288) | 4.4e-37 | supported |
+| Z | 0.001 | 7 | 100,000,000 | 1,802 | 827 | 446 | 1,356 | 381 | 2.179 (2.038 to 2.330) | 6.0e-128 | supported |
+| Z | 0.002 | 3 | 2,000,000 | 6,080 | 6,877 | 4,600 | 1,480 | 2,277 | 0.884 (0.868 to 0.901) | 7.7e-39 | contradicted |
+| Z | 0.002 | 5 | 5,000,000 | 5,119 | 3,695 | 2,361 | 2,758 | 1,334 | 1.385 (1.346 to 1.426) | 6.6e-112 | supported |
+| Z | 0.002 | 7 | 10,000,000 | 2,813 | 1,290 | 761 | 2,052 | 529 | 2.181 (2.070 to 2.298) | 1.9e-210 | supported |
+| Z | 0.002 | 9 | 30,000,000 | 2,126 | 667 | 372 | 1,754 | 295 | 3.187 (2.959 to 3.434) | 4.9e-252 | supported |
+| Z | 0.003 | 3 | 1,000,000 | 6,628 | 7,134 | 5,158 | 1,470 | 1,976 | 0.929 (0.914 to 0.945) | 6.8e-18 | contradicted |
+| Z | 0.003 | 5 | 2,000,000 | 6,629 | 4,882 | 3,294 | 3,335 | 1,588 | 1.358 (1.325 to 1.391) | 1.2e-139 | supported |
+| Z | 0.003 | 7 | 3,000,000 | 4,239 | 2,174 | 1,336 | 2,903 | 838 | 1.950 (1.874 to 2.028) | 5.2e-264 | supported |
+| Z | 0.003 | 9 | 5,000,000 | 2,771 | 941 | 545 | 2,226 | 396 | 2.945 (2.767 to 3.134) | 6.3e-308 | supported |
+| Z | 0.003 | 11 | 10,000,000 | 2,009 | 491 | 271 | 1,738 | 220 | 4.092 (3.750 to 4.465) | 1.7e-292 | supported |
+| Z | 0.004 | 3 | 1,000,000 | 11,248 | 10,947 | 8,884 | 2,364 | 2,063 | 1.027 (1.015 to 1.040) | 6.5e-06 | supported |
+| Z | 0.004 | 5 | 1,000,000 | 7,540 | 5,674 | 3,943 | 3,597 | 1,731 | 1.329 (1.300 to 1.358) | 4.9e-147 | supported |
+| Z | 0.004 | 7 | 1,000,000 | 4,250 | 2,282 | 1,442 | 2,808 | 840 | 1.862 (1.793 to 1.935) | 2.4e-245 | supported |
+| Z | 0.004 | 9 | 2,000,000 | 4,509 | 1,809 | 1,114 | 3,395 | 695 | 2.493 (2.386 to 2.604) | < 1e-300 | supported |
+| Z | 0.004 | 11 | 3,000,000 | 3,554 | 978 | 587 | 2,967 | 391 | 3.634 (3.419 to 3.862) | < 1e-300 | supported |
+| X | 0.001 | 3 | 5,000,000 | 4,420 | 5,101 | 3,162 | 1,258 | 1,939 | 0.866 (0.847 to 0.887) | 1.5e-33 | contradicted |
+| X | 0.001 | 5 | 30,000,000 | 4,267 | 3,306 | 1,800 | 2,467 | 1,506 | 1.291 (1.249 to 1.334) | 7.0e-53 | supported |
+| X | 0.001 | 7 | 100,000,000 | 1,907 | 960 | 489 | 1,418 | 471 | 1.986 (1.865 to 2.116) | 7.7e-110 | supported |
+| X | 0.002 | 3 | 2,000,000 | 6,687 | 6,837 | 4,878 | 1,809 | 1,959 | 0.978 (0.961 to 0.996) | 0.02 | undecided |
+| X | 0.002 | 5 | 5,000,000 | 5,688 | 3,948 | 2,536 | 3,152 | 1,412 | 1.441 (1.401 to 1.482) | 8.1e-150 | supported |
+| X | 0.002 | 7 | 10,000,000 | 3,283 | 1,514 | 910 | 2,373 | 604 | 2.168 (2.067 to 2.275) | 4.3e-246 | supported |
+| X | 0.002 | 9 | 30,000,000 | 2,606 | 729 | 425 | 2,181 | 304 | 3.575 (3.330 to 3.837) | < 1e-300 | supported |
+| X | 0.003 | 3 | 1,000,000 | 7,340 | 7,078 | 5,346 | 1,994 | 1,732 | 1.037 (1.020 to 1.054) | 1.9e-05 | supported |
+| X | 0.003 | 5 | 2,000,000 | 7,540 | 5,285 | 3,629 | 3,911 | 1,656 | 1.427 (1.394 to 1.460) | 2.8e-206 | supported |
+| X | 0.003 | 7 | 3,000,000 | 5,035 | 2,395 | 1,518 | 3,517 | 877 | 2.102 (2.025 to 2.182) | < 1e-300 | supported |
+| X | 0.003 | 9 | 5,000,000 | 3,569 | 1,135 | 674 | 2,895 | 461 | 3.144 (2.972 to 3.327) | < 1e-300 | supported |
+| X | 0.003 | 11 | 10,000,000 | 2,798 | 572 | 327 | 2,471 | 245 | 4.892 (4.512 to 5.303) | < 1e-300 | supported |
+| X | 0.004 | 3 | 1,000,000 | 12,764 | 12,141 | 9,392 | 3,372 | 2,749 | 1.051 (1.038 to 1.064) | 1.8e-15 | supported |
+| X | 0.004 | 5 | 1,000,000 | 8,605 | 6,067 | 4,316 | 4,289 | 1,751 | 1.418 (1.389 to 1.449) | 4.5e-241 | supported |
+| X | 0.004 | 7 | 1,000,000 | 4,962 | 2,467 | 1,574 | 3,388 | 893 | 2.011 (1.939 to 2.086) | < 1e-300 | supported |
+| X | 0.004 | 9 | 2,000,000 | 5,968 | 2,146 | 1,289 | 4,679 | 857 | 2.781 (2.670 to 2.897) | < 1e-300 | supported |
+| X | 0.004 | 11 | 3,000,000 | 5,075 | 1,293 | 775 | 4,300 | 518 | 3.925 (3.722 to 4.139) | < 1e-300 | supported |
+
+The same R, read across the distances:
+
+| Basis | p | R at d = 3 | 5 | 7 | 9 | 11 |
+|---|---|---|---|---|---|---|
+| Z | 0.001 | 0.67 | 1.25 | 2.18 | not run | not run |
+| Z | 0.002 | 0.88 | 1.39 | 2.18 | 3.19 | not run |
+| Z | 0.003 | 0.93 | 1.36 | 1.95 | 2.94 | 4.09 |
+| Z | 0.004 | 1.03 | 1.33 | 1.86 | 2.49 | 3.63 |
+| X | 0.001 | 0.87 | 1.29 | 1.99 | not run | not run |
+| X | 0.002 | 0.98 | 1.44 | 2.17 | 3.57 | not run |
+| X | 0.003 | 1.04 | 1.43 | 2.10 | 3.14 | 4.89 |
+| X | 0.004 | 1.05 | 1.42 | 2.01 | 2.78 | 3.92 |
+
+H4, R at distance 3 against R at the largest distance:
+
+| Basis | p | R at d = 3 (95%) | Largest d | R there (95%) | H4 |
+|---|---|---|---|---|---|
+| Z | 0.001 | 0.675 (0.658 to 0.693) | 7 | 2.18 (2.04 to 2.33) | supported |
+| Z | 0.002 | 0.884 (0.868 to 0.901) | 9 | 3.19 (2.96 to 3.43) | supported |
+| Z | 0.003 | 0.929 (0.914 to 0.945) | 11 | 4.09 (3.75 to 4.47) | supported |
+| Z | 0.004 | 1.027 (1.015 to 1.040) | 11 | 3.63 (3.42 to 3.86) | supported |
+| X | 0.001 | 0.866 (0.847 to 0.887) | 7 | 1.99 (1.87 to 2.12) | supported |
+| X | 0.002 | 0.978 (0.961 to 0.996) | 9 | 3.57 (3.33 to 3.84) | supported |
+| X | 0.003 | 1.037 (1.020 to 1.054) | 11 | 4.89 (4.51 to 5.30) | supported |
+| X | 0.004 | 1.051 (1.038 to 1.064) | 11 | 3.92 (3.72 to 4.14) | supported |
+
+**Part C (SIMULATED): CIRCUIT noise near Phase 9's crossings, the shots of E9.3, 1,000,000 per point.**
+All 352 points are in the CSV. R at four of the 44 values of p:
+
+| Basis | d | R at p = 0.005 | 0.008 | 0.011 | 0.0136 | Lowest lower end of a 95% interval among the 44 points |
+|---|---|---|---|---|---|---|
+| Z | 3 | 1.033 | 1.028 | 1.017 | 1.018 | 1.011 |
+| Z | 5 | 1.285 | 1.195 | 1.125 | 1.079 | 1.075 |
+| Z | 7 | 1.670 | 1.381 | 1.197 | 1.109 | 1.105 |
+| Z | 9 | 2.186 | 1.583 | 1.253 | 1.114 | 1.111 |
+| X | 3 | 1.053 | 1.036 | 1.033 | 1.030 | 1.023 |
+| X | 5 | 1.372 | 1.233 | 1.160 | 1.107 | 1.103 |
+| X | 7 | 1.784 | 1.452 | 1.243 | 1.136 | 1.132 |
+| X | 9 | 2.352 | 1.685 | 1.311 | 1.141 | 1.138 |
+
+Crossings of neighbouring distances. The plain values are those of E9.3 (difference 0
+at all twelve: same counts, same estimator).
+
+| Basis | Rate | Distances | Window (from Phase 9) | Plain: crossing (95%) | Correlated: crossing (95%) | Correlated: redraws without exactly one crossing | Correlated: rough grid crossing (no interval) | Shift | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Z | per shot | 3 and 5 | 0.005 to 0.007 | 0.00618 (0.00612 to 0.00623) | no estimate | 2000 of 2000 | 0.0076 | - | no estimate in the pre-set window |
+| Z | per shot | 5 and 7 | 0.0058 to 0.0082 | 0.00739 (0.00735 to 0.00744) | no estimate | 2000 of 2000 | 0.0086 | - | no estimate in the pre-set window |
+| Z | per shot | 7 and 9 | 0.0064 to 0.0088 | 0.00762 (0.00756 to 0.00767) | no estimate | 963 of 2000 | 0.0088 | - | no estimate in the pre-set window |
+| Z | per round | 3 and 5 | 0.0098 to 0.0136 | 0.01226 (0.01220 to 0.01232) | no estimate | 1887 of 2000 | none on the grid (up to 0.0136) | - | no estimate in the pre-set window |
+| Z | per round | 5 and 7 | 0.0094 to 0.013 | 0.01172 (0.01167 to 0.01177) | 0.01283 (0.01276 to 0.01291) | 1 of 2000 | 0.0129 | +0.00111 | supported |
+| Z | per round | 7 and 9 | 0.0088 to 0.0122 | 0.01085 (0.01080 to 0.01090) | 0.01194 (0.01188 to 0.01200) | 0 of 2000 | 0.0119 | +0.00109 | supported |
+| X | per shot | 3 and 5 | 0.005 to 0.007 | 0.00617 (0.00611 to 0.00622) | no estimate | 2000 of 2000 | 0.0077 | - | no estimate in the pre-set window |
+| X | per shot | 5 and 7 | 0.0058 to 0.0082 | 0.00670 (0.00665 to 0.00675) | no estimate | 1998 of 2000 | 0.0083 | - | no estimate in the pre-set window |
+| X | per shot | 7 and 9 | 0.0064 to 0.0088 | 0.00705 (0.00701 to 0.00709) | 0.00840 (0.00835 to 0.00845) | 0 of 2000 | 0.0084 | +0.00135 | supported |
+| X | per round | 3 and 5 | 0.0098 to 0.0136 | 0.01153 (0.01147 to 0.01158) | 0.01336 (0.01330 to 0.01344) | 0 of 2000 | 0.0134 | +0.00184 | supported |
+| X | per round | 5 and 7 | 0.0094 to 0.013 | 0.01071 (0.01066 to 0.01076) | 0.01220 (0.01216 to 0.01224) | 0 of 2000 | 0.0123 | +0.00149 | supported |
+| X | per round | 7 and 9 | 0.0088 to 0.0122 | 0.00987 (0.00983 to 0.00992) | 0.01121 (0.01117 to 0.01125) | 0 of 2000 | 0.0112 | +0.00134 | supported |
+
+**Verdicts by the pre-set rules.**
+
+- **H0: holds.** 0 of 18 points disagree; smallest p-value 0.021; 1 below 0.05 where
+  0.9 are expected by chance.
+- **H1: holds.** The two decoders gave different predictions on 0 of 90,000,000 TWIN
+  shots (E10.1 found none either). Zero differences in a sample is not a proof; the
+  exact statement is the unit test over all 65,536 syndromes at distance 3 with 2 rounds.
+- **H2: supported at 18 of 18 points**, contradicted at 0, undecided at 0.
+  R from 1.075 to 2.024.
+- **H3: supported at 29, contradicted at 4, undecided at 1 of 34 points.** So H3 as
+  written ("at every point") is **false**. All 26 points at distances 5 to 11 are
+  "supported" (R from 1.25 to 4.89). The exceptions are all at distance 3:
+  Z basis p = 0.001: R = 0.675, contradicted; Z basis p = 0.002: R = 0.884, contradicted; Z basis p = 0.003: R = 0.929, contradicted; Z basis p = 0.004: R = 1.027, supported; X basis p = 0.001: R = 0.866, contradicted; X basis p = 0.002: R = 0.978, undecided; X basis p = 0.003: R = 1.037, supported; X basis p = 0.004: R = 1.051, supported.
+  Amendment 1 had predicted this from the single faults found by the unit tests.
+- **H4: supported at 8 of 8** (basis, p) combinations.
+- **H5: supported at 1 of 6 pairs; at the other 5 there is no estimate in the pre-set window.**
+  The windows were Phase 9's, fixed around the crossings of the *plain* decoder. With
+  the correlated decoder the curves cross above the upper end of the window at 5 of
+  the 6 pairs (rough grid crossings), so the estimator found nothing inside. The one
+  estimate that the rule accepts: X basis, distances 7 and 9, plain 0.00705, correlated
+  0.00840 (95% interval 0.00835 to 0.00845).
+
+**Answers to the four questions.**
+
+1. *Does correlated matching fail less often?* SIMULATED. **From distance 5 on, yes, at
+   every point we ran** (CIRCUIT: 26 of 26 points; DEP: 18 of 18). **At distance 3 under
+   CIRCUIT noise, no:** it fails more often at small p and only slightly less often at
+   the larger p (R = 1.027 to 1.051 where it is better). The reason at distance 3 is
+   exact (E10.1, DERIVED): single faults fool the correlated decoder and not the plain one.
+2. *Does the gain grow with the distance?* SIMULATED. **Yes, in the range we ran**
+   (distances 3 to 11; H4 at 8 of 8). At p = 0.003 each step of 2 in the distance
+   multiplies R by about 1.4 to 1.6 (Z basis: 1.46, 1.44, 1.51, 1.39; X basis: 1.38, 1.47, 1.50, 1.56). At p = 0.003 and
+   distance 11 plain MWPM fails 4.1 (Z) to 4.9 (X) times as often as correlated matching. I have no derivation for this
+   growth, and nothing here says how it continues beyond distance 11.
+3. *Is the gain caused by the X-Z link?* **For noise on the data qubits: yes**, by the rule
+   written in the plan (H0, H1 and H2 all hold): with the link removed and the same
+   rates, plain MWPM fails equally often and the two decoders did not differ on a single
+   shot. SIMULATED at distances 3 to 7; exact at distance 3 for up to three faults (E10.1, DERIVED). **For
+   CIRCUIT noise this is only suggested**: no twin model without the link exists there
+   (plan, section 10), and E10.1 shows that under gate noise the same mechanism can also
+   mislead the decoder.
+4. *Do the crossings move?* SIMULATED. **To higher p wherever something could be
+   measured**, but by the pre-set rule H5 is supported at only 1 of 6 pairs. Per shot: supported at 1 of 6 pairs; at the other 5 the
+   crossing left the window. Rough grid crossings of the correlated decoder (a
+   description, no interval): Z basis 0.0076, 0.0086, 0.0088; X basis 0.0077, 0.0083, 0.0084
+   for the pairs 3, 5 / 5, 7 / 7, 9. They are 0.0012 to 0.0017 above the rough crossings of
+   plain. Per round (described in the plan, not part of H5): higher at 5 of 6 pairs, by
+   0.0011 to 0.0018; no estimate at 1 (Z basis, distances 3 and 5: the two curves do not
+   cross anywhere on the grid, which ends at 0.0136).
+   **The crossings of the correlated decoder still move with the distance** (per shot
+   upward, per round downward, as for plain in E9.3). So nothing here is a threshold
+   estimate, and "correlated matching raises the threshold by x" is NOT a result of this run.
+
+**Exploratory question 5 (amendment 1): below which p is correlated matching worse at distance 3?**
+Z basis: worse at p = 0.001, 0.002 and 0.003, better at 0.004, so the change-over lies
+between 0.003 and 0.004. X basis: worse at 0.001, undecided at 0.002, better at 0.003 and
+0.004, so it lies between 0.001 and 0.003. In part C (p from 0.005 to 0.0136) R at
+distance 3 stays between 1.015 and 1.059.
+How this fits the exact counts of E10.1 (DERIVED): a failure from one fault has a
+probability proportional to p, a failure from two faults proportional to p². At small
+p the single faults that fool only the correlated decoder dominate, so it loses; at
+larger p its gain on sets of two and more faults outweighs them. Single faults that
+fool the correlated decoder at distance 3, Z basis: 6 at p = 0.0002, 6 at p = 0.0005, 6 at p = 0.001, 6 at p = 0.002, 6 at p = 0.003, 2 at p = 0.004, 1 at p = 0.006, 0 at p = 0.008, 0 at p = 0.01.
+X basis: 4 at p = 0.0002, 4 at p = 0.0005, 4 at p = 0.001, 4 at p = 0.002, 4 at p = 0.003, 4 at p = 0.004, 4 at p = 0.006, 6 at p = 0.008, 6 at p = 0.01.
+No interval is given for the change-over: only four values of p were run.
+
+**Seen, but not asked beforehand (exploratory).**
+
+- In DEP and near the crossings in CIRCUIT, R falls as p rises (figure, right and lower
+  left panels). The gain is largest where failures are rarest.
+- In DEP at distance 3, R is not smooth in p: 1.0747 at p = 0.019 and 1.1027 at p = 0.023, far
+  outside the intervals. Looked at in E10.4.
+- At distances 9 and 11, R is larger in the X basis than in the Z basis at 5 of 5 points
+  (for example 4.89 against 4.09 at distance 11, p = 0.003); the two 95% intervals are
+  apart at 2 of them. UNVERIFIED whether this is a real difference and why; Stim builds
+  the two kinds of checks differently (Phase 7).
+
+**Reproduced, and new to this repo.**
+
+- Reproduced: the plain failure counts of E9.3 (352 of 352, same seeds) and its twelve
+  pair crossings; the exact bounds of E10.1 at distance 3; that correlated matching
+  "is more accurate" (PyMatching's documentation) holds here from distance 5 on.
+- New to this repo, **not claimed new to the field**: the sizes of the gain on paired
+  shots; the control with TWIN noise; the exception at distance 3 with its single faults;
+  the shift of the crossings. I have not checked the literature for any of these numbers
+  (UNVERIFIED whether they are published).
+
+**Caveats.**
+
+- One run, one seed; no replication. Intervals are statistical only.
+- Distances up to 11, rounds = distance, one family of noise models, one kind of logical
+  error per basis. DEP and TWIN were run in the Z basis only and up to distance 7.
+- The smallest count of correlated failures in part B is 491 (Z basis, distance 11,
+  p = 0.003); no point has fewer than 1000 plain failures (0 marked).
+- The interval of R uses a large-sample formula (tested on synthetic data in
+  `tests/test_correlated.py`). Paired p-values below 1e-300 are printed as "< 1e-300".
+- Part C uses the same shots as E9.3, so its plain counts are not independent of Phase 9.
+  The bootstrap intervals were checked on synthetic data for the plain estimator in E9.4;
+  that check was not repeated for the correlated decoder.
+- H5 could not be decided at 5 of 6 pairs because the windows were fixed for the plain
+  decoder. Measuring the correlated crossings properly needs new windows from a new
+  pilot; that was not done (it would be a new experiment, not a repair of this one).
+- Correlated matching is PyMatching's two-pass method used as a black box, version 2.4.0.
+  It took 2.2 to 3.3 times as long as plain decoding in the pilot.
+- Found afterwards (E10.4, E10.5): the sample at X basis, distance 7, p = 0.004 came out
+  low for both decoders, by about three standard deviations. Its R is hardly affected.
+  Part B's plain counts as a whole agree with Phase 9's independent samples (E10.5).
+- A simulation of a mathematical model, not a hardware measurement.
+
+## E10.4 Follow-up to E10.3: one comparison with Sinter, and the step at distance 3 (2026-11-13)
+
+**Status: post hoc and exploratory.** Written after the results of E10.3 were seen. It
+was not in the plan and it changes no verdict of E10.3. The rules below were fixed in
+the docstring of `scripts/phase10_followup.py` (commit `435d354`) before the script ran.
+
+**Run:** git commit `435d354733de83e6f15f2c9b5c7818c550993cdf` (clean tree), versions as E10.3,
+10 workers, seed 20261113 (part 1: Stim seed = seed × 10⁷ + 4 × 10⁶ + piece number;
+Sinter: none; part 2: no sampling), 10,000,000 shots, 179.6 s (exact part 128.4 s).
+One run. Files: `results/phase10_followup.csv`, `.json`. A smoke run (1% of the shots, sets
+of at most 3 faults, seed 1, outside the repo) had already shown part 2's counts for
+up to three faults: they are calculations and do not depend on a seed. The rule had
+been written before that.
+
+**Part 1. Is our correlated decoder Sinter's?** In E10.3 one of the four comparisons
+had a p-value of 0.0089 (X basis, distance 7, p = 0.004). Rule: 5,000,000 new shots
+each way; Fisher's exact test; below 0.01 = "disagree".
+
+| | Failures of the correlated decoder | Shots |
+|---|---|---|
+| Sinter, `pymatching-correlated`, fresh shots | 13,333 | 5,000,000 |
+| Our pipeline, new seeds | 13,335 | 5,000,000 |
+
+p-value 0.995: **agree** (SIMULATED). On our shots plain MWPM failed 26,006
+times; both failed on 8,605, only plain on 17,401, only correlated on 4,730;
+R = 1.950 (1.920 to 1.981). The statement of E10.3 stands: our correlated decoder behaves
+like Sinter's. What was odd in E10.3 was our own sample at this point, not Sinter's: see E10.5.
+
+**Part 2. Why is R not smooth in p at distance 3 under DEP noise?** HYPOTHESIS written
+before the run: the decoders' choices on some sets of faults change in steps as p
+changes, so the step between p = 0.019 and 0.023 belongs to the decoder and not to the
+sampling. Exact check (DERIVED, no sampling): DEP, distance 3, 3 rounds, Z basis, 76
+faults, every set of at most 5 of them (76 sets of 1, 2,850 sets of 2, 70,300 sets of 3, 1,282,975 sets of 4, 18,474,840 sets of 5).
+Rule: "reproduced by exact counting" if L rises by at least 0.014 from p = 0.019 to 0.023.
+
+| Decoder | p | Failing sets of 1 | Failing sets of 2 | Failing sets of 3 | Failing sets of 4 | Failing sets of 5 | Exact bounds on the failure rate | Sampled rate in E10.3 | p-value of the sampled count |
+|---|---|---|---|---|---|---|---|---|---|
+| plain | 0.012 | 0 | 280 | 16,064 | 437,302 | 7,711,970 | 0.01240 to 0.01247 | 0.01242 | 1.00 |
+| plain | 0.015 | 0 | 280 | 16,064 | 437,302 | 7,711,970 | 0.01883 to 0.01904 | 0.01904 | 0.93 |
+| plain | 0.019 | 0 | 280 | 16,064 | 437,302 | 7,711,970 | 0.02896 to 0.02969 | 0.02929 | 1.00 |
+| plain | 0.023 | 0 | 280 | 16,064 | 437,302 | 7,711,970 | 0.04051 to 0.04244 | 0.04139 | 1.00 |
+| plain | 0.027 | 0 | 280 | 16,064 | 437,302 | 7,711,970 | 0.05303 to 0.05726 | 0.05480 | 1.00 |
+| plain | 0.031 | 0 | 280 | 16,064 | 437,302 | 7,711,970 | 0.06605 to 0.07418 | 0.06962 | 1.00 |
+| correlated | 0.012 | 0 | 220 | 13,918 | 405,988 | 7,463,163 | 0.01141 to 0.01147 | 0.01145 | 1.00 |
+| correlated | 0.015 | 0 | 220 | 13,914 | 405,816 | 7,459,937 | 0.01740 to 0.01761 | 0.01759 | 1.00 |
+| correlated | 0.019 | 0 | 220 | 13,914 | 405,816 | 7,459,937 | 0.02696 to 0.02769 | 0.02726 | 1.00 |
+| correlated | 0.023 | 0 | 216 | 13,806 | 403,525 | 7,428,755 | 0.03666 to 0.03858 | 0.03753 | 1.00 |
+| correlated | 0.027 | 0 | 216 | 13,806 | 403,525 | 7,428,755 | 0.04837 to 0.05259 | 0.05008 | 1.00 |
+| correlated | 0.031 | 0 | 216 | 13,808 | 403,570 | 7,429,103 | 0.06068 to 0.06880 | 0.06433 | 1.00 |
+
+| p | L = lower bound of plain / lower bound of correlated (indication) | Exact range of R | R sampled in E10.3 (95%) |
+|---|---|---|---|
+| 0.012 | 1.0876 | 1.0816 to 1.0932 | 1.0848 (1.0801 to 1.0895) |
+| 0.015 | 1.0821 | 1.0691 to 1.0942 | 1.0827 (1.0790 to 1.0864) |
+| 0.019 | 1.0741 | 1.0458 to 1.1012 | 1.0747 (1.0717 to 1.0777) |
+| 0.023 | 1.1052 | 1.0500 to 1.1577 | 1.1027 (1.1005 to 1.1049) |
+| 0.027 | 1.0964 | 1.0083 to 1.1838 | 1.0943 (1.0924 to 1.0963) |
+| 0.031 | 1.0886 | 0.9601 to 1.2225 | 1.0822 (1.0806 to 1.0839) |
+
+- **Verdict by the rule: reproduced by exact counting.** L rises by 0.031 between p = 0.019 and
+  0.023; the sampled R rose by 0.028.
+- What changes (DERIVED): plain MWPM fails on the same sets of faults at all six p.
+  The correlated decoder fails on the same sets at p = 0.015 and 0.019, and on fewer
+  from p = 0.023 on: 4 pairs fewer (220 to 216), 108 triples fewer, 2,291 sets of four fewer.
+  Somewhere between p = 0.019 and 0.023 it starts to decode those sets correctly.
+  (Its counts also change, by much less, between p = 0.012 and 0.015 and between p = 0.027 and 0.031.)
+- All 12 sampled counts of E10.3 lie inside these exact bounds (PASS, smallest p-value 0.93).
+- Limits: L is an indication, not a bound. The exact ranges of R at the two p
+  (1.046 to 1.101 and 1.050 to 1.158) overlap, because sets of six and more faults are
+  not counted, so the step in R itself is shown by the sample and explained in kind,
+  not proved exactly. Why the choices switch at this p is a HYPOTHESIS: the prices of
+  the edges depend on p, and where two answers cost almost the same a small change in p
+  can swap them. I did not look inside PyMatching.
+
+**What to remember.** At a small distance a matching decoder's answers on particular
+sets of faults can switch as p changes. A curve of R against p can therefore have real
+steps. A step is not by itself a sign of a bug or of too few shots.
+
+## E10.5 Cross-check: part B of E10.3 against Phase 9's independent samples (2026-11-13)
+
+**Status: post hoc and exploratory; no new sampling.** Rules in the docstring of
+`scripts/phase10_crosscheck.py` (commit `6e430f6`), fixed before the comparison was made.
+
+**Why.** E10.4 sampled the point X basis, distance 7, p = 0.004 again with other seeds
+and got clearly more failures per shot than E10.3 had, for both decoders:
+
+| Decoder | E10.3 | E10.4 | p-value |
+|---|---|---|---|
+| plain | 4,962 in 1,000,000 | 26,006 in 5,000,000 | 2.2e-03 |
+| correlated | 2,467 in 1,000,000 | 13,335 in 5,000,000 | 3.4e-04 |
+
+(Check B. The two rows are the same shots, so they are one surprise, not two; and the
+point was looked at because it had already stood out.) Either that sample of E10.3 was
+unlucky, or something is wrong with part B. The plan had no independent check of the
+plain counts of part B. Phase 9 has one: E9.3 sampled all these points with Sinter,
+10,000,000 shots each.
+
+**Rule (check A).** Fisher's exact test at each of the 34 points; a point disagrees below
+0.01 / 34 = 0.00029; PASS = none. If the number of p-values below 0.05 were itself
+improbable (chance below 1%), part B would have to be replicated with seed + 1.
+
+**Run:** git commit `6e430f6a7629f39bf954bb2f06312145defc70d2` (clean tree), 0.04 s, no
+sampling. Files: `results/phase10_crosscheck.csv`, `.json`.
+
+| Basis | d | p | Plain failures in E9.3 (Sinter, 10,000,000 shots) | Plain failures in E10.3 | Shots in E10.3 | Rate, E9.3 | Rate, E10.3 | p-value |
+|---|---|---|---|---|---|---|---|---|
+| Z | 3 | 0.001 | 7,730 | 3,805 | 5,000,000 | 7.7300e-04 | 7.6100e-04 | 0.44 |
+| Z | 5 | 0.001 | 1,322 | 3,866 | 30,000,000 | 1.3220e-04 | 1.2887e-04 | 0.42 |
+| Z | 7 | 0.001 | 170 | 1,802 | 100,000,000 | 1.7000e-05 | 1.8020e-05 | 0.51 |
+| Z | 3 | 0.002 | 30,124 | 6,080 | 2,000,000 | 3.0124e-03 | 3.0400e-03 | 0.52 |
+| Z | 5 | 0.002 | 10,234 | 5,119 | 5,000,000 | 1.0234e-03 | 1.0238e-03 | 0.99 |
+| Z | 7 | 0.002 | 2,781 | 2,813 | 10,000,000 | 2.7810e-04 | 2.8130e-04 | 0.68 |
+| Z | 9 | 0.002 | 704 | 2,126 | 30,000,000 | 7.0400e-05 | 7.0867e-05 | 0.90 |
+| Z | 3 | 0.003 | 65,295 | 6,628 | 1,000,000 | 6.5295e-03 | 6.6280e-03 | 0.24 |
+| Z | 5 | 0.003 | 33,139 | 6,629 | 2,000,000 | 3.3139e-03 | 3.3145e-03 | 0.99 |
+| Z | 7 | 0.003 | 14,112 | 4,239 | 3,000,000 | 1.4112e-03 | 1.4130e-03 | 0.94 |
+| Z | 9 | 0.003 | 5,459 | 2,771 | 5,000,000 | 5.4590e-04 | 5.5420e-04 | 0.52 |
+| Z | 11 | 0.003 | 2,071 | 2,009 | 10,000,000 | 2.0710e-04 | 2.0090e-04 | 0.34 |
+| Z | 3 | 0.004 | 113,632 | 11,248 | 1,000,000 | 1.1363e-02 | 1.1248e-02 | 0.30 |
+| Z | 5 | 0.004 | 75,776 | 7,540 | 1,000,000 | 7.5776e-03 | 7.5400e-03 | 0.69 |
+| Z | 7 | 0.004 | 43,090 | 4,250 | 1,000,000 | 4.3090e-03 | 4.2500e-03 | 0.40 |
+| Z | 9 | 0.004 | 23,144 | 4,509 | 2,000,000 | 2.3144e-03 | 2.2545e-03 | 0.11 |
+| Z | 11 | 0.004 | 11,892 | 3,554 | 3,000,000 | 1.1892e-03 | 1.1847e-03 | 0.85 |
+| X | 3 | 0.001 | 8,574 | 4,420 | 5,000,000 | 8.5740e-04 | 8.8400e-04 | 0.10 |
+| X | 5 | 0.001 | 1,432 | 4,267 | 30,000,000 | 1.4320e-04 | 1.4223e-04 | 0.83 |
+| X | 7 | 0.001 | 179 | 1,907 | 100,000,000 | 1.7900e-05 | 1.9070e-05 | 0.45 |
+| X | 3 | 0.002 | 33,690 | 6,687 | 2,000,000 | 3.3690e-03 | 3.3435e-03 | 0.57 |
+| X | 5 | 0.002 | 11,364 | 5,688 | 5,000,000 | 1.1364e-03 | 1.1376e-03 | 0.95 |
+| X | 7 | 0.002 | 3,475 | 3,283 | 10,000,000 | 3.4750e-04 | 3.2830e-04 | 0.02 |
+| X | 9 | 0.002 | 843 | 2,606 | 30,000,000 | 8.4300e-05 | 8.6867e-05 | 0.46 |
+| X | 3 | 0.003 | 73,998 | 7,340 | 1,000,000 | 7.3998e-03 | 7.3400e-03 | 0.51 |
+| X | 5 | 0.003 | 37,532 | 7,540 | 2,000,000 | 3.7532e-03 | 3.7700e-03 | 0.72 |
+| X | 7 | 0.003 | 16,911 | 5,035 | 3,000,000 | 1.6911e-03 | 1.6783e-03 | 0.64 |
+| X | 9 | 0.003 | 6,937 | 3,569 | 5,000,000 | 6.9370e-04 | 7.1380e-04 | 0.17 |
+| X | 11 | 0.003 | 2,802 | 2,798 | 10,000,000 | 2.8020e-04 | 2.7980e-04 | 0.97 |
+| X | 3 | 0.004 | 127,202 | 12,764 | 1,000,000 | 1.2720e-02 | 1.2764e-02 | 0.71 |
+| X | 5 | 0.004 | 85,745 | 8,605 | 1,000,000 | 8.5745e-03 | 8.6050e-03 | 0.75 |
+| X | 7 | 0.004 | 51,891 | 4,962 | 1,000,000 | 5.1891e-03 | 4.9620e-03 | 2.5e-03 |
+| X | 9 | 0.004 | 30,168 | 5,968 | 2,000,000 | 3.0168e-03 | 2.9840e-03 | 0.45 |
+| X | 11 | 0.004 | 16,639 | 5,075 | 3,000,000 | 1.6639e-03 | 1.6917e-03 | 0.30 |
+
+**Result: PASS.** 0 of 34 points disagree. 2 p-values are below 0.05 where 1.7 are
+expected by chance (chance of at least that many: 0.51), so no replication is required.
+The smallest p-value, 0.0025, is at the point that started this. With 34 points the
+smallest p-value is that small or smaller in about 8% of runs.
+
+**Reading.** That one sample of E10.3 (1,000,000 shots, one seed) came out low: 4,962
+plain failures where E9.3's rate predicts about 5,189 and E10.4's about 5,201
+(about 3.2 standard deviations low). It is the kind of miss that happens among 34
+points, and nothing else in part B looks wrong. It also explains the p-value of 0.0089 in E10.3's comparison with Sinter: our
+count was low, Sinter's was not high. **R is hardly affected**, because both decoders
+saw the same shots and both counts are low together: R = 2.011 (1.939 to 2.086) in
+E10.3 and 1.950 (1.920 to 1.981) in E10.4; the intervals overlap. No number of E10.3 is
+replaced: its table stands as sampled, and this entry says which point to read with care.
+
+**Caveats:** post hoc; only the plain counts could be checked this way (Phase 9 has no
+correlated counts); the Phase 9 samples have no seed and cannot be redrawn shot for shot.

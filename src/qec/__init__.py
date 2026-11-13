@@ -16,9 +16,12 @@ Modules are added phase by phase (see PLAN.md):
   stim_tools  - translation to Stim, Stim sampling with our decoder  (Phase 6)
   tableau     - our own stabilizer simulator (signed stabilizers)    (Phase 6)
   surface     - rotated surface code layout, Stim memory circuits,   (Phase 7)
-                detection events and single errors
+                detection events and single errors;
+                noise models CIRCUIT, DEP and TWIN (Phase 10)
   decoders    - lookup, MWPM (PyMatching) and union-find decoders    (Phase 8)
                 for one kind of error on a CSS code; exact failure counts;
-                sets of faults and exact bounds with noisy checks (Phase 9)
-  threshold   - Sinter sweeps, per-round rates, crossing fits, bootstrap  (Phase 9)
+                sets of faults and exact bounds with noisy checks (Phase 9);
+                correlated matching, both decoders on the same shots (Phase 10)
+  threshold   - Sinter sweeps, per-round rates, crossing fits, bootstrap  (Phase 9);
+                sweeps with both decoders on the same shots (Phase 10)
 """

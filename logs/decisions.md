@@ -678,3 +678,50 @@ Written into the pilot script before it ran. A stand-in, said as such in the log
 
 **D10.12 The explanation of why one fault fools correlated matching is labelled HYPOTHESIS.**
 It is a reading of the edges PyMatching returns in three cases, not of its source.
+
+**D10.13 The crossings of the correlated decoder are not estimated again with new windows.**
+With correlated matching the per-shot curves cross above Phase 9's windows at 5 of 6
+pairs, so the pre-set rule gives "no estimate". Choosing new windows now, after seeing
+the counts, would turn a planned estimate into an exploratory one, and a proper one
+needs its own pilot. Reported instead: "no estimate", the rough grid crossings without
+intervals, and the one estimate the rule accepts. Alternative rejected: widen the
+windows and report the fits as if planned.
+
+**D10.14 Two experiments were added after the main run (E10.4, E10.5), labelled post hoc and exploratory.**
+Three things in E10.3 deserved a look: one of four comparisons with Sinter had a
+p-value of 0.0089 (the pre-set rule did not ask for a follow-up); R at distance 3 in
+DEP has a step; and E10.4 then showed that one sample of E10.3 was low. Each check got
+its own script with rules in the docstring, committed before it ran, and each is
+recorded in the plan as amendment 2. They change no verdict of E10.3. Alternative:
+mention the oddities as caveats only. Rejected: both checks were cheap (3 minutes and
+under a second), and "our correlated decoder is Sinter's" is a claim the phase rests on.
+
+**D10.15 The low sample of E10.3 stays in its table.**
+E10.5 found the point X basis, distance 7, p = 0.004 low by about three standard
+deviations, and part B as a whole in agreement with Phase 9's independent samples.
+The count is not replaced by E10.4's and the two are not pooled: E10.3's table is
+what the planned run sampled. The entry of E10.5 says which point to read with care.
+
+**D10.16 E10.5 checks part B against counts that already existed.**
+E9.3 had sampled every point of part B with Sinter, 10,000,000 shots each, for its
+figure. That is an independent sample of the same circuits with the same plain
+decoder, so no new shots were needed. The correlated counts cannot be checked this
+way; for them there are the exact bounds at distance 3 and the comparisons with
+Sinter's own correlated decoder (E10.3, E10.4).
+
+**D10.17 The figure of E10.3 was redrawn once from the saved results** (as D9.18).
+The curve of distance 9 in the lower left panel rose above the last labelled tick.
+One line of plotting code changed (`--plot-only`, commit `0526036`); the counts and
+verdicts are those of the run at commit `9033d74`.
+
+**D10.18 Unfinished documents were committed before E10.4 ran.**
+A run records whether the tree is clean. The log entries and half of the study note
+existed but were not committed, so they went in as "docs, in progress" (commit
+`a8ff184`) rather than letting the run record a dirty tree or leaving them out of git.
+
+**D10.19 E10.4 and E10.5 add no library code.**
+Both scripts only call functions that already have tests and planted bugs
+(`fault_set_terms`, `paired_sweep`, `compare_counts`, `summarise_comparisons`,
+`evaluate_bounds`, `paired_ratio_interval`). The number of planted bugs stays 109.
+
+**Schedule.** Phase 10 was finished on day 3 (2026-11-13); the plan has it on day 5.
