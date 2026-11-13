@@ -1,7 +1,7 @@
 # PLAN.md: QEC prototype build (instructions for Claude Code)
 
 ## Context
-I'm Kshitij, a first-year CS student. This repo (qec-project) is a PROTOTYPE of the
+This repo (qec-project) is a PROTOTYPE of the
 project "QEC: From Basic Codes to Surface-Code Simulation and Decoder Comparison".
 It is built mostly by you under my direction, so it can be demoed (e.g. at the Claude
 Builder Club) and then studied properly by me later. It is NOT my claimed research
