@@ -1269,3 +1269,247 @@ the scaling model is not right (chi-square/dof 41 to 156), so this run does not 
 those intervals. For the pair crossings the model is a local quadratic, which the
 exact curves of Phase 8 follow to 1e-6; whether the sampled curves of E9.3 do is not
 tested here.
+
+## E10.1 Plain and correlated matching at distance 3, exactly (2026-11-13)
+
+**Question.** Before any large sample: on which sets of faults does each decoder fail
+at distance 3, and what does that say about the ratio R = failures of plain / failures
+of correlated?
+
+**Plan and rules, fixed before the run** (`docs/experiment_plan.md`, section 8 and
+amendment 1; docstring of `scripts/phase10_exact.py`, commit `e10bfd1`):
+
+- Part 1: distance 3, 3 rounds, every set of at most three faults, both decoders.
+  CIRCUIT noise (Phase 9's) in both bases at p = 0.0002, 0.0005, 0.001; DEP and TWIN
+  noise in the Z basis at p = 0.0005, 0.001, 0.002. Lower bound = probability of the
+  failing sets; upper bound = that plus the chance of four or more faults.
+- Reproduced check: the plain bounds for CIRCUIT must be the numbers of E9.1.
+- Sampled check: one seeded sample per point, both decoders on the same shots, shots =
+  10,000 / (plain lower bound) rounded up to a million. A count DISAGREES with its
+  bounds below 0.005 / 12 (each decoder is its own series). PASS = none disagrees.
+- Part 2: sets of fewer faults than the distance should need. (a) Single faults, CIRCUIT,
+  distances 3, 5, 7, nine values of p. (b) Pairs, CIRCUIT, distance 5, p = 0.001 and
+  0.004. Expectation for plain (HYPOTHESIS): none in (a), none in (b). For correlated:
+  no expectation stated.
+
+**Run:** git commit `e10bfd1b9753563e4c10da03c1e84facf23abbc8` (clean tree), Python 3.14.7, stim 1.16.0,
+pymatching 2.4.0, sinter 1.16.0, 10 workers, seed 20261113 (Stim seed = seed × 100000 +
+10000 + 100 × point number + chunk, 10 chunks per point). 1,789,000,000 shots,
+79.7 s (enumeration 19 s, sampling 61 s). One run. Files: `results/phase10_exact.csv`,
+`.json`, `figures/phase10_exact.png`. A smoke run (1% of the shots, seed 1, outside the
+repo) had already shown the exact numbers of this entry: they are calculations and do
+not depend on a seed.
+
+**Exact (DERIVED): sets of faults on which each decoder fails, distance 3, 3 rounds.**
+
+| Noise | Basis | p | Decoder | Faults | Failing single faults | Failing pairs (of) | Failing triples (of) | Lower bound | Upper bound |
+|---|---|---|---|---|---|---|---|---|---|
+| CIRCUIT | Z | 0.0002 | plain | 219 | 0 | 3,483 (23,871) | 499,285 (1,726,669) | 3.14699e-05 | 3.15209e-05 |
+| CIRCUIT | Z | 0.0002 | correlated | 219 | 6 | 3,760 (23,871) | 510,300 (1,726,669) | 1.10405e-04 | 1.10456e-04 |
+| CIRCUIT | Z | 0.0005 | plain | 219 | 0 | 3,483 (23,871) | 499,285 (1,726,669) | 1.94702e-04 | 1.96615e-04 |
+| CIRCUIT | Z | 0.0005 | correlated | 219 | 6 | 3,720 (23,871) | 508,805 (1,726,669) | 3.82722e-04 | 3.84635e-04 |
+| CIRCUIT | Z | 0.001 | plain | 219 | 0 | 3,483 (23,871) | 499,413 (1,726,669) | 7.63141e-04 | 7.91744e-04 |
+| CIRCUIT | Z | 0.001 | correlated | 219 | 6 | 3,689 (23,871) | 506,589 (1,726,669) | 1.10897e-03 | 1.13757e-03 |
+| CIRCUIT | X | 0.0002 | plain | 221 | 0 | 3,870 (24,310) | 514,404 (1,774,630) | 3.56238e-05 | 3.56750e-05 |
+| CIRCUIT | X | 0.0002 | correlated | 221 | 4 | 3,686 (24,310) | 513,557 (1,774,630) | 8.35198e-05 | 8.35711e-05 |
+| CIRCUIT | X | 0.0005 | plain | 221 | 0 | 3,870 (24,310) | 514,564 (1,774,630) | 2.20227e-04 | 2.22150e-04 |
+| CIRCUIT | X | 0.0005 | correlated | 221 | 4 | 3,678 (24,310) | 513,492 (1,774,630) | 3.20681e-04 | 3.22604e-04 |
+| CIRCUIT | X | 0.001 | plain | 221 | 0 | 3,870 (24,310) | 514,588 (1,774,630) | 8.62150e-04 | 8.90908e-04 |
+| CIRCUIT | X | 0.001 | correlated | 221 | 4 | 3,688 (24,310) | 513,078 (1,774,630) | 9.97177e-04 | 1.02594e-03 |
+| DEP | Z | 0.0005 | plain | 76 | 0 | 281 (2,850) | 16,100 (70,300) | 2.37347e-05 | 2.37588e-05 |
+| DEP | Z | 0.0005 | correlated | 76 | 0 | 220 (2,850) | 13,930 (70,300) | 2.12194e-05 | 2.12435e-05 |
+| DEP | Z | 0.001 | plain | 76 | 0 | 280 (2,850) | 16,064 (70,300) | 9.44936e-05 | 9.48711e-05 |
+| DEP | Z | 0.001 | correlated | 76 | 0 | 220 (2,850) | 13,934 (70,300) | 8.45940e-05 | 8.49715e-05 |
+| DEP | Z | 0.002 | plain | 76 | 0 | 280 (2,850) | 16,064 (70,300) | 3.73884e-04 | 3.79671e-04 |
+| DEP | Z | 0.002 | correlated | 76 | 0 | 220 (2,850) | 13,934 (70,300) | 3.35556e-04 | 3.41343e-04 |
+| TWIN | Z | 0.0005 | plain | 58 | 0 | 108 (1,653) | 5,162 (30,856) | 2.37330e-05 | 2.37683e-05 |
+| TWIN | Z | 0.0005 | correlated | 58 | 0 | 108 (1,653) | 5,162 (30,856) | 2.37330e-05 | 2.37683e-05 |
+| TWIN | Z | 0.001 | plain | 58 | 0 | 108 (1,653) | 5,166 (30,856) | 9.44673e-05 | 9.50188e-05 |
+| TWIN | Z | 0.001 | correlated | 58 | 0 | 108 (1,653) | 5,166 (30,856) | 9.44673e-05 | 9.50188e-05 |
+| TWIN | Z | 0.002 | plain | 58 | 0 | 108 (1,653) | 5,166 (30,856) | 3.73488e-04 | 3.81898e-04 |
+| TWIN | Z | 0.002 | correlated | 58 | 0 | 108 (1,653) | 5,166 (30,856) | 3.73488e-04 | 3.81898e-04 |
+
+**Reproduced:** the plain bounds for CIRCUIT equal E9.1's numbers (6 of 6).
+
+**Sampled check: PASS** (SIMULATED). Smallest p-value 0.16; limit 0.005 / 12 = 0.0004.
+No follow-up required.
+
+| Noise | Basis | p | Shots | Decoder | Failures | Rate per shot | Wilson 95% | Exact bounds | p-value |
+|---|---|---|---|---|---|---|---|---|---|
+| CIRCUIT | Z | 0.0002 | 318,000,000 | plain | 9,979 | 3.1381e-05 | 3.0771e-05 to 3.2002e-05 | 3.1470e-05 to 3.1521e-05 | 0.78 |
+| CIRCUIT | Z | 0.0002 | 318,000,000 | correlated | 35,143 | 1.1051e-04 | 1.0936e-04 to 1.1167e-04 | 1.1041e-04 to 1.1046e-04 | 0.93 |
+| CIRCUIT | Z | 0.0005 | 52,000,000 | plain | 10,023 | 1.9275e-04 | 1.8901e-04 to 1.9656e-04 | 1.9470e-04 to 1.9662e-04 | 0.32 |
+| CIRCUIT | Z | 0.0005 | 52,000,000 | correlated | 19,873 | 3.8217e-04 | 3.7690e-04 to 3.8752e-04 | 3.8272e-04 to 3.8463e-04 | 0.84 |
+| CIRCUIT | Z | 0.001 | 14,000,000 | plain | 10,680 | 7.6286e-04 | 7.4853e-04 to 7.7746e-04 | 7.6314e-04 to 7.9174e-04 | 0.97 |
+| CIRCUIT | Z | 0.001 | 14,000,000 | correlated | 15,622 | 1.1159e-03 | 1.0985e-03 to 1.1335e-03 | 1.1090e-03 to 1.1376e-03 | 1.00 |
+| CIRCUIT | X | 0.0002 | 281,000,000 | plain | 10,069 | 3.5833e-05 | 3.5140e-05 to 3.6539e-05 | 3.5624e-05 to 3.5675e-05 | 0.66 |
+| CIRCUIT | X | 0.0002 | 281,000,000 | correlated | 23,383 | 8.3214e-05 | 8.2154e-05 to 8.4287e-05 | 8.3520e-05 to 8.3571e-05 | 0.58 |
+| CIRCUIT | X | 0.0005 | 46,000,000 | plain | 10,050 | 2.1848e-04 | 2.1425e-04 to 2.2279e-04 | 2.2023e-04 to 2.2215e-04 | 0.43 |
+| CIRCUIT | X | 0.0005 | 46,000,000 | correlated | 14,703 | 3.1963e-04 | 3.1451e-04 to 3.2484e-04 | 3.2068e-04 to 3.2260e-04 | 0.69 |
+| CIRCUIT | X | 0.001 | 12,000,000 | plain | 10,517 | 8.7642e-04 | 8.5983e-04 to 8.9332e-04 | 8.6215e-04 to 8.9091e-04 | 1.00 |
+| CIRCUIT | X | 0.001 | 12,000,000 | correlated | 12,126 | 1.0105e-03 | 9.9268e-04 to 1.0286e-03 | 9.9718e-04 to 1.0259e-03 | 1.00 |
+| DEP | Z | 0.0005 | 400,000,000 | plain | 9,552 | 2.3880e-05 | 2.3406e-05 to 2.4364e-05 | 2.3735e-05 to 2.3759e-05 | 0.62 |
+| DEP | Z | 0.0005 | 400,000,000 | correlated | 8,575 | 2.1437e-05 | 2.0989e-05 to 2.1896e-05 | 2.1219e-05 to 2.1243e-05 | 0.40 |
+| DEP | Z | 0.001 | 106,000,000 | plain | 10,076 | 9.5057e-05 | 9.3219e-05 to 9.6931e-05 | 9.4494e-05 to 9.4871e-05 | 0.85 |
+| DEP | Z | 0.001 | 106,000,000 | correlated | 8,975 | 8.4670e-05 | 8.2936e-05 to 8.6440e-05 | 8.4594e-05 to 8.4971e-05 | 1.00 |
+| DEP | Z | 0.002 | 27,000,000 | plain | 10,225 | 3.7870e-04 | 3.7144e-04 to 3.8611e-04 | 3.7388e-04 to 3.7967e-04 | 1.00 |
+| DEP | Z | 0.002 | 27,000,000 | correlated | 9,138 | 3.3844e-04 | 3.3158e-04 to 3.4545e-04 | 3.3556e-04 to 3.4134e-04 | 1.00 |
+| TWIN | Z | 0.0005 | 400,000,000 | plain | 9,356 | 2.3390e-05 | 2.2921e-05 to 2.3869e-05 | 2.3733e-05 to 2.3768e-05 | 0.16 |
+| TWIN | Z | 0.0005 | 400,000,000 | correlated | 9,356 | 2.3390e-05 | 2.2921e-05 to 2.3869e-05 | 2.3733e-05 to 2.3768e-05 | 0.16 |
+| TWIN | Z | 0.001 | 106,000,000 | plain | 9,999 | 9.4330e-05 | 9.2499e-05 to 9.6197e-05 | 9.4467e-05 to 9.5019e-05 | 0.89 |
+| TWIN | Z | 0.001 | 106,000,000 | correlated | 9,999 | 9.4330e-05 | 9.2499e-05 to 9.6197e-05 | 9.4467e-05 to 9.5019e-05 | 0.89 |
+| TWIN | Z | 0.002 | 27,000,000 | plain | 10,273 | 3.8048e-04 | 3.7320e-04 to 3.8791e-04 | 3.7349e-04 to 3.8190e-04 | 1.00 |
+| TWIN | Z | 0.002 | 27,000,000 | correlated | 10,273 | 3.8048e-04 | 3.7320e-04 to 3.8791e-04 | 3.7349e-04 to 3.8190e-04 | 1.00 |
+
+**The ratio R = failures of plain / failures of correlated** (above 1: correlated is better):
+
+| Noise | Basis | p | Both fail | Only plain fails | Only correlated fails | R exact (range) | R sampled (95% interval) |
+|---|---|---|---|---|---|---|---|
+| CIRCUIT | Z | 0.0002 | 7,231 | 2,748 | 27,912 | 0.2849 to 0.2855 | 0.2840 (0.2788 to 0.2892) |
+| CIRCUIT | Z | 0.0005 | 7,437 | 2,586 | 12,436 | 0.5062 to 0.5137 | 0.5044 (0.4958 to 0.5130) |
+| CIRCUIT | Z | 0.001 | 7,958 | 2,722 | 7,664 | 0.6708 to 0.7139 | 0.6837 (0.6732 to 0.6943) |
+| CIRCUIT | X | 0.0002 | 7,167 | 2,902 | 16,216 | 0.4263 to 0.4271 | 0.4306 (0.4231 to 0.4383) |
+| CIRCUIT | X | 0.0005 | 7,176 | 2,874 | 7,527 | 0.6827 to 0.6927 | 0.6835 (0.6724 to 0.6949) |
+| CIRCUIT | X | 0.001 | 7,522 | 2,995 | 4,604 | 0.8404 to 0.8934 | 0.8673 (0.8543 to 0.8805) |
+| DEP | Z | 0.0005 | 7,680 | 1,872 | 895 | 1.1173 to 1.1197 | 1.1139 (1.1013 to 1.1267) |
+| DEP | Z | 0.001 | 8,041 | 2,035 | 934 | 1.1121 to 1.1215 | 1.1227 (1.1101 to 1.1354) |
+| DEP | Z | 0.002 | 8,202 | 2,023 | 936 | 1.0953 to 1.1315 | 1.1190 (1.1067 to 1.1314) |
+| TWIN | Z | 0.0005 | 9,356 | 0 | 0 | 0.9985 to 1.0015 | 1.0000 (1.0000 to 1.0000) |
+| TWIN | Z | 0.001 | 9,999 | 0 | 0 | 0.9942 to 1.0058 | 1.0000 (1.0000 to 1.0000) |
+| TWIN | Z | 0.002 | 10,273 | 0 | 0 | 0.9780 to 1.0225 | 1.0000 (1.0000 to 1.0000) |
+
+**Part 2a (DERIVED): how many single faults fool a decoder, CIRCUIT noise, rounds = distance.**
+
+| Distance | Basis | Faults | Decoder | p = 0.0002 | p = 0.0005 | p = 0.001 | p = 0.002 | p = 0.003 | p = 0.004 | p = 0.006 | p = 0.008 | p = 0.01 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | Z | 219 | plain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3 | Z | 219 | correlated | 6 | 6 | 6 | 6 | 6 | 2 | 1 | 0 | 0 |
+| 3 | X | 221 | plain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3 | X | 221 | correlated | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 6 | 6 |
+| 5 | Z | 1,677 | plain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5 | Z | 1,677 | correlated | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5 | X | 1,679 | plain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5 | X | 1,679 | correlated | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | Z | 6,023 | plain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | Z | 6,023 | correlated | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | X | 6,025 | plain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | X | 6,025 | correlated | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Part 2b (DERIVED): pairs of faults that fool a decoder, CIRCUIT noise, distance 5, 5 rounds.**
+
+| Basis | p | Decoder | Faults | Pairs | Failing pairs | Probability that exactly such a pair happens |
+|---|---|---|---|---|---|---|
+| Z | 0.001 | plain | 1,677 | 1,405,326 | 0 | 0.000e+00 |
+| Z | 0.001 | correlated | 1,677 | 1,405,326 | 1,253 | 9.362e-06 |
+| Z | 0.004 | plain | 1,677 | 1,405,326 | 24 | 1.468e-07 |
+| Z | 0.004 | correlated | 1,677 | 1,405,326 | 1,109 | 8.318e-06 |
+| X | 0.001 | plain | 1,679 | 1,408,681 | 0 | 0.000e+00 |
+| X | 0.001 | correlated | 1,679 | 1,408,681 | 1,324 | 1.001e-05 |
+| X | 0.004 | plain | 1,679 | 1,408,681 | 300 | 1.467e-06 |
+| X | 0.004 | correlated | 1,679 | 1,408,681 | 1,279 | 9.578e-06 |
+
+**What this shows.**
+
+1. **Under CIRCUIT noise at distance 3, correlated matching is the worse decoder at all
+   three p.** One fault alone fools it: 6 of 219 single faults in the Z basis, 4 of 221
+   in the X basis (plain: none). Their total probability at p = 0.0002 is
+   7.731e-05 (Z) and 5.154e-05 (X), more than the whole failure probability of
+   plain MWPM (3.152e-05 and 3.568e-05). R is 0.28 (Z) and 0.43 (X) at p = 0.0002
+   and rises towards 1 as p grows (0.67 to 0.71 and 0.84 to 0.89 at p = 0.001): a part
+   proportional to p against a part proportional to p².
+2. The number of single faults that fool it depends on p (Z basis: 6 up to p = 0.003,
+   then 2, 1, 0; X basis: 4 up to 0.006, then 6). At distances 5 and 7 no single fault
+   fools either decoder.
+3. **At distance 5, pairs of faults fool both decoders, the correlated one far more
+   often.** Correlated: 1,109 to 1,324 of 1.4 million pairs. Plain: none at p = 0.001,
+   but 24 (Z) and 300 (X) at p = 0.004. My expectation "none for plain" was wrong at
+   p = 0.004. So neither decoder always corrects two faults at distance 5 with this
+   noise, and which pairs fail depends on p (through the edge weights).
+4. **With noise on data qubits and measurements only (DEP), correlated matching is
+   better at distance 3:** it fails on 220 pairs where plain fails on 280 or 281, and
+   R is between 1.10 and 1.13 (sampled: 1.11 to 1.12). No single fault fools either.
+5. **In TWIN the two decoders are the same:** the same failing pairs and triples (108;
+   5,162 or 5,166), and not one of 533,000,000 sampled shots on which only one of them
+   failed. This is H1 at distance 3.
+6. **H0 at distance 3:** the exact bounds of plain MWPM in DEP and TWIN overlap at every
+   p (p = 0.0005: DEP 2.37347e-05 to 2.37588e-05, TWIN 2.37330e-05 to 2.37683e-05; p = 0.001: DEP 9.44936e-05 to 9.48711e-05, TWIN 9.44673e-05 to 9.50188e-05; p = 0.002: DEP 3.73884e-04 to 3.79671e-04, TWIN 3.73488e-04 to 3.81898e-04).
+7. Exploratory question 5 (amendment 1): at distance 3 under CIRCUIT noise correlated is
+   worse at every p of this run (up to 0.001). Where it stops being worse is above 0.001
+   and is left to the sampled points of E10.3.
+
+**Why one fault can fool it** (reading of three cases; HYPOTHESIS about PyMatching's
+internals, not checked in its source). Example, Z basis, p = 0.001: one part of the
+two-qubit noise after a CNOT fires one Z-type detector and two X-type detectors and
+flips the observable. Stim lists it as three pieces (each detector to the boundary).
+Plain matching explains the two X-type detectors by one edge between them, which is
+cheaper and belongs to a different physical error, and the Z-type detector by its
+boundary edge: correct. Correlated matching then treats that different error as having
+happened and makes its partner edges among the Z-type detectors cheap; the second pass
+takes those cheap edges and predicts the observable wrongly. The first pass names the
+wrong culprit and the second pass trusts it.
+
+**Caveats:** distance 3 and 5 only for the exact part; the bounds cover sets of at most
+three faults (the gap to the upper bound is the chance of four or more: up to 4% at
+p = 0.001); CIRCUIT is one noise model (Stim's four settings equal); the single-fault
+counts are those of PyMatching 2.4.0 and of Stim 1.16.0's way of splitting linked
+errors into edges, and may differ with other versions or another splitting; one kind
+of logical error per basis; the two decoders share the shots, so their two series are
+not independent of each other. A calculation and a simulation, not hardware.
+
+## E10.2 Pilot: cost of both decoders, and the baseline in DEP (2026-11-13)
+
+**Purpose.** Fix the p values of part A and the size of the main run by rules written
+before the pilot (`docs/experiment_plan.md`, section 8; docstring of
+`scripts/phase10_pilot.py`, commit `e10bfd1`). **No failure count of the correlated
+decoder was recorded** (its predictions were only timed), and none of the pilot's counts
+is used in an estimate.
+
+**Run:** git commit `cbee8eee242b263e900918bcb5a5424700ff635c` (clean tree; the commit of E10.1's results, same
+code), versions as E10.1, 10 workers, seed 20261113 for the cost samples (Sinter: none),
+34.2 s. Files: `results/phase10_pilot.csv`, `.json`. One run.
+
+Cost, CIRCUIT noise, Z basis, 100,000 shots each, all ten points running at once
+(core-seconds per million shots):
+
+| Distance | p | Sampling | Plain decoding | Correlated decoding | All three | Correlated / plain decoding |
+|---|---|---|---|---|---|---|
+| 3 | 0.004 | 0.2 | 0.3 | 0.9 | 1.3 | 3.3 |
+| 3 | 0.008 | 0.4 | 0.6 | 1.6 | 2.6 | 2.5 |
+| 5 | 0.004 | 1.2 | 2.4 | 6.8 | 10.4 | 2.8 |
+| 5 | 0.008 | 1.9 | 5.5 | 14.1 | 21.4 | 2.6 |
+| 7 | 0.004 | 3.2 | 8.1 | 19.8 | 31.0 | 2.4 |
+| 7 | 0.008 | 6.4 | 19.0 | 45.7 | 71.0 | 2.4 |
+| 9 | 0.004 | 7.1 | 17.2 | 43.9 | 68.1 | 2.6 |
+| 9 | 0.008 | 9.9 | 44.1 | 99.2 | 153.2 | 2.2 |
+| 11 | 0.004 | 10.4 | 30.6 | 76.1 | 117.1 | 2.5 |
+| 11 | 0.008 | 13.7 | 86.2 | 198.2 | 298.1 | 2.3 |
+
+Baseline in DEP: failures of plain MWPM in 100,000 shots, Z basis, per shot of d rounds
+(SIMULATED, Sinter, no seed):
+
+| p | d = 3 | 5 | 7 |
+|---|---|---|---|
+| 0.005 | 222 | 33 | 3 |
+| 0.0075 | 457 | 100 | 18 |
+| 0.01 | 901 | 270 | 52 |
+| 0.015 | 1,820 | 784 | 280 |
+| 0.02 | 3,269 | 1,783 | 882 |
+| 0.025 | 4,675 | 3,217 | 2,167 |
+| 0.03 | 6,555 | 5,225 | 4,138 |
+| 0.035 | 8,602 | 7,876 | 6,971 |
+| 0.04 | 10,546 | 10,870 | 11,089 |
+| 0.05 | 14,820 | 17,437 | 20,181 |
+
+**Rule 1.** Rough per-shot crossing of distances 3 and 5: 0.0387 (exactly one; that of 5
+and 7 is 0.0393). Part A therefore uses p = 0.012, 0.015, 0.019, 0.023, 0.027, 0.031
+(0.3 to 0.8 of it, two significant digits).
+
+**Rule 2.** Estimated time of the main run: 128 minutes as planned, above the limit of 120.
+First cut, "part C without distance 11": 80 minutes. So **part C runs with distances
+3, 5, 7, 9, and the pair 9, 11 gets no crossing estimate for the correlated decoder.**
+
+Correlated decoding took 2.2 to 3.3 times as long as plain decoding in this pilot (one
+machine, one run; a rough number).
+
+**Caveats:** the rough crossing has no interval (100,000 shots per point); the cost of
+part A was estimated with CIRCUIT timings because DEP was not timed.

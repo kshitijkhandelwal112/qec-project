@@ -639,3 +639,42 @@ independent samples would need many more shots to see the same difference.
 
 **D10.4 The shots of part B were chosen from E9.3's plain-MWPM rates; the p values of part A come from a pilot that runs the baseline decoder only.**
 No correlated failure count is looked at before the main run.
+
+**D10.5 A wrong expectation in a test is pinned as found, with its history, and not deleted.**
+My test said "one fault never fools the correlated matcher at distance 3 (expected, not
+derived)". It failed on the first run (6 and 4 single faults). After checking two other
+routes (one syndrome at a time; Sinter's own decoder) the test now asserts what was
+found, names the library versions, and its docstring keeps the wrong expectation.
+The plan got an amendment in its own commit before any experiment ran. Alternative:
+quietly drop the test, which would hide the most important finding of the phase.
+
+**D10.6 All Phase 10 tests are in one file, `tests/test_correlated.py`.**
+The phase adds a little to five modules for one question; the verification plan reads
+better in one place. The planted-bug check runs all tests when a module's own test
+file passes, so these tests are used for all five modules.
+
+**D10.7 New options default to the old behaviour.**
+`stim_matching`, `count_stim_failures`, `fault_set_terms`, `failure_bounds` take
+`correlated=False`; `threshold.task` takes `decoder="pymatching"`. Phase 9's counts
+must stay reproducible: tested (`test_count_stim_failures_is_unchanged_by_default`,
+`test_paired_sweep_on_the_circuit_model_reproduces_the_seeded_sweep`), and E10.1
+reproduced E9.1's six bounds.
+
+**D10.8 E10.1's bounds for the correlated decoder are computed in the run, not written into the script first.**
+They are the result, not a prediction (exception to D4.6, like D7.7). Only E9.1's
+numbers are constants in the script, and the run stops if they are not reproduced.
+
+**D10.9 Two decoders on the same shots are judged as two series, each with half of the 1%** (as D8.7).
+Their counts are strongly dependent, so "number of 95% misses" would be counted twice
+if they were pooled.
+
+**D10.10 Parts A and B of E10.3 are sampled in pieces of 1,000,000 shots with their own seeds; part C is not.**
+One point of 100,000,000 shots on one core would take over an hour while nine cores
+idle. Part C keeps E9.3's points whole, because only the same seed with the same
+batches gives the same shots.
+
+**D10.11 Budget rule: DEP was not timed, so part A is costed with CIRCUIT timings at p = 0.008.**
+Written into the pilot script before it ran. A stand-in, said as such in the log.
+
+**D10.12 The explanation of why one fault fools correlated matching is labelled HYPOTHESIS.**
+It is a reading of the edges PyMatching returns in three cases, not of its source.

@@ -120,7 +120,28 @@ single-qubit channels. Stim's help for `DEPOLARIZE2` states maximal mixing at 93
 | 7 | surface-code circuits | circuit level (checked noiseless first) |
 | 8 | lookup decoder vs MWPM | code capacity |
 | 9 | thresholds | circuit level |
-| 10 | original question | to be fixed in `docs/experiment_plan.md` before running |
+| 10 | plain against correlated matching | circuit level, and the two reduced models DEP and TWIN defined below |
+
+## Two reduced models used only in Phase 10
+
+Both use Stim's memory circuits with perfect gates and resets
+(`surface.noise_model_circuit`). They sit between code capacity and circuit level and
+are close to what the literature calls phenomenological noise (data errors plus
+measurement errors), with one difference in each.
+
+- **DEP:** before every round each data qubit gets a depolarizing error (X, Y, Z with
+  p/3 each), and every measurement result is flipped with probability p.
+  `memory_circuit(d, r, basis, p=0, before_round_data_depolarization=p, before_measure_flip_probability=p)`.
+  A Y error fires checks of both kinds, so X and Z errors are linked.
+- **TWIN:** the same, but each data qubit gets an X error with probability 2p/3 and,
+  independently, a Z error with probability 2p/3 (`surface.uncorrelated_twin`). Each
+  kind of error is exactly as likely as in DEP (X or Y: p/3 + p/3 = 2p/3), but one
+  kind says nothing about the other. (DERIVED and tested: the fired Z-type detectors
+  together with the logical outcome have the same probabilities in both models.)
+
+TWIN is the control experiment of Phase 10: a decoder that gains in DEP by using the
+link between X and Z errors must gain nothing in TWIN. Neither model describes a
+device. Their job is to separate one effect.
 
 ## Why the level matters
 
