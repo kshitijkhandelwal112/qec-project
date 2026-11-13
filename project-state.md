@@ -1,6 +1,6 @@
 # Project state: qec-project
 
-Snapshot written on 2026-11-13 by Claude Code, after Phase 10 (first written after
+Snapshot written on 2026-11-13 by Claude Code, after Phase 11 (first written after
 Phase 6 at commit `6dcc28d`). Check it against `git log`; it may be older than the repo.
 Purpose: let a fresh session continue without the previous chat.
 
@@ -8,19 +8,21 @@ Purpose: let a fresh session continue without the previous chat.
 
 - **Project:** AI-built prototype of "QEC: From Basic Codes to Surface-Code Simulation
   and Decoder Comparison", built phase by phase from `PLAN.md` (12 phases, 0 to 11).
-- **Done:** Phases 0 to 10. The MVP (0-4), the target tier (5-9) and the first stretch
-  phase are complete. No milestone is marked INCOMPLETE. Phase 9 ended **without a
+- **Done:** Phases 0 to 11, so every phase of `PLAN.md`. The MVP (0-4), the target tier
+  (5-9) and the stretch tier (10-11) are complete. No milestone is marked INCOMPLETE. Phase 9 ended **without a
   threshold value**: the crossings still move with the distance (section 3), and the
   rule fixed before the run forbids calling any of them a threshold estimate. Phase 10
   asked one question (correlated matching against plain MWPM on the same shots) and
   answered it: better from distance 5 on, worse at distance 3 and small p (section 3).
-- **Next:** Phase 11 (write-up), the last phase.
+- **Next:** nothing is planned: `PLAN.md` ends with Phase 11. Section 7 lists open questions that would
+  each need their own plan. Start with `REPORT.md` (the whole project in one document).
 - **Schedule:** three days used of about five (plan: Phases 10-11 on day 5).
-- **Git:** 50 commits on `main` once the Phase 10 docs commit is in, 45 ahead of
+- **Git:** 53 commits on `main` once the Phase 11 docs commit is in, 48 ahead of
   `origin/main`. **Nothing has been pushed.**
-- **Health check:** `pytest` gives 620 passed (about 57 s); `python scripts/mutation_check.py`
-  ends with "109 of 109 planted bugs were caught" (about 9 minutes of computing; run it
-  under `caffeinate -i`, or the Mac may sleep).
+- **Health check:** `pytest` gives 716 passed (about 65 s); `python scripts/mutation_check.py`
+  ends with "140 of 140 planted bugs were caught" (about 6 to 9 minutes of computing; run it
+  under `caffeinate -i`, or the Mac may sleep). `python scripts/build_report.py --check` says whether
+  `REPORT.md` is up to date; `python scripts/reproduce_all.py` is the quick reproduction (about 15 minutes).
 - **Environment:** Python 3.14.7 in `.venv`; numpy 2.5.4, scipy 1.18.1, matplotlib 3.11.2,
   pytest 9.2.0, stim 1.16.0, pymatching 2.4.0, sinter 1.16.0, nbclient 0.11.0
   (`requirements.txt`); qiskit 2.6.2 optional (`requirements-optional.txt`).
@@ -157,6 +159,17 @@ no X-Z link). Paired statistics: McNemar's exact test and an interval for R from
   E9.3's independent Sinter samples; one sample, X basis, d = 7, p = 0.004, was about
   three standard deviations low and stays in the table).
 
+**Phase 11 (write-up).** Deliverables of the plan: `REPORT.md` (method, results, limitations; **generated**: prose in
+`docs/report_template.md`, numbers from `results/` and the learning log by `qec.report`, rebuilt by
+`python scripts/build_report.py`; a test fails if it is out of date and cross-checks two of its tables against the
+experiment log and the Phase 9 note); the README (shorter: no per-phase result numbers, everything points to the report);
+`scripts/reproduce_all.py` (below); `notebooks/demo_surface_code.ipynb` (Phases 5 to 10) next to `demo_mvp.ipynb`;
+the limitations list (report section 6: milestone table built from the status lines of the learning log, none INCOMPLETE,
+Phase 9 "COMPLETE as to the plan's tasks"); `docs/study/phase11.md`. No new experiment.
+Reproduction (quick tier, commit `0d203e0`, all 23 steps OK): 13 seeded CSVs identical to the committed ones,
+Phase 1 agrees to rounding (derived columns of a file saved before Phase 3's accurate binomial tails; counts identical),
+E9.1 differs as expected (half unseeded Sinter) and passes its own rule. The full tier (about three hours) was not run end to end.
+
 ## 4. Architecture
 
 `src/qec/` (about 3,350 lines), in dependency order:
@@ -235,6 +248,18 @@ Conventions that everything relies on:
   E10.3 parts A (1) and B (2): seed·10⁷ + part·10⁶ + 1000·point + piece; part C: E9.3's
   seeds; E10.4: seed·10⁷ + 4·10⁶ + piece.
 
+- **The report (Phase 11):** `docs/report_template.md` has `{{placeholders}}`; `qec.report.build_context(repo)`
+  reads `results/*.json|csv` and `logs/learning_log.md` (milestone table, Phases 0 to 10) and returns the text for each;
+  `qec.report.render` refuses a missing placeholder and a value that contains one; `scripts/build_report.py [--check]`.
+  A hole the template does not use fails a test. To change a number of the report, change the data or the builder, never `REPORT.md`.
+- **Reproduction (Phase 11):** `qec.reproduce.STEPS` (name, kind, script, rough minutes, tiers, results stem, figure, seeded,
+  accepted options); `select(steps, tier, mutation, only)`; `command(...)` sends output to `scratch/reproduced` (default) and
+  only ever reads `results/`; `check_output_dir` refuses the repository's own folders; `compare_csv` (integer and text cells
+  exact, floats to relative 1e-6 = "agrees to rounding", timing columns skipped, differing columns named); `judge`.
+  A new script must be added to `STEPS` (a test fails otherwise).
+- **The planted-bug runner copies only `src/` and `tests/`:** a test that needs `REPORT.md`, `results/`, `scripts/` or the
+  notebooks must skip when they are absent (the report, reproduce and notebook tests do).
+
 ## 5. Key decisions (full list in `logs/decisions.md`)
 
 - **D1.1** Code is committed before an experiment runs, so each result records a real,
@@ -278,6 +303,9 @@ Conventions that everything relies on:
 - **D10.14-D10.16** Checks added after a main run are separate scripts with rules
   committed before they run, labelled post hoc; an odd sample is checked against
   independent data and left in its table.
+- **D11.x** (Phase 11) The report is built, not written (D11.1); a reproduction writes only into its own folder (D11.7);
+  seeded steps are judged on their CSV and Sinter steps by their own pass rule (D11.8); the float tolerance of the judge was
+  chosen *after* the first reproduction and says so (D11.15).
 
 ## 6. Experiments on record (`logs/experiment_log.md`, `results/`, `figures/`)
 
@@ -302,14 +330,11 @@ Conventions that everything relies on:
 | E10.3 | main comparison on the same shots: DEP/TWIN control, CIRCUIT at d = 3 to 11, crossings on E9.3's shots; 9.54e8 shots, 80 minutes | all checks PASS; H0, H1 hold; H2 18/18; H3 false (29/4/1 of 34); H4 8/8; H5 1 of 6, 5 without estimate |
 | E10.4 | post hoc: Sinter's correlated decoder against ours, 5e6 shots each; exact counting of up to 5 faults at d = 3 in DEP | agree (13,333 vs 13,335); the step in R is the decoder's |
 | E10.5 | post hoc, no sampling: part B's plain counts against E9.3's Sinter samples | PASS (0 of 34 disagree; one low sample noted) |
+| (Phase 11) | reproduction of the quick tier with `scripts/reproduce_all.py --mutation`, commit `0d203e0` | all 23 steps OK; 13 seeded CSVs identical, Phase 1 agrees to rounding; 140 of 140 planted bugs were caught; not an experiment, nothing saved in `results/` |
 
 ## 7. Pending work
 
-**Phase 11: write-up.** `REPORT.md`, final README, reproduce-everything script, demo
-notebook covering all phases, limitations list. Things to decide there: which scripts
-the reproduce-everything script really re-runs (E9.3 takes 93 minutes, E10.3 80; both
-have `--plot-only`, and Sinter samples cannot be redrawn shot for shot), and how the
-notebook shows Phases 5 to 10 without long runs (from the saved results).
+**Nothing is planned.** `PLAN.md` ends with Phase 11.
 
 **Left open by Phases 9 and 10** (not planned; each would need its own plan first):
 - The crossings of the correlated decoder with windows from a new pilot (D10.13).
@@ -322,10 +347,7 @@ Cost guide: core-seconds per million shots near the crossing, plain decoding, ar
 
 ## 8. Open items and known weaknesses
 
-- **References recalled from memory, to be verified by Kshitij:** Wilson 1927;
-  Clopper and Pearson 1934; Brown, Cai, DasGupta 2001; Dennis et al.
-  arXiv:quant-ph/0110143; Fowler et al. arXiv:1208.0928; Gidney (Stim)
-  arXiv:2103.02202; Aaronson and Gottesman arXiv:quant-ph/0406196.
+- **References recalled from memory:** see the entry on references below (the arXiv ones were checked in Phase 11).
 - **UNVERIFIED numbers:** the threshold figures in `docs/noise_models.md` (about 10%,
   3%, 0.5-1%). Our own crossings stand next to them there, clearly separated.
 - **Phases 0-6 and 8 are code-capacity noise** with perfect syndrome measurement.
@@ -340,8 +362,14 @@ Cost guide: core-seconds per million shots near the crossing, plain decoding, ar
   crossings are mostly unmeasured (D10.13); what PyMatching does inside is my reading
   of its output (HYPOTHESIS); the bootstrap calibration (E9.4) was not repeated for the
   correlated decoder; whether the numbers are in the literature was not checked.
-- **Reference to be verified by Kshitij (Phase 10):** PyMatching's documentation of
-  `enable_correlations` cites a paper recalled as arXiv:1310.0863 (UNVERIFIED).
+- **Phase 11:** the full tier of the reproduction (about three hours) was not run end to end; a reproduction was only done
+  on this machine with these versions; E10.3 to E10.5 read earlier results from `results/`, not from the output folder; the
+  float tolerance of the judge (relative 1e-6) was chosen after the first reproduction (D11.15); the report's prose is not tested
+  against anything, only its numbers are.
+- **References, checked on 2026-11-13 against the arXiv listings (title, authors, year; the papers were not read):**
+  arXiv:quant-ph/0110143, 1208.0928, 2103.02202, quant-ph/0406196, quant-ph/0207088, 2105.13082, 2303.15933, 1709.06218, 1310.0863
+  (the last is cited by PyMatching 2.4.0's own docstring for correlated matching). **Still UNVERIFIED:** Wilson 1927, Clopper and
+  Pearson 1934, Brown, Cai and DasGupta 2001 (journal references recalled), the "around 1%" circuit-level threshold, and the scaling formula of Phase 9.
 - **Phase 9 intervals are statistical only** (window, fitted curve and set of distances
   are not included), and the scaling-fit intervals belong to a model that does not fit.
 - **The X basis fails more often and crosses at lower p than the Z basis** (13% more
@@ -363,8 +391,6 @@ Cost guide: core-seconds per million shots near the crossing, plain decoding, ar
   weight-2 errors against separate decoding). No decoder here is the best possible one.
 - **PyMatching's `enable_correlations`** (matching that uses the link between X and Z
   errors) was seen in the signature only; a candidate for Phase 10.
-- **More references to verify:** Higgott arXiv:2105.13082; Higgott and Gidney
-  arXiv:2303.15933; Delfosse and Nickerson arXiv:1709.06218.
 - **Surface-code distance:** searched by our code for d = 3 (all Pauli strings) and
   d = 5 (X-only and Z-only strings). For d = 7 only Stim's `shortest_graphlike_error`
   (single errors firing at most two detectors).
@@ -379,8 +405,8 @@ Cost guide: core-seconds per million shots near the crossing, plain decoding, ar
 - **Untested code:** the plotting parts of the experiment scripts and
   `scripts/phase7_layout_figure.py` (figures were checked by eye). The experiment
   scripts themselves are only smoke-tested by hand.
-- **Demo notebook** covers Phases 0-4 only. It was generated once by a throwaway
-  script that is not in the repo; edit it by hand. `tests/test_notebook.py` re-runs it.
+- **Demo notebooks:** `demo_mvp.ipynb` (Phases 0-4) and `demo_surface_code.ipynb` (Phases 5-10) were each
+  generated once by a throwaway script that is not in the repo; edit them by hand. `tests/test_notebook.py` re-runs both.
 - **No `CLAUDE.md` exists.** Kshitij's usual "teach first / hints only" rule is
   overridden by `PLAN.md` for this build.
 - **`PLAN.md` contains Kshitij's first name** and "first-year CS student"; remove
@@ -442,3 +468,9 @@ Cost guide: core-seconds per million shots near the crossing, plain decoding, ar
   per decoder if the crossing is the goal.
 - One p-value of 0.009 among four tests is not a finding, but it is cheap to recheck
   with more shots; here it led to a low sample in our own data, not to a real difference.
+- macOS `cat` has no `-A` (use `od -c`); in zsh an unquoted `======` is an expression and an unmatched glob stops the line.
+- `scripts/reproduce_all.py` runs the steps with the Python that runs it: activate `.venv` first. Its default output
+  folder `scratch/reproduced` is gitignored; a long run needs `caffeinate -i`.
+- A float column of a results CSV can differ in its last digits after the code that computes it improved (Phase 1 after
+  Phase 3); compare counts first.
+- `REPORT.md` is generated: after changing `results/`, the template or `qec.report`, run `python scripts/build_report.py`.
