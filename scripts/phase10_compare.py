@@ -349,7 +349,7 @@ def plot(rows, info, figure_path):
         ax.fill_between(p, [r["ratio_low"] for r in mine], [r["ratio_high"] for r in mine], color=plotting.SERIES[d_index],
                         alpha=0.2, linewidth=0, zorder=2)
         ax.plot(p, [r["ratio"] for r in mine], color=plotting.SERIES[d_index], linewidth=1.4, zorder=3, label=f"d = {distance}")
-    ratio_axis(ax, "CIRCUIT noise near the crossings of Phase 9 (Z basis; bands: 95% intervals)", [0.9, 1, 1.1, 1.2, 1.3, 1.5])
+    ratio_axis(ax, "CIRCUIT noise near the crossings of Phase 9 (Z basis; bands: 95% intervals)", [0.9, 1, 1.1, 1.2, 1.3, 1.5, 1.7, 2])
     ax.set_xlabel("Noise strength p")
     ax.legend(loc="upper right", frameon=False, fontsize=8, labelcolor=plotting.TEXT_SECONDARY)
 
