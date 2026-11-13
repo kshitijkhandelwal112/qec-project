@@ -296,3 +296,31 @@ changed before E10.1 and why.
 - A fifth question, prompted by this finding and therefore **exploratory**: at distance
   3 under CIRCUIT noise, below which p is correlated matching worse than plain? It is
   answered from E10.1's exact bounds at its three p values, without new sampling.
+
+### Amendment 2 (2026-11-13): written after E10.3, E10.4 and E10.5 had run
+
+This amendment is a record, not a plan: the three runs it mentions were finished when it
+was written. It is here so that a reader of the plan sees everything that was run.
+
+**What does not change:** no hypothesis, rule, p value or shot number above. The
+verdicts of E10.3 are those of the rules in sections 7 and 8.
+
+**What was added after the results of E10.3 were seen** (post hoc, therefore
+**exploratory**; each with its own script whose rules were committed before it ran):
+
+- E10.4, part 1 (`scripts/phase10_followup.py`): the one comparison with Sinter's
+  correlated decoder whose p-value was 0.0089 (the limit was 0.01 / 4, and the follow-up
+  rule of section 8 did not ask for a replication) was repeated with 5,000,000 shots
+  each way.
+- E10.4, part 2: R at distance 3 under DEP noise has a step between p = 0.019 and
+  0.023. Every set of at most 5 faults was tried on both decoders at the six p of part A.
+- E10.5 (`scripts/phase10_crosscheck.py`, no new sampling): E10.4 showed that one sample
+  of part B was low. The 34 plain counts of part B were compared with E9.3's Sinter
+  samples of the same points. The plan above had no independent check of those counts;
+  it should have had one.
+
+**What was not done:** the crossings of the correlated decoder were not estimated
+again with new windows (section 8 says such an estimate would be exploratory; it also
+needs its own pilot). Part B was not replicated with another seed: no rule asked for it.
+
+Results: `logs/experiment_log.md`, entries E10.3 to E10.5.
