@@ -1,0 +1,118 @@
+{
+  "timestamp_utc": "2026-11-13T02:06:31+00:00",
+  "git_commit": "435d354733de83e6f15f2c9b5c7818c550993cdf",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase10_followup",
+  "plan": "none: post hoc follow-up to E10.3, exploratory; rules in the docstring of scripts/phase10_followup.py",
+  "seed": 20261113,
+  "seeding": "part 1: Stim seed = seed * 10^7 + 4 * 10^6 + piece number; Sinter: none; part 2: no sampling",
+  "code": "rotated surface code, rounds = distance",
+  "noise_models": "part 1: circuit (all four of Stim's noise settings = p); part 2: dep (depolarizing on the data qubits before every round and flipped measurement results, both p)",
+  "decoders": "plain: pymatching from circuit.detector_error_model(decompose_errors=True); correlated: the same error list with enable_correlations=True; Sinter: its decoder 'pymatching-correlated'",
+  "metric": "logical error rate per shot (d rounds); ratio plain / correlated",
+  "interval": "exact bounds from all sets of at most 5 faults; Fisher's exact test",
+  "shots_scale": 1.0,
+  "workers": 10,
+  "seconds": 179.6,
+  "exact_seconds": 128.4,
+  "max_weight": 5,
+  "part_1": {
+    "basis": "x",
+    "distance": 7,
+    "rounds": 7,
+    "p": 0.004,
+    "ours": {
+      "shots": 5000000,
+      "plain": 26006,
+      "correlated": 13335,
+      "both": 8605,
+      "only_plain": 17401,
+      "only_correlated": 4730
+    },
+    "count_sinter": 13333,
+    "shots_sinter": 5000000,
+    "count_ours": 13335,
+    "shots_ours": 5000000,
+    "rate_a": 0.0026666,
+    "rate_b": 0.002667,
+    "p_value": 0.9951075699300563,
+    "agree_at_5_percent": true,
+    "p_value_limit": 0.01,
+    "verdict": "agree"
+  },
+  "part_2": {
+    "table": [
+      {
+        "p": 0.012,
+        "ratio_of_lower_bounds": 1.0876272324823475,
+        "ratio_exact_low": 1.0816291972714336,
+        "ratio_exact_high": 1.093172603507875,
+        "ratio_sampled": 1.0848026281300784,
+        "ratio_sampled_low": 1.0801418697172571,
+        "ratio_sampled_high": 1.0894834974835008
+      },
+      {
+        "p": 0.015,
+        "ratio_of_lower_bounds": 1.0820841289773595,
+        "ratio_exact_low": 1.0691063139950874,
+        "ratio_exact_high": 1.0942230667166535,
+        "ratio_sampled": 1.0826984740636298,
+        "ratio_sampled_low": 1.0789657055206792,
+        "ratio_sampled_high": 1.0864441564192477
+      },
+      {
+        "p": 0.019,
+        "ratio_of_lower_bounds": 1.0741078192697275,
+        "ratio_exact_low": 1.0457668301133192,
+        "ratio_exact_high": 1.1012084963425863,
+        "ratio_sampled": 1.0747013413954034,
+        "ratio_sampled_low": 1.0717353532797653,
+        "ratio_sampled_high": 1.0776755377739071
+      },
+      {
+        "p": 0.023,
+        "ratio_of_lower_bounds": 1.1051737893569633,
+        "ratio_exact_low": 1.0499805141904734,
+        "ratio_exact_high": 1.1577397888403378,
+        "ratio_sampled": 1.1026776436735672,
+        "ratio_sampled_low": 1.1004516959654327,
+        "ratio_sampled_high": 1.1049080939357143
+      },
+      {
+        "p": 0.027,
+        "ratio_of_lower_bounds": 1.0963809082096478,
+        "ratio_exact_low": 1.0082558385783347,
+        "ratio_exact_high": 1.1837843888139077,
+        "ratio_sampled": 1.0943427122231764,
+        "ratio_sampled_low": 1.0924288553127244,
+        "ratio_sampled_high": 1.096259922073507
+      },
+      {
+        "p": 0.031,
+        "ratio_of_lower_bounds": 1.088641290314631,
+        "ratio_exact_low": 0.9601194604445523,
+        "ratio_exact_high": 1.2225015391325964,
+        "ratio_sampled": 1.082248296274188,
+        "ratio_sampled_low": 1.0805914582354623,
+        "ratio_sampled_high": 1.0839076746923193
+      }
+    ],
+    "rise_of_ratio_of_lower_bounds": 0.031065970087235772,
+    "sampled_rise": 0.027976302278163834,
+    "rise_needed": 0.014,
+    "verdict": "reproduced by exact counting",
+    "sampled_counts_against_bounds": "PASS",
+    "smallest_p_value": 0.9319703646707469
+  },
+  "total_shots": 10000000
+}
