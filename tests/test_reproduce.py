@@ -152,6 +152,27 @@ def test_a_report_step_only_prints_the_saved_results():
     assert "--figures-dir" not in command
 
 
+def test_stale_files_include_the_raw_count_files_of_the_same_experiment(tmp_path):
+    (tmp_path / "results").mkdir()
+    (tmp_path / "figures").mkdir()
+    names = ["phase9_threshold.csv", "phase9_threshold.json", "phase9_threshold_seeded_raw.jsonl", "phase9_threshold_sinter_raw.csv",
+             "phase9_thresholds.csv", "phase9_pilot.csv"]
+    for name in names:
+        (tmp_path / "results" / name).write_text("x")
+    (tmp_path / "figures" / "phase9_threshold.png").write_bytes(b"x")
+    step = make_step(name="phase9_threshold", results="phase9_threshold", figure="phase9_threshold.png")
+    found = sorted(path.name for path in reproduce.stale_files(step, tmp_path))
+    assert found == ["phase9_threshold.csv", "phase9_threshold.json", "phase9_threshold.png",
+                     "phase9_threshold_seeded_raw.jsonl", "phase9_threshold_sinter_raw.csv"]
+
+
+def test_a_report_or_check_step_has_no_stale_files(tmp_path):
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results" / "demo_results.csv").write_text("x")
+    assert reproduce.stale_files(make_step(kind="report"), tmp_path) == []
+    assert reproduce.stale_files(make_step(kind="check"), tmp_path) == []
+
+
 def test_a_check_step_only_checks():
     command = reproduce.command(make_step(kind="check", script="scripts/build_report.py"), "py", FAKE_REPO, OUT, workers=4)
     assert command == ["py", str(FAKE_REPO / "scripts/build_report.py"), "--check"]
@@ -183,14 +204,40 @@ def test_identical_csv_files_are_identical(tmp_path):
     rows = [["a", 1, 0.5], ["b", 2, 0.25]]
     write_csv(tmp_path / "saved.csv", ["name", "count", "rate"], rows)
     write_csv(tmp_path / "new.csv", ["name", "count", "rate"], rows)
-    assert reproduce.compare_csv(tmp_path / "saved.csv", tmp_path / "new.csv") == {"status": "identical", "cells_differing": 0, "columns": []}
+    assert reproduce.compare_csv(tmp_path / "saved.csv", tmp_path / "new.csv") == {
+        "status": "identical", "cells_differing": 0, "rounding_cells": 0, "columns": [], "rounding_columns": []}
 
 
 def test_a_changed_count_is_reported_with_the_number_of_cells(tmp_path):
     write_csv(tmp_path / "saved.csv", ["name", "count", "rate"], [["a", 1, 0.5], ["b", 2, 0.25]])
     write_csv(tmp_path / "new.csv", ["name", "count", "rate"], [["a", 1, 0.5], ["b", 3, 0.75]])
     assert reproduce.compare_csv(tmp_path / "saved.csv", tmp_path / "new.csv") == {
-        "status": "differs", "cells_differing": 2, "columns": ["count", "rate"]}
+        "status": "differs", "cells_differing": 2, "rounding_cells": 0, "columns": ["count", "rate"], "rounding_columns": []}
+
+
+def test_floats_that_differ_only_in_the_last_digits_agree_to_rounding(tmp_path):
+    """The case that the first real reproduction found: Phase 1's saved formula column predates more accurate binomial tails."""
+    write_csv(tmp_path / "saved.csv", ["count", "formula", "p_value"], [[1018, "0.00029799999999990945", "0.26091988376023795"],
+                                                                      [2040, "0.0011839999999999629", "0.03610723079905214"]])
+    write_csv(tmp_path / "new.csv", ["count", "formula", "p_value"], [[1018, "0.0002980000000000002", "0.26091988375639386"],
+                                                                    [2040, "0.0011840000000000006", "0.0361072307989616"]])
+    result = reproduce.compare_csv(tmp_path / "saved.csv", tmp_path / "new.csv")
+    assert result == {"status": "agrees to rounding", "cells_differing": 0, "rounding_cells": 4,
+                      "columns": [], "rounding_columns": ["formula", "p_value"]}
+
+
+def test_a_float_that_changed_by_more_than_rounding_differs(tmp_path):
+    write_csv(tmp_path / "saved.csv", ["count", "rate"], [[1, "0.5000"]])
+    write_csv(tmp_path / "new.csv", ["count", "rate"], [[1, "0.5001"]])       # relative change 2e-4
+    result = reproduce.compare_csv(tmp_path / "saved.csv", tmp_path / "new.csv")
+    assert result["status"] == "differs" and result["columns"] == ["rate"]
+
+
+def test_integers_and_text_are_compared_exactly(tmp_path):
+    write_csv(tmp_path / "saved.csv", ["count", "name", "ok"], [[1000000000, "abc", "True"]])
+    write_csv(tmp_path / "new.csv", ["count", "name", "ok"], [[1000000001, "abd", "False"]])   # the count differs by 1e-9 relative
+    result = reproduce.compare_csv(tmp_path / "saved.csv", tmp_path / "new.csv")
+    assert result["status"] == "differs" and result["columns"] == ["count", "name", "ok"]
 
 
 def test_only_the_columns_that_changed_are_named(tmp_path):
@@ -238,8 +285,9 @@ def test_the_verdict_is_read_from_the_summary(tmp_path):
 
 # ---------------------------------------------------------------- judging a step
 
-IDENTICAL = {"status": "identical", "cells_differing": 0, "columns": []}
-DIFFERS = {"status": "differs", "cells_differing": 7, "columns": ["count", "p_value"]}
+IDENTICAL = {"status": "identical", "cells_differing": 0, "rounding_cells": 0, "columns": [], "rounding_columns": []}
+DIFFERS = {"status": "differs", "cells_differing": 7, "rounding_cells": 0, "columns": ["count", "p_value"], "rounding_columns": []}
+ROUNDING = {"status": "agrees to rounding", "cells_differing": 0, "rounding_cells": 12, "columns": [], "rounding_columns": ["formula"]}
 
 
 def test_a_failing_command_fails_the_step():
@@ -255,6 +303,10 @@ def test_a_clean_run_is_ok():
 def test_a_seeded_step_must_give_the_saved_counts():
     assert reproduce.judge(make_step(seeded=True), 0, DIFFERS, "PASS", True) == "UNEXPECTED DIFFERENCE"
     assert reproduce.judge(make_step(seeded=False), 0, DIFFERS, "PASS", True) == "OK"
+
+
+def test_a_difference_in_the_last_digits_is_accepted_for_a_seeded_step():
+    assert reproduce.judge(make_step(seeded=True), 0, ROUNDING, "PASS", True) == "OK"
 
 
 def test_the_verdict_of_the_new_run_must_be_a_pass():
@@ -295,6 +347,9 @@ def test_the_written_report_names_every_step_and_its_status():
     assert "UNEXPECTED DIFFERENCE" in text
     assert "1 of 2" in text            # one step is not OK
     assert "differs (7 cells: count, p_value)" in text
+    rounding = reproduce.report_markdown([{"name": "phase1_classical_mc", "status": "OK", "seconds": 16.0, "comparison": ROUNDING, "verdict": "PASS"}],
+                                         {"git_commit": "abc1234", "git_dirty": False, "tier": "quick"})
+    assert "agrees to rounding (12 cells: formula)" in rounding
 
 
 def test_the_written_report_says_when_everything_is_ok():
@@ -328,5 +383,18 @@ def test_a_real_seeded_step_reproduces_its_saved_counts(tmp_path):
         pytest.skip("scripts/ or results/ is not present")
     step = run_step("phase10_crosscheck", tmp_path)
     comparison = reproduce.compare_csv(REPO / "results" / f"{step.results}.csv", tmp_path / "results" / f"{step.results}.csv")
-    assert comparison == {"status": "identical", "cells_differing": 0, "columns": []}
+    assert comparison["status"] == "identical" and comparison["rounding_cells"] == 0
     assert reproduce.verdict_of(tmp_path / "results" / f"{step.results}.json") is None   # this script has no summary verdict
+
+
+def test_every_option_that_a_step_passes_is_one_that_its_script_has():
+    """Catches a wrong `options` entry in the table, also for steps that only the full tier runs."""
+    if not (REPO / "scripts").exists():
+        pytest.skip("scripts/ is not present")
+    for step in reproduce.STEPS:
+        if not step.script or step.kind == "mutation":
+            continue
+        source = (REPO / step.script).read_text()
+        flags = [word for word in reproduce.command(step, "py", REPO, OUT, workers=2) if word.startswith("--")]
+        for flag in flags:
+            assert f'"{flag}"' in source, f"{step.name}: {step.script} has no option {flag}"

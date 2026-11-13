@@ -270,7 +270,7 @@ phase is about, is open (section 4.3).
 
 - Intervals are statistical only: the choice of window, fitted curve and set of distances is not included, and the scaling-fit intervals belong to a model that does not fit.
 - The main runs have one seed each and were not replicated. The Sinter part of the Phase 9 sweep cannot be regenerated shot for shot.
-- Phase 10's windows for the crossings were fixed for the wrong decoder; five of six per-shot crossings of the correlated decoder have no estimate (section 4.4).
+- Phase 10's windows for the crossings were fixed around the crossings of plain matching, not of the correlated decoder; five of six per-shot crossings of the correlated decoder have no estimate (section 4.4).
 - The cause of the gain is shown for data-qubit noise only; under circuit-level noise there is no control.
 - Checks added after a main run (E10.4, E10.5) are post hoc and say so. One sample of E10.3 was low and was left in.
 - The bootstrap calibration (E9.4) was done for plain matching's estimator, not repeated for the correlated one.
@@ -279,7 +279,7 @@ phase is about, is open (section 4.3).
 
 - Tests and the planted-bug check are spot checks with hand-picked bugs, not proof of correctness.
 - The decoder pipeline is checked against exact bounds at distance 3 only; for larger distances the checks are Sinter against our seeded pipeline (two samplers, same decoder) and, in Phase 10, against Sinter's own correlated decoder.
-- The experiment scripts are tested by running them, and by the planted-bug check only through the library they call; their plotting code is untested (figures were checked by eye).
+- The experiment scripts are tested by running them: by hand when they were written, and since Phase 11 by `scripts/reproduce_all.py` (the outcome of the reproductions I ran is in `logs/learning_log.md`, Phase 11). The planted-bug check reaches them only through the library they call, and their plotting code is untested (figures were checked by eye). The full tier of the reproduction (hours) has not been run end to end.
 - What PyMatching does inside, and why the X-basis experiment fails more often and crosses at lower p than the Z-basis one, are not explained (HYPOTHESES in the logs).
 - Everything recalled from the literature is UNVERIFIED unless section 8 says it was checked, and checking an ID is not reading the paper.
 
@@ -302,6 +302,8 @@ The quick tier runs the tests and every experiment that takes a few minutes agai
 with the committed one. Steps with seeds should give identical counts on the same machine and library versions; the steps that use Sinter
 cannot be repeated shot for shot and are judged by their own pass rules. The two long sweeps are only redrawn from their saved counts in the quick tier. The scripts of
 E10.3 to E10.5 read earlier results from `results/`, not from the output folder.
+
+In the comparison, integer and text cells must be identical. A floating-point cell may differ in its last digits (relative 1e-6): that is reported as "agrees to rounding", with the columns named. It happens for the saved Phase 1 file, which was written before the binomial tails were made more accurate, so its derived columns (the exact prediction and the p-value) differ at the ninth digit while every count is the same. The outcome of the reproductions that I ran is in `logs/learning_log.md`.
 
 Two notebooks, both re-run end to end by the tests: `notebooks/demo_mvp.ipynb` (Phases 0 to 4) and `notebooks/demo_surface_code.ipynb` (Phases 5 to 10).
 Each phase has a study note for a beginner in `docs/study/`.

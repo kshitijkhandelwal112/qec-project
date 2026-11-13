@@ -16,11 +16,13 @@ an output folder, and `check_output_dir` refuses the repository's own folders.
 
 import csv
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
 TIERS = ("quick", "full")
 ACCEPTED_VERDICTS = ("PASS", "CALIBRATED")
+REL_TOL = 1e-6     # floats that agree to this are the same number written with different last digits
 PROTECTED_FOLDERS = ("results", "figures", "src", "tests", "scripts", "docs", "logs", "notebooks")
 
 
@@ -146,8 +148,36 @@ def check_output_dir(out_dir, repo):
             raise ValueError(f"the output folder may not be inside {protected}: it holds committed files")
 
 
+def stale_files(step, out_dir):
+    """Files of an earlier reproduction that a "run" step would find in the output folder, raw-count files included
+    (the long sweeps refuse to overwrite their raw counts)."""
+    out_dir = Path(out_dir)
+    found = []
+    if step.kind == "run" and step.results:
+        results = out_dir / "results"
+        found += sorted(results.glob(f"{step.results}.*")) + sorted(results.glob(f"{step.results}_*"))
+    if step.kind in ("run", "redraw") and step.figure and (out_dir / "figures" / step.figure).exists():
+        found.append(out_dir / "figures" / step.figure)
+    return found
+
+
+def _same_number(a, b):
+    """Two cell texts that are floats (they have a point or an exponent) and agree to REL_TOL. Integers and text never do."""
+    if not all("." in text or "e" in text.lower() for text in (a, b)):
+        return False
+    try:
+        return math.isclose(float(a), float(b), rel_tol=REL_TOL, abs_tol=0.0)
+    except ValueError:
+        return False
+
+
 def compare_csv(saved, new, ignore=("seconds",)):
-    """Cell-by-cell comparison of a saved CSV with a new one. Columns whose name contains a word of `ignore` are skipped."""
+    """Cell-by-cell comparison of a saved CSV with a new one. Columns whose name contains a word of `ignore` are skipped.
+
+    Integer and text cells must be equal. Float cells may differ in their last digits (relative REL_TOL): that is
+    "agrees to rounding" (a formula implemented more accurately since the file was saved), reported with its columns.
+    Anything else is "differs".
+    """
     saved, new = Path(saved), Path(new)
     if not saved.exists():
         return {"status": "no saved file"}
@@ -156,13 +186,23 @@ def compare_csv(saved, new, ignore=("seconds",)):
     with open(saved, newline="") as a, open(new, newline="") as b:
         rows_a, rows_b = list(csv.reader(a)), list(csv.reader(b))
     if not rows_a or not rows_b or rows_a[0] != rows_b[0] or len(rows_a) != len(rows_b):
-        return {"status": "differs", "cells_differing": None, "columns": []}
+        return {"status": "differs", "cells_differing": None, "rounding_cells": 0, "columns": [], "rounding_columns": []}
     skip = {i for i, name in enumerate(rows_a[0]) if any(word in name for word in ignore)}
-    differing = sum(cell_a != cell_b for row_a, row_b in zip(rows_a[1:], rows_b[1:])
-                    for i, (cell_a, cell_b) in enumerate(zip(row_a, row_b)) if i not in skip)
-    columns = [name for i, name in enumerate(rows_a[0])
-               if i not in skip and any(row_a[i] != row_b[i] for row_a, row_b in zip(rows_a[1:], rows_b[1:]))]
-    return {"status": "differs" if differing else "identical", "cells_differing": differing, "columns": columns}
+    real, rounding, real_columns, rounding_columns = 0, 0, [], []
+    for i, name in enumerate(rows_a[0]):
+        if i in skip:
+            continue
+        pairs = [(row_a[i], row_b[i]) for row_a, row_b in zip(rows_a[1:], rows_b[1:]) if row_a[i] != row_b[i]]
+        close = sum(_same_number(a, b) for a, b in pairs)
+        if len(pairs) > close:
+            real += len(pairs) - close
+            real_columns.append(name)
+        if close:
+            rounding += close
+            rounding_columns.append(name)
+    status = "differs" if real else "agrees to rounding" if rounding else "identical"
+    return {"status": status, "cells_differing": real, "rounding_cells": rounding, "columns": real_columns,
+            "rounding_columns": [name for name in rounding_columns if name not in real_columns]}
 
 
 def verdict_of(path):
@@ -178,7 +218,7 @@ def judge(step, exit_code, comparison, verdict, figure_ok):
     """One word for a finished step: OK, FAILED, UNEXPECTED DIFFERENCE, VERDICT <x> or NO FIGURE."""
     if exit_code != 0:
         return "FAILED"
-    if step.kind == "run" and step.seeded and comparison is not None and comparison["status"] != "identical":
+    if step.kind == "run" and step.seeded and comparison is not None and comparison["status"] not in ("identical", "agrees to rounding"):
         return "UNEXPECTED DIFFERENCE"
     if verdict is not None and verdict not in ACCEPTED_VERDICTS:
         return f"VERDICT {verdict}"
@@ -201,6 +241,15 @@ def format_minutes(minutes):
     return f"{hours} h" if rest == 0 else f"{hours} h {rest} min"
 
 
+def _detail(comparison):
+    """" (7 cells: count, p_value)" for a comparison that is not identical."""
+    if comparison["status"] == "differs" and comparison.get("cells_differing"):
+        return f" ({comparison['cells_differing']} cells: {', '.join(comparison['columns'])})"
+    if comparison["status"] == "agrees to rounding":
+        return f" ({comparison['rounding_cells']} cells: {', '.join(comparison['rounding_columns'])})"
+    return ""
+
+
 def report_markdown(rows, meta):
     """The written report of a reproduction. rows: dicts with name, status, seconds, comparison, verdict."""
     bad = [row for row in rows if row["status"] != "OK"]
@@ -212,8 +261,6 @@ def report_markdown(rows, meta):
     lines += ["", "| Step | Status | Seconds | Against the saved CSV | Verdict of the new run |", "|---|---|---|---|---|"]
     for row in rows:
         comparison = row["comparison"]
-        compared = "-" if comparison is None else comparison["status"] + (
-            f" ({comparison['cells_differing']} cells" + (f": {', '.join(comparison['columns'])}" if comparison.get("columns") else "") + ")"
-            if comparison.get("cells_differing") else "")
+        compared = "-" if comparison is None else comparison["status"] + _detail(comparison)
         lines.append(f"| {row['name']} | {row['status']} | {row['seconds']:.1f} | {compared} | {row['verdict'] or '-'} |")
     return "\n".join(lines) + "\n"

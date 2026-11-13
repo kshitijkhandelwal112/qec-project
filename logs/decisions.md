@@ -725,3 +725,88 @@ Both scripts only call functions that already have tests and planted bugs
 `evaluate_bounds`, `paired_ratio_interval`). The number of planted bugs stays 109.
 
 **Schedule.** Phase 10 was finished on day 3 (2026-11-13); the plan has it on day 5.
+
+## Phase 11 (2026-11-13)
+
+**D11.1 The report is built from a template and the saved results; it is not written by hand.**
+`docs/report_template.md` holds the prose with `{{placeholders}}`, `qec.report.build_context` reads
+`results/` and the learning log, `scripts/build_report.py` writes `REPORT.md`, and a test fails if the
+file differs from what the builder gives. Reason: a number copied by hand can drift (Phase 9's "58 of 60";
+and the union-find ratio, which is 1.166 as an exact ratio and 1.146 as a ratio of sampled counts, found
+while building the decoder table). Alternative: a hand-written report with numbers pasted from output.
+Rejected: it repeats the slip the project has already made once.
+
+**D11.2 The builder is library code (`qec.report`), the script is thin.**
+So that its functions can be tested on made-up data and given planted bugs, like every other module.
+The tests of the real files are skipped where the files are absent (the planted-bug runner copies only
+`src/` and `tests/`).
+
+**D11.3 Two tables of the report are cross-checked against tables made earlier by other code.**
+The table of R must appear line for line in `logs/experiment_log.md` (generated in Phase 10 by a
+throwaway script), the crossing table must equal the one typed into `docs/study/phase9.md` in Phase 9. Two
+independent routes to the same numbers; a disagreement would show a bug in one of them.
+
+**D11.4 The milestone table covers Phases 0 to 10, not 11.**
+The report cannot attest its own milestone, and adding the Phase 11 entry to the log would otherwise change
+the report. The status of Phase 11 is in `logs/learning_log.md`.
+
+**D11.5 No count of tests or planted bugs in the report.**
+They change in every phase and would go stale. The README keeps the count of planted bugs (updated at each phase end); the learning log has the real output.
+
+**D11.6 One reproduce script with two tiers; quick is the default.**
+Quick: tests, every experiment of a few minutes run again, the two long sweeps (E9.3, 93 minutes; E10.3, 80 minutes) and
+the pilots only redrawn or printed from their saved results. Full: those sampled again (about three hours).
+`--mutation` adds the planted-bug check. Alternative: always run everything. Rejected: nobody would run it.
+
+**D11.7 A reproduction writes only into its own folder (default `scratch/reproduced`), and refuses the repository's folders.**
+The committed results are the record of what ran at which commit. A reproduction that overwrote them would make
+them "whatever ran last". `check_output_dir` refuses `results/`, `figures/`, `src/`, `tests/`, `scripts/`, `docs/`, `logs/`,
+`notebooks/` and the repository itself.
+
+**D11.8 Steps with a seed are judged on their CSV (see D11.15 for how); steps that use Sinter by their own pass rule.**
+Timing columns (names containing "seconds") are ignored. When a CSV differs, the report names the columns. Alternative for Sinter steps:
+a Fisher test of every row against the saved one. Rejected: each script already compares its sample with an exact
+prediction under a rule written beforehand; a second family of tests would be a second set of limits.
+
+**D11.9 E10.3 to E10.5 read earlier results from `results/`, not from the output folder.**
+A truly from-scratch reproduction in a clean folder would need an `--inputs-dir` option on three scripts whose results
+are already recorded at their commits. I did not change them; the report says so. In the full tier, E10.3 therefore
+compares with the committed E9.3 raw counts, which is the check it was designed to make.
+
+**D11.10 A second notebook instead of a longer first one.**
+`demo_mvp.ipynb` was saved and tested at the end of Phase 4. `demo_surface_code.ipynb` covers Phases 5 to 10: small live computations
+(seeds fixed, a few seconds) and the saved results of the long experiments shown from `results/` by the same functions the
+report uses. Saved figures are linked, not embedded (a notebook with the figures embedded would be several megabytes).
+
+**D11.11 The README lost its per-phase result paragraphs.**
+They carried numbers typed in earlier phases, and the report now holds the results with numbers built from the data. The README
+keeps qualitative statements and points to the report. The old text is in git history (commit `c50dd23`).
+
+**D11.12 The report is in my voice ("I" = Claude Code), the README in Kshitij's.**
+`PLAN.md` wants the README to say "not my claimed research" in his voice; the report would be confusing if it switched person.
+The report says "not claimed as research" and names who wrote it.
+
+**D11.13 The arXiv identifiers were checked against the arXiv listings; the papers were not read.**
+Nine identifiers (title, authors and year matched what I recalled), and PyMatching 2.4.0's own docstring was searched locally: it cites
+arXiv:1310.0863 for correlated matching. The report says what was checked and what not. The "around 1%" figure, the scaling formula and the journal references
+for the binomial intervals stay UNVERIFIED. Searching for them is a task for Kshitij (PLAN.md says he will check the 1%).
+
+**D11.14 `compare_csv` names the columns that differ.**
+Added after the tests of the first version, before the first real reproduction: if a seeded step comes back "UNEXPECTED DIFFERENCE", which columns changed
+is the first thing needed to find out why.
+
+**D11.15 The judge accepts floats that differ in their last digits; this was decided after the first real reproduction.**
+The first version compared text exactly. The first reproduction (commit `5309f68`, clean tree) reported "UNEXPECTED DIFFERENCE" for Phase 1:
+every count, rate and interval was identical, but the exact prediction (`formula`), `expected_failures` and `p_value` differed in the 11th digit
+and beyond. Cause, checked in the git history: Phase 3 (`4abdf21`) made the binomial tails more accurate after Phase 1's results had been saved (`7883653`).
+Change: integer and text cells must be identical, float cells may differ by a relative 1e-6, and such a step is "agrees to rounding", with the columns named.
+This tolerance was chosen *after* seeing the result; it is not a rule that was fixed beforehand, and the log says so. Alternatives: regenerate the saved Phase 1 files
+(rejected: it would rewrite a record of what was run at an earlier commit), or leave the strict comparison and accept a permanent false alarm
+(rejected: a check that always fails is not read). The first run's report is kept in the learning log.
+
+**D11.16 A reproduction clears the raw-count files of an earlier one before a "run" step.**
+Found by reading the code while the first reproduction ran, not by a failure: `phase9_threshold.py` and `phase10_compare.py` refuse to start if their raw-count file
+exists, so a second full-tier reproduction into the same folder would have stopped there. `stale_files` lists every file of the step's experiment in the output folder.
+Tested; the full tier itself was not run.
+
+**Schedule.** Phase 11 was finished on day 3 (2026-11-13); the plan has it on day 5.

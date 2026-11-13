@@ -45,12 +45,7 @@ def figure_written(step, out_dir):
 
 def clear_old_outputs(step, out_dir):
     """A stale file from an earlier reproduction must not make a step look as if it had worked."""
-    stale = []
-    if step.kind == "run" and step.results:
-        stale += [out_dir / "results" / f"{step.results}.csv", out_dir / "results" / f"{step.results}.json"]
-    if step.kind in ("run", "redraw") and step.figure:
-        stale.append(out_dir / "figures" / step.figure)
-    for path in stale:
+    for path in reproduce.stale_files(step, out_dir):
         path.unlink(missing_ok=True)
 
 

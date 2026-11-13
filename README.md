@@ -67,7 +67,7 @@ python scripts/reproduce_all.py --list      # the steps, with rough times
 python scripts/reproduce_all.py             # quick tier: tests and every short experiment again, into scratch/reproduced/
 python scripts/reproduce_all.py --tier full --mutation   # also the two long sweeps (about three hours) and the planted-bug check
 python scripts/build_report.py              # rebuild REPORT.md from the saved results
-python scripts/mutation_check.py            # plants 136 bugs; all should be CAUGHT
+python scripts/mutation_check.py            # plants 140 bugs; all should be CAUGHT
 ```
 
 A reproduction never writes into `results/` or `figures/`; it compares each new result file with the committed one and
