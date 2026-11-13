@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-11-13T02:07:58+00:00",
+  "git_commit": "6e430f6a7629f39bf954bb2f06312145defc70d2",
+  "git_dirty": false,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "sinter": "1.16.0"
+  },
+  "experiment": "phase10_crosscheck",
+  "plan": "none: post hoc cross-check of E10.3, exploratory; rules in the docstring of scripts/phase10_crosscheck.py",
+  "seed": null,
+  "seeding": "no sampling; compares results/phase10_compare.csv, results/phase9_threshold.csv and results/phase10_followup.json",
+  "code": "rotated surface code, rounds = distance",
+  "noise_models": "circuit (all four of Stim's noise settings = p)",
+  "decoders": "plain: pymatching from circuit.detector_error_model(decompose_errors=True); correlated in check B",
+  "metric": "logical error rate per shot (d rounds)",
+  "interval": "Fisher's exact test of two counts",
+  "seconds": 0.04,
+  "check_a": {
+    "points": 34,
+    "bonferroni_p_value_threshold": 0.00029411764705882356,
+    "points_that_disagree": 0,
+    "smallest_p_value": 0.0024633839751940488,
+    "points_below_5_percent": 2,
+    "expected_below_5_percent_by_chance": 1.7000000000000002,
+    "chance_of_at_least_this_many": 0.5123313378757275,
+    "follow_up_required": false,
+    "verdict": "PASS"
+  },
+  "check_b": {
+    "basis": "x",
+    "distance": 7,
+    "p": 0.004,
+    "plain": {
+      "count_e103": 4962,
+      "shots_e103": 1000000,
+      "count_e104": 26006,
+      "shots_e104": 5000000,
+      "rate_a": 0.004962,
+      "rate_b": 0.0052012,
+      "p_value": 0.0022316558741569312,
+      "agree_at_5_percent": false
+    },
+    "correlated": {
+      "count_e103": 2467,
+      "shots_e103": 1000000,
+      "count_e104": 13335,
+      "shots_e104": 5000000,
+      "rate_a": 0.002467,
+      "rate_b": 0.002667,
+      "p_value": 0.0003429601626984826,
+      "agree_at_5_percent": false
+    },
+    "ratio_e103": [
+      2.011349817592217,
+      1.9389628130592866,
+      2.086439235183283
+    ],
+    "ratio_e104": [
+      1.9502062242219722,
+      1.9199091725269402,
+      1.9809813773577112
+    ]
+  }
+}
