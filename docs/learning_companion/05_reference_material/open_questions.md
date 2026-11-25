@@ -49,14 +49,24 @@ Session 3 adds three proposals (none applied):
 3. `docs/study/phase4.md` side remark "a decoder that handles bit flips and phase flips separately would fail on 144":
    confirmed by two implementations (Chapter 9 §D.7 ⭑); it could be marked as checked.
 
-Session 4 adds two proposals (none applied):
+Session 4 adds four proposals. **None is applied; items 4–5 concern `docs/study/phase5.md` and wait for the student's
+permission (requested again in session 4b).**
 4. `docs/study/phase5.md`, side remark on the Steane code ("a decoder that treats bit flips and phase flips separately also
    fails on exactly 147 weight-2 errors", labelled "DERIVED by hand only"): already confirmed by
    `tests/test_decoders.py::test_separate_decoding_of_the_shor_and_steane_codes`, and by the companion's own implementation,
-   which also finds the same failing counts as the joint table at *every* weight (Chapter 13 §D.5). The label could be updated.
+   which also finds the same failing counts as the joint table at *every* weight (Chapter 13 §D.5; explained in session 4b by
+   equal coset weight enumerators, see D8). The label could be updated to "confirmed by enumeration".
 5. `docs/study/phase5.md`, the weight-2 table's "mixed" row: the reason can be made precise. The 126 mixed errors form 42
    triples $X_iZ_j$, $Y_iZ_\ell$, $X_\ell Y_j$ (with $\{i,j,\ell\}$ a weight-3 Hamming codeword) that share a syndrome and differ by
    logical operators (Chapter 13 §D.5). The note's count and reason are right; this only names the triples.
+6. `logs/experiment_log.md`, entry E6.2: "7 circuits have a single possible record" should read 13. In 6 of the 13 the stored
+   probability of the only record is $0.99999999999999xx$ (floating-point rounding), so the summary in
+   `results/phase6_random_clifford.json` counts 293 "points with random outcome" instead of 287, 14.65 expected misses instead
+   of 14.35, and a chance of $\ge 14$ misses of 0.607 instead of 0.576. Verdict and follow-up decision unchanged (Chapter 14 §D.7,
+   `verify_ch14.py`). A results file must not be edited after the fact; the proposal is a note in the log, not a change to the JSON.
+7. `src/qec/experiment.py`, `summarise`: points are classed as random by `0.0 < row["expected"] < 1.0` with no tolerance, which
+   caused item 6. A tolerance (e.g. `1e-12 < expected < 1 - 1e-12`) would fix it for future runs. This is a change to the scientific
+   implementation and needs the student's permission and a test written first; it would not change any reported verdict.
 
 ## D. Companion-internal issues
 
@@ -69,4 +79,5 @@ Session 4 adds two proposals (none applied):
 | D5 | Section numbering: the syllabus outlines number sections 6.1, 6.2, …, while chapters use A–K with D.1, D.2, … for the theory. Chapters 8–10 use D.k = syllabus k (stated at the top of each), so references such as "Chapter 9 §9.6" resolve to §D.6. For Chapters 1–7 the two numberings differ; the one syllabus-style reference found ("Chapter 4 §4.4" in Chapter 6) was corrected to §D.3 in session 3. `verification/qc_volume1.py` now checks all "Chapter N §D.k" references | Mostly resolved; renumbering is still an option at Stage 8 |
 | D6 | External review (2026-11-25) corrections applied in session 2: Ch 2 §D.5 (repetition-code exponent is not a proof of surface-code scaling; depends on noise model, decoder, fault mechanisms) and Ch 5 §D.6 (eight non-zero amplitudes only when $\alpha\beta \ne 0$). A matching one-sentence caveat was added to the project explanation §4.1 | Closed |
 | D7 | Volume II PDF not built yet. The Volume I pipeline (`docs/learning_companion/build/volume1/`) is volume-specific | Open: adapt it once Chapters 11–19 exist (or earlier for a partial PDF, if the student asks) |
-| D8 | Chapter 13 §D.5: joint and separate decoding of the Steane code give identical failing counts at every weight; observed by enumeration, not derived | Open (an explanation would be a nice exercise; it does not hold for the surface code) |
+| D8 | Chapter 13 §D.5: joint and separate decoding of the Steane code give identical failing counts at every weight | **Closed (session 4b), by exhaustive enumeration** (`docs/learning_companion/verification/investigate_d8_steane_decoders.py`, 19 checks): the decoders disagree on 3,584 errors (1,792 each way), but in each of the 28 syndromes where they choose different logical classes, the two cosets have identical weight enumerators (three of four classes tie in every mixed syndrome), so the counts by weight must agree. Both decoders pick a most-likely class at all five tested $p$ (code-capacity depolarizing); under a biased channel the tie breaks (joint 0.1227 vs separate 0.1160 at $P(X)=0.08$, $P(Y)=P(Z)=0.01$). Not a new result: equal performance of decoders that differ only in tie-breaking is elementary. **Note:** the figure "11,638 errors" quoted in the session-4b request matches no quantity in the data or the companion (16,384 errors; 12,288 failures per decoder; 10,496 both; 1,792 each way; 3,584 disagreements; 2,304 neither) |
+| D9 | Volume II render smoke tests (scratchpad) use the Volume I preamble but not the full pipeline's code-block resizing, so overfull boxes are not assessed | Open: assess when the Volume II build exists (D7) |

@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-25 (session 4).*
+named under "Exact next action". Last updated: 2026-11-25 (session 4b).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -14,7 +14,7 @@ named under "Exact next action". Last updated: 2026-11-25 (session 4).*
 | — | QFF ↔ textbook mapping (user's additional instruction) | **Done (v1)** | `05_reference_material/qff_textbook_mapping.md` |
 | — | Integrated learning roadmap, minimum path for the next review | **Done (v1)** | `LEARNING_ROADMAP.md` |
 | 4 | Volume I (10 chapters) | **Complete draft (session 3): 10 of 10 chapters drafted and verified; QC review done** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`) | `01_volume_foundations/` |
-| 5 | Volume II (Ch 11–19) | **In progress.** Group 1 (Ch 11–13, Phase 5) drafted and verified in session 4; Ch 14–19 not started | `02_volume_advanced_qec/` |
+| 5 | Volume II (Ch 11–19) | **In progress.** Group 1 (Ch 11–13) drafted and verified in session 4; group 2 (Ch 14–15) in session 4b; Ch 16–19 not started | `02_volume_advanced_qec/` |
 | 6 | Volume III (Ch 20–27) | Not started | `03_volume_experiments/` |
 | 7 | Independent contribution roadmap | Not started (two slots reserved in the learning roadmap) | `04_contribution_roadmap/` |
 | 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); rest not started | `build/` |
@@ -36,7 +36,9 @@ named under "Exact next action". Last updated: 2026-11-25 (session 4).*
 | 11 | Stabilizer formalism | drafted (session 4) | done | `verify_ch11.py` | all PASS (80) |
 | 12 | Check matrices, symplectic product | drafted (session 4) | done | `verify_ch12.py` | all PASS (65) |
 | 13 | CSS codes, Steane, E5.1 | drafted (session 4) | done | `verify_ch13.py` | all PASS (64) |
-| 14–27 | Volumes II–III | — | — | — | — |
+| 14 | Clifford circuits, tableaux, Stim; E6.1, E6.2 | drafted (session 4b) | done | `verify_ch14.py` | all PASS (50) |
+| 15 | Stim's language: detectors, observables, DEM | drafted (session 4b) | done | `verify_ch15.py` | all PASS (49) |
+| 16–27 | Volumes II–III | — | — | — | — |
 
 "Drafted" = all sections A–K present, every number recomputed by script, repository references checked against
 the source code on 2026-11-25. No chapter has had human expert review.
@@ -47,6 +49,30 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 4b (2026-11-25): Volume II, chapter group 2 (Chapters 14–15), and open question D8.**
+- Start: working tree clean at commit `3e4b944` (Chapters 11–13 committed by the student).
+- Chapter 14 (Clifford circuits, Gottesman–Knill, the repository's tableau rules derived and checked against matrices, ⭑ measurement
+  theorem, Pauli frames, E6.1/E6.2) and Chapter 15 (Stim instructions, measurement record, detectors and observables on a hand-written
+  repetition-code circuit, exact detector probabilities, the detector error model, merging, `decompose_errors`, the generated
+  surface-code circuit and its counts), each with solutions and a script written first: **50 + 49 checks, all PASS**.
+- Wrong at first and fixed after re-deriving (recorded in the chapters): two decimal evaluations of (15.1); three expectations about
+  Stim's output format (`SHIFT_COORDS` in `flattened()`, DEM entry count after decomposition, where a $Y$ error fires four detectors);
+  two bugs in my own checks (Stim state length and single precision); one fact copied from the log (next item).
+- **Repository finding (minor, proposal only):** E6.2's log says 7 circuits have a single possible record; the CSV has 13. In 6, the
+  stored probability is $0.99999999999999xx$ (rounding), and `experiment.summarise` (`0.0 < expected < 1.0`, no tolerance) counted them as
+  random: 293 instead of 287 points; chance of $\ge 14$ misses 0.607 instead of 0.576. Verdict unchanged. Open questions C6–C7.
+- **D8 closed** (`investigate_d8_steane_decoders.py`, 19 checks): the joint and separate Steane decoders disagree on 3,584 errors but tie
+  syndrome by syndrome (equal coset weight enumerators), so their counts by weight agree; both are most-likely-class decoders at the five
+  tested $p$; under a biased channel the tie breaks. Elementary, not a discovery. The figure "11,638" in the request matches no quantity in
+  the data (reported to the student). Chapter 13 §D.5 updated accordingly.
+- Citations verified (records only): Aaronson–Gottesman (PRA 70, 052328); Higgott PyMatching (arXiv:2105.13082; no journal version found).
+- `qc_volume2.py`: no hard problems after replacing four glob patterns written as paths; 65 exercises in Chapters 11–15, all paired. Every
+  cross-reference from Chapters 14–15 hand-checked. Render smoke test (scratchpad) of Chapters 13–15: compiles, 0 missing glyphs, 0 unparsed
+  `$`.
+- End of session: all 16 scripts re-run: **860 checks, all PASS**, every output byte-identical to the saved one (new scripts also under random
+  hash seeds). `pytest -q`: 716 passed (64.47 s). `build_report.py --check`: up to date. `git diff` over protected paths (including
+  `docs/study/`): empty. Proposals C4–C5 for `docs/study/phase5.md` recorded, **not applied**. Nothing committed.
 
 **Session 4 (2026-11-25): Volume II, chapter group 1 (Chapters 11–13).**
 - Start: working tree clean at commit `aee5f60` (branch `study`); resume files read in the order of `CLAUDE.md`.
@@ -139,6 +165,10 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L20 | `qc_volume2.py` is a new adapted copy, `qc_volume1.py` is left unchanged | Do not alter a script whose saved output documents Volume I | Parameterise the old script |
 | L21 | Volume II PDF postponed (open question D7); only a scratchpad render smoke test now, sources fixed where it found problems | A Volume II build needs cross-volume links; better done once more chapters exist. The smoke test catches maths that will not typeset early | Build a partial PDF now |
 | L22 | Inline maths is written without spaces just inside the `$` delimiters | Pandoc does not treat `$x = $` as maths | Rely on the build script's workaround |
+| L23 | Chapter 15 teaches the Stim language on a hand-written two-round repetition-code circuit before the generated surface-code circuit | Every detector, DEM line and probability can be derived by hand there; the surface-code circuit then only adds size | Start from the generated circuit |
+| L24 | Facts copied from the repository's logs are re-derived from the raw `results/` files, not trusted | Session 4b found the E6.2 "7 circuits" statement contradicted by its own CSV | Copy the log |
+| L25 | Findings about repository files (log wording, a tolerance in `experiment.summarise`) are recorded as proposals; results files are never edited | Master prompt §17; a results file is a record of what was run | Fix them |
+| L26 | A number in a request that cannot be found in the data is reported as such, not reinterpreted | `CLAUDE.md` "ask before assuming"; the work (D8) did not depend on it | Guess the intended number |
 | L16 | Bibliography checks via web search of publisher/arXiv/library records; a contradiction between two records is reported, not resolved by choice | Master prompt §13 | Choose the more common citation silently |
 
 ## 4a. Gotcha for every future session
@@ -158,17 +188,17 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Volume II, chapter group 1 (Chapters 11–13) is drafted and verified (session 4).** Next authoring step, only when the
-student asks for it: **chapter group 2 = Chapter 14 (Clifford circuits and stabilizer simulation) and Chapter 15 (Stim's
-language)**, following `SYLLABUS.md` and the A–K structure of `02_volume_advanced_qec/ch13_css_and_steane.md`. Read first:
-`src/qec/clifford.py`, `src/qec/tableau.py`, `src/qec/stim_tools.py`, `docs/study/phase6.md`, entries E6.1 and E6.2 of
-`logs/experiment_log.md`, and `tests/test_clifford.py`, `tests/test_tableau.py`, `tests/test_stim_tools.py` and
-`tests/test_stim_crosscheck.py`. Write `verification/verify_ch14.py` first (decision L11); run `pytest -q tests/test_report.py` after each edit and
-`verification/qc_volume2.py` at the end of the group.
+**Volume II, chapter groups 1–2 (Chapters 11–15) are drafted and verified (sessions 4, 4b).** Next authoring step, only when the student
+asks: **chapter group 3 = Chapter 16 (the rotated surface code: layout, checks, logical operators, distance, syndrome circuit and CNOT
+order) and Chapter 17 (repeated syndrome extraction and detection events; E7.1)**, following `SYLLABUS.md` and the A–K structure of
+`02_volume_advanced_qec/ch15_stim_language.md`. Read first: `src/qec/surface.py` (first half: `rotated_layout`, `parity_matrices`,
+`logical_labels`, `stabilizer_code`, `expected_counts`), `docs/study/phase7.md`, entry E7.1 of `logs/experiment_log.md`,
+`tests/test_surface.py`, `scripts/phase7_detection_rates.py`, and this companion's A10 investigation (CNOT order). Write
+`verification/verify_ch16.py` first (decision L11); run `pytest -q tests/test_report.py` after each edit and `verification/qc_volume2.py` at
+the end of the group.
 
-Open items to keep in view: D7 (Volume II PDF: adapt the Volume I build once Chapters 11–15 or 11–19 exist; the smoke test
-showed the new chapters compile), D8 (why Steane's joint and separate counts coincide), proposals C4–C5 for
-`docs/study/phase5.md` (not applied).
+Waiting for the student's decision: proposals C4–C5 (`docs/study/phase5.md`), C6 (E6.2 log wording), C7 (tolerance in
+`experiment.summarise`; would need a test first). Open: D7 (Volume II PDF), D9 (overfull boxes not yet assessed).
 
-For the student: study Chapters 11 → 12 → 13. Before reading Chapter 11 §D.5, try to derive $\dim = 2^{n-m}$ from (11.5)
-yourself; before Chapter 13 §D.5, try Exercise 13.9 and the 147 count by hand.
+For the student: study Chapter 14 (⭑ D.5 optional) and Chapter 15. Before reading Chapter 15 §D.3, try to write the six detectors of the
+running example yourself from the circuit; then do Exercise 15.4 by hand.

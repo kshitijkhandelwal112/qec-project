@@ -1021,3 +1021,26 @@ _Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_compani
 - D7: Volume II PDF not built yet. Proposals C4–C5 for `docs/study/phase5.md` (not applied).
 ## Next action
 - Student: study Chapter 11 and, before reading §D.5, try to derive dim = 2^(n-m) from the projector formula (11.5).
+
+# 2026-11-25, Study session 4b (learning companion: Volume II, Chapters 14–15)
+_Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_companion_master.md`); not a build phase._
+
+## What was done
+- Wrote Chapter 14 (Clifford gates, Gottesman–Knill, the repository's tableau update rules, measurement theorem, Pauli frames,
+  E6.1/E6.2 read critically) and Chapter 15 (Stim instructions, measurement record, detectors and observables, detector error
+  models, decompose_errors, the generated surface-code circuit), each with solutions and a verification script written first.
+- Closed companion open question D8: the joint and separate Steane decoders tie syndrome by syndrome (equal coset weight
+  enumerators), so their failing counts agree at every weight. Elementary; not a new result.
+- Found that E6.2's log says 7 single-record circuits where the CSV has 13 (6 hidden by floating-point rounding); verdict unchanged.
+  Recorded as proposals C6–C7. Proposals C4–C5 for `docs/study/phase5.md` recorded, not applied.
+- No scientific file, result or study note changed; nothing committed.
+## Verified (real output)
+- 99 new chapter checks (50 + 49) and 19 for D8; all 860 companion checks PASS on re-run, outputs byte-identical.
+- `pytest -q` -> 716 passed (64.47 s); `python scripts/build_report.py --check` -> REPORT.md is up to date.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- The "11,638 errors" figure in the request matches no quantity in the data; which number was meant?
+- Permission needed for C4–C5 (`docs/study/phase5.md`), C6 (E6.2 log note), C7 (tolerance in `experiment.summarise`).
+## Next action
+- Student: study Chapter 15 §D.3 and write the six detectors of the running example yourself before reading them.

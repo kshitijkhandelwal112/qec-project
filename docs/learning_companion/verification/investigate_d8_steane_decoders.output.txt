@@ -1,0 +1,27 @@
+PASS | setup: |S| = 64, all 64 syndromes occur
+PASS | separate corrections have the right syndromes
+PASS | joint and separate failing counts by weight: both 0,0,147,693,2226,3822,3675,1725 (total 12,288) | [0, 0, 147, 693, 2226, 3822, 3675, 1725]
+PASS | the decoders disagree on 3,584 errors: 1,792 fail only under joint, 1,792 only under separate; 10,496 fail under both | 10496, 1792, 1792
+PASS | no quantity computed here equals 11,638 (the number quoted in the request does not appear in the data)
+PASS | the two decoders choose different logical classes in 28 of the 64 syndromes | 28
+PASS | all 28 have both syndrome halves non-zero and different (the 'mixed' syndromes of Chapter 13 §D.5)
+PASS | there are 42 mixed syndromes; the decoders agree on 14 of them
+PASS | KEY: in all 28 differing syndromes the two chosen cosets have identical weight enumerators
+PASS | hence, syndrome by syndrome, both decoders save the same number of errors of each weight
+PASS | in each of the 42 mixed syndromes, three of the four logical classes have the same weight enumerator | {3: 42}
+     example syndrome (0, 0, 1, 0, 1, 0) joint IYZIIII separate ZXIIIII
+       class I-shifted coset: counts by weight 0..7 = (0, 0, 1, 4, 10, 20, 21, 8)
+       class X-shifted coset: counts by weight 0..7 = (0, 0, 0, 5, 12, 18, 20, 9)
+       class Y-shifted coset: counts by weight 0..7 = (0, 0, 1, 4, 10, 20, 21, 8)
+       class Z-shifted coset: counts by weight 0..7 = (0, 0, 1, 4, 10, 20, 21, 8)
+PASS | p = 0.001: both decoders pick a most-likely logical class in every syndrome (depolarizing)
+PASS | p = 0.01: both decoders pick a most-likely logical class in every syndrome (depolarizing)
+PASS | p = 0.05: both decoders pick a most-likely logical class in every syndrome (depolarizing)
+PASS | p = 0.1: both decoders pick a most-likely logical class in every syndrome (depolarizing)
+PASS | p = 0.2: both decoders pick a most-likely logical class in every syndrome (depolarizing)
+PASS | so both equal the optimal (degenerate maximum-likelihood) failure rate here; e.g. P_L(0.1) = 0.11542
+     biased channel {'I': 0.9, 'X': 0.08, 'Y': 0.01, 'Z': 0.01}: joint P_L = 0.122736, separate P_L = 0.115971
+PASS | under a biased channel (X 0.08, Y 0.01, Z 0.01) the two decoders' exact rates differ
+PASS | library exact rate under the biased channel equals the joint enumeration
+
+All checks passed.

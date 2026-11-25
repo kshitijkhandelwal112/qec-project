@@ -32,9 +32,9 @@
 | C. Wang, J. Harrington, J. Preskill, "Confinement-Higgs transition in a disordered gauge theory and the accuracy threshold for quantum memory", arXiv:quant-ph/0207088 (2002) | Scaling form used in Phase 9 | ID-checked; formula UNVERIFIED |
 | A. G. Fowler, "Optimal complexity correction of correlated errors in the surface code", arXiv:1310.0863 (2013) | Correlated matching (cited by PyMatching 2.4.0's docstring) | ID-checked |
 | N. Delfosse, N. H. Nickerson, "Almost-linear time decoding algorithm for topological codes", arXiv:1709.06218 (2017) | Union-find decoder | ID-checked |
-| O. Higgott, "PyMatching: A Python package for decoding quantum codes with minimum-weight perfect matching", arXiv:2105.13082 (2021) | MWPM software | ID-checked |
-| O. Higgott, C. Gidney, "Sparse Blossom: correcting a million errors per core second with minimum-weight matching", arXiv:2303.15933 (2023) | PyMatching 2 algorithm | ID-checked |
-| S. Aaronson, D. Gottesman, "Improved simulation of stabilizer circuits", arXiv:quant-ph/0406196 (2004) | Tableau simulation | ID-checked |
+| O. Higgott, "PyMatching: A Python package for decoding quantum codes with minimum-weight perfect matching", arXiv:2105.13082 (2021) | MWPM software (Chapters 15, 19) | **Verified (S4)** for the arXiv record (sole author; submitted 27 May 2021, revised 12 Jul 2021). No journal version was found; cite the arXiv version |
+| O. Higgott, C. Gidney, "Sparse Blossom: correcting a million errors per core second with minimum-weight matching", arXiv:2303.15933 (2023) | PyMatching 2 algorithm | ID-checked. One session-4 search result reports a journal version in *Quantum* 9, 1600 (2025); not checked against the journal page (verify in Chapter 19) |
+| S. Aaronson, D. Gottesman, "Improved simulation of stabilizer circuits", *Phys. Rev. A* **70**, 052328 (2004), doi:10.1103/PhysRevA.70.052328, arXiv:quant-ph/0406196 | Tableau simulation (Chapter 14; `src/qec/tableau.py`) | **Verified (S4)** (arXiv journal-ref field and DOI) |
 
 ## Textbooks and lecture notes
 
@@ -63,7 +63,7 @@
 
 | Software | Version in this repo | Notes |
 |---|---|---|
-| Stim | 1.16.0 | Built-in help (`stim.Circuit.generated`, gate docs) was read by the AI builder; e.g. `DEPOLARIZE1` convention (`docs/noise_models.md`). In session 3 the companion also used Stim's own search functions `shortest_graphlike_error` and `search_for_undetectable_logical_errors` (open question A10) |
+| Stim | 1.16.0 | Built-in help (`stim.Circuit.generated`, gate docs) was read by the AI builder; Chapters 14–15 (session 4b) checked every instruction semantic they state by running Stim 1.16.0 (`verify_ch14.py`, `verify_ch15.py`); e.g. `DEPOLARIZE1` convention (`docs/noise_models.md`). In session 3 the companion also used Stim's own search functions `shortest_graphlike_error` and `search_for_undetectable_logical_errors` (open question A10) |
 | PyMatching | 2.4.0 | `enable_correlations` documented in its docstring |
 | Sinter | 1.16.0 | `sinter.collect` has no seed argument |
 | NumPy | 2.5.4 | `numpy.random.default_rng` |

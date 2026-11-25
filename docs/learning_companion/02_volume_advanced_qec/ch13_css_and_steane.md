@@ -285,9 +285,26 @@ N_w = 0,\ 0,\ 147,\ 693,\ 2226,\ 3822,\ 3675,\ 1725 \qquad (w = 0,\dots,7). \tag
 $$
 
 for the joint table (`count_failing_patterns_by_weight`, also pinned in `scripts/phase5_steane.py`). The separate
-decoder gives **the same counts at every weight** (verified with both implementations; total 12,288 for each). We have not
-derived why the counts coincide beyond weight 2; it is an observation about this code, not a general rule (for the
-surface code they differ, Chapter 18).
+decoder gives **the same counts at every weight** (verified with both implementations; total 12,288 for each).
+
+**Why the counts coincide (open question D8, settled in companion session 4).** The two decoders do *not* fail on the same
+errors: they disagree on 3,584 of the 16,384 errors, 1,792 each way (10,496 errors defeat both). A decoder that applies $C$ for a
+syndrome succeeds exactly on the 64 errors of the coset $C\mathcal S$ (Chapter 11 §D.7). The two decoders choose different logical
+classes in 28 of the 64 syndromes, all of them "mixed" syndromes; and in every one of those 28, the two chosen cosets contain the
+**same number of errors of each weight** (in fact, in each of the 42 mixed syndromes, three of the four classes have identical weight
+counts: the ties of the triples above). So, syndrome by syndrome, both decoders save the same number of errors of each weight, and the
+totals by weight must agree. (Verified by exhaustive enumeration: `docs/learning_companion/verification/investigate_d8_steane_decoders.py`.)
+
+What follows, and what does not:
+- *Established by the data (exhaustive enumeration, not sampling):* identical $N_w$, hence identical $P_L$ under any noise in which an
+  error's probability depends only on its weight, such as code-capacity depolarizing noise. At $p = 0.001, 0.01, 0.05, 0.1, 0.2$ both
+  decoders choose a most-likely logical class in every syndrome, so both achieve the best possible (degenerate maximum-likelihood)
+  failure rate for this code and noise model.
+- *Not general:* the equality is a tie between equally likely choices. Under a noise model that is not a function of weight alone the
+  tie breaks: with $P(X) = 0.08$, $P(Y) = P(Z) = 0.01$, the joint table's exact $P_L$ is 0.1227 and separate decoding's 0.1160. This
+  is the noise-unaware tie-break of open question B7 again. For the surface code the two decoders also differ (Chapter 18).
+- *Not a discovery:* that decoders differing only in how they break exact ties perform identically is elementary. The interesting
+  part is only *where* the ties are; we make no claim of novelty.
 
 **The exact rate.** With the depolarizing convention of Chapter 7 (each qubit $X$, $Y$, $Z$ with probability $p/3$), Chapter 10's
 formula gives
@@ -484,8 +501,8 @@ def css_check_matrix(hx, hz):                       # src/qec/stabilizer.py (abr
 
 **A note for future work.** `docs/study/phase5.md` labels the separate-decoder count 147 for the Steane code as "DERIVED by
 hand only". The Phase 8 test `test_separate_decoding_of_the_shor_and_steane_codes` already confirms it, and this chapter adds
-that the counts agree at every weight. Updating the study note would be a documentation fix, proposed here and not applied
-(open questions, section C).
+that the counts agree at every weight, and why. Updating the study note would be a documentation fix, proposed here and not
+applied (open questions, section C, items 4–5).
 
 ## H. Common misconceptions
 
@@ -635,8 +652,8 @@ All checks in `docs/learning_companion/verification/verify_ch13.py` (64 checks, 
 run, two checks in the draft script were found to be badly specified and were rewritten (one compared a list with itself and
 could not fail; one asked for a $z$-score to two decimals that had only been estimated by hand to one). After that, every hand
 prediction passed on the first run, including the hand derivation of the 42 triples. One result was not predicted: that joint
-and separate decoding give identical counts at *every* weight (the prediction covered weight 2 only); it is reported in D.5 as an
-observation without a derivation. Eight checks for the worked examples and exercises were added after the text was drafted;
+and separate decoding give identical counts at *every* weight (the prediction covered weight 2 only); in session 4 it was explained
+by equal coset weight enumerators (D.5; `investigate_d8_steane_decoders.py`, 19 checks). Eight checks for the worked examples and exercises were added after the text was drafted;
 while writing them, the first draft of Exercise 13.13 was found to be wrong (it suggested CSS of the self-dual extended Hamming
 code, which has $k = 0$, yet asked for a logical operator); the exercise was rebuilt around the $[[15,7,3]]$ code, with the
 self-dual case kept as a deliberate twist.

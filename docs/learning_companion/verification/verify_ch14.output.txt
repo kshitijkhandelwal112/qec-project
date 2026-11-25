@@ -1,0 +1,55 @@
+PASS | D.1 n = 30: 2^30 amplitudes x 16 bytes = 17.18 GB
+PASS | D.1 n = 17 (d = 3 surface code with measure qubits): 2^17 x 16 B = 2.1 MB
+PASS | D.1 n = 49: 2^49 x 16 B = 9.0e15 B (9 petabytes)
+PASS | D.1 n = 97 (d = 7 with measure qubits): 2^97 amplitudes = 1.6e29
+PASS | D.1 tableau bits for n = 97: (2n)(2n+1) = 37,830 (about 4.7 kB)
+PASS | D.2 H: X -> Z, Y -> -Y, Z -> X
+PASS | D.2 S: X -> Y, Y -> -X, Z -> Z
+PASS | D.2 S = diag(1, i), S^2 = Z, H^2 = I
+PASS | D.2 CNOT maps every two-qubit Pauli to a signed Pauli (all 16)
+PASS | D.2 CNOT: XI -> XX, IX -> IX, ZI -> ZI, IZ -> ZZ
+PASS | D.2 CNOT: exactly two strings change sign: XZ -> -YY and YY -> -XZ | ['XZ', 'YY']
+PASS | D.2 T is not Clifford: T X T^dagger = (X + Y)/sqrt 2, not a signed Pauli
+PASS | D.2 U(AB)U^dagger = (UAU^dagger)(UBU^dagger) (50 random pairs)
+PASS | D.3 if g psi = psi then (U g U^dag) (U psi) = U psi (Bell example via matrices)
+PASS | D.3 Bell pair in the tableau: stabilizers +XX, +ZZ | ['+XX', '+ZZ']
+     GHZ tableau stabilizers: ['+XXX', '+ZZI', '+ZIZ']
+PASS | D.3 GHZ: every tableau stabilizer (with sign) fixes (|000> + |111>)/sqrt2
+PASS | D.3 GHZ tableau rows are +XXX, +ZZI, +ZIZ | ['+XXX', '+ZZI', '+ZIZ']
+PASS | D.3 40 random Clifford circuits (2-5 qubits): every tableau stabilizer fixes the final state
+PASS | D.4 repository CNOT rule (x, z and sign r ^= x_a z_b (x_b xor z_a xor 1)) = matrices, all 16
+PASS | D.4 repository rules for H, S, X, Y, Z = matrices, all 4 Paulis each
+PASS | D.4 CNOT sign formula is 1 exactly for (x_a,z_a,x_b,z_b) = (1,0,0,1) [XZ] and (1,1,1,1) [YY]
+PASS | D.4 S rule: r ^= x z flips the sign only for Y (Y -> -X)
+PASS | D.5 every Z measurement is 50/50 iff Z_a anticommutes with some stabilizer, else certain (30 circuits)
+PASS | Example 14.1 Bell: measure q0 (forced 1) -> stabilizers -ZI, +ZZ; q1 then certain = 1 | ['-ZI', '+ZZ']
+PASS | Ex 14.3 H, CNOT, X on q1 gives +XX, -ZZ = (|01> + |10>)/sqrt2
+PASS | Ex 14.3 measure q0 = 0 (random) -> q1 certain = 1
+PASS | D.5 40 random circuits: all possible records equally likely, number = 2^r, tableau gives 2^-r for each
+PASS | D.6 60 trials: U, error E, U^-1, measure -> flips = x part of the frame U^dag E U (deterministic)
+PASS | D.6 the same with Stim (30 trials, 4 qubits): records = x bits of the frame propagated by Stim
+PASS | D.6 30 random circuits: our tableau stabilizers fix Stim's state; Stim = statevector up to phase
+PASS | Example 14.2 CNOT: X_aY_b -> +YZ, Y_aZ_b -> +XY (no sign change) | (1, 'YZ') (1, 'XY')
+PASS | Example 14.4 X0 before the encoder propagates to XXX | +XXX
+PASS | Ex 14.6 GHZ: measuring q2 is random; after outcome 1, q0 and q1 are certain = 1
+PASS | Ex 14.10 3-qubit memory circuit with error ZII: syndrome 00, first final check (X_ref XXX) flips, second does not; shot fails
+PASS | Ex 14.10 control: error XII gives syndrome 10, flips the Z check, decoder restores it: no failure
+     3-qubit memory circuit: H 3 | CX 3 0 0 1 0 2 | Z 0 | MPP Z0*Z1 Z1*Z2 X0*X1*X2*X3 Z0*Z3
+PASS | Ex 14.3 6 measurements, 16 records: each 1/16 = 2^-4, so 4 coin flips
+PASS | D.5 stabilizer state: |N(S)| = 4^n / 2^n = 2^n = |S| (n = 5)
+PASS | E6.1 36 points, 405,127,717 shots
+PASS | E6.1 Wilson intervals and p-values recomputed for all 36 points
+PASS | E6.1 3 misses (1.8 expected), P(>= 3) = 0.268; smallest p 0.0105; Bonferroni 2.78e-4
+PASS | E6.1 one point below the 1000-failure target: 3-qubit bit flip p = 0.001, 289 failures in 1e8 (300 expected)
+PASS | E6.1 provenance: commit 3534516, verdict PASS, 14.7 s
+PASS | E6.2 300 circuits x 20,000 = 6,000,000 records
+PASS | E6.2 exact checks: 0 state mismatches, 0 impossible records, 0 possible records never seen (295 small circuits)
+     E6.2 single-record circuits: 13 of which stored expected < 1 by rounding: [('55', '0.9999999999999989'), ('81', '0.9999999999999998'), ('105', '0.9999999999999991'), ('181', '0.9999999999999993'), ('210', '0.9999999999999993'), ('295', '0.9999999999999993')]
+PASS | E6.2 FINDING: 13 circuits have exactly one possible record (the log says 7); in 6 of them the stored probability is 0.99999999999999xx (rounding), so the repository counted 293 'random' points instead of 287
+PASS | E6.2 the 6 rounding cases: 20,000 of 20,000 shots, p-value 1, inside the interval (no effect on the verdict)
+PASS | E6.2 corrected: 14 misses of 287 (14.35 expected), P(>= 14) = 0.576 instead of 0.607; follow-up still not triggered
+PASS | E6.2 the repository's classification is 0 < expected < 1 with no tolerance (src/qec/experiment.py)
+PASS | E6.2 smallest p-value 0.0017 vs threshold 3.3e-5; P(>= 14 misses) = 0.607
+PASS | E6.2 every possible-record count is a power of two (largest 128)
+
+All checks passed.
