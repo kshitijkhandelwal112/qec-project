@@ -1,0 +1,16 @@
+Ch  1: 13 exercises, 13 solutions
+Ch  2: 11 exercises, 11 solutions
+Ch  3: 11 exercises, 11 solutions
+Ch  4: 11 exercises, 11 solutions
+Ch  5: 9 exercises, 9 solutions
+Ch  6: 17 exercises, 17 solutions
+Ch  7: 15 exercises, 15 solutions
+Ch  8: 14 exercises, 14 solutions
+Ch  9: 15 exercises, 15 solutions
+Ch 10: 14 exercises, 14 solutions
+names checked: 138
+equation tags in Volume I: 77
+
+No HARD problems.
+
+SOFT notes (0):

@@ -725,8 +725,10 @@ review. Adapt the wording to your own voice, but do not remove the qualification
 > single faults fool it. None of this is claimed new to the field, and it's simulation only.
 > What I'm doing now is working through the theory so I can verify and extend it myself."
 
-*(Check before saying "Google's Stim": Stim's author, Craig Gidney, worked at Google Quantum AI when
-he wrote it, as I recall. UNVERIFIED; you can say "the Stim simulator" to be safe.)*
+*(On "Google's Stim": the Stim paper (C. Gidney, "Stim: a fast stabilizer circuit simulator", Quantum 5, 497 (2021);
+arXiv:2103.02202) has a single author whose affiliation is given as Google Inc., Santa Barbara. Checked in session 3
+(2026-11-25) against the arXiv record. Stim is open-source software; "the Stim simulator (developed at Google)" is
+accurate, and "the Stim simulator" alone is always safe.)*
 
 ### 7.4 Five minutes (technical outline, for slides)
 

@@ -195,7 +195,7 @@ errors and `decompose_errors` · 15.7 Reading `stim.Circuit.generated("surface_c
 **Ch 16.** 16.1 Why a family of codes on a grid · 16.2 Rotated layout for $d=3$ (coordinates as in the
 repository) · 16.3 X- and Z-type checks; why they commute (shared qubits are even) · 16.4 Counting:
 $d^2$ data, $d^2-1$ checks, 1 logical qubit · 16.5 Logical operators along a row/column; distance $d$ ·
-16.6 The syndrome-extraction circuit and CNOT order (hook errors; reasoning UNVERIFIED in the repo) ·
+16.6 The syndrome-extraction circuit and CNOT order (hook errors; fault distance $d$ vs $(d+1)/2$, checked with Stim in companion session 3, open question A10) ·
 16.7 Phase 7 checks.
 
 **Ch 17.** 17.1 Noisy measurements force repetition · 17.2 From measurements to detectors (comparing

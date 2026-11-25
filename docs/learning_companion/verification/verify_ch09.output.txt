@@ -1,0 +1,99 @@
+PASS | D.1 phase-flip code: |0> -> |+++>, |1> -> |--->
+PASS | D.1 H(x)H(x)H maps the bit-flip code's ZZI, IZZ, XXX, ZII to XXI, IXX, ZZZ, XII
+PASS | D.1 phase-flip code: syndromes of ZII, IZI, IIZ are 10, 11, 01; X errors give 00
+PASS | D.1 StabilizerCode table for the phase-flip code holds YII, IYI, IIY (tie-break Y before Z)
+PASS | D.1 ... so under pure phase flips that table fails at 1-(1-p)^3 = 0.271 at p = 0.1
+PASS | D.1 with the Z-table: 3p^2-2p^3 under phase flips, 3p-6p^2+4p^3 under bit flips (mirror of Ch 8)
+PASS | D.1 with the Z-table under depolarizing: counts 0, 6, 18, 24
+PASS | D.1 phase-flip code under depolarizing: failing counts 0, 6, 18, 24 (same as the bit-flip code)
+PASS | D.1 ZII maps |+++> to |-++> (leaves the code space); ZZZ maps |+++> to |--->
+PASS | D.2 encode(1,0) = ((|000>+|111>)/sqrt2)^(x)3
+PASS | D.2 encode(0,1) = ((|000>-|111>)/sqrt2)^(x)3
+PASS | D.2 encode(a,b) = a|0_L> + b|1_L>
+PASS | D.2 after CNOT(0->3), CNOT(0->6): a|000000000> + b|100100100>
+PASS | D.2 after H on 0, 3, 6: a|+00+00+00> + b|-00-00-00>
+PASS | D.2 |0_L> has 8 non-zero amplitudes, each 1/(2 sqrt2) = 0.35355
+PASS | D.3 eight generators: six ZZ (two per block) and two six-qubit X checks
+PASS | D.3 all 28 pairs of generators commute
+PASS | D.3 ZZIIIIIII and XXXXXXIII clash on exactly 2 positions
+PASS | D.3 generators independent: GF(2) rank 8
+PASS | D.3 code space dimension 2 = 2^(9-8)
+PASS | D.3 code space projector = |0_L><0_L| + |1_L><1_L|
+PASS | D.3 repository: logical X = ZIIZIIZII, logical Z = XXXIIIIII
+PASS | D.3 Z on qubit 0 of a block: (|000>+|111>) -> (|000>-|111>)
+PASS | D.3 XXX on a block: (|000>+|111>) -> same, (|000>-|111>) -> minus
+PASS | D.3 X-bar swaps |0_L>, |1_L>; Z-bar gives +1, -1
+PASS | D.3 logicals commute with all generators, anticommute with each other
+PASS | D.3 IIIXXXIII acts as Z-bar on the code space
+PASS | D.3 IIIIIIXXX acts as Z-bar on the code space
+PASS | D.3 XXXXXXXXX acts as Z-bar on the code space
+PASS | D.3 ZZZZZZZZZ acts as X-bar on the code space
+PASS | D.3 IZIIZIIIZ acts as X-bar on the code space
+PASS | D.3 Z-bar is the X check XXXXXXIII times IIIXXXIII (sign +1)
+PASS | D.3 no undetectable non-trivial Pauli of weight 1 or 2 (all 351 checked)
+PASS | D.3 weight-3 logicals exist (X-bar, Z-bar): distance 3
+PASS | D.3 weight-2 undetectable strings such as ZZIIIIIII are stabilizers (harmless)
+PASS | D.3 repository stabilizer.distance agrees: 3
+PASS | D.4 27 single-qubit Paulis; none fails (library)
+PASS | D.4 statevector: each of the 27 errors detected and corrected on a random state
+PASS | D.4 21 distinct syndromes among the 27 single errors
+PASS | D.4 Z0, Z1, Z2 share syndrome (0,0,0,0,0,0,1,0); X0 has (1,0,0,0,0,0,0,0); Y0 the sum
+PASS | D.4 Z in block 2 gives (..,1,1), block 3 gives (..,0,1)
+PASS | D.4 a Z on block 1 is 'corrected' with Z2 (the table's tie-break); residuals Z0Z2, Z1Z2 are stabilizers
+PASS | D.6 random U = sum c_P P (Pauli decomposition), and I, X, Y, Z on one qubit have 4 different syndromes
+PASS | D.6 Pr(syndrome of P) = |c_P|^2 for 27 random single-qubit unitaries
+PASS | D.6 recovery returns the encoded state (fidelity 1) for all 27
+PASS | D.6 Example: R_x(pi/3) on qubit 4 -> syndrome of X4 with probability sin^2(pi/6) = 0.25
+PASS | D.6 a non-unitary single-qubit error (amplitude-damping jump) is also corrected
+PASS | D.6 (Z0+Z1)/sqrt2 acts on code states as sqrt2 * Z0 (because Z0 Z1 is a stabilizer)
+PASS | D.6 ... and is corrected
+PASS | D.7 failing counts by weight N = 0,0,117,1437,7677,23949,46791,57519,43335,15783 | [0, 0, 117, 1437, 7677, 23949, 46791, 57519, 43335, 15783]
+PASS | D.7 patterns per weight C(9,w) 3^w: 1, 27, 324, 2268, ...; sum 4^9 = 262144
+     fraction failing by weight: [0.0, 0.0, 0.3611, 0.6336, 0.7522, 0.7822, 0.7641, 0.7306, 0.7339, 0.8019]
+PASS | D.7 324 weight-2 patterns
+PASS | D.7 category table of docs/study/phase4.md (36/36, 9/0, 36/0, 27/27, 108/54, 108/0) | {('same block', 'both bit-flip part'): (36, 36), ('same block', 'one Z, one X or Y'): (36, 0), ('same block', 'both Z'): (9, 0), ('different blocks', 'both bit-flip part'): (108, 0), ('different blocks', 'one Z, one X or Y'): (108, 54), ('different blocks', 'both Z'): (27, 27)}
+     different blocks, Z with Y: 36 of 54 fail; Z with X: 18 of 54 fail
+PASS | D.7 the 108 mixed different-block errors fall into 18 groups of 6 sharing a syndrome; exactly 3 of each fail
+PASS | D.7 within each group: the 3 failing errors are stabilizer-equivalent, so are the 3 passing ones; the triples differ by a logical
+PASS | D.7 of the 54 failures: 36 contain a Y, 18 an X
+PASS | D.7 example group: Z on block 1 with X3, or Y3 with Z on block 3; table picks IIIYIIIIZ, so the Z+X triple fails
+     partner of ZIIXIIIII: ['ZIIXIIIII', 'IZIXIIIII', 'IIZXIIIII', 'IIIYIIZII', 'IIIYIIIZI', 'IIIYIIIIZ']
+PASS | D.7 117 (p/3)^2 = 13 p^2
+PASS | D.7 sum_w N_w (p/3)^w (1-p)^(9-w) equals exact_logical_error_rate at 7 points
+     P_L: {0.001: '1.2962e-05', 0.005: '3.2031e-04', 0.01: '1.2627e-03', 0.05: '2.8071e-02', 0.1: '9.6755e-02', 0.2: '2.8561e-01'}  13p^2: {0.001: '1.3000e-05', 0.005: '3.2500e-04', 0.01: '1.3000e-03', 0.05: '3.2500e-02', 0.1: '1.3000e-01', 0.2: '5.2000e-01'}
+PASS | D.7 P_L(0.005) = 3.2031e-4 vs 13p^2 = 3.25e-4
+PASS | D.7 P_L(0.01) = 1.2627e-3 vs 13p^2 = 1.3e-3 (2.9% high) | 0.0295
+PASS | D.7 P_L(0.001) = 1.2962e-5 | 1.29623e-05
+     separate X/Z decoder failing counts by weight: [0, 0, 144, 1464, 8028, 26460, 56520, 75600, 57996, 19548]
+PASS | D.7 separate X/Z decoding fails on 0 single errors and 144 weight-2 errors (phase4.md side remark)
+PASS | D.7 the 27 extra failures are YY on two different blocks (joint decoder: all 27 succeed)
+PASS | D.7 separate decoder on the 108 mixed different-block errors: fails on all 54 with a Y, none with an X
+PASS | D.7 so its 144 = 36 + 27 + 54 + 27 (same-block flips, Z-Z, Z-Y, Y-Y), versus the joint 117 = 36 + 27 + 54
+PASS | D.7 label-based separate decoder: same syndrome as the error; 'fails' iff residual not a stabilizer
+PASS | D.7 label-based separate decoder agrees with the vectorised one up to weight 3: 0, 0, 144, 1464 | [0, 0, 144, 1464]
+     separate decoder: leading term 144 (p/3)^2 = 16 p^2; break-even p = 0.0846
+PASS | D.7 separate decoder: 144/9 = 16; break-even 0.0846 | 0.08458
+PASS | D.8 pseudo_threshold(shor, depolarizing) = 0.10488 and equals E4.1's JSON | 0.104877
+PASS | D.8 crude estimate 13 p^2 = p gives p = 1/13 = 0.0769
+PASS | D.8 P_L < p just below, > p just above the break-even
+PASS | D.8 at p = 0.05: P_L = 0.02807 (1.8 times better than bare); at 0.2: 0.2856 (worse)
+PASS | D.8 codes.pseudo_threshold(three_qubit_code, depolarizing) raises ValueError (never better)
+PASS | Ex 9.1 Z4: syndrome ...11, correction Z5, residual IIIIZZIII is a generator
+PASS | Ex 9.2a XIXIIIIII: block-1 checks 11, correction X1, residual XXXIIIIII = Z-bar (fails)
+PASS | Ex 9.2b ZIIZIIIII: X checks 01, correction Z8, residual ZIIZIIIIZ (fails)
+PASS | Ex 9.2c YIIIIIYII: X checks 11; the table's correction is YIIIIIYII itself (corrected)
+PASS | Ex 9.2d ZIIIZIIII: X checks 01, fails
+PASS | D.8 P_L(p) - p changes sign exactly once on (0, 0.5)
+PASS | D.8 0.05 / P_L(0.05) = 1.78
+PASS | D.3 check matrix is 8 x 18
+PASS | Ex 9.7 each X check overlaps each Z check on 0 or 2 positions | [0, 2]
+     13p^2 / P_L at 0.05: 1.158; at 0.1: 1.344
+PASS | Ex 9.10 13p^2 overestimates P_L by 16% at p=0.05 and 34% at p=0.1
+PASS | Ex 9.8 Rz(0.2) on qubit 7: Pr(no syndrome) = cos^2(0.1) = 0.990033, Pr(block-3 phase) = 0.009967
+     p=0.01: joint P_L = 1.262703e-03, separate P_L = 1.543307e-03, ratio 1.222
+     p=0.05: joint P_L = 2.807069e-02, separate P_L = 3.342387e-02, ratio 1.191
+     p=0.1: joint P_L = 9.675521e-02, separate P_L = 1.119696e-01, ratio 1.157
+PASS | Ex 9.15 separate decoder P_L: 1.5433e-3 (0.01), 3.3424e-2 (0.05), 1.1197e-1 (0.1) | 1.5433e-03 3.3424e-02 1.1197e-01
+PASS | Ex 9.15 separate counts 0,0,144,1464,8028,26460,56520,75600,57996,19548
+
+All checks passed.

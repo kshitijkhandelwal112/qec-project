@@ -13,11 +13,16 @@ E4.1 critically. Outlines of all chapters: [../SYLLABUS.md](../SYLLABUS.md). Stu
 | 5 | Qubits for error correction | [ch05_qubits_for_qec.md](ch05_qubits_for_qec.md) | [solutions/ch05_solutions.md](solutions/ch05_solutions.md) | drafted, verified |
 | 6 | Gates and Pauli operators: the algebra of quantum errors | [ch06_gates_and_paulis.md](ch06_gates_and_paulis.md) | [solutions/ch06_solutions.md](solutions/ch06_solutions.md) | drafted, verified |
 | 7 | Quantum noise: Pauli channels, depolarizing noise and noise models | [ch07_quantum_noise.md](ch07_quantum_noise.md) | [solutions/ch07_solutions.md](solutions/ch07_solutions.md) | drafted, verified |
-| 8 | The three-qubit bit-flip code | — | — | not started |
-| 9 | Phase flips and the Shor code | — | — | not started |
-| 10 | Measuring a logical error rate (E4.1) | — | — | not started |
+| 8 | The three-qubit bit-flip code | [ch08_three_qubit_code.md](ch08_three_qubit_code.md) | [solutions/ch08_solutions.md](solutions/ch08_solutions.md) | drafted, verified |
+| 9 | Phase flips, the Shor code, and why correcting Pauli errors is enough | [ch09_shor_code.md](ch09_shor_code.md) | [solutions/ch09_solutions.md](solutions/ch09_solutions.md) | drafted, verified |
+| 10 | Measuring a logical error rate: exact counting, Monte Carlo, E4.1 and E4.2 read critically | [ch10_measuring_logical_error_rate.md](ch10_measuring_logical_error_rate.md) | [solutions/ch10_solutions.md](solutions/ch10_solutions.md) | drafted, verified |
 
 "Drafted, verified" means: every chapter section A–K is present, every number is recomputed by a script in
 `../verification/` (all checks passing on 2026-11-25), and repository references were checked against the
 source. It does **not** mean a human expert has reviewed the text. Report mistakes in
 `../05_reference_material/open_questions.md`.
+
+**Volume I is complete as a draft (session 3, 2026-11-25).** All ten chapters and their solutions exist and
+pass their checks; the quality-control review and its open items are in
+[VOLUME_I_COMPLETION_REPORT.md](VOLUME_I_COMPLETION_REPORT.md). Chapters 8–10 number their theory sections
+D.1, D.2, … to match the syllabus outline (§8.4 = D.4, and so on).

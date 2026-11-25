@@ -1,0 +1,66 @@
+PASS | D.1 three-qubit code, channel (0.01, 0.01, 0.08): library = brute force over 64 strings | 0.224908
+PASS | D.1 that rate is 0.224908 (biased towards Z: the code is blind to most of the noise) | 0.224908
+PASS | D.1 ... of which the odd-Z-parts term (1 - (1 - 2*0.09)^3)/2 = 0.224316 is almost all
+     failing classes of the three-qubit code (nx, ny, nz): multiplicity -> [((0, 0, 1), 3), ((0, 0, 3), 1), ((0, 1, 0), 3), ((0, 1, 2), 3), ((0, 2, 0), 3), ((0, 2, 1), 3), ((0, 3, 0), 1), ((1, 0, 1), 6), ((1, 1, 0), 6), ((1, 1, 1), 6), ((1, 2, 0), 3), ((2, 0, 0), 3), ((2, 0, 1), 3), ((2, 1, 0), 3), ((3, 0, 0), 1)]
+PASS | D.1 three-qubit failing classes: 15 of the 20 (nx, ny, nz) classes, multiplicities sum to 48 | 15 classes
+PASS | D.1 the 5 succeeding classes are (0,0,0), (0,0,2), (0,1,1), (1,0,0), (1,0,2) | [(0, 0, 0), (0, 0, 2), (0, 1, 1), (1, 0, 0), (1, 0, 2)]
+PASS | D.1 under depolarizing noise the classes collapse to the weight counts N_w
+PASS | D.1 Shor code, biased channel: library = brute force over 262,144 strings
+     Shor code under (0.01, 0.01, 0.08): 0.129755
+PASS | D.1 counts of Pauli strings: 4^3 = 64, 4^9 = 262,144; surface code d=3 has 17 qubits: 4^17 = 1.7e10
+PASS | D.2 a logical X is invisible on |+_L>: fidelity(XXX|+_L>, |+_L>) = 1
+PASS | D.2 a logical Z is invisible on |0_L>: fidelity(ZII|0_L>, |0_L>) = 1
+PASS | D.2 with random stored states, every nontrivial logical gives fidelity < 1 - 1e-9 (2000 states) | max 0.999808
+     largest fidelity after a logical error among 2000 random states: 0.999808
+PASS | D.2 on 300 identical sampled errors, the simulation route and the failure rule agree shot by shot | 94 failures
+PASS | D.3 relative standard error with k failures ~ 1/sqrt(k): 1000 -> 3.16%
+PASS | D.3 every fast point's shots = ceil(1000 / prediction) clamped to [1e6, 2e7]
+PASS | D.3 only two fast points needed more than 1e6 shots: B p=0.01 (3,355,705) and C p=0.005 (3,121,996) | [('B', 0.01, 3355705), ('C', 0.005, 3121996)]
+PASS | D.3 no point reached the 2e7 cap; all points have >= 1000 failures | min count 1002
+PASS | D.3 total shots 26,347,701 = 870,000 simulated + 25,477,701 fast
+PASS | D.3 Phase 4 total with E4.2: 86,347,701
+PASS | D.3 relative SE at 1002 failures 3.2%, at 499,606 failures 0.14%
+PASS | Ex 10.6 1% relative SE needs ~10,000 failures: 3.12e7 shots at P_L = 3.2031e-4
+PASS | D.4 Bonferroni threshold 0.01/29 = 3.448e-4
+PASS | D.4 family-wise false-alarm chance with 29 independent tests at 0.01/29: 0.00995 (<= 0.01)
+PASS | D.4 without correction, 29 tests at 0.01: chance of >= 1 false alarm 25.3%
+PASS | D.4 follow-up rule: 2 misses of 29 at 5%: chance 0.429 (JSON)
+PASS | D.4 the follow-up rule would fire at 6 or more misses of 29 (chance 0.0027; 5 or more: 0.0136) | 0.0027 0.0136
+PASS | D.4 1.45 misses expected
+PASS | D.4 smallest p-value 0.00156; chance the smallest of 29 uniform p-values is that small: 4.4%
+PASS | D.4 C p=0.005: P(X >= 1102) = 0.00078; doubled = 0.00156 = CSV p-value | 0.000780
+PASS | D.4 C p=0.005: expected count 1000.0 | 1000.000
+PASS | D.4 C p=0.005: z = 3.23 | 3.226
+PASS | D.4 normal approximation two-sided p at z=3.23: 0.00125 (vs exact 0.00156) | 0.00126
+PASS | D.5 all 29 Wilson intervals and p-values recomputed from counts
+     z arm C {0.005: 3.23, 0.01: -1.26, 0.02: 1.67, 0.05: -0.14, 0.1: 0.44, 0.2: 0.62, 0.3: -0.13}
+     z arm D {0.05: -0.33, 0.1: 1.99, 0.2: 0.16}
+PASS | D.5 arm C z-scores: 3.23, -1.26, 1.67, -0.14, 0.44, 0.62, -0.13
+PASS | D.5 arm D z-scores: -0.33, 1.99, 0.16
+PASS | D.5 the two interval misses: C p=0.005 and D p=0.1
+PASS | D.5 D p=0.1: 3988 / 40000 = 0.0997 vs 0.096755, p-value 0.048
+PASS | D.5 one |z| > 2 (3.23) and two > 1.96 | 1, 2
+PASS | D.5 signs: 14 positive, 15 negative z | 14 positive
+PASS | D.5 Shor exact P_L at the C points equals the CSV 'expected' column
+PASS | D.5 3-qubit depolarizing above the bare qubit at every E point (rate > p)
+PASS | D.5 Shor fast points below p for p <= 0.1 and above at 0.2, 0.3
+PASS | D.6 E4.2: 19,169 failures in 60,000,000 shots; prediction 3.20308e-4
+PASS | D.6 E4.2: expected 19,218.5, standard deviation 138.6 | 19218.48, 138.61
+PASS | D.6 E4.2: z = -0.36 | -0.357
+PASS | D.6 E4.2: a 10% higher rate would put the count ~13.9 standard deviations high
+PASS | D.6 E4.2: p-value 0.725 recomputed
+PASS | D.6 E4.2: Wilson upper end is 1.2% above the prediction; lower end 1.7% below | 0.0116, 0.0166
+PASS | D.6 pooling E4.1's point with E4.2 (for illustration only): z = 0.37 | 0.369
+PASS | D.6 the largest |z| among 29 independent standard normals has median about 2.3 (simulated, 200,000 sets) | 2.264
+PASS | D.6 ... and exceeds 3.23 with probability about 3.5% | 0.0350
+PASS | Ex 10.5 rule (8.5) with (0.01, 0.01, 0.08) gives 0.232448
+     Ex 10.14 Shor, biased channel p=0.01: P_L = 2.304279e-03; depolarizing: 1.262703e-03
+     Ex 10.14 Shor, biased channel p=0.05: P_L = 4.596629e-02; depolarizing: 2.807069e-02
+PASS | Ex 10.14 Shor biased predictions: 2.3043e-3 (p=0.01), 4.5966e-2 (p=0.05); worse than depolarizing | 2.30428e-03 4.59663e-02
+PASS | Ex 10.14 leading term: 27 Z-Z different-block patterns, 27 (0.9 p)^2 = 21.87 p^2 = 2.19e-3 at p = 0.01
+PASS | Ex 10.14 E4.1's shots rule would give 1,000,000 shots at both points
+PASS | Example 10.3: 44,961 failures in 200,000 (seed 5); p-value 0.91 against 0.224908
+PASS | Example 10.1: C p=0.02 prediction 4.905e-3, 1000/pred = 203,900, rel SE 1.43%, observed 5022, p-value 0.097
+PASS | D.3 fixed 1e6 shots: 320 failures at Shor p=0.005 (5.6%), 471,000 at p=0.3 (0.15%)
+
+All checks passed.

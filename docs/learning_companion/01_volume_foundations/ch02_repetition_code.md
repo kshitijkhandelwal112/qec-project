@@ -205,9 +205,13 @@ when several further conditions hold:
    distance**: the smallest number of faults that produce an undetected logical error. A badly chosen gate
    order can make the fault distance smaller than $d$ (ESTABLISHED idea; references will be given in Chapter 16,
    bibliographic details UNVERIFIED). The repository uses Stim's built-in generator
-   (`stim.Circuit.generated("surface_code:rotated_memory_z", …)` in `src/qec/surface.py`), whose gate order is
-   designed to preserve the distance. This is UNVERIFIED by this book; the measured slopes are consistent with
-   it.
+   (`stim.Circuit.generated("surface_code:rotated_memory_z", …)` in `src/qec/surface.py`). *Checked in session 3
+   (SIMULATED, using Stim's own search functions):* for $d = 3, 5, 7$ in both bases, the circuits the repository uses
+   have fault distance exactly $d$ (with hyperedges included for $d = 3, 5$); the same circuits with the CNOT layers
+   re-ordered so that a mid-circuit ancilla fault spreads *along* a logical operator have fault distance only
+   $(d+1)/2$ (2, 3, 4), and fail about 10 times more often at $p = 0.001$. Script and output:
+   `docs/learning_companion/verification/investigate_a10_cnot_order.py` (open question A10, now closed). So the
+   first condition-2 worry does not apply to the repository's circuits; conditions 1, 3 and 4 still do.
 3. **Decoder.** The decoder must actually correct *every* combination of up to $\lfloor(d-1)/2\rfloor$
    faults. A decoder that falls short of this (or a mismatch between the decoder's error model and the true
    noise) gives a smaller exponent.

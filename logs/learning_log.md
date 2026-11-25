@@ -957,3 +957,26 @@ _Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_compani
 - Student: study Chapter 6 (`docs/learning_companion/01_volume_foundations/ch06_gates_and_paulis.md`) after
   Chapter 5, and try Exercise 6.7(a), the roadmap's checkpoint question, before reading its hint.
 - End of session: `pytest -q` -> `716 passed in 35.19s`; `python scripts/build_report.py --check` -> `REPORT.md is up to date`; `git status` shows changes only in `docs/learning_companion/` and 28 appended lines in this file (this entry).
+
+# 2026-11-25, Study session 3 (learning companion: Volume I Ch 8-10 and Volume I review)
+_Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_companion_master.md`); not a build phase._
+
+## What was done
+- Wrote Chapter 8 (three-qubit code, E4.1 arms A/B/E), Chapter 9 (Shor code, degeneracy, discretisation, 117 failing
+  weight-2 errors, break-even 0.1049) and Chapter 10 (exact rates vs Monte Carlo, pass rules, E4.1 and E4.2 read
+  critically), each with solutions and a verification script written before the text.
+- Closed open question A10 with Stim's own fault-distance searches: the repository's Stim circuits keep distance d
+  (d = 3, 5, 7); a hook-aligned CNOT order drops it to (d+1)/2.
+- Checked 12 citations against publisher/arXiv/library records; recorded one contradiction (Knill-Laflamme, A11).
+- Volume I quality-control review: `docs/learning_companion/01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`.
+- No scientific file changed; nothing committed.
+## Verified (real output)
+- 451 chapter checks + 82 A10 checks, all PASS, outputs byte-identical on re-run; `qc_volume1.py`: no hard problems.
+- `pytest -q` -> 716 passed (65.61 s); `python scripts/build_report.py --check` -> REPORT.md is up to date.
+## What the student got right or wrong
+- Nothing to record: this session produced study material; no questions were answered by the student.
+## Open questions
+- B7 (new): `StabilizerCode`'s lookup table breaks ties by listing order, not by the noise model (a phase-flip code
+  built with it fails on every phase flip). A11 (Knill-Laflamme citation), A12 (content behind verified citations).
+## Next action
+- Student: study Chapter 8 and attempt Exercise 8.6 (the 18 and 24 failing patterns) by hand before reading §D.7.

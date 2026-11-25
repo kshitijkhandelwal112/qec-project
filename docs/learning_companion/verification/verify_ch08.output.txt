@@ -1,0 +1,81 @@
+PASS | D.1 encode(a,b) = a|000> + b|111>
+PASS | D.1 after first CNOT: a|000> + b|110>
+PASS | D.1 after second CNOT: a|000> + b|111>
+PASS | D.1 code-space projector = |000><000| + |111><111|
+PASS | D.1 trace of projector = 2 = 2^(3-2)
+PASS | D.1 syndrome spaces: 00:{000,111} 10:{011,100} 11:{010,101} 01:{001,110} | {(0, 0): ['000', '111'], (0, 1): ['001', '110'], (1, 0): ['011', '100'], (1, 1): ['010', '101']}
+PASS | D.1 ZZI * IZZ = ZIZ (sign +1)
+PASS | D.2 every stabilizer has expectation +1 on 20 random encoded states
+PASS | D.2 measuring Z0 alone: Pr(1) = |b|^2 = 0.64 (reveals data)
+PASS | D.2 after Z0 outcome 0 (probability |a|^2 = 0.36) the state is |000> (superposition destroyed)
+PASS | D.3 lookup table 00:III 10:XII 11:IXI 01:IIX | {(0, 0): 'III', (0, 1): 'IIX', (1, 0): 'XII', (1, 1): 'IXI'}
+PASS | D.3 weight-1 errors with syndrome 10 are exactly XII and YII | ['XII', 'YII']
+PASS | D.3 the six failing single errors are the three Y and three Z | ['IIY', 'IIZ', 'IYI', 'IZI', 'YII', 'ZII']
+PASS | D.3 YII is corrected by XII, leaving ZII up to phase | ((-0-1j), 'ZII')
+PASS | D.3 XXI: syndrome 01, correction IIX, residual XXX
+PASS | D.3 statevector: X errors fixed; Y and Z errors leave exactly a logical Z
+PASS | D.4 measure_syndrome_with_ancillas gives the letters syndrome for all 64 errors
+PASS | D.4 ... and leaves the data state undisturbed (up to global phase)
+PASS | D.4 for IXI the ancillas end in |11> with certainty
+PASS | D.4 reshape(8,4)[:, 2*s1+s2] picks the data amplitudes
+PASS | D.4 Z on ancilla 3 between its CNOTs becomes Z on data qubit 1 (syndrome 00)
+PASS | D.4 ... and IZI acts as logical Z on the code space
+PASS | D.4 X on ancilla 3 at the end: measured syndrome 10 though data is clean
+PASS | D.4 ... decoder then applies XII to clean data: a weight-1 data error that a later perfect round fixes
+PASS | D.4 X on data 0 before extraction: ancilla 3 reads 1 (correct syndrome 10)
+PASS | D.4 ancilla in |+> with CNOTs from the ancilla measures X0X1 (10 random states, both outcomes)
+PASS | D.5 XXX swaps |000>,|111>; ZII gives +1, -1
+PASS | D.5 IZI acts like ZII on the code space
+PASS | D.5 IIZ acts like ZII on the code space
+PASS | D.5 ZZZ acts like ZII on the code space
+PASS | D.5 ZZZ = ZII * IZZ
+PASS | D.5 XXX * ZZI = -YYX | (-1, 'YYX')
+PASS | D.5 YYX acts as -XXX on the code space
+PASS | D.5 XXX and ZII anticommute; both commute with ZZI, IZZ
+PASS | D.5 16 undetectable Paulis; 4 stabilizers, 12 nontrivial logicals | 16, 12
+PASS | D.5 among undetectable Paulis, those commuting with XXX and ZII are exactly the 4 stabilizers
+PASS | D.3 zero-syndrome strings = {I,Z}^3 (8) union {X,Y}^3 (8)
+PASS | D.5 the 12 nontrivial logicals: 4 each of X-bar, Y-bar, Z-bar classes | {(False, True): 4, (True, False): 4, (True, True): 4}
+PASS | D.5 distance 1 (ZII etc.), distance against X-only errors 3 (XXX)
+PASS | D.5 weight-1 logicals are exactly ZII, IZI, IIZ
+PASS | D.6 X-only patterns that fail: weight 2 and 3 (4 of 8)
+PASS | D.6 exact_logical_error_rate(bit_flip) = 3p^2 - 2p^3 at 6 points
+PASS | D.6 values 0.028 at 0.1, 0.104 at 0.2
+PASS | D.7 failing counts by weight 0, 6, 18, 24 | [0, 6, 18, 24]
+PASS | D.7 weight 2: 12 with two X parts (all fail)
+PASS | D.7 weight 2: 12 with one X part, 6 fail (the X+Z ones)
+PASS | D.7 weight 2: 3 ZZ patterns, none fail (stabilizers)
+PASS | D.7 weight 3: the 3 surviving patterns are XZZ, ZXZ, ZZX | ['XZZ', 'ZXZ', 'ZZX']
+PASS | D.7 rule: fails iff >=2 X parts or odd number of Z parts (all 64)
+PASS | D.7 depolarizing: P_L = 2p - 2p^2 + 8p^3/9 exactly (8 points)
+PASS | D.7 P_L(0.1) = 0.180889
+PASS | D.7 P_L - p > 0 on (0, 3/4), = 0 at 3/4, < 0 on (3/4, 1]
+PASS | D.7 ratio P_L/p -> 2 as p -> 0 (1.998 at 0.001)
+PASS | D.7 phase flips: P_L = 3p - 6p^2 + 4p^3 = (1 - (1-2p)^3)/2
+PASS | D.7 Pr(odd number of Z parts) at p=0.1 = 0.174519 | 0.174519
+PASS | Ex 8.13 Y-table under all Paulis: failing counts 0, 6, 18, 24 (same as X-table) | [0, 6, 18, 24]
+PASS | Ex 8.13 Y-table on X-only errors: fails on every non-identity pattern (3, 3, 1) | [0, 3, 3, 1]
+PASS | Ex 8.13 Y-table under bit flip: P_L = 1 - (1-p)^3 = 0.271 at p=0.1
+PASS | Ex 8.13 Y-table under depolarizing(0.1) also 0.180889
+PASS | Ex 8.6 27 weight-2 and 27 weight-3 patterns
+PASS | Ex 8.13 Y-table: XXI gets IIY, residual XXY (a logical Y up to phase)
+PASS | Ex 8.9a X on ancilla 4 at the end: syndrome 01 on clean data; decoder applies IIX (a weight-1 data error)
+PASS | Ex 8.9b Z on ancilla 4 before CNOT(2->4) becomes Z on data qubit 2 (logical Z, syndrome 00)
+PASS | Ex 8.10b XXX * IZZ = -XYY, acting as -X-bar on the code space
+PASS | Ex 8.12 chance that the largest |z| of 5 normal points is >= 1.36 is about 0.61 | 0.615
+PASS | E4.1 29 rows; summary PASS; seed 20261111
+PASS | E4.1 arm sizes A5 B7 C7 D3 E7
+PASS | E4.1 arms A, B, E: predictions equal the closed forms; intervals and p-values recomputed
+PASS | E4.1 arms A, B, E: all inside their Wilson intervals
+     z-scores arm A {0.05: -0.02, 0.1: 0.25, 0.2: 1.31, 0.3: 1.36, 0.5: 0.81}
+     z-scores arm B {0.01: 0.06, 0.02: -0.55, 0.05: -0.38, 0.1: 0.15, 0.2: -1.45, 0.3: -0.12, 0.5: -0.79}
+     z-scores arm E {0.005: -1.49, 0.01: 0.65, 0.02: 1.21, 0.05: -0.4, 0.1: -0.78, 0.2: -0.28, 0.3: -0.73}
+PASS | E4.1 arm A z-scores -0.02, 0.25, 1.31, 1.36, 0.81
+PASS | E4.1 largest |z| in arms A, B, E is 1.49 (arm E, p = 0.005, low) | -1.492
+PASS | E4.1 arm A at p=0.1: 4216 / 150000 = 0.028107 vs 0.028
+PASS | Example 8.2: arm E p=0.01 SE 1.393e-4, z = 0.65
+PASS | E4.1 arm E at p=0.01: 19892 failures, rate 0.019892, prediction 0.019801
+PASS | E4.1 arm B at p=0.01: 3,355,705 shots = ceil(1000/2.98e-4)
+PASS | E4.1 arm A total shots 750,000
+
+All checks passed.

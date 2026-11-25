@@ -1,0 +1,129 @@
+stim 1.16.0, pymatching 2.4.0
+PASS d=3 z standard: same qubits, detectors, observables as Stim's circuit
+PASS d=3 z standard: same number of CNOTs (72)
+PASS d=3 z: rebuilding with Stim's own order reproduces Stim's circuit exactly
+PASS d=3 z standard: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=3 basis=z standard: 3
+      search with hyperedges   d=3 basis=z standard: 3
+PASS d=3 z bad X order: same qubits, detectors, observables as Stim's circuit
+PASS d=3 z bad X order: same number of CNOTs (72)
+PASS d=3 z bad X order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=3 basis=z bad X order: 2
+      search with hyperedges   d=3 basis=z bad X order: 2
+PASS d=3 z bad Z order: same qubits, detectors, observables as Stim's circuit
+PASS d=3 z bad Z order: same number of CNOTs (72)
+PASS d=3 z bad Z order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=3 basis=z bad Z order: 3
+      search with hyperedges   d=3 basis=z bad Z order: 3
+PASS d=3 x standard: same qubits, detectors, observables as Stim's circuit
+PASS d=3 x standard: same number of CNOTs (72)
+PASS d=3 x: rebuilding with Stim's own order reproduces Stim's circuit exactly
+PASS d=3 x standard: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=3 basis=x standard: 3
+      search with hyperedges   d=3 basis=x standard: 3
+PASS d=3 x bad X order: same qubits, detectors, observables as Stim's circuit
+PASS d=3 x bad X order: same number of CNOTs (72)
+PASS d=3 x bad X order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=3 basis=x bad X order: 3
+      search with hyperedges   d=3 basis=x bad X order: 3
+PASS d=3 x bad Z order: same qubits, detectors, observables as Stim's circuit
+PASS d=3 x bad Z order: same number of CNOTs (72)
+PASS d=3 x bad Z order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=3 basis=x bad Z order: 2
+      search with hyperedges   d=3 basis=x bad Z order: 2
+PASS d=5 z standard: same qubits, detectors, observables as Stim's circuit
+PASS d=5 z standard: same number of CNOTs (400)
+PASS d=5 z: rebuilding with Stim's own order reproduces Stim's circuit exactly
+PASS d=5 z standard: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=5 basis=z standard: 5
+      search with hyperedges   d=5 basis=z standard: 5
+PASS d=5 z bad X order: same qubits, detectors, observables as Stim's circuit
+PASS d=5 z bad X order: same number of CNOTs (400)
+PASS d=5 z bad X order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=5 basis=z bad X order: 3
+      search with hyperedges   d=5 basis=z bad X order: 3
+PASS d=5 z bad Z order: same qubits, detectors, observables as Stim's circuit
+PASS d=5 z bad Z order: same number of CNOTs (400)
+PASS d=5 z bad Z order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=5 basis=z bad Z order: 5
+      search with hyperedges   d=5 basis=z bad Z order: 5
+PASS d=5 x standard: same qubits, detectors, observables as Stim's circuit
+PASS d=5 x standard: same number of CNOTs (400)
+PASS d=5 x: rebuilding with Stim's own order reproduces Stim's circuit exactly
+PASS d=5 x standard: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=5 basis=x standard: 5
+      search with hyperedges   d=5 basis=x standard: 5
+PASS d=5 x bad X order: same qubits, detectors, observables as Stim's circuit
+PASS d=5 x bad X order: same number of CNOTs (400)
+PASS d=5 x bad X order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=5 basis=x bad X order: 5
+      search with hyperedges   d=5 basis=x bad X order: 5
+PASS d=5 x bad Z order: same qubits, detectors, observables as Stim's circuit
+PASS d=5 x bad Z order: same number of CNOTs (400)
+PASS d=5 x bad Z order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=5 basis=x bad Z order: 3
+      search with hyperedges   d=5 basis=x bad Z order: 3
+PASS d=7 z standard: same qubits, detectors, observables as Stim's circuit
+PASS d=7 z standard: same number of CNOTs (1176)
+PASS d=7 z: rebuilding with Stim's own order reproduces Stim's circuit exactly
+PASS d=7 z standard: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=7 basis=z standard: 7
+PASS d=7 z bad X order: same qubits, detectors, observables as Stim's circuit
+PASS d=7 z bad X order: same number of CNOTs (1176)
+PASS d=7 z bad X order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=7 basis=z bad X order: 4
+PASS d=7 z bad Z order: same qubits, detectors, observables as Stim's circuit
+PASS d=7 z bad Z order: same number of CNOTs (1176)
+PASS d=7 z bad Z order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=7 basis=z bad Z order: 7
+PASS d=7 x standard: same qubits, detectors, observables as Stim's circuit
+PASS d=7 x standard: same number of CNOTs (1176)
+PASS d=7 x: rebuilding with Stim's own order reproduces Stim's circuit exactly
+PASS d=7 x standard: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=7 basis=x standard: 7
+PASS d=7 x bad X order: same qubits, detectors, observables as Stim's circuit
+PASS d=7 x bad X order: same number of CNOTs (1176)
+PASS d=7 x bad X order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=7 basis=x bad X order: 7
+PASS d=7 x bad Z order: same qubits, detectors, observables as Stim's circuit
+PASS d=7 x bad Z order: same number of CNOTs (1176)
+PASS d=7 x bad Z order: valid circuit (deterministic detectors, noiseless run silent)
+      graphlike fault distance d=7 basis=x bad Z order: 4
+
+Summary table (graphlike / with hyperedges):
+  d=3 z: standard: 3/3; bad X order: 2/2; bad Z order: 3/3
+  d=3 x: standard: 3/3; bad X order: 3/3; bad Z order: 2/2
+  d=5 z: standard: 5/5; bad X order: 3/3; bad Z order: 5/5
+  d=5 x: standard: 5/5; bad X order: 5/5; bad Z order: 3/3
+  d=7 z: standard: 7/-; bad X order: 4/-; bad Z order: 7/-
+  d=7 x: standard: 7/-; bad X order: 7/-; bad Z order: 4/-
+PASS d=3 z: Stim's order keeps distance d
+PASS d=3 z: Stim's order keeps distance d, hyperedges included
+PASS d=3 x: Stim's order keeps distance d
+PASS d=3 x: Stim's order keeps distance d, hyperedges included
+PASS d=3 z: bad X order reduces the distance to (d+1)//2 = 2
+PASS d=3 z: bad Z order (the hook along the other logical) leaves distance d
+PASS d=3 x: bad Z order reduces the distance to (d+1)//2 = 2
+PASS d=3 x: bad X order (the hook along the other logical) leaves distance d
+PASS d=5 z: Stim's order keeps distance d
+PASS d=5 z: Stim's order keeps distance d, hyperedges included
+PASS d=5 x: Stim's order keeps distance d
+PASS d=5 x: Stim's order keeps distance d, hyperedges included
+PASS d=5 z: bad X order reduces the distance to (d+1)//2 = 3
+PASS d=5 z: bad Z order (the hook along the other logical) leaves distance d
+PASS d=5 x: bad Z order reduces the distance to (d+1)//2 = 3
+PASS d=5 x: bad X order (the hook along the other logical) leaves distance d
+PASS d=7 z: Stim's order keeps distance d
+PASS d=7 x: Stim's order keeps distance d
+PASS d=7 z: bad X order reduces the distance to (d+1)//2 = 4
+PASS d=7 z: bad Z order (the hook along the other logical) leaves distance d
+PASS d=7 x: bad Z order reduces the distance to (d+1)//2 = 4
+PASS d=7 x: bad X order (the hook along the other logical) leaves distance d
+
+Monte Carlo illustration (Z basis, p = 0.001, rounds = d, PyMatching; no pass rule):
+  d=3 standard    : 146 failures in 200000 shots (rate 7.30e-04)
+  d=3 bad X order : 1544 failures in 200000 shots (rate 7.72e-03)
+  d=5 standard    : 21 failures in 200000 shots (rate 1.05e-04)
+  d=5 bad X order : 232 failures in 200000 shots (rate 1.16e-03)
+
+82 checks. All checks passed.

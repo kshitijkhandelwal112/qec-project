@@ -39,7 +39,7 @@ After this chapter you should be able to:
 | CNOT, Bell state, GHZ | P2 §3.1–3.3, §3.5 | D.7, Example 6.4 |
 | H on both qubits reverses a CNOT ("identity 1") | P2 §4.2 | Exercise 6.16 ⭑ |
 
-From this book you need: Chapter 3 (XOR, dot product mod 2; used in D.8), Chapter 4 §4.4 (syndrome $s = He$;
+From this book you need: Chapter 3 (XOR, dot product mod 2; used in D.8), Chapter 4 §D.3 (syndrome $s = He$;
 used in D.8), and Chapter 5 (states, tensor products, measuring one qubit, qubit order).
 
 **Mathematics introduced here from scratch:** conjugate transpose, unitary and Hermitian matrices (D.1),

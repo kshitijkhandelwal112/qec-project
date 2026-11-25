@@ -21,7 +21,7 @@ Started 2026-11-25. Written by Claude (Opus 5.5) from the master prompt in
 | [SYLLABUS.md](SYLLABUS.md) | Table of contents of all three volumes, dependencies, difficulty, gap analysis | v1 |
 | [PROGRESS.md](PROGRESS.md) | What is done, verified, open; the exact next action | live |
 | `00_project_explained/` | Repository audit; the project explanation | v1 |
-| `01_volume_foundations/` | Volume I: probability, classical codes, qubits, Paulis, noise, 3-qubit and Shor codes | in progress |
+| `01_volume_foundations/` | Volume I: probability, classical codes, qubits, Paulis, noise, 3-qubit and Shor codes, measuring logical error rates | complete draft (10 chapters), QC-reviewed; see its completion report |
 | `02_volume_advanced_qec/` | Volume II: stabilizers, CSS, simulation, surface code, decoders | not started |
 | `03_volume_experiments/` | Volume III: noise models, statistics, thresholds, Phases 9–10, follow-ups | not started |
 | `04_contribution_roadmap/` | Independent contribution roadmap (Stage 7) | not started |

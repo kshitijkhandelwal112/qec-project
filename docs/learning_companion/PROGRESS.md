@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-25 (session 2).*
+named under "Exact next action". Last updated: 2026-11-25 (session 3).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -13,7 +13,7 @@ named under "Exact next action". Last updated: 2026-11-25 (session 2).*
 | 3 | Three-volume syllabus, dependencies, gap analysis | **Done (v1)** | `SYLLABUS.md` |
 | — | QFF ↔ textbook mapping (user's additional instruction) | **Done (v1)** | `05_reference_material/qff_textbook_mapping.md` |
 | — | Integrated learning roadmap, minimum path for the next review | **Done (v1)** | `LEARNING_ROADMAP.md` |
-| 4 | Volume I (10 chapters) | **In progress: 7 of 10 chapters drafted and verified** | `01_volume_foundations/` |
+| 4 | Volume I (10 chapters) | **Complete draft (session 3): 10 of 10 chapters drafted and verified; QC review done** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`) | `01_volume_foundations/` |
 | 5 | Volume II (Ch 11–19) | Not started | `02_volume_advanced_qec/` |
 | 6 | Volume III (Ch 20–27) | Not started | `03_volume_experiments/` |
 | 7 | Independent contribution roadmap | Not started (two slots reserved in the learning roadmap) | `04_contribution_roadmap/` |
@@ -30,9 +30,9 @@ named under "Exact next action". Last updated: 2026-11-25 (session 2).*
 | 5 | Qubits for QEC | drafted; §D.6 and §F corrected in session 2 | done | `verify_ch05.py` | all PASS |
 | 6 | Gates and Pauli operators | drafted | done | `verify_ch06.py` | all PASS (78) |
 | 7 | Quantum noise | drafted | done | `verify_ch07.py` | all PASS (53) |
-| 8 | Three-qubit code | — | — | — | — |
-| 9 | Shor code | — | — | — | — |
-| 10 | Measuring a logical error rate (E4.1) | — | — | — | — |
+| 8 | Three-qubit code | drafted (session 3) | done | `verify_ch08.py` | all PASS (76) |
+| 9 | Shor code | drafted (session 3) | done | `verify_ch09.py` | all PASS (87) |
+| 10 | Measuring a logical error rate (E4.1) | drafted (session 3) | done | `verify_ch10.py` | all PASS (57) |
 | 11–27 | Volumes II–III | — | — | — | — |
 
 "Drafted" = all sections A–K present, every number recomputed by script, repository references checked against
@@ -44,6 +44,21 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 3 (2026-11-25):**
+- Start: working tree clean at commit `6349e27`; resume files read in the order of `CLAUDE.md`.
+- Wrote Chapters 8, 9, 10 with solutions; each verification script written *before* the text (L11). First runs caught
+  22 wrong hand predictions (all re-derived by hand, listed in the chapters' verification records); two were
+  findings about the repository (tie-break of `StabilizerCode`, open question B7; the 108/54 row of the Shor table).
+- Open question A10 closed with `verification/investigate_a10_cnot_order.py` (82 checks): Stim's rotated circuits have
+  fault distance $d$ ($d$ = 3, 5, 7, both bases); a hook-aligned CNOT order gives $(d+1)/2$.
+- Bibliography: 12 citations verified against publisher/arXiv/library records (A6, A8 closed; A9 partly); one
+  discrepancy recorded (A11, Knill–Laflamme).
+- Volume I QC: `verification/qc_volume1.py` (structure, exercise/solution pairing, 138 names and all paths resolve,
+  cross-references, equation tags): no hard problems. Hand review of cross-references corrected 15 of them.
+- End of session: all nine `verify_*` scripts plus the A10 script re-run; every output byte-identical to the saved
+  one: **451 + 82 checks, all PASS**. `pytest -q`: 716 passed (65.61 s). `build_report.py --check`: up to date.
+  `git diff` over all protected paths: empty. Nothing committed.
 
 **Session 2 (2026-11-25, after the Claude Code upgrade):**
 - Protected files: `git diff --stat b7c7b25 HEAD` over `src/ tests/ scripts/ results/ figures/ notebooks/ REPORT.md
@@ -73,7 +88,7 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 - Figure 2.1 palette validated with the dataviz validator (all checks pass; contrast warning handled with
   direct labels and markers).
 
-## 4. Design decisions (this session)
+## 4. Design decisions (all sessions)
 
 | # | Decision | Reason | Alternative considered |
 |---|---|---|---|
@@ -89,6 +104,10 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L10 | External-review corrections made as targeted additions (Ch 2 §D.5 caveat with four conditions; Ch 5 §D.6 case analysis and §F footnote), plus a one-sentence matching caveat in the project explanation §4.1 | User asked for targeted fixes; the project explanation made the same claim | Rewrite the sections |
 | L11 | Verification script written *before* each chapter's text; wrong hand predictions are fixed in the script only after recomputing by hand, and recorded in the chapter's verification record | `CLAUDE.md` "tests first"; Ch 6's script caught three sign errors in the draft | Write the text first |
 | L12 | Substantial independent exercises (e.g. 6.17) get acceptance criteria in the solutions, not code | `CLAUDE.md` "full solution only when I ask"; preserves intellectual ownership | Give a model implementation |
+| L13 | Chapters 8–10 number their theory sections D.k = syllabus k, so earlier forward references resolve | Closes D5 for the new chapters | Renumber all chapters now |
+| L14 | Repository findings (tie-break, Shor-table wording, phase7 note) recorded as proposals in open questions, not applied | Master prompt §17 | Edit `docs/study/` |
+| L15 | A10 settled by Stim's own fault-distance searches on re-ordered copies of the repository's circuits, built in the companion folder | Decisive, cheap (8 s), touches nothing protected | Literature only; long Monte Carlo |
+| L16 | Bibliography checks via web search of publisher/arXiv/library records; a contradiction between two records is reported, not resolved by choice | Master prompt §13 | Choose the more common citation silently |
 
 ## 4a. Gotcha for every future session
 
@@ -107,21 +126,14 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Write Volume I, Chapter 8, "The three-qubit bit-flip code"**, following the outline in `SYLLABUS.md` (§8.1–8.8)
-and the A–K structure of `01_volume_foundations/ch07_quantum_noise.md`. Chapter 6 already proved the key tools
-(Theorem 6.3: an anticommuting error flips a check; the ancilla circuit of §D.7; Example 6.2's syndrome table;
-Example 6.4's encoding-circuit propagation) and Chapter 7 previewed the failing counts 0, 6, 18, 24 and
-$P_L(0.1) = 0.1809$. Chapter 8 should build on these, not repeat them.
-Before writing:
-1. Read `SYLLABUS.md` (Chapter 8 outline only); `src/qec/codes.py` (`StabilizerCode`, `three_qubit_code`,
-   `measure_syndrome_with_ancillas`, the failure-counting methods: check their real names); the three-qubit tests in
-   `tests/test_codes.py`; `docs/study/phase4.md`; and the E4.1 entry in `logs/experiment_log.md` with its files in
-   `results/` and `figures/` (names start with `phase4_logical_error`).
-2. Create `verification/verify_ch08.py` first (code space and logical operators; syndrome table including Y and Z;
-   ancilla-circuit syndrome extraction on the statevector; $3p^2 - 2p^3$ under bit flips; failing counts and exact
-   $P_L$ under depolarizing and phase flips; E4.1 arms A, B, E read from `results/`). End it with "All checks
-   passed." and count checks with `grep -c '^PASS'`.
-3. Then write the chapter and `solutions/ch08_solutions.md`; after each edit run `pytest -q tests/test_report.py`.
-Then continue with Chapters 9–10, updating this file after each chapter.
+**Volume I is finished and reviewed. Do not start Volume II until the student has inspected Volume I and asks for
+it** (the student's instruction of 2026-11-25). When they do, start with Chapter 11, "The stabilizer formalism",
+following `SYLLABUS.md` (Chapter 11 outline) and the A–K structure of `01_volume_foundations/ch08_three_qubit_code.md`.
+Before writing it:
+1. Read `01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md` (sections 5–7) and any feedback the student gives.
+2. Read `src/qec/stabilizer.py`, `src/qec/codes.py` (`StabilizerCode`, `steane_code`), `docs/study/phase5.md` and the
+   E5.1 entry in `logs/experiment_log.md`.
+3. Write `verification/verify_ch11.py` first; then the chapter and `solutions/ch11_solutions.md`; run
+   `pytest -q tests/test_report.py` after each edit and `verification/qc_volume1.py` (extend it to Volume II).
 
-For the student, the next action is in `LEARNING_ROADMAP.md`, "Where to start (today)".
+For the student, the next action is in `01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`, section 9.
