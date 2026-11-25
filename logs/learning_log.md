@@ -999,3 +999,25 @@ _Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
 ## Next action
 - Student: open the PDF (`docs/learning_companion/build/`), skim the contents and Chapter 8, and report anything that
   reads badly before Volume II is started.
+
+# 2026-11-25, Study session 4 (learning companion: Volume II, Chapters 11–13)
+_Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_companion_master.md`); not a build phase._
+
+## What was done
+- Wrote Chapter 11 (stabilizer formalism: Pauli group, stabilizer groups, projector and dimension 2^(n-m), syndromes,
+  normalizer and 4^k logical classes, distance, correction condition, five-qubit code), Chapter 12 (check matrices,
+  symplectic product derived from ZX = -XZ, rank, null space, the repository's pairing algorithm and brute-force distance)
+  and Chapter 13 (CSS codes, Steane code, the 147 failing weight-2 errors as 42 triples, break-even 0.0811, E5.1 read
+  critically), each with solutions and a verification script written before the text.
+- Verified six more citations; added a Volume II QC script; render smoke test of the new chapters (pipeline untouched).
+- No scientific file changed; nothing committed.
+## Verified (real output)
+- 209 new checks (80 + 65 + 64), all PASS; all 742 companion checks PASS on re-run, Volume I outputs byte-identical.
+- `pytest -q` -> 716 passed (65.04 s); `python scripts/build_report.py --check` -> REPORT.md is up to date.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- D8 (new): why do joint and separate decoding of the Steane code fail on the same number of errors at every weight?
+- D7: Volume II PDF not built yet. Proposals C4–C5 for `docs/study/phase5.md` (not applied).
+## Next action
+- Student: study Chapter 11 and, before reading §D.5, try to derive dim = 2^(n-m) from the projector formula (11.5).

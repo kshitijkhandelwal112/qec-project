@@ -1,6 +1,8 @@
 # Bibliography
 
 *Status legend:*
+- **Verified (S4)**: as Verified (S3), checked in session 4 (2026-11-25) by web search of arXiv, APS/OSTI, Royal Society, ADS
+  and IEEE indexing records.
 - **Verified (S3)**: author, title, journal, volume, pages and year checked against a publisher, arXiv or library
   record on 2026-11-25 (session 3, web search; sources listed at the end). This confirms the *citation*, not what the
   paper says; content claims are labelled separately in the chapters.
@@ -17,6 +19,12 @@
 | E. Knill, R. Laflamme, "Theory of quantum error-correcting codes", *Phys. Rev. A* **55**, 900 (1997), doi:10.1103/PhysRevA.55.900; preprint arXiv:quant-ph/9604034 ("A Theory of Quantum Error-Correcting Codes", submitted 26 April 1996) | Knill–Laflamme conditions (Chapter 9 §D.6 ⭑) | **Verified (S3)** for the PRA record. **Discrepancy:** the arXiv page's "Journal reference" field reads "Phys.Rev.Lett.84:2525-2528,2000", a different paper's citation as far as the records show. Cite the PRA version; open question A11 |
 | A. Peres, "Reversible logic and quantum computers", *Phys. Rev. A* **32**, 3266–3276 (1985), doi:10.1103/PhysRevA.32.3266 | Early three-qubit repetition idea (Chapter 8 §K) | **Citation verified (S3)**; *that it contains the quantum repetition idea is recalled, UNVERIFIED* (no abstract or full text was read) |
 | A. M. Steane, "Error correcting codes in quantum theory", *Phys. Rev. Lett.* **77**, 793 (1996), doi:10.1103/PhysRevLett.77.793 | Steane code (Chapter 13) | **Verified (S3)** |
+| A. R. Calderbank, P. W. Shor, "Good quantum error-correcting codes exist", *Phys. Rev. A* **54**, 1098–1105 (1996), doi:10.1103/PhysRevA.54.1098, arXiv:quant-ph/9512032 | CSS construction (Chapter 13) | **Verified (S4)** (arXiv, OSTI and Duke records) |
+| A. M. Steane, "Multiple particle interference and quantum error correction", *Proc. R. Soc. Lond. A* **452**, 2551–2577 (1996), doi:10.1098/rspa.1996.0136, arXiv:quant-ph/9601029 | CSS construction (Chapter 13) | **Verified (S4)** (arXiv journal-ref field; a Scilit record lists the volume as "1954", apparently a metadata error) |
+| R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, "Perfect quantum error correcting code", *Phys. Rev. Lett.* **77**, 198–201 (1996), doi:10.1103/PhysRevLett.77.198, arXiv:quant-ph/9602019 | Five-qubit code (Chapter 11) | **Verified (S4)** (arXiv, OSTI records) |
+| C. H. Bennett, D. P. DiVincenzo, J. A. Smolin, W. K. Wootters, "Mixed-state entanglement and quantum error correction", *Phys. Rev. A* **54**, 3824–3851 (1996), doi:10.1103/PhysRevA.54.3824, arXiv:quant-ph/9604024 | Five-qubit code (Chapter 11) | **Verified (S4)** (arXiv, ADS records) |
+| A. R. Calderbank, E. M. Rains, P. W. Shor, N. J. A. Sloane, "Quantum error correction via codes over GF(4)", *IEEE Trans. Inf. Theory* **44**(4), 1369 (1998), arXiv:quant-ph/9608006 | Binary/symplectic description (Chapter 12) | **Verified (S4)** (arXiv record; scan of the first page) |
+| A. Vardy, "The intractability of computing the minimum distance of a code", *IEEE Trans. Inf. Theory* **43**(6), 1757–1766 (1997), doi:10.1109/18.641542 | NP-hardness of classical minimum distance (Chapter 12 §D.7) | **Verified (S4)** (indexing records; full text not read) |
 | D. Gottesman, *Stabilizer Codes and Quantum Error Correction*, PhD thesis, Caltech (1997), arXiv:quant-ph/9705052, doi:10.7907/rzr7-dt72 | Stabilizer formalism (Chapters 6, 9, 11) | **Verified (S3)** (arXiv record and Caltech thesis record) |
 | C. Gidney, "Stim: a fast stabilizer circuit simulator", *Quantum* **5**, 497 (2021), doi:10.22331/q-2021-07-06-497, arXiv:2103.02202 | Stim | **Verified (S3)**; sole author, affiliation Google Inc., Santa Barbara (closes A8) |
 | E. Dennis, A. Kitaev, A. Landahl, J. Preskill, "Topological quantum memory", arXiv:quant-ph/0110143 (2001) | Surface code, thresholds | ID-checked |

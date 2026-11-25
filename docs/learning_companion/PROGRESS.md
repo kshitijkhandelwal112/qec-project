@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-25 (session 3).*
+named under "Exact next action". Last updated: 2026-11-25 (session 4).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -14,7 +14,7 @@ named under "Exact next action". Last updated: 2026-11-25 (session 3).*
 | — | QFF ↔ textbook mapping (user's additional instruction) | **Done (v1)** | `05_reference_material/qff_textbook_mapping.md` |
 | — | Integrated learning roadmap, minimum path for the next review | **Done (v1)** | `LEARNING_ROADMAP.md` |
 | 4 | Volume I (10 chapters) | **Complete draft (session 3): 10 of 10 chapters drafted and verified; QC review done** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`) | `01_volume_foundations/` |
-| 5 | Volume II (Ch 11–19) | Not started | `02_volume_advanced_qec/` |
+| 5 | Volume II (Ch 11–19) | **In progress.** Group 1 (Ch 11–13, Phase 5) drafted and verified in session 4; Ch 14–19 not started | `02_volume_advanced_qec/` |
 | 6 | Volume III (Ch 20–27) | Not started | `03_volume_experiments/` |
 | 7 | Independent contribution roadmap | Not started (two slots reserved in the learning roadmap) | `04_contribution_roadmap/` |
 | 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); rest not started | `build/` |
@@ -33,7 +33,10 @@ named under "Exact next action". Last updated: 2026-11-25 (session 3).*
 | 8 | Three-qubit code | drafted (session 3) | done | `verify_ch08.py` | all PASS (76) |
 | 9 | Shor code | drafted (session 3) | done | `verify_ch09.py` | all PASS (87) |
 | 10 | Measuring a logical error rate (E4.1) | drafted (session 3) | done | `verify_ch10.py` | all PASS (57) |
-| 11–27 | Volumes II–III | — | — | — | — |
+| 11 | Stabilizer formalism | drafted (session 4) | done | `verify_ch11.py` | all PASS (80) |
+| 12 | Check matrices, symplectic product | drafted (session 4) | done | `verify_ch12.py` | all PASS (65) |
+| 13 | CSS codes, Steane, E5.1 | drafted (session 4) | done | `verify_ch13.py` | all PASS (64) |
+| 14–27 | Volumes II–III | — | — | — | — |
 
 "Drafted" = all sections A–K present, every number recomputed by script, repository references checked against
 the source code on 2026-11-25. No chapter has had human expert review.
@@ -44,6 +47,29 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 4 (2026-11-25): Volume II, chapter group 1 (Chapters 11–13).**
+- Start: working tree clean at commit `aee5f60` (branch `study`); resume files read in the order of `CLAUDE.md`.
+- Wrote Chapters 11 (stabilizer formalism), 12 (check matrices, symplectic product) and 13 (CSS codes, Steane, E5.1),
+  each with solutions and a verification script written before the text: 80 + 65 + 64 = **209 checks, all PASS**.
+  Caught before reaching the text or fixed in it: one wrong hand prediction ($\bar X g_1$ of the five-qubit code); two
+  badly specified checks in the Ch 13 script (one could not fail); two wrong exercise drafts (11.11(b) asked for a
+  weight-2 $\bar Y_1$ that does not exist; 13.13 used a self-dual code with $k = 0$). All recorded in the chapters'
+  verification records.
+- New observation (Ch 13 §D.5; open question D8): for the Steane code, joint and separate decoding give the same failing
+  counts at every weight (enumeration, two implementations); not derived.
+- Six citations verified against publisher/arXiv records (Calderbank–Shor; Steane 1996 Proc. R. Soc.; Laflamme et al.;
+  Bennett et al.; Calderbank–Rains–Shor–Sloane; Vardy). Citations only, not content.
+- `qc_volume2.py` (new; cross-references across Volumes I–II): no hard problems; 41 exercises, all paired with solutions.
+  Every "Chapter N §D.k" reference from Chapters 11–13 was also checked by hand against the heading it names.
+- Render smoke test (scratchpad only; the Volume I pipeline is untouched): Chapters 11–13 + solutions compile with Pandoc
+  3.13 + Tectonic using the Volume I preamble and fonts. It found (and the sources were fixed for) 25 inline-maths spans with
+  a space before the closing `$` (my first automatic fix damaged 8 lines across line breaks; repaired by hand and
+  re-checked), and `\setminus`, whose glyph the maths font lacks (now `\smallsetminus`; 0 missing glyphs).
+- End of session: all 12 `verify_*` scripts plus the A10 script re-run: **742 checks, all PASS**; Volume I outputs
+  byte-identical to the saved ones; Chapter 11's output made order-stable (a printed Python set) and confirmed identical under
+  random hash seeds. `pytest -q`: 716 passed (65.04 s). `build_report.py --check`: up to date. `git diff` over all
+  protected paths: empty. Nothing committed.
 
 **Session 3 (2026-11-25):**
 - Start: working tree clean at commit `6349e27`; resume files read in the order of `CLAUDE.md`.
@@ -107,6 +133,12 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L13 | Chapters 8–10 number their theory sections D.k = syllabus k, so earlier forward references resolve | Closes D5 for the new chapters | Renumber all chapters now |
 | L14 | Repository findings (tie-break, Shor-table wording, phase7 note) recorded as proposals in open questions, not applied | Master prompt §17 | Edit `docs/study/` |
 | L15 | A10 settled by Stim's own fault-distance searches on re-ordered copies of the repository's circuits, built in the companion folder | Decisive, cheap (8 s), touches nothing protected | Literature only; long Monte Carlo |
+| L17 | Volume II proceeds in chapter groups (11–13 = Phase 5; next 14–15 = simulation and Stim; then 16–17 surface code; then 18–19 decoding), with a PROGRESS checkpoint after each chapter | User asked for manageable groups; each group closes a repository phase or a coherent topic | One long pass |
+| L18 | Chapters 11–13 use D.k = syllabus k, like Chapters 8–10 | Keeps "§11.6"-style references resolvable | — |
+| L19 | The five-qubit and $[[4,2,2]]$ codes are used as teaching examples although the repository only has them as test constants | They show what CSS cannot do and what $k = 2$ breaks in `StabilizerCode`; both are fully verified in the scripts | Only the repository's three codes |
+| L20 | `qc_volume2.py` is a new adapted copy, `qc_volume1.py` is left unchanged | Do not alter a script whose saved output documents Volume I | Parameterise the old script |
+| L21 | Volume II PDF postponed (open question D7); only a scratchpad render smoke test now, sources fixed where it found problems | A Volume II build needs cross-volume links; better done once more chapters exist. The smoke test catches maths that will not typeset early | Build a partial PDF now |
+| L22 | Inline maths is written without spaces just inside the `$` delimiters | Pandoc does not treat `$x = $` as maths | Rely on the build script's workaround |
 | L16 | Bibliography checks via web search of publisher/arXiv/library records; a contradiction between two records is reported, not resolved by choice | Master prompt §13 | Choose the more common citation silently |
 
 ## 4a. Gotcha for every future session
@@ -126,13 +158,17 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**The Volume I PDF workflow is done (2026-11-25).** `python3 docs/learning_companion/build/volume1/build_volume1.py`
-builds the PDF from the Markdown (Pandoc 3.13 + Tectonic 0.17.0, installed with permission); `check_volume1_pdf.py`
-compares it with the sources: no HARD problems; four cosmetic margin intrusions documented in
-`docs/learning_companion/build/README.md`. Rebuild after any edit to Volume I.
+**Volume II, chapter group 1 (Chapters 11–13) is drafted and verified (session 4).** Next authoring step, only when the
+student asks for it: **chapter group 2 = Chapter 14 (Clifford circuits and stabilizer simulation) and Chapter 15 (Stim's
+language)**, following `SYLLABUS.md` and the A–K structure of `02_volume_advanced_qec/ch13_css_and_steane.md`. Read first:
+`src/qec/clifford.py`, `src/qec/tableau.py`, `src/qec/stim_tools.py`, `docs/study/phase6.md`, entries E6.1 and E6.2 of
+`logs/experiment_log.md`, and `tests/test_clifford.py`, `tests/test_tableau.py`, `tests/test_stim_tools.py` and
+`tests/test_stim_crosscheck.py`. Write `verification/verify_ch14.py` first (decision L11); run `pytest -q tests/test_report.py` after each edit and
+`verification/qc_volume2.py` at the end of the group.
 
-**Do not start Volume II until the student has inspected Volume I (Markdown or PDF) and asks for it.** When they do,
-start with Chapter 11, "The stabilizer formalism", following `SYLLABUS.md` and the A–K structure of
-`01_volume_foundations/ch08_three_qubit_code.md`: read `src/qec/stabilizer.py`, `src/qec/codes.py`, `docs/study/phase5.md`
-and entry E5.1 of `logs/experiment_log.md`; write `verification/verify_ch11.py` first; run `pytest -q tests/test_report.py`
-after each edit.
+Open items to keep in view: D7 (Volume II PDF: adapt the Volume I build once Chapters 11–15 or 11–19 exist; the smoke test
+showed the new chapters compile), D8 (why Steane's joint and separate counts coincide), proposals C4–C5 for
+`docs/study/phase5.md` (not applied).
+
+For the student: study Chapters 11 → 12 → 13. Before reading Chapter 11 §D.5, try to derive $\dim = 2^{n-m}$ from (11.5)
+yourself; before Chapter 13 §D.5, try Exercise 13.9 and the 147 count by hand.

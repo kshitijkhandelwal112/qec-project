@@ -1,0 +1,71 @@
+PASS | D.1 XZIY -> x = 1001, z = 0101
+PASS | D.1 check_matrix(three) = [000|110 ; 000|011]
+PASS | D.1 labels_of inverts check_matrix (five codes)
+PASS | D.1 4^n strings <-> 2^(2n) bit vectors (n = 3: 64, all distinct)
+PASS | D.1 xz_to_label uses 'IXZY'[x + 2z]
+PASS | D.1 a sign cannot be written: check_matrix(['-ZZ']) raises ValueError
+PASS | D.2 product = XOR of rows, all 256 two-qubit pairs
+PASS | D.2 X*Z: (10) xor (01) = (11) = Y, and XZ = -iY (phase lost)
+PASS | Ex 12.1 YYI * IXZ: rows 110|110 xor 010|001 = 100|111 = YZZ; pauli_multiply phase -i | ((-0-1j), 'YZZ')
+PASS | D.3 X^1 Z^1 = XZ = -iY
+PASS | D.3 ZX = -XZ
+PASS | D.3 single qubit: X^xa Z^za X^xb Z^zb = (-1)^(za xb + xa zb) (reversed), all 16
+PASS | D.3 symplectic product = commutation, all 256 two-qubit pairs
+PASS | D.3 symplectic product vs matrices, 500 random 7-qubit pairs
+PASS | D.3 a Lambda b^T = commutation_matrix(a, b) (50 random pairs of matrices)
+PASS | D.3 <a,a> = 0 for all 64 vectors (n = 3); <a,b> = <b,a>
+PASS | D.3 bilinear: <a, b xor c> = <a,b> + <a,c> (random)
+PASS | D.3 plain dot product is NOT the rule: X vs X has x.x = 1 but they commute
+PASS | Example 12.1 XYZI = 1100|0110, ZZXI = 0010|1100; x1.z2 = 2, z1.x2 = 1 -> 1, anticommute
+PASS | Example 12.1 commutation matrix of XYZI, ZZXI, XXXX = [[0,1,0],[1,0,0],[0,0,0]]
+PASS | Ex 12.2 <XZZXI, IXZZX> = 0 (x1.z2 = 1, z1.x2 = 1)
+PASS | D.4 three: H Lambda H^T = Hx Hz^T + Hz Hx^T = 0
+PASS | D.4 shor: H Lambda H^T = Hx Hz^T + Hz Hx^T = 0
+PASS | D.4 steane: H Lambda H^T = Hx Hz^T + Hz Hx^T = 0
+PASS | D.4 422: H Lambda H^T = Hx Hz^T + Hz Hx^T = 0
+PASS | D.4 five: H Lambda H^T = Hx Hz^T + Hz Hx^T = 0
+PASS | D.4 Steane: Hx Hz^T = H H^T = 0 (Hamming)
+PASS | D.4 syndrome s = H Lambda e^T equals StabilizerCode.syndrome_of, all 16384 Steane errors
+PASS | Example 12.2 Steane, Y on qubit 2: syndrome (0,1,1,0,1,1)
+PASS | D.4 H Lambda = [Hz | Hx] (swap halves)
+PASS | D.5 ranks 2, 8, 6, 2, 4 = number of generators (all independent)
+PASS | D.5 three-qubit plus ZIZ: rank 2, not independent, still k = 1
+PASS | D.5 k = n - rank: 1, 1, 1, 2, 1
+PASS | D.5 in_group(three, ZIZ) True; ZII False; XXX False
+PASS | D.5 ZZ and -ZZ: same row, rank 1, joint +1 space empty (matrix)
+PASS | D.5 product of two commuting Pauli strings has phase +-1 (random)
+PASS | D.6 three: normalizer basis has 2n - r = 4 rows, commutes with H, contains rowspace(H); (dim N - r)/2 = k
+PASS | D.6 shor: normalizer basis has 2n - r = 10 rows, commutes with H, contains rowspace(H); (dim N - r)/2 = k
+PASS | D.6 steane: normalizer basis has 2n - r = 8 rows, commutes with H, contains rowspace(H); (dim N - r)/2 = k
+PASS | D.6 422: normalizer basis has 2n - r = 6 rows, commutes with H, contains rowspace(H); (dim N - r)/2 = k
+PASS | D.6 five: normalizer basis has 2n - r = 6 rows, commutes with H, contains rowspace(H); (dim N - r)/2 = k
+PASS | D.6 three-qubit normalizer basis (library) = XXX, ZII, IZI, IIZ | ['XXX', 'ZII', 'IZI', 'IIZ']
+     [[4,2,2]] normalizer basis (library): ['XXII', 'XIXI', 'XIIX', 'ZZII', 'ZIZI', 'ZIIZ']
+     five-qubit normalizer basis (library): ['XXXXX', 'ZIXXI', 'XYXII', 'IXYXI', 'XXIZI', 'IXXIZ']
+PASS | D.6 trace (three-qubit): pair (XXX, ZII); IZI -> ZZI, IIZ -> ZIZ; both dropped | [('pair', ('XXX', 'ZII'), ['ZZI', 'ZIZ']), ('drop', 'ZZI'), ('drop', 'ZIZ')]
+     [[4,2,2]] trace: [('pair', ('XXII', 'ZIZI'), ['XIXI', 'IXIX', 'ZZII', 'IIZZ']), ('pair', ('XIXI', 'ZZII'), ['XXXX', 'ZZZZ']), ('drop', 'XXXX'), ('drop', 'ZZZZ')]
+PASS | Ex 12.9 trace (422) reproduces the library output
+PASS | D.6 three: library logical pairs valid: [('XXX', 'ZII')]
+PASS | D.6 shor: library logical pairs valid: [('XXXIIIIII', 'ZIIZIIZII')]
+PASS | D.6 steane: library logical pairs valid: [('XXXIIII', 'ZZZIIII')]
+PASS | D.6 422: library logical pairs valid: [('XXII', 'ZIZI'), ('XIXI', 'ZZII')]
+PASS | D.6 five: library logical pairs valid: [('XXXXX', 'ZIXXI')]
+PASS | D.6 Shor: library names (XXXIIIIII, ZIIZIIZII); codes.shor_code names logical_x = ZIIZIIZII (swapped)
+PASS | Example 12.3 Shor: XXXXXXXXX commutes with all checks, not in group; times XXXIIIIII = IIIXXXXXX (a generator)
+PASS | Example 12.3 Shor: XXXIIIXXX is in the group (product of the two X checks)
+PASS | D.7 strings of weight <= 2: Steane 210, Shor 351
+PASS | D.7 n = 25 (d = 5 surface code): weight <= 4 is 1,089,525; weight 5 alone 12,910,590
+     n = 49 (d = 7), weight <= 6: 10,675,244,811
+PASS | D.7 n = 49: weight <= 6 is 10,675,244,811 (about 1.1e10) | 10,675,244,811
+PASS | D.7 all 4^n - 1 strings: n = 25 about 1.1e15
+PASS | D.7 Steane: minimum weight over the 2^8 - 1 normalizer combinations outside S = 3 = library
+PASS | Ex 12.12 StabilizerCode stores stab_x, stab_z; x @ stab_z.T + z @ stab_x.T = H Lambda e^T (three, all 64)
+PASS | D.7 weight-d counts: Steane 35*27 = 945; Shor 84*27 = 2268
+PASS | Example 12.4 1.07e10 candidates at 1e6/s is about 3 hours
+PASS | Ex 12.11 Shor: XXXXXXXXX logical, ZZZZZZZZZ logical, Z0 syndrome 00000010, X0 syndrome 10000000 | {'XXXXXXXXX': 'logical', 'ZZZZZZZZZ': 'logical', 'ZIIIIIIII': (0, 0, 0, 0, 0, 0, 1, 0), 'XIIIIIIII': (1, 0, 0, 0, 0, 0, 0, 0)}
+PASS | Ex 12.11 ZZZZZZZZZ ~ ZIIZIIZII (times IZZ on each block, a stabilizer)
+PASS | Ex 12.13 swapping the names of logical X and Z leaves the failing counts unchanged (Shor)
+PASS | Example 12.2 column 2 of the Hamming matrix is (0,1,1) = binary 3
+PASS | Ex 12.8 null(H Lambda) for three-qubit: H Lambda = [Hz | 0]; 2^4 = 16 strings
+
+All checks passed.

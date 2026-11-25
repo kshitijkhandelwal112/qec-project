@@ -1,0 +1,74 @@
+PASS | D.2 css_stabilizers(h, h) = the Steane generators (X checks first)
+PASS | D.2 css_check_matrix rejects Hx = [110], Hz = [100] (overlap 1, odd)
+PASS | D.2 XXI and ZII anticommute (one clash) -- the rejected pair
+PASS | D.3 Hamming rows have weight 4 and pairwise overlap 2; h h^T = 0
+PASS | D.2 block form: H Lambda H^T reduces to Hx Hz^T (off-diagonal blocks)
+PASS | D.2 Shor is CSS: css_stabilizers(Hx, Hz) lists the 8 Shor checks (X first)
+PASS | D.2 k = n - rank Hx - rank Hz: Steane 7-3-3 = 1; Shor 9-2-6 = 1; [[4,2,2]] 4-1-1 = 2
+PASS | D.3 Hamming code null(h): 16 words, weights {0:1, 3:7, 4:7, 7:1} | {3: 7, 7: 1, 4: 7, 0: 1}
+PASS | D.3 row space of h: 8 words, weights {0:1, 4:7}; contained in null(h)
+PASS | D.3 null(h) minus row(h): 8 words = seven of weight 3 and 1111111 (exactly the odd-weight codewords)
+PASS | D.3 1110000 and 0010110 are Hamming codewords (weight-3 logical X supports)
+PASS | D.3 library logical pair (XXXIIII, ZZZIIII); repository pair (XXXXXXX, ZZZZZZZ)
+PASS | D.3 XXXXXXX * XXXIIII = IIIXXXX, a generator (equivalent logicals)
+PASS | D.2 d = min(d_X, d_Z): Steane (3,3) -> 3; Shor (3,3) -> 3; [[4,2,2]] (2,2) -> 2 (= library distance)
+PASS | D.3 |0_L> = sum over the 8 row-space words / sqrt 8 equals encode([1,0])
+PASS | D.3 |1_L> = the same with every bit flipped equals encode([0,1])
+PASS | D.3 the 8 words of |0_L> are the ones listed in docs/study/phase5.md
+PASS | D.3 Z_L = ZZZZZZZ: +1 on |0_L>, -1 on |1_L>
+PASS | D.3 every stabilizer fixes |0_L> and |1_L>
+PASS | D.3 transversal H: H^(x7) encode(psi) = encode(H psi) (up to global phase)
+PASS | D.3 H^(x7) X_L H^(x7) = Z_L (matrix)
+PASS | D.3 encoder: data on qubit 2; CNOT 2->4, 2->5; H on 3, 1, 0; 9 more CNOTs (14 gates)
+PASS | D.3 pivots 3, 1, 0 belong to one check each (columns 3, 1, 0 of h are unit vectors)
+PASS | D.4 Y on qubit 2: syndrome (0,1,1, 0,1,1)
+PASS | D.4 X on qubit 4: Z-check half 101 = column 4 of h = binary 5
+PASS | D.4 21 single-qubit errors, 21 distinct non-zero syndromes
+     separate decoding failing counts (own): [0, 0, 147, 693, 2226, 3822, 3675, 1725]
+     separate decoding failing counts (decoders module): [0, 0, 147, 693, 2226, 3822, 3675, 1725]
+PASS | D.4 separate decoding: N_2 = 147 (own implementation and decoders module agree)
+PASS | D.4 separate decoding total = 12,288 = joint table total
+PASS | D.5 joint table failing counts 0, 0, 147, 693, 2226, 3822, 3675, 1725
+PASS | D.4 separate vs joint: same counts at every weight | sep [0, 0, 147, 693, 2226, 3822, 3675, 1725]
+PASS | D.5 weight 2: 189 errors; XX 21/21, YY 21/21, ZZ 21/21 fail; mixed 84 of 126 | {('X', 'X'): 21, 'mixed': 84, ('Y', 'Y'): 21, ('Z', 'Z'): 21}
+PASS | D.5 the 126 mixed errors share 42 syndromes, three per syndrome, both halves non-zero and different
+PASS | D.5 in each triple the errors differ by logical operators; the table saves exactly one
+PASS | Example 13.2 X0 Z5 shares its syndrome with Y0 Z6 and X6 Y5 (col0 + col5 = col6) | ['IIIIIYX', 'XIIIIZI', 'YIIIIIZ']
+     Example 13.2: the table saves ['IIIIIYX']
+PASS | D.5 separate decoder saves exactly the 42 errors with one X and one Z
+PASS | D.5 separate decoder fails on 7 of the 9 letter pairs: 7*21 = 147
+PASS | D.5 leading term 147/9 = 16.33 p^2; exact at p = 1e-5 within 0.1%
+     p = 0.001: Steane 1.6277e-05  Shor 1.2962e-05
+     p = 0.01: Steane 1.5782e-03  Shor 1.2627e-03
+     p = 0.05: Steane 3.4361e-02  Shor 2.8071e-02
+     p = 0.1: Steane 1.1542e-01  Shor 9.6755e-02
+PASS | D.5 table: Steane 1.6e-5, 1.6e-3, 3.4e-2, 1.2e-1; Shor 1.3e-5, 1.3e-3, 2.8e-2, 9.7e-2 (2 s.f.)
+PASS | D.5 break-even (pseudo-threshold) 0.0811 (library bisection) = JSON value | 0.081082
+PASS | D.5 Shor break-even 0.1049
+PASS | D.5 at p = 0.1 Steane is worse than bare (0.1154 > 0.1); Shor better (0.097 < 0.1)
+PASS | D.5 same N_w, so separate and joint decoding have identical exact P_L under depolarizing noise
+PASS | E5.1 11 points: 7 arm F, 4 arm S
+PASS | E5.1 predictions = exact formula; Wilson intervals and p-values recomputed
+PASS | E5.1 all 11 predictions inside their 95% intervals; none disagrees
+PASS | E5.1 smallest p-value 0.234 (arm F, p = 0.1); Bonferroni threshold 0.01/11 = 9.09e-4
+     z-scores: {('F', 0.005): 0.85, ('F', 0.01): -0.36, ('F', 0.02): 0.16, ('F', 0.05): -0.04, ('F', 0.1): 1.19, ('F', 0.2): 0.81, ('F', 0.3): 0.62, ('S', 0.02): -0.34, ('S', 0.05): -0.01, ('S', 0.1): 0.69, ('S', 0.2): -0.57}
+PASS | E5.1 largest |z| is about 1.2 (arm F, p = 0.1) | (('F', 0.1), 1.1923244412341933)
+PASS | E5.1 expected misses 11 * 0.05 = 0.55; chance all inside 0.95^11 = 0.569
+PASS | E5.1 arm F shots follow the rule: 2,491,354 at p = 0.005, else the 1e6 floor
+PASS | E5.1 total shots 8,781,354 = 2,491,354 + 6e6 + 290,000
+PASS | E5.1 arm S at p = 0.02: 170,000 x 6.0992e-3 = 1037 expected failures (observed 1026)
+PASS | E5.1 JSON: verdict PASS, commit 69bc393..., numpy 2.5.4, follow-up not required
+PASS | E5.1 fast-arm minimum failures >= 1000 (every point)
+PASS | Ex 13.4 repetition code as CSS: Hx empty, Hz = [[1,1,0],[0,1,1]] -> k = 1, d_X = 3, d_Z = 1
+PASS | Ex 13.6 Steane stabilizer weight distribution {0:1, 4:21, 6:42} | {4: 21, 6: 42, 0: 1}
+PASS | Ex 13.8 Steane at p = 0.01: P_L = 1.578e-3, ratio to bare 0.158
+PASS | Example 13.1 Hx = 1111, Hz = 1100/0011: valid, k = 1, (d_X, d_Z) = (2, 2), library distance 2
+PASS | Example 13.2 residual X0Z5 * Y5X6 ~ X on {0,5,6}; 1000011 is an odd Hamming codeword
+PASS | Example 13.3 arm S p=0.1: rate 0.1165, SE 1.597e-3, z = 0.69
+PASS | Ex 13.8(b) next term is 10% of the leading term at p = 0.0636 (without (1-p) factors), 0.0598 (with)
+PASS | Ex 13.9 products: ZIIIIZZ (Z class), XIIIIXX (X class), YIIIIYY (Y class) | {('XIIIIZI', 'YIIIIIZ'): ('ZIIIIZZ', True, False), ('XIIIIZI', 'IIIIIYX'): ('XIIIIXX', False, True), ('YIIIIIZ', 'IIIIIYX'): ('YIIIIYY', True, True)}
+PASS | Ex 13.12 Z-type checks listed first: same failing counts
+PASS | Ex 13.13 Hamming(15,11): h h^T = 0; CSS(h,h) is [[15,7,3]]; 7 logical pairs
+PASS | Ex 13.13(b) extended Hamming [8,4,4] is self-dual (rank 4, G G^T = 0): CSS(h8, h8) has k = 8 - 4 - 4 = 0
+
+All checks passed.

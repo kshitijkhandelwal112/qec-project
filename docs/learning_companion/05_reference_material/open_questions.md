@@ -49,6 +49,15 @@ Session 3 adds three proposals (none applied):
 3. `docs/study/phase4.md` side remark "a decoder that handles bit flips and phase flips separately would fail on 144":
    confirmed by two implementations (Chapter 9 §D.7 ⭑); it could be marked as checked.
 
+Session 4 adds two proposals (none applied):
+4. `docs/study/phase5.md`, side remark on the Steane code ("a decoder that treats bit flips and phase flips separately also
+   fails on exactly 147 weight-2 errors", labelled "DERIVED by hand only"): already confirmed by
+   `tests/test_decoders.py::test_separate_decoding_of_the_shor_and_steane_codes`, and by the companion's own implementation,
+   which also finds the same failing counts as the joint table at *every* weight (Chapter 13 §D.5). The label could be updated.
+5. `docs/study/phase5.md`, the weight-2 table's "mixed" row: the reason can be made precise. The 126 mixed errors form 42
+   triples $X_iZ_j$, $Y_iZ_\ell$, $X_\ell Y_j$ (with $\{i,j,\ell\}$ a weight-3 Hamming codeword) that share a syndrome and differ by
+   logical operators (Chapter 13 §D.5). The note's count and reason are right; this only names the triples.
+
 ## D. Companion-internal issues
 
 | # | Issue | Status |
@@ -59,3 +68,5 @@ Session 3 adds three proposals (none applied):
 | D4 | Numbering and notation: from Chapter 6 on, qubit subscripts start at 0 as in the repository ($Z_0Z_1$ = `ZZI`). Chapter 2 numbers *classical* bits 1–3, and solution 5.2 says "qubits 1 and 2". Chapter 9 numbers the Shor code's *blocks* 1–3 (now stated explicitly there). Chapter 1 writes the logical failure probability $p_L$, later chapters $P_L$ (now noted in the glossary) | Harmless but inconsistent; harmonise at final integration (Stage 8) if it confuses you |
 | D5 | Section numbering: the syllabus outlines number sections 6.1, 6.2, …, while chapters use A–K with D.1, D.2, … for the theory. Chapters 8–10 use D.k = syllabus k (stated at the top of each), so references such as "Chapter 9 §9.6" resolve to §D.6. For Chapters 1–7 the two numberings differ; the one syllabus-style reference found ("Chapter 4 §4.4" in Chapter 6) was corrected to §D.3 in session 3. `verification/qc_volume1.py` now checks all "Chapter N §D.k" references | Mostly resolved; renumbering is still an option at Stage 8 |
 | D6 | External review (2026-11-25) corrections applied in session 2: Ch 2 §D.5 (repetition-code exponent is not a proof of surface-code scaling; depends on noise model, decoder, fault mechanisms) and Ch 5 §D.6 (eight non-zero amplitudes only when $\alpha\beta \ne 0$). A matching one-sentence caveat was added to the project explanation §4.1 | Closed |
+| D7 | Volume II PDF not built yet. The Volume I pipeline (`docs/learning_companion/build/volume1/`) is volume-specific | Open: adapt it once Chapters 11–19 exist (or earlier for a partial PDF, if the student asks) |
+| D8 | Chapter 13 §D.5: joint and separate decoding of the Steane code give identical failing counts at every weight; observed by enumeration, not derived | Open (an explanation would be a nice exercise; it does not hold for the surface code) |
