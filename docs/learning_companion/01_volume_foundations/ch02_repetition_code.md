@@ -188,9 +188,35 @@ shows this.
 
 Note on the general statement: a code of distance $d$ can correct up to $\lfloor (d-1)/2 \rfloor$ errors,
 so it fails only when at least $\lfloor (d-1)/2\rfloor + 1$ errors occur. For odd $d$ that is $(d+1)/2$.
-**This is exactly the slope the surface-code curves of Phase 9 show at small $p$**: 1.96, 2.95, 4.03,
-4.87, 5.96 for $d = 3, \dots, 11$ (computed from E9.3's saved counts; project explanation §4.1). The
-repetition code is the simplest place to understand why.
+The surface-code curves of Phase 9 have small-$p$ slopes close to this value: 1.96, 2.95, 4.03, 4.87, 5.96
+for $d = 3, \dots, 11$ (SIMULATED: slopes between $p = 0.001$ and $0.002$ from E9.3's saved counts, Z basis;
+project explanation §4.1).
+
+**What this comparison does and does not show.** The derivation of (2.5) is a proof for *one* setting only:
+the repetition code, independent bit flips of equal probability $p$, and majority-vote decoding. It is **not**
+a general proof of how the surface code scales. For the surface code, the exponent $(d+1)/2$ is expected only
+when several further conditions hold:
+
+1. **Noise model.** Every elementary fault (a gate error, a measurement flip, …) has probability proportional
+   to $p$, and faults happen independently. Under a different noise model (for example, strongly correlated
+   errors or very unequal error rates) the exponent can change.
+2. **Fault mechanisms.** Under circuit-level noise a *single* fault inside the syndrome-measurement circuit can
+   spread to several data qubits (so-called "hook" errors, Chapters 16 and 20). What matters is the **fault
+   distance**: the smallest number of faults that produce an undetected logical error. A badly chosen gate
+   order can make the fault distance smaller than $d$ (ESTABLISHED idea; references will be given in Chapter 16,
+   bibliographic details UNVERIFIED). The repository uses Stim's built-in generator
+   (`stim.Circuit.generated("surface_code:rotated_memory_z", …)` in `src/qec/surface.py`), whose gate order is
+   designed to preserve the distance. This is UNVERIFIED by this book; the measured slopes are consistent with
+   it.
+3. **Decoder.** The decoder must actually correct *every* combination of up to $\lfloor(d-1)/2\rfloor$
+   faults. A decoder that falls short of this (or a mismatch between the decoder's error model and the true
+   noise) gives a smaller exponent.
+4. **Small enough $p$.** The leading term must dominate. Near the threshold it does not.
+
+So the agreement of the Phase 9 slopes with 2, 3, 4, 5, 6 is an *observation* (SIMULATED) that is consistent
+with the standard expectation for this noise model, circuit and decoder. The repetition code is the simplest
+place to understand *why* the exponent grows with distance. It does not *prove* the surface-code result;
+Chapters 20 and 22 return to this.
 
 **Break-even for every odd $n$ is $p = 1/2$.** At $p = 1/2$ every pattern is equally likely, and by
 symmetry exactly half of the $2^n$ patterns have weight $\ge (n+1)/2$ (each such pattern's complement has

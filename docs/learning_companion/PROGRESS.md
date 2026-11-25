@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-25 (session 1).*
+named under "Exact next action". Last updated: 2026-11-25 (session 2).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -13,7 +13,7 @@ named under "Exact next action". Last updated: 2026-11-25 (session 1).*
 | 3 | Three-volume syllabus, dependencies, gap analysis | **Done (v1)** | `SYLLABUS.md` |
 | — | QFF ↔ textbook mapping (user's additional instruction) | **Done (v1)** | `05_reference_material/qff_textbook_mapping.md` |
 | — | Integrated learning roadmap, minimum path for the next review | **Done (v1)** | `LEARNING_ROADMAP.md` |
-| 4 | Volume I (10 chapters) | **In progress: 5 of 10 chapters drafted and verified** | `01_volume_foundations/` |
+| 4 | Volume I (10 chapters) | **In progress: 7 of 10 chapters drafted and verified** | `01_volume_foundations/` |
 | 5 | Volume II (Ch 11–19) | Not started | `02_volume_advanced_qec/` |
 | 6 | Volume III (Ch 20–27) | Not started | `03_volume_experiments/` |
 | 7 | Independent contribution roadmap | Not started (two slots reserved in the learning roadmap) | `04_contribution_roadmap/` |
@@ -24,12 +24,12 @@ named under "Exact next action". Last updated: 2026-11-25 (session 1).*
 | Ch | Title | Text | Solutions | Verification script | Checks |
 |---|---|---|---|---|---|
 | 1 | Probability and failure rates | drafted | done | `verify_session1.py`, `verify_ch01_ch02_solutions.py` | all PASS |
-| 2 | Repetition code | drafted (+ Figure 2.1) | done | same | all PASS |
+| 2 | Repetition code | drafted (+ Figure 2.1); §D.5 corrected in session 2 | done | same | all PASS |
 | 3 | GF(2) | drafted | done | `verify_ch03_ch04.py`, `verify_session1.py` | all PASS |
 | 4 | Linear codes, Hamming | drafted | done | `verify_ch03_ch04.py`, `verify_session1.py` | all PASS |
-| 5 | Qubits for QEC | drafted | done | `verify_ch05.py` | all PASS |
-| 6 | Gates and Pauli operators | — | — | — | — |
-| 7 | Quantum noise | — | — | — | — |
+| 5 | Qubits for QEC | drafted; §D.6 and §F corrected in session 2 | done | `verify_ch05.py` | all PASS |
+| 6 | Gates and Pauli operators | drafted | done | `verify_ch06.py` | all PASS (78) |
+| 7 | Quantum noise | drafted | done | `verify_ch07.py` | all PASS (53) |
 | 8 | Three-qubit code | — | — | — | — |
 | 9 | Shor code | — | — | — | — |
 | 10 | Measuring a logical error rate (E4.1) | — | — | — | — |
@@ -44,6 +44,22 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 2 (2026-11-25, after the Claude Code upgrade):**
+- Protected files: `git diff --stat b7c7b25 HEAD` over `src/ tests/ scripts/ results/ figures/ notebooks/ REPORT.md
+  README.md project-state.md` is empty; commit `ec6d5db` touched only the companion and appended to
+  `logs/learning_log.md`. Working tree was clean at the start of the session.
+- All five companion scripts re-run in the project `.venv` (system `python3` lacks `qec`; always
+  `source .venv/bin/activate` first): the four session-1 outputs are byte-identical to the saved ones (100 PASS);
+  `verify_ch06.py` 78 PASS; `verify_ch07.py` 53 PASS. Total **231 checks, all PASS**. (Session-2 scripts end with
+  "All checks passed." like session 1's; an earlier "ALL PASS" ending had inflated a `grep -c PASS` count by one.)
+- `pytest -q tests/test_report.py` (the path-mention test): 43 passed after every edit. End of session: full
+  `pytest -q` -> 716 passed in 35.19 s; `build_report.py --check` -> up to date; `git status` shows changes only in
+  `docs/learning_companion/` and 28 lines appended to `logs/learning_log.md`. Nothing committed.
+- Review of Chapters 1–5 (targeted: every tagged formula in Ch 1, 3, 4; Ch 2 §D.3–D.5, §D.7; all of Ch 5): no
+  mathematical errors found beyond the two external-review items, which were fixed (open question D6).
+
+**Session 1:**
 
 - Repository health (2026-11-25): `pytest -q` → **716 passed** (first run 69.66 s before the companion existed;
   final run 64.64 s with the finished companion in place); `build_report.py --check` → up to date. Not run:
@@ -69,6 +85,10 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L6 | `CLAUDE.md` (interactive study mode) vs master prompt (authoring mode): master prompt governs authoring, `CLAUDE.md`'s spirit kept inside chapters | Both are the user's; master prompt §17 anticipates this | Stop and ask: rejected, since the user explicitly asked to proceed through stages |
 | L7 | Proposed fixes to stale repository docs listed, not applied | Master prompt §17 | Apply directly |
 | L8 | Chapters 1–5 written this session; stop at a clean checkpoint before Chapter 6 rather than start a chapter that cannot be finished | Master prompt §19 ("do not declare incomplete chapters finished") | Draft Ch 6 partially |
+| L9 | From Chapter 6 on, qubit subscripts start at 0 as in the repository ($Z_0Z_1$ = `ZZI`); syllabus outlines updated | Avoid an off-by-one between book and code | Keep textbook 1-based numbering |
+| L10 | External-review corrections made as targeted additions (Ch 2 §D.5 caveat with four conditions; Ch 5 §D.6 case analysis and §F footnote), plus a one-sentence matching caveat in the project explanation §4.1 | User asked for targeted fixes; the project explanation made the same claim | Rewrite the sections |
+| L11 | Verification script written *before* each chapter's text; wrong hand predictions are fixed in the script only after recomputing by hand, and recorded in the chapter's verification record | `CLAUDE.md` "tests first"; Ch 6's script caught three sign errors in the draft | Write the text first |
+| L12 | Substantial independent exercises (e.g. 6.17) get acceptance criteria in the solutions, not code | `CLAUDE.md` "full solution only when I ask"; preserves intellectual ownership | Give a model implementation |
 
 ## 4a. Gotcha for every future session
 
@@ -87,15 +107,21 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Write Volume I, Chapter 6, "Gates and Pauli operators: the algebra of quantum errors"**, following the outline
-in `SYLLABUS.md` (§6.1–6.8) and the A–K structure used in `01_volume_foundations/ch05_qubits_for_qec.md`.
+**Write Volume I, Chapter 8, "The three-qubit bit-flip code"**, following the outline in `SYLLABUS.md` (§8.1–8.8)
+and the A–K structure of `01_volume_foundations/ch07_quantum_noise.md`. Chapter 6 already proved the key tools
+(Theorem 6.3: an anticommuting error flips a check; the ancilla circuit of §D.7; Example 6.2's syndrome table;
+Example 6.4's encoding-circuit propagation) and Chapter 7 previewed the failing counts 0, 6, 18, 24 and
+$P_L(0.1) = 0.1809$. Chapter 8 should build on these, not repeat them.
 Before writing:
-1. Read `SYLLABUS.md` (Chapter 6 outline only) and `ch05_qubits_for_qec.md` §G (for style and conventions).
-2. Read `src/qec/pauli.py` (whole file, 155 lines) and `tests/test_gates.py` (CNOT propagation test).
-3. Create `verification/verify_ch06.py` first (products $XY = iZ$ etc. against matrices, commutation by
-   clash-counting vs matrices for random strings, $(I \pm P)/2$ projectors, `measure_pauli` on
-   $\alpha|000\rangle+\beta|111\rangle$ for `ZZI`, CNOT conjugation rules $X_c \to X_cX_t$, $Z_t \to Z_cZ_t$), run it,
-   then write the chapter and `solutions/ch06_solutions.md`.
-Then continue with Chapters 7–10, updating this file after each chapter.
+1. Read `SYLLABUS.md` (Chapter 8 outline only); `src/qec/codes.py` (`StabilizerCode`, `three_qubit_code`,
+   `measure_syndrome_with_ancillas`, the failure-counting methods: check their real names); the three-qubit tests in
+   `tests/test_codes.py`; `docs/study/phase4.md`; and the E4.1 entry in `logs/experiment_log.md` with its files in
+   `results/` and `figures/` (names start with `phase4_logical_error`).
+2. Create `verification/verify_ch08.py` first (code space and logical operators; syndrome table including Y and Z;
+   ancilla-circuit syndrome extraction on the statevector; $3p^2 - 2p^3$ under bit flips; failing counts and exact
+   $P_L$ under depolarizing and phase flips; E4.1 arms A, B, E read from `results/`). End it with "All checks
+   passed." and count checks with `grep -c '^PASS'`.
+3. Then write the chapter and `solutions/ch08_solutions.md`; after each edit run `pytest -q tests/test_report.py`.
+Then continue with Chapters 9–10, updating this file after each chapter.
 
 For the student, the next action is in `LEARNING_ROADMAP.md`, "Where to start (today)".

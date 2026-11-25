@@ -929,3 +929,31 @@ _Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_compani
 ## Next action
 - Student: read the project explanation sections 1, 2 and 7.1-7.3, run `pytest -q`, then study Chapter 1
   (`docs/learning_companion/LEARNING_ROADMAP.md`, Unit 0-1).
+
+# 2026-11-25, Study session 2 (learning companion: external-review fixes, Volume I Ch 6-7)
+_Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_companion_master.md`); not a build phase._
+
+## What was done
+- Checked the repository state first: `src/`, `tests/`, `scripts/`, `results/`, `figures/`, `notebooks/`, `REPORT.md`,
+  `README.md` and `project-state.md` are unchanged since the Phase 11 commit; working tree clean at the start.
+- Two corrections from an external review: Chapter 2 §D.5 now says the repetition-code exponent is not a proof of
+  surface-code scaling (it depends on the noise model, the decoder and the fault mechanisms); Chapter 5 §D.6 now
+  says three copies have eight non-zero amplitudes only when both alpha and beta are non-zero. A matching one-line
+  caveat was added to the project explanation §4.1.
+- Wrote Chapter 6 (gates and Pauli operators) and Chapter 7 (quantum noise, including experiment E3.1), each with
+  a separate solutions file and a verification script written before the chapter text.
+- Nothing committed; no scientific file changed.
+## Verified (real output)
+- Companion scripts: 231 checks, all PASS (session-1 scripts re-run with byte-identical output; `verify_ch06.py`
+  78, `verify_ch07.py` 53). The Chapter 6 script caught three sign errors in the draft before they reached the text.
+- `pytest -q tests/test_report.py` after each edit: 43 passed. Full suite and report check: see the end of this entry.
+## What the student got right or wrong
+- Nothing to record: this session produced study material; no questions were answered by the student.
+## Open questions
+- New items A9, A10, D4-D6 in `docs/learning_companion/05_reference_material/open_questions.md` (unverified
+  citations; the claim about Stim's CNOT order preserving the fault distance; 0- vs 1-based qubit numbering;
+  syllabus vs chapter section numbers).
+## Next action
+- Student: study Chapter 6 (`docs/learning_companion/01_volume_foundations/ch06_gates_and_paulis.md`) after
+  Chapter 5, and try Exercise 6.7(a), the roadmap's checkpoint question, before reading its hint.
+- End of session: `pytest -q` -> `716 passed in 35.19s`; `python scripts/build_report.py --check` -> `REPORT.md is up to date`; `git status` shows changes only in `docs/learning_companion/` and 28 appended lines in this file (this entry).

@@ -1,0 +1,80 @@
+PASS | D.1: H, X, Y, Z, CNOT are unitary (U^dagger U = I)
+PASS | D.1: order matters: (HX)|0> != (XH)|0>  [HX|0> = |->, XH|0> = |+>]
+PASS | D.2: X^2 = Y^2 = Z^2 = I
+PASS | D.2: XY = iZ, YZ = iX, ZX = iY
+PASS | D.2: YX = -iZ, ZY = -iX, XZ = -iY
+PASS | D.2: Y = iXZ (repository convention)
+PASS | D.2: different non-identity Paulis anticommute (AB = -BA)
+PASS | D.2: Paulis are Hermitian (P^dagger = P)
+PASS | D.2: 4x4 multiplication table (Table 6.1) agrees with pauli.pauli_multiply and the matrices
+PASS | D.2: action on basis: X|0>=|1>, Y|0>=i|1>, Y|1>=-i|0>, Z|1>=-|1>
+PASS | D.3: eigenvectors: Z|0>=+|0>, Z|1>=-|1>, X|+->=+-|+->, Y|+-i>=+-|+-i>
+PASS | D.3: every non-identity Pauli string has eigenvalues +1 and -1, each 2^(n-1) times (40 random strings)
+PASS | D.3: <Z> = |a|^2 - |b|^2 = -1/3 for Example 5.1's state; P(+1) = (1+<Z>)/2 = 1/3
+PASS | D.3: syndrome bit b = (1 - m)/2: m=+1 -> 0, m=-1 -> 1; inverse m = (-1)^b
+PASS | D.4: 'ZZI' is Z (x) Z (x) I and acts as Z on qubits 0 and 1
+PASS | D.4: mixed-product rule (A(x)B)(C(x)D) = AC (x) BD (random 2x2 matrices)
+PASS | D.4: ZZI|011> = -|011> (one Z meets a 1)
+PASS | D.4: weight('XIZY') = 3
+PASS | D.4/E: XX * ZZ = -YY (repo and matrices) | repo gives -YY
+PASS | D.4/E: XYZ * ZZZ = +YXI (repo and matrices) | repo gives +YXI
+PASS | D.4/E: ZZI * IZZ = +ZIZ (repo and matrices) | repo gives +ZIZ
+PASS | D.4: -YY is Hermitian; i*YY is not
+PASS | D.5: AB = (-1)^clashes BA for 300 random pairs (n = 1..5), and paulis_commute agrees
+PASS | D.5: XX and ZZ commute
+PASS | D.5: ZZI and IZZ commute
+PASS | D.5: ZZI and XII anticommute
+PASS | D.5: ZZI and IXI anticommute
+PASS | D.5: ZZI and IIX commute
+PASS | D.5: ZZI and ZII commute
+PASS | D.6: (I+-P)/2: idempotent, Hermitian, orthogonal, sum to I, P(I+-P)/2 = +-(I+-P)/2; ||Pi_+ psi||^2 = (1+<P>)/2
+PASS | D.6: ZZI|000> = |000>, ZZI|111> = |111>, so ZZI enc = enc (+1 eigenstate)
+PASS | D.6: measure_pauli(enc, 'ZZI') -> +1, state unchanged (amplitudes 0.6, 0.8 survive)
+PASS | D.6: after X on qubit 0: 0.6|100> + 0.8|011>
+PASS | D.6: measuring ZZI then IZZ on the damaged state gives -1, +1 (syndrome 10) and leaves it unchanged
+PASS | D.6: codes.three_qubit_code().measure_syndrome -> (1, 0) for X on qubit 0
+PASS | D.6: if S psi = psi then S(E psi) = +E psi when E commutes with S, -E psi when it anticommutes (30 random)
+PASS | D.6/Ex 6.3: measuring ZZ on |+>|+>: P(+1) = P(-1) = 1/2; post-states (|00>+|11>)/sqrt2 and (|01>+|10>)/sqrt2
+PASS | D.6: contrast: measuring qubit 0 of |+>|+> alone leaves a product state |0>|+>
+PASS | D.7: HXH = Z, HZH = X, HYH = -Y
+PASS | D.7: error before U = conjugated error after U: U P psi = (U P U^dag) U psi
+PASS | D.7: CNOT rules (control first): XI->XX, IX->IX, ZI->ZI, IZ->ZZ, YI->YX, IY->ZY
+PASS | D.7: Table 6.2: CNOT maps each of the 16 two-qubit Paulis to +-(a Pauli) | II->+II IX->+IX IY->+ZY IZ->+ZZ XI->+XX XX->+XI XY->+YZ XZ->-YY YI->+YX YX->+YI YY->-XZ YZ->+XY ZI->+ZI ZX->+ZX ZY->+IY ZZ->+IZ
+PASS | D.7: Table 6.2 signs: exactly two of the 16 pick up a minus sign, XZ -> -YY and YY -> -XZ
+PASS | D.7: CNOT is its own inverse (CNOT^dag = CNOT)
+PASS | Ex 6.4: X on qubit 0 before the encoding circuit = XXX after it
+PASS | Ex 6.4: Z on qubit 0 before encoding = ZII after (unchanged)
+PASS | Ex 6.4: Z on qubit 2 before encoding = ZIZ after
+PASS | Ex 6.4: X on qubit 1 before encoding = IXI after (unchanged)
+PASS | D.7: V^dag Z_a V = Z0 Z1 Z_a for V = CNOT(1->a) CNOT(0->a)
+PASS | D.7: ancilla reads 1 with probability P(Z0Z1 = -1), and leaves the data in the matching eigenstate (10 random)
+PASS | D.8: label_to_xz('XZIY') = x 1001, z 0101
+PASS | D.8: label_to_xz('ZXYI') = x 0110, z 1010
+PASS | D.8: symplectic product of XZIY and ZXYI = 0 (commute); 2 clashes
+PASS | D.8: symplectic formula = clash rule, and product's (x|z) = XOR of the factors' (200 random pairs)
+PASS | D.8: Table 6.3: x_a z_b + z_a x_b is odd exactly for the 6 clashing single-qubit pairs
+PASS | G: two integer encodings in the repo: noise codes 0,1,2,3 = I,X,Y,Z; xz_to_label index x+2z gives I,X,Z,Y
+PASS | D.9: M = (m00+m11)/2 I + (m01+m10)/2 X + i(m01-m10)/2 Y + (m00-m11)/2 Z, and c_P = tr(P M)/2 (10 random)
+PASS | D.9/6.11: H = (X + Z)/sqrt2; S = (1+i)/2 I + (1-i)/2 Z
+PASS | Ex 6.2: 3-qubit-code syndromes by clash counting = codes.syndrome_of for all 9 single-qubit errors | XII:10 YII:10 ZII:00 IXI:11 IYI:11 IZI:00 IIX:01 IIY:01 IIZ:00
+PASS | Ex 6.2: X and Y on the same qubit give the same syndrome; every Z error gives 00
+PASS | Ex 6.2: logical operators XXX and ZII commute with both checks; XXX and ZII anticommute with each other
+PASS | 6.5: YZ = iX, ZY = -iX (matrices)
+PASS | 6.6: XYZ * YYY = +ZIX | repo gives +ZIX
+PASS | 6.6: ZZI * IZZ = +ZIZ | repo gives +ZIZ
+PASS | 6.6: XZIY * ZXYI = +YYYY | repo gives +YYYY
+PASS | 6.7: XZIY vs ZXYI: commute
+PASS | 6.7: XXXX vs ZZII: commute
+PASS | 6.7: XZZXI vs IXZZX: commute
+PASS | 6.7: YYY vs XXX: anticommute
+PASS | 6.7: XXXX vs ZIII: anticommute
+PASS | 6.8a: measuring X on |0>: P(+1) = P(-1) = 1/2, post-states |+>, |->
+PASS | 6.8b: (|01>+|10>)/sqrt2 is a -1 eigenstate of ZZ (outcome -1 with certainty) and +1 of XX
+PASS | 6.9: CNOT: Y_c -> Y_c X_t; X_c Z_t -> -Y_c Y_t  (from the product rule, with signs)
+PASS | 6.16: (H(x)H) CNOT (H(x)H) = CNOT with control and target swapped
+PASS | 6.14: CNOT(1->a), CNOT(2->a) on 3 data + ancilla: V^dag Z_a V = Z1 Z2 Z_a
+PASS | 6.13: syndrome of 'YII' by the binary formula = (1, 0)
+PASS | 6.12: 27 weight-2 errors; exactly 3 have syndrome 00 (IZZ, ZIZ, ZZI), and each leaves every code state unchanged | silent = ['IZZ', 'ZIZ', 'ZZI']
+PASS | 6.12: the weight-1 Z errors (syndrome 00) do change the code state (logical Z)
+
+All checks passed.

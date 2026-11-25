@@ -13,7 +13,7 @@ chapters together with your Qiskit Fall Fest notes is in [LEARNING_ROADMAP.md](L
    just before it is used for linear codes (Chapter 4).
 2. **Quantum basics only as far as QEC needs them.** Your QFF notes cover introductory quantum
    computing. Chapters 5–6 *recap* those notes with the emphasis QEC needs (Pauli operators,
-   multi-qubit notation, measurement of observables like $Z_1Z_2$) and add what the notes do not
+   multi-qubit notation, measurement of observables like $Z_0Z_1$) and add what the notes do not
    cover (Pauli strings, commutation counting, error propagation through CNOT).
 3. **Two tracks inside hard chapters.** Every demanding chapter has a *core* track (what you must
    understand to follow the project) and *optional deeper* sections marked ⭑, which you can skip on
@@ -99,7 +99,7 @@ many · 5.9 No-cloning (statement and short proof via linearity) · Repository: 
 
 **Ch 6. Gates and Pauli operators.**
 6.1 Gates as unitary matrices (recap) · 6.2 The Pauli matrices: $X^2=Y^2=Z^2=I$, $XY=iZ$, anticommutation ·
-6.3 Eigenvalues $\pm1$ and Pauli observables · 6.4 Pauli strings on many qubits ($Z_1Z_2$ = `"ZZI"`),
+6.3 Eigenvalues $\pm1$ and Pauli observables · 6.4 Pauli strings on many qubits ($Z_0Z_1$ = `"ZZI"`, qubits numbered from 0),
 weight, products, phases · 6.5 Commute or anticommute? Counting clashes · 6.6 Measuring a Pauli
 observable without measuring the qubits: projectors $(I\pm P)/2$ · 6.7 H and CNOT as "Pauli
 translators": $HXH=Z$, CNOT copies X forward and Z backward (error propagation) · 6.8 The binary
@@ -115,7 +115,7 @@ and $\rho \mapsto \sum_P p_P\,P\rho P^\dagger$ · 7.6 Two-qubit depolarizing noi
 Repository: `noise.depolarizing`, `sample_codes`, `apply_channel`, `has_x`, `has_z`.
 
 **Ch 8. The three-qubit bit-flip code.**
-8.1 Encoding circuit (two CNOTs) and the code space · 8.2 Parity checks $Z_1Z_2$, $Z_2Z_3$ and why
+8.1 Encoding circuit (two CNOTs) and the code space · 8.2 Parity checks $Z_0Z_1$, $Z_1Z_2$ and why
 measuring them does not reveal $\alpha,\beta$ · 8.3 Syndrome table and correction · 8.4 Measuring the
 syndrome with ancilla qubits · 8.5 Logical operators $\bar X = XXX$, $\bar Z = ZII \sim ZZZ$ · 8.6
 Logical error rate $3p^2-2p^3$ (quantum version) · 8.7 Failure under phase flips and under
@@ -356,7 +356,7 @@ What the project assumes, what your QFF notes cover, what this book must add.
 | Tensor products, multi-qubit states | Codes on many qubits | Yes (P1 §5.2, P3 §1.1) | Ch 5 recap + conventions |
 | Qubit-order conventions | Reading the code | Qiskit's only (P2 §1.5); the repo uses the opposite | **Ch 5 §5.7** |
 | Unitary gates, H, X, Y, Z, CNOT | Encoding and syndrome circuits | Yes (P1 §3, P2 §2–3) | Ch 6 recap |
-| Eigenvectors, Hermitian = observable, measuring Z gives ±1 | Stabilizers as measurements | Yes, at the right level (P1 §3.5–3.6) | Ch 6 extends to $Z_1Z_2$ |
+| Eigenvectors, Hermitian = observable, measuring Z gives ±1 | Stabilizers as measurements | Yes, at the right level (P1 §3.5–3.6) | Ch 6 extends to $Z_0Z_1$ |
 | Pauli algebra: products, anticommutation, Pauli strings | All of QEC | Partly (matrices only, P1 §3.1, P2 §2.2) | **Ch 6** |
 | Measuring multi-qubit observables with an ancilla | Syndrome extraction | Indirectly (P3 §5 phase kickback; P3 §5.4 parity phase) | Ch 6, 8 |
 | Error propagation through CNOT | Circuit-level noise, hook errors | No | Ch 6 §6.7, Ch 16, 20 |

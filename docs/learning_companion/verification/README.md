@@ -18,9 +18,12 @@ for f in docs/learning_companion/verification/verify_*.py; do python "$f" || ech
 | `verify_ch01_ch02_solutions.py` | All numerical answers of the Chapter 1 and 2 exercises; identity of Exercise 2.10 | 2026-11-25 | 9 PASS, 0 FAIL (plus printed answers) | `verify_ch01_ch02_solutions.output.txt` |
 | `verify_ch03_ch04.py` | Chapter 3–4 worked examples and exercise answers | 2026-11-25 | 13 PASS, 0 FAIL (plus printed answers) | `verify_ch03_ch04.output.txt` |
 | `verify_ch05.py` | Chapter 5: qubit-ordering conventions (repository and Stim, run live), phases, encoded state vs copies, measurement, no-cloning by linearity | 2026-11-25 | 19 PASS, 0 FAIL | `verify_ch05.output.txt` |
+| `verify_ch06.py` | Chapter 6: Pauli products and Table 6.1, eigenvalues, mixed-product rule, clash rule (random strings vs matrices), projectors and Theorem 6.3, Pauli measurement of the encoded state, CNOT/H conjugation (all 16, Table 6.2), encoding-circuit propagation, ancilla extraction of $Z_0Z_1$, binary form and syndromes, Pauli decomposition, exercise answers | 2026-11-25 (session 2) | 78 PASS, 0 FAIL | `verify_ch06.output.txt` |
+| `verify_ch07.py` | Chapter 7: channel tables, flip rule and $2p/3$ (statevector and exact density matrices), pattern and weight probabilities, three-qubit-code failing counts, sampler independence, density-matrix identities, depolarizing as mixing, Bloch factors, Kraus completeness, sampled vs exact channel, two-qubit marginals and correlations, DEP vs TWIN, every E3.1 number read from `results/` (counts, misses, p-values, z-scores, tail probabilities), exercise answers | 2026-11-25 (session 2) | 53 PASS, 0 FAIL | `verify_ch07.output.txt` |
 
 Environment of the recorded runs: Python 3.14.7, numpy 2.5.4, stim 1.16.0, pymatching 2.4.0 (project `.venv`),
-repository commit `2c2fcda` (branch `study`, working tree clean apart from this companion).
+repository commit `2c2fcda` (branch `study`, working tree clean apart from this companion) for session 1; commit
+`ec6d5db` for session 2, when all five scripts were re-run (outputs of the first four byte-identical to session 1).
 
 ## What these checks do and do not establish
 

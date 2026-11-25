@@ -11,8 +11,8 @@ E4.1 critically. Outlines of all chapters: [../SYLLABUS.md](../SYLLABUS.md). Stu
 | 3 | GF(2): binary vectors and matrices | [ch03_gf2_linear_algebra.md](ch03_gf2_linear_algebra.md) | [solutions/ch03_solutions.md](solutions/ch03_solutions.md) | drafted, verified |
 | 4 | Classical linear codes and the Hamming code | [ch04_linear_codes_hamming.md](ch04_linear_codes_hamming.md) | [solutions/ch04_solutions.md](solutions/ch04_solutions.md) | drafted, verified |
 | 5 | Qubits for error correction | [ch05_qubits_for_qec.md](ch05_qubits_for_qec.md) | [solutions/ch05_solutions.md](solutions/ch05_solutions.md) | drafted, verified |
-| 6 | Gates and Pauli operators | — | — | not started |
-| 7 | Quantum noise | — | — | not started |
+| 6 | Gates and Pauli operators: the algebra of quantum errors | [ch06_gates_and_paulis.md](ch06_gates_and_paulis.md) | [solutions/ch06_solutions.md](solutions/ch06_solutions.md) | drafted, verified |
+| 7 | Quantum noise: Pauli channels, depolarizing noise and noise models | [ch07_quantum_noise.md](ch07_quantum_noise.md) | [solutions/ch07_solutions.md](solutions/ch07_solutions.md) | drafted, verified |
 | 8 | The three-qubit bit-flip code | — | — | not started |
 | 9 | Phase flips and the Shor code | — | — | not started |
 | 10 | Measuring a logical error rate (E4.1) | — | — | not started |

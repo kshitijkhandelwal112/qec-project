@@ -403,7 +403,10 @@ like $A_d\,p^{(d+1)/2}$, a straight line of slope $(d+1)/2$ on a log-log plot. F
 counts (Z, Sinter), the slope between $p = 0.001$ and $0.002$ is 1.96, 2.95, 4.03, 4.87, 5.96 for
 $d = 3, 5, 7, 9, 11$, against the predicted 2, 3, 4, 5, 6 (computed today by
 `verify_session1.py`). The constant $A_d$ grows with $d$ (more ways to place the faults), which is
-why the curves eventually cross.
+why the curves eventually cross. Caveat: the exponent $(d+1)/2$ is expected only for this kind of noise model
+(independent faults, each with probability proportional to $p$), with a circuit whose fault distance equals $d$,
+and with a decoder that corrects every combination of up to $(d-1)/2$ faults. The agreement above is an
+observation for this setup, not a general law (Chapter 2, §D.5).
 
 **Why the crossing need not be the threshold (ESTABLISHED idea).** For finite $d$, the curves are
 not exactly of the scaling form, and boundary effects (first and last rounds, the code's edges) are

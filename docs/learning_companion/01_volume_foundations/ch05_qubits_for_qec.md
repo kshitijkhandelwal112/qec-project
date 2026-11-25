@@ -148,10 +148,19 @@ $$
 (\alpha|0\rangle+\beta|1\rangle)^{\otimes3} = \alpha^3|000\rangle + \alpha^2\beta\,(|001\rangle+|010\rangle+|100\rangle) + \alpha\beta^2\,(|011\rangle+|101\rangle+|110\rangle) + \beta^3|111\rangle .
 $$
 
-They are different unless $\alpha\beta = 0$: the copies have all eight amplitudes non-zero. (With
-$\alpha = 0.6$, $\beta = 0.8$: the copies have amplitudes 0.216, 0.288 (×3), 0.384 (×3), 0.512; the encoded state
-has 0.6 and 0.8 only. Verified.) The encoded state (5.4) is entangled (for $\alpha\beta \ne 0$): it is a GHZ-type
-state (QFF P2 §3.5).
+Count the non-zero amplitudes, case by case:
+
+- **Both $\alpha \ne 0$ and $\beta \ne 0$.** Every coefficient $\alpha^3, \alpha^2\beta, \alpha\beta^2, \beta^3$ is a
+  product of non-zero numbers, so it is non-zero. The copies have **all eight** basis amplitudes non-zero, while
+  the encoded state (5.4) has only two. The two states are different.
+- **$\beta = 0$** (so $|\alpha| = 1$). Only the $|000\rangle$ term survives in both: the copies are
+  $\alpha^3|000\rangle$ and the encoded state is $\alpha|000\rangle$. These differ only by the global phase
+  $\alpha^2$ (§D.4), so they are the same physical state. The case $\alpha = 0$ is the same with $|111\rangle$.
+
+So "three copies have eight non-zero amplitudes" is true **only when both $\alpha$ and $\beta$ are non-zero**,
+and in that case the encoded state is not three copies. (With $\alpha = 0.6$, $\beta = 0.8$: the copies have
+amplitudes 0.216, 0.288 (×3), 0.384 (×3), 0.512; the encoded state has 0.6 and 0.8 only. Verified.) The encoded
+state (5.4) is entangled when $\alpha\beta \ne 0$: it is a GHZ-type state (QFF P2 §3.5).
 
 ### D.7 Qubit ordering: three conventions
 
@@ -273,8 +282,10 @@ The amplitudes 0.6 and 0.8 cannot be recovered from `after`.
 
 ```
  one qubit           α|0⟩ + β|1⟩                    2 amplitudes
- three copies        (α|0⟩+β|1⟩)⊗3                  8 non-zero amplitudes   ← forbidden (no-cloning)
- encoded (Ch 8)      α|000⟩ + β|111⟩                2 non-zero amplitudes   ← allowed (two CNOTs)
+ three copies        (α|0⟩+β|1⟩)⊗3                  8 non-zero amplitudes*  ← forbidden (no-cloning)
+ encoded (Ch 8)      α|000⟩ + β|111⟩                2 non-zero amplitudes*  ← allowed (two CNOTs)
+
+ * when both α and β are non-zero (see §D.6)
 
  measure qubit 0 of the encoded state:
      prob |α|² → |000⟩      prob |β|² → |111⟩       information about α, β destroyed

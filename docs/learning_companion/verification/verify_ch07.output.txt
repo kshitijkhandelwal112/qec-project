@@ -1,0 +1,56 @@
+PASS | D.2: bit_flip(0.1) = {I: 0.9, X: 0.1, Y: 0, Z: 0}
+PASS | D.2: depolarizing(0.3) = {I: 0.7, X: 0.1, Y: 0.1, Z: 0.1}
+PASS | D.2: pauli_channel(0.1, 0.05, 0.2) leaves I with 0.65
+PASS | D.3: X|0>=|1>, Y|0>=i|1>, Z|0>=|0>: X and Y flip a 0/1 readout of |0>, Z does not
+PASS | D.3: X|+>=|+>, Z|+>=|->, Y|+>=-i|->
+PASS | D.3: has_x = flips the Z-basis (0/1) readout; has_z = flips the X-basis (+/-) readout (all four Paulis)
+PASS | D.3: flip probabilities at p = 0.3: bit flip (0.3, 0), phase flip (0, 0.3), depolarizing (0.2, 0.2)
+PASS | D.3: exact density matrix: depolarizing(p) on |0><0| = diag(1 - 2p/3, 2p/3) for p = 0.01, 0.1, 0.3
+PASS | D.4: P('XIZ') under independent depolarizing(0.1) on 3 qubits = (p/3)(1-p)(p/3) = 0.001
+PASS | D.4: number of Pauli errors of weight w on 3 qubits = C(3,w) 3^w = 1, 9, 27, 27; total 4^3 = 64
+PASS | D.4/Ex 7.2: P(weight w) at p = 0.1 = binomial: 0.729, 0.243, 0.027, 0.001 (and brute force over 64 labels)
+PASS | Ex 7.2 preview: three-qubit code failing patterns by weight = 0, 6, 18, 24 (codes.is_logical_error) | [0, 6, 18, 24]
+PASS | Ex 7.2 preview: so P_L(0.1) = 6(p/3)(1-p)^2 + 18(p/3)^2(1-p) + 24(p/3)^3 = 0.162 + 0.018 + 0.000889 = 0.180889 > p | 0.180889
+PASS | D.4: sample_codes with shape (shots, 2): errors on the two qubits are independent (|covariance| < 0.003) | cov = -0.00005
+PASS | D.5: |0><0| = [[1,0],[0,0]]; |+><+| = [[1/2,1/2],[1/2,1/2]]
+PASS | D.5: the 50/50 mixture of |0>, |1> is I/2, different from |+><+| (off-diagonal 0 vs 1/2)
+PASS | D.5: the 50/50 mixture of |+>, |-> is also I/2
+PASS | D.5: sum over P in {I,X,Y,Z} of P M P = 2 tr(M) I for any 2x2 M (10 random)
+PASS | D.5: depolarizing(p) rho = (1 - 4p/3) rho + (4p/3) I/2 (six p values)
+PASS | D.5: depolarizing(3/4) sends a random state to I/2
+PASS | D.5: Bloch shrink factors: bit flip (1, 1-2p, 1-2p), phase flip (1-2p, 1-2p, 1), depolarizing (1-4p/3)x3
+PASS | D.5: <Z> shrinks by 1 - 2f where f = flip probability of the 0/1 readout (depolarizing: f = 2p/3 -> 1 - 4p/3)
+PASS | D.5: Kraus operators sqrt(p_P) P satisfy sum K^dag K = I (four channels)
+PASS | D.5: the average of P rho P over 100,000 sampled Paulis approaches the exact channel (max entry error < 0.01) | 0.0004
+PASS | D.5: other convention: (1-L) rho + L I/2 is our depolarizing(p) with p = 3L/4 (L = 0.4 -> p = 0.3)
+PASS | D.6: two_qubit_depolarizing(p): II has 1-p; each of 15 others p/15
+PASS | D.6: marginal on each qubit = depolarizing(4p/5) (p = 0.15 -> 0.12)
+PASS | D.6/Ex 7.3: P(XX) = p/15 = 0.01 (correlated) vs (4p/15)^2 = 0.0016 (independent marginals)
+PASS | D.6: P(both qubits hit) = 9p/15 = 0.09 vs independent (4p/5)^2 = 0.0144
+PASS | D.6: two_qubit_depolarizing(15/16) gives I/4
+PASS | D.6: depolarizing(p): P(X part) = P(Z part) = 2p/3, P(both) = p/3 (p = 0.03: 0.02, 0.02, 0.01)
+PASS | D.6: TWIN on one qubit (independent X, Z with 2p/3 each): same marginals 0.02, P(both) = (2p/3)^2 = 0.0004
+PASS | D.6: P(Z part | X part) = 1/2 under depolarizing vs 2p/3 under TWIN (0.5 vs 0.02 at p = 0.03)
+PASS | 7.9: two-qubit depolarizing: P(qubit 0 has X part) = 8p/15 = 0.08; P(both have X part) = 4p/15 = 0.04; product 0.0064
+PASS | E3.1: 42 counts, 1,000,000 shots each, seed 20261111, commit 4abdf21..., clean tree
+PASS | E3.1: 14 counts with theory 0, all exactly 0
+PASS | E3.1: 28 random-outcome counts; 4 Wilson intervals miss the theory | bit flip p=0.02 Z; bit flip p=0.5 Z; phase flip p=0.3 X; depolarizing p=0.1 X
+PASS | E3.1: no count disagrees (smallest p-value 0.0088 > 0.01/42 = 2.38e-4) | min p = 0.00882
+PASS | E3.1: expected misses 28 x 0.05 = 1.4; P(>= 4 misses) = 4.9% (binomial) | 0.0491
+PASS | E3.1 caveat 2: P(>= 9 of 64) = 0.44%, P(>= 12 of 106) = 0.68% | 0.00444, 0.00681
+PASS | E3.1 Ex 7.5: depolarizing p=0.1 X test: 67214 flips, Wilson [0.06672, 0.06771] misses 0.06667, p-value 0.029 > 2.38e-4 | [0.06672, 0.06771]
+PASS | E3.1 Ex 7.5: repository p-value recomputed = 0.029 | 0.0285
+PASS | E3.1 Ex 7.5: standard error at theory 0.0667 with 1e6 shots = 0.000249; deviation = 2.2 SE | SE = 0.000249, z = 2.19
+PASS | E3.1: smallest p-value row is bit flip p=0.5 Z test (498690 flips)
+PASS | E3.1 figure: exactly 4 dots outside [-2, 2]: bit flip 0.02 Z +2.3, bit flip 0.5 Z -2.6, phase flip 0.3 X -2.3, depolarizing 0.1 X +2.2 | [(('bit flip', '0.02', 'Z'), 2.3), (('bit flip', '0.5', 'Z'), -2.6), (('depolarizing', '0.1', 'X'), 2.2), (('phase flip', '0.3', 'X'), -2.3)]
+PASS | E3.1: every |z| < 2.7; largest absolute difference 0.0013 (bit flip p = 0.5, SE 0.0005) | max |z| = 2.62, max diff = 0.00131
+INFO | Example 7.4 output: flips = 1993, rate = 0.1993, Wilson = [0.1916, 0.2072]
+PASS | Ex 7.4: theory 0.2 inside the Wilson interval; theory 0.3 (the common mistake) far outside
+PASS | 7.5: general Pauli channel (0.1, 0.05, 0.2): exact Z-test flip = p_x + p_y = 0.15, X-test flip = p_z + p_y = 0.25 | 0.1500, 0.2500
+PASS | 7.7: depolarizing(3/4) on |0><0|: (1/4)|0><0| + (3/4)(XX: |1><1|, YY: |1><1|, ZZ: |0><0|)/3 ... = I/2
+PASS | 7.8: sum_w C(n,w) 3^w = 4^n for n = 1..8
+PASS | 7.11: XMX = [[d,c],[b,a]], YMY = [[d,-c],[-b,a]], ZMZ = [[a,-b],[-c,d]]
+PASS | 7.12: bit flip p=0.5 Z: rate 0.49869, Wilson [0.49771, 0.49967] (misses 0.5), p-value 0.0088 | [0.49771, 0.49967]
+PASS | 7.10: L = 0.2 -> p = 0.15; Stim DEPOLARIZE1(0.75) <-> L = 1
+
+All checks passed.
