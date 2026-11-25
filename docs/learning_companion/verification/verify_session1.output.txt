@@ -1,0 +1,85 @@
+
+== Chapter 1: probability of independent errors
+PASS | binomial pmf n=3, p=0.1: formula = enumeration | P(W=w) = 0.729, 0.243, 0.027, 0.001
+PASS | binomial pmf n=3, p=0.1: repo stats.binomial_pmf agrees
+PASS | binomial pmf n=5, p=0.1: formula = enumeration | P(W=w) = 0.59049, 0.32805, 0.0729, 0.0081, 0.00045, 1e-05
+PASS | binomial pmf n=5, p=0.1: repo stats.binomial_pmf agrees
+PASS | binomial pmf n=7, p=0.01: formula = enumeration | P(W=w) = 0.932065, 0.0659036, 0.00199708, 3.36209e-05, 3.39605e-07, 2.05821e-09, 6.93e-12, 1e-14
+PASS | binomial pmf n=7, p=0.01: repo stats.binomial_pmf agrees
+     info: P(at least one of 7 bits flips | p=0.01) = 0.067935
+     info: P(at least one of 100 bits flips | p=0.01) = 0.633968
+     info: P(at least one of 1000 bits flips | p=0.001) = 0.632305
+PASS | 1 - 0.97^100 is about 0.95 (QFF Part 2, sec 5.1 table: 0.97^100 = 5%) | 0.97^100 = 0.0476
+PASS | Wilson 95% interval k=0, n=10: own formula = repo | [0, 0.277533]; standard error sqrt(p(1-p)/n) = 0
+PASS | Wilson 95% interval k=12, n=1000: own formula = repo | [0.00687765, 0.0208573]; standard error sqrt(p(1-p)/n) = 0.003443
+PASS | Wilson 95% interval k=1000, n=1000000: own formula = repo | [0.000939939, 0.00106389]; standard error sqrt(p(1-p)/n) = 3.161e-05
+PASS | k=0, n=1000: Clopper-Pearson upper limit = 1 - 0.025^(1/n) (about 3.7/n) | 0.00368208 vs 3/n = 0.003
+     info: relative standard error with 100 failures ~ 1/sqrt(k) = 0.100
+     info: relative standard error with 1000 failures ~ 1/sqrt(k) = 0.032
+     info: relative standard error with 10000 failures ~ 1/sqrt(k) = 0.010
+PASS | seeded Monte Carlo (seed 2026, 100,000 shots, p=0.1): Wilson interval contains 3p^2-2p^3 | 2834 failures, rate 0.02834, [0.02733, 0.02939], exact 0.02800
+
+== Chapter 2: the repetition code
+PASS | n=3, p=0.01: 3p^2-2p^3 = enumeration = repo formula | 0.000298
+PASS | n=5, p=0.01: 10p^3-15p^4+6p^5 = enumeration = repo formula | 9.8506e-06
+PASS | n=3, p=0.1: 3p^2-2p^3 = enumeration = repo formula | 0.028
+PASS | n=5, p=0.1: 10p^3-15p^4+6p^5 = enumeration = repo formula | 0.00856
+PASS | n=3, p=0.2: 3p^2-2p^3 = enumeration = repo formula | 0.104
+PASS | n=5, p=0.2: 10p^3-15p^4+6p^5 = enumeration = repo formula | 0.05792
+PASS | n=3, p=0.5: 3p^2-2p^3 = enumeration = repo formula | 0.5
+PASS | n=5, p=0.5: 10p^3-15p^4+6p^5 = enumeration = repo formula | 0.5
+PASS | n=3: 3p^2-2p^3 < p on (0, 1/2), equal at 1/2
+PASS | p - (3p^2-2p^3) = p(1-p)(1-2p) at sample points
+     info: p=0.001: 3p^2-2p^3 = 2.998e-06, ratio to p = 0.002998
+PASS | results/phase1_classical_mc.csv: repetition n=3, p=0.01 formula column = 3p^2-2p^3 | shots 3355705, failures 964, Wilson [0.0002697, 0.000306]
+
+== Chapter 3: GF(2) linear algebra
+     info: rref of A =
+ [[1 0 1 0]
+ [0 1 1 1]
+ [0 0 0 0]] pivots [0, 1]
+PASS | rank of worked-example matrix A is 2
+PASS | null space of A has 4 - 2 = 2 basis vectors, each with A x = 0 | basis rows [[1, 1, 1, 0], [0, 1, 0, 1]]
+PASS | brute force: A x = 0 has exactly 2^2 = 4 solutions | [(0, 0, 0, 0), (0, 1, 0, 1), (1, 0, 1, 1), (1, 1, 1, 0)]
+PASS | row3 = row1 + row2 over GF(2)
+PASS | solve A x = (1,0,1): a solution exists and satisfies it | x = [1, 0, 0, 0]
+PASS | solve A x = (1,0,0): no solution (inconsistent: row3 = row1 + row2 forces b3 = b1 + b2)
+
+== Chapter 4: linear codes and Hamming(7,4)
+PASS | Hamming: syndrome of a flip at position 1 spells 1 in binary | syndrome [0, 0, 1]
+PASS | Hamming: syndrome of a flip at position 2 spells 2 in binary | syndrome [0, 1, 0]
+PASS | Hamming: syndrome of a flip at position 3 spells 3 in binary | syndrome [0, 1, 1]
+PASS | Hamming: syndrome of a flip at position 4 spells 4 in binary | syndrome [1, 0, 0]
+PASS | Hamming: syndrome of a flip at position 5 spells 5 in binary | syndrome [1, 0, 1]
+PASS | Hamming: syndrome of a flip at position 6 spells 6 in binary | syndrome [1, 1, 0]
+PASS | Hamming: syndrome of a flip at position 7 spells 7 in binary | syndrome [1, 1, 1]
+PASS | Hamming(7,4): 16 codewords, weight distribution 1x0, 7x3, 7x4, 1x7
+PASS | Hamming(7,4): distance 3
+PASS | Hamming(7,4): k = 4, data positions | data_positions = [2, 4, 5, 6]
+PASS | Hamming p=0.01: 1-(1-p)^7-7p(1-p)^6 = repo exact_block_error_rate = repo formula | 0.00203104
+PASS | Hamming p=0.1: 1-(1-p)^7-7p(1-p)^6 = repo exact_block_error_rate = repo formula | 0.149694
+PASS | Hamming: all 21 weight-2 errors are decoded to a wrong codeword
+PASS | Hamming encode/extract round trip for message 1011 | codeword [0, 1, 1, 0, 0, 1, 1]
+PASS | repetition n=3 as LinearCode: H = [[1,1,0],[0,1,1]], k=1, d=3
+
+== Project explanation: numbers recomputed
+     info: d=3, per-shot s=0.082563 -> per-round e=0.029192
+     info: d=5, per-shot s=0.129969 -> per-round e=0.029214
+PASS | per round, d=3, s=0.082563 -> e = 0.029192
+PASS | P(odd number of flips in 3 rounds, e=0.03) = (1-(1-2e)^d)/2
+PASS | P(odd number of flips in 5 rounds, e=0.01) = (1-(1-2e)^d)/2
+PASS | Shor failing counts by weight (repo enumeration) equal project-state.md
+PASS | Shor break-even with a bare qubit at p = 0.1049 (own bisection) | 0.10488
+PASS | Shor: weight-1 errors all corrected (27 of 27), 117 of 324 weight-2 errors fail
+PASS | 3-qubit code, depolarizing: failing counts 0, 6, 18, 24
+PASS | 3-qubit code under depolarizing noise has a higher logical error rate than a bare qubit | p=0.01: 0.01980
+PASS | Phase 10, Z, d=11, p=0.003: R = (both + only_plain)/(both + only_correlated) matches the CSV | shots 10000000, plain 2009, correlated 491, both 271, only plain 1738, only correlated 220, R = 4.092, 95% [3.750, 4.465]
+PASS | Phase 10 ratio interval by the delta method reproduces the CSV interval to 3 digits
+     info: Phase 9, Z basis, p = 0.001, Sinter: d=3: 7730 of 10000000 (0.00077); d=5: 1322 of 10000000 (0.00013); d=7: 170 of 10000000 (1.7e-05); d=9: 24 of 10000000 (2.4e-06); d=11: 3 of 10000000 (3e-07)
+PASS | Phase 9 (E9.3, Z, Sinter): log-log slope d=3 between p=0.001 and 0.002 within 0.2 of (d+1)/2 | slope 1.96 vs 2.0
+PASS | Phase 9 (E9.3, Z, Sinter): log-log slope d=5 between p=0.001 and 0.002 within 0.2 of (d+1)/2 | slope 2.95 vs 3.0
+PASS | Phase 9 (E9.3, Z, Sinter): log-log slope d=7 between p=0.001 and 0.002 within 0.2 of (d+1)/2 | slope 4.03 vs 4.0
+PASS | Phase 9 (E9.3, Z, Sinter): log-log slope d=9 between p=0.001 and 0.002 within 0.2 of (d+1)/2 | slope 4.87 vs 5.0
+PASS | Phase 9 (E9.3, Z, Sinter): log-log slope d=11 between p=0.001 and 0.002 within 0.2 of (d+1)/2 | slope 5.96 vs 6.0
+
+All checks passed.

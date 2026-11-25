@@ -1,0 +1,44 @@
+== Chapter 1
+1.5 pmf n=5 p=0.1: [0.59049, 0.32805, 0.0729, 0.0081, 0.00045, 1e-05] sum 1.0 P(W>=3) = 0.00856
+PASS | 1.5 P(W>=3) = 0.00856
+1.6 n=7 p=0.01: approx 21p^2 = 0.0021, exact = 0.00203104, ratio approx/exact = 1.0340
+1.7 1-0.998^50 = 0.095253; np = 0.1
+1.8 failures for 5% relative error: 400; shots at 1e-4: 4e+06
+1.9 Wilson(2,100) = [0.00550, 0.07001] repo [0.00550, 0.07001]; Wald = [0.00000, 0.04744]
+    centre = 0.03776, half = 0.03225
+PASS | 1.9 own Wilson = repo
+1.11 d=3: 7730 failures of 10000000; relative SE ~ 1/sqrt(k) = 0.011
+1.11 d=5: 1322 failures of 10000000; relative SE ~ 1/sqrt(k) = 0.028
+1.11 d=7: 170 failures of 10000000; relative SE ~ 1/sqrt(k) = 0.077
+1.11 d=9: 24 failures of 10000000; relative SE ~ 1/sqrt(k) = 0.204
+1.11 d=11: 3 failures of 10000000; relative SE ~ 1/sqrt(k) = 0.577
+1.12 d=9 p=0.001 rate 2.4e-06: shots for 1000 failures = 4.17e+08
+1.13 seed 13, p=0.003, n=2000: coverage Wilson 0.9416, Wald 0.9345; P(k=0) = 0.0025
+1.13 seed 13, p=0.003, n=200: coverage Wilson 0.9760, Wald 0.4438; P(k=0) = 0.5483
+
+== Chapter 2
+2.5 n=5 p=0.01: 10p^3-15p^4+6p^5 = 9.8506e-06
+2.5 n=5 p=0.2: 10p^3-15p^4+6p^5 = 0.05792
+2.6 P_L(7) coefficients p^0..p^7: [0, 0, 0, 0, 35, -84, 70, -20]
+PASS | 2.6 P_L(7) = 35p^4 - 84p^5 + 70p^6 - 20p^7
+    P_L(7, 0.01) = 3.4167e-07; 35p^4 = 3.5e-07
+2.7 n=3: approximation p = 1.8257e-05; exact solution p = 1.8258e-05
+2.7 n=7: approximation p = 0.002312; exact solution p = 0.0023152
+PASS | 2.8 seed 7: every residual is 000 or 111
+    seed 7: 1446 failures, rate 0.00723, [0.00687, 0.00761], exact 0.00725, inside True
+PASS | 2.8 seed 8: every residual is 000 or 111
+    seed 8: 1528 failures, rate 0.00764, [0.00727, 0.00803], exact 0.00725, inside False
+PASS | 2.8 seed 9: every residual is 000 or 111
+    seed 9: 1477 failures, rate 0.00739, [0.00702, 0.00777], exact 0.00725, inside True
+PASS | 2.8 seed 10: every residual is 000 or 111
+    seed 10: 1374 failures, rate 0.00687, [0.00652, 0.00724], exact 0.00725, inside False
+2.9 points with formula outside the Wilson interval, all codes: 5
+    repetition n=3 p=0.02: rate 0.001112, formula 0.001184, -2.09 SE
+    repetition n=5 p=0.02: rate 7.2496e-05, formula 7.7619e-05, -2.09 SE
+    repetition n=7 p=0.05: rate 0.00018158, formula 0.00019358, -1.96 SE
+    repetition n=7 p=0.2: rate 0.033765, formula 0.033344, +2.34 SE
+    repetition n=7 p=0.3: rate 0.12669, formula 0.12604, +1.98 SE
+PASS | 2.10 identity P_L(n) - P_L(n-2) = C(n-2,t) p^t (1-p)^t (2p-1) at 12 points
+PASS | 2.4 sending 000 through the Z-channel: P_L = 3q^2 - 2q^3
+
+All checks passed.

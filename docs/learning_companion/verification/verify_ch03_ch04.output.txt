@@ -1,0 +1,61 @@
+== Chapter 3
+PASS | step 1: R3 + R1 = 0111
+PASS | step 2: R1 + R2 = 1010 and R3 + R2 = 0000
+PASS | gf2.rref(A) gives rows 1010, 0111, 0000 and pivots [0, 1]
+PASS | Hamming(7,4): H H^T = 0 over GF(2) (rows have even overlaps, even weights) | integer overlaps:
+[[4 2 2]
+ [2 4 2]
+ [2 2 4]]
+PASS | 1100 . 1100 = 0 over GF(2)
+3.4 u+v = 1100011, weight 4, u.v = 0, overlap 2
+3.5 rref(B) rows: ['10110', '01101', '00000'] pivots [0, 1] rank 2
+    nullspace basis: ['11100', '10010', '01001']
+PASS | 3.5 null space has 2^(5-rank) elements (brute force) | 8 solutions: ['00000', '00111', '01001', '01110', '10010', '10101', '11011', '11100']
+3.6 B x = [1, 1, 0]: solve -> 10000; all solutions: ['00010', '00101', '01011', '01100', '10000', '10111', '11001', '11110']
+3.6 B x = [1, 0, 0]: solve -> None; all solutions: []
+3.10 repetition_code(5).H:
+ [[1 1 0 0 0]
+ [0 1 1 0 0]
+ [0 0 1 1 0]
+ [0 0 0 1 1]] 
+     rank 4 k 1
+PASS | 3.11 reference: 500 random matrices, |null space| = 2^(n - rank) and basis vectors solve M x = 0
+
+== Chapter 4
+Hamming H:
+ [[0 0 0 1 1 1 1]
+ [0 1 1 0 0 1 1]
+ [1 0 1 0 1 0 1]]
+Hamming G (rows): ['1110000', '1001100', '0101010', '1101001']  data positions (0-based): [2, 4, 5, 6]
+PASS | G H^T = 0
+PASS | message 1011 -> codeword 0110011; flip position 5 -> 0110111 -> syndrome 101 -> decoded back
+PASS | 1110000 is a codeword (columns 1+2+3 = 0)
+4.4 repetition_code(3).G: ['111']
+4.5 received 1111111: syndrome 000 (= 0), decoded 1111111, message 1111
+4.5 received 1011000: syndrome 110 (= 6), decoded 1011010, message 1010
+4.5 received 0000011: syndrome 001 (= 1), decoded 1000011, message 0011
+4.6 Hamming block error at p=0.05: 0.0443805; per-block of 4 bits uncoded: 0.185494; rep-3 for 4 bits (12 bits): 0.0286861
+4.6 Hamming block error at p=0.01: 0.00203104; per-block of 4 bits uncoded: 0.039404; rep-3 for 4 bits (12 bits): 0.00119147
+4.8 r = 2 checks: largest n with 2^r >= n + 1 is 3 -> Hamming(3,1)
+4.8 r = 3 checks: largest n with 2^r >= n + 1 is 7 -> Hamming(7,4)
+4.8 r = 4 checks: largest n with 2^r >= n + 1 is 15 -> Hamming(15,11)
+4.8 r = 5 checks: largest n with 2^r >= n + 1 is 31 -> Hamming(31,26)
+4.9 Hamming p=0.01: shots 1000000, failures 1996, formula 0.002031, inside True, p-value 0.444
+4.9 Hamming p=0.02: shots 1000000, failures 7812, formula 0.0078565, inside True, p-value 0.619
+4.9 Hamming p=0.05: shots 1000000, failures 44544, formula 0.044381, inside True, p-value 0.429
+4.9 Hamming p=0.1: shots 1000000, failures 149363, formula 0.14969, inside True, p-value 0.354
+4.9 Hamming p=0.15: shots 1000000, failures 283332, formula 0.28342, inside True, p-value 0.853
+4.9 Hamming p=0.2: shots 1000000, failures 423487, formula 0.42328, inside True, p-value 0.681
+4.9 Hamming p=0.3: shots 1000000, failures 669691, formula 0.67058, inside True, p-value 0.058
+4.9 Hamming p=0.4: shots 1000000, failures 841346, formula 0.84137, inside True, p-value 0.949
+4.9 Hamming p=0.5: shots 1000000, failures 937622, formula 0.9375, inside True, p-value 0.616
+4.10 syndrome [0, 0] (index 0) -> correction 000
+4.10 syndrome [0, 1] (index 1) -> correction 001
+4.10 syndrome [1, 0] (index 2) -> correction 100
+4.10 syndrome [1, 1] (index 3) -> correction 010
+PASS | 4.11 Hamming(15,11): n=15, k=11, d=3
+PASS | 4.11 exact block error = 1-(1-p)^15-15p(1-p)^14 at p=0.01 | 0.00962977
+Hamming failing errors by weight: {0: 0, 1: 0, 2: 21, 3: 35, 4: 35, 5: 21, 6: 7, 7: 1}
+PASS | Hamming: fails on 0 of weight<=1, all 21 of weight 2, all 35 of weight 3
+
+All checks passed.

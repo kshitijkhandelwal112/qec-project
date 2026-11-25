@@ -905,3 +905,27 @@ full tier of the reproduction (about three hours) was not run end to end; see Un
 - Whether both notebooks run outside the project's `.venv`.
 ## Next Step
 - `PLAN.md` ends here. For Kshitij: read `REPORT.md` and one study note; check the UNVERIFIED items above; run `python scripts/reproduce_all.py --list` and the quick tier yourself. Open questions that would each need their own plan: the crossings of the correlated decoder with windows from a new pilot; a second seed for E10.3; why the X basis crosses at lower p; R beyond distance 11 (`project-state.md`, section 7).
+
+# 2026-11-25, Study session 1 (learning companion: audit, project explanation, syllabus, roadmap, Volume I Ch 1-5)
+_Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_companion_master.md`); not a build phase._
+
+## What was done
+- Created `docs/learning_companion/` (start at its `README.md`): repository audit, the project explanation
+  ("Understanding My QEC Research Project"), the three-volume syllabus, a section-by-section mapping of the four
+  Qiskit Fall Fest notes, an integrated learning roadmap, and Volume I Chapters 1-5 with separate solutions.
+- No change to `src/`, `tests/`, `scripts/`, `results/` or `figures/`; nothing committed.
+## Verified (real output)
+- `pytest -q` with the finished companion in place: `716 passed in 65.19s`; `python scripts/build_report.py --check`:
+  `REPORT.md is up to date`. (A first run after adding the companion failed one test,
+  `test_no_document_of_the_repository_points_to_a_missing_file`, because a chapter named the companion's figure script by a path
+  relative to the companion folder; the mention was changed to the full path and the suite passed.)
+- Companion verification scripts (`docs/learning_companion/verification/`): 100 checks, all PASS.
+## What the student got right or wrong
+- Nothing to record yet: this session produced study material; no questions were answered by the student.
+## Open questions
+- The "around 1%" threshold and the other recalled literature values remain UNVERIFIED
+  (`docs/learning_companion/05_reference_material/open_questions.md`, section A).
+- Stale lines in `project-state.md` (CLAUDE.md "does not exist", "nothing has been pushed") are listed, not fixed.
+## Next action
+- Student: read the project explanation sections 1, 2 and 7.1-7.3, run `pytest -q`, then study Chapter 1
+  (`docs/learning_companion/LEARNING_ROADMAP.md`, Unit 0-1).
