@@ -1,0 +1,75 @@
+% Preamble for the Volume I PDF (pandoc header-includes). Part of the reproducible build in this folder.
+% Fonts: TeX Gyre Pagella (text) and TeX Gyre Pagella Math (maths) come from Tectonic's TeX bundle;
+% Menlo (code) is a macOS system font. Symbols missing from these fonts are mapped below.
+
+% ---- page layout -------------------------------------------------------------------------------
+\usepackage[a4paper, top=25mm, bottom=25mm, inner=25mm, outer=25mm, headheight=14pt, headsep=8mm]{geometry}
+\setlength{\emergencystretch}{3em}        % fewer overfull lines in narrow table columns
+\raggedbottom
+
+% ---- headers and footers -------------------------------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\ifnum\value{chapter}>0 \ifbool{qecappendix}{Appendix}{Chapter} \thechapter.\ \fi #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage{etoolbox}
+\newbool{qecappendix}
+\boolfalse{qecappendix}
+
+% ---- chapter and section headings ------------------------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}
+  {\large\scshape\ifbool{qecappendix}{Appendix}{Chapter}~\thechapter}
+  {6pt}
+  {\LARGE\raggedright}
+  [\vspace{2pt}\titlerule]
+\titleformat{name=\chapter, numberless}[display]
+  {\normalfont\bfseries}{}{0pt}{\LARGE\raggedright}[\vspace{2pt}\titlerule]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\normalfont\Large\bfseries\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\raggedright}{}{0pt}{}
+
+% ---- table of contents -----------------------------------------------------------------------------
+\setcounter{tocdepth}{2}                  % chapters, sections (A-K), subsections (D.k, examples)
+\usepackage{tocloft}
+\setlength{\cftsubsecnumwidth}{0pt}
+\setlength{\cftsecnumwidth}{0pt}
+\renewcommand{\cftchapfont}{\bfseries}
+\setlength{\cftbeforechapskip}{6pt}
+
+% ---- symbols not in TeX Gyre Pagella (mapped, never dropped) ---------------------------------------
+\usepackage{newunicodechar}
+\newfontfamily\qecsymbolfont{Apple Symbols}
+\newfontfamily\qecdingbatfont{Zapf Dingbats}
+\newunicodechar{⭑}{\ensuremath{\star}}    % "optional section" marker
+\newunicodechar{✔}{{\qecdingbatfont ✔}}
+\newunicodechar{✓}{{\qecdingbatfont ✓}}
+\newunicodechar{⟺}{\ensuremath{\Longleftrightarrow}}
+
+% ---- code blocks -------------------------------------------------------------------------------------
+% Each block's font size is chosen by the build script so that its longest line fits the text width.
+\usepackage{fvextra}
+
+% ---- figures and tables ---------------------------------------------------------------------------------
+\usepackage{float}
+\usepackage{adjustbox}                    % used to shrink only over-wide display equations
+\renewcommand{\arraystretch}{1.15}
+
+% ---- title: the designed cover page (titlepage.tex, written by the build) replaces pandoc's \maketitle ----
+\renewcommand{\maketitle}{}
+
+% ---- URLs: allow a break after any character (long URLs in narrow table columns) -------------------------
+\usepackage{xurl}
+
+% ---- hyperlinks -----------------------------------------------------------------------------------------
+\AtBeginDocument{\hypersetup{colorlinks=true, linkcolor=[rgb]{0.10,0.25,0.55}, urlcolor=[rgb]{0.10,0.25,0.55},
+  bookmarksnumbered=true, pdfstartview=FitH,
+  pdftitle={Quantum Error Correction, Volume I: Foundations}, pdfsubject={QEC learning companion, Volume I}}}

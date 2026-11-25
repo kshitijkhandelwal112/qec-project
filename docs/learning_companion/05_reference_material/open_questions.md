@@ -53,7 +53,7 @@ Session 3 adds three proposals (none applied):
 
 | # | Issue | Status |
 |---|---|---|
-| D1 | No LaTeX engine installed, so PDFs with rendered mathematics cannot be built yet | Options: install a TeX distribution (e.g. `brew install --cask mactex-no-gui`, large) or `tectonic`; or build HTML with pandoc + KaTeX and print to PDF from a browser. Decide in a later session |
+| D1 | No LaTeX engine installed, so PDFs with rendered mathematics cannot be built yet | **Closed (2026-11-25):** Tectonic installed with the student's permission; Volume I PDF built and checked (`docs/learning_companion/build/README.md`) |
 | D2 | Chapter numbers in the audit and project explanation refer to the syllabus v1; if the syllabus changes, update the references | Watch |
 | D3 | The QFF mapping judged Optional/Skip sections from headings and keyword searches, not full reading | Acceptable for planning; revise if you find a skipped section is needed |
 | D4 | Numbering and notation: from Chapter 6 on, qubit subscripts start at 0 as in the repository ($Z_0Z_1$ = `ZZI`). Chapter 2 numbers *classical* bits 1–3, and solution 5.2 says "qubits 1 and 2". Chapter 9 numbers the Shor code's *blocks* 1–3 (now stated explicitly there). Chapter 1 writes the logical failure probability $p_L$, later chapters $P_L$ (now noted in the glossary) | Harmless but inconsistent; harmonise at final integration (Stage 8) if it confuses you |

@@ -17,7 +17,7 @@ named under "Exact next action". Last updated: 2026-11-25 (session 3).*
 | 5 | Volume II (Ch 11–19) | Not started | `02_volume_advanced_qec/` |
 | 6 | Volume III (Ch 20–27) | Not started | `03_volume_experiments/` |
 | 7 | Independent contribution roadmap | Not started (two slots reserved in the learning roadmap) | `04_contribution_roadmap/` |
-| 8 | Final integration, PDFs, navigation guide | Not started; PDFs blocked (no LaTeX engine, see open question D1) | `build/` |
+| 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); rest not started | `build/` |
 
 ## 2. Chapter status
 
@@ -126,14 +126,13 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Volume I is finished and reviewed. Do not start Volume II until the student has inspected Volume I and asks for
-it** (the student's instruction of 2026-11-25). When they do, start with Chapter 11, "The stabilizer formalism",
-following `SYLLABUS.md` (Chapter 11 outline) and the A–K structure of `01_volume_foundations/ch08_three_qubit_code.md`.
-Before writing it:
-1. Read `01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md` (sections 5–7) and any feedback the student gives.
-2. Read `src/qec/stabilizer.py`, `src/qec/codes.py` (`StabilizerCode`, `steane_code`), `docs/study/phase5.md` and the
-   E5.1 entry in `logs/experiment_log.md`.
-3. Write `verification/verify_ch11.py` first; then the chapter and `solutions/ch11_solutions.md`; run
-   `pytest -q tests/test_report.py` after each edit and `verification/qc_volume1.py` (extend it to Volume II).
+**The Volume I PDF workflow is done (2026-11-25).** `python3 docs/learning_companion/build/volume1/build_volume1.py`
+builds the PDF from the Markdown (Pandoc 3.13 + Tectonic 0.17.0, installed with permission); `check_volume1_pdf.py`
+compares it with the sources: no HARD problems; four cosmetic margin intrusions documented in
+`docs/learning_companion/build/README.md`. Rebuild after any edit to Volume I.
 
-For the student, the next action is in `01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`, section 9.
+**Do not start Volume II until the student has inspected Volume I (Markdown or PDF) and asks for it.** When they do,
+start with Chapter 11, "The stabilizer formalism", following `SYLLABUS.md` and the A–K structure of
+`01_volume_foundations/ch08_three_qubit_code.md`: read `src/qec/stabilizer.py`, `src/qec/codes.py`, `docs/study/phase5.md`
+and entry E5.1 of `logs/experiment_log.md`; write `verification/verify_ch11.py` first; run `pytest -q tests/test_report.py`
+after each edit.

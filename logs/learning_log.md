@@ -980,3 +980,22 @@ _Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_compani
   built with it fails on every phase flip). A11 (Knill-Laflamme citation), A12 (content behind verified citations).
 ## Next action
 - Student: study Chapter 8 and attempt Exercise 8.6 (the 18 and 24 failing patterns) by hand before reading §D.7.
+
+# 2026-11-25, Study session 3 addendum (learning companion: Volume I PDF)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- Installed Tectonic 0.17.0 (`brew install tectonic`, with the student's permission) and built a reproducible
+  Markdown -> pandoc -> LaTeX -> PDF pipeline in `docs/learning_companion/build/` (Markdown stays the source of truth).
+- Wrote a checker that compares the PDF with every source item using macOS PDFKit (no further installs).
+- Fixed conversion problems in the build only: a space before a closing `$`, `\|` in table maths, long code paths,
+  an over-wide boxed equation, a mis-linked "Chapter 7" of another book, a long URL, a duplicate title page.
+## Verified (real output)
+- 188-page PDF; checker: no HARD problems (2,990 items, 77 equation tags, 130 exercises, no raw LaTeX, no missing
+  glyphs, no clipping); four cosmetic margin intrusions listed in `docs/learning_companion/build/README.md`.
+- `pytest -q tests/test_report.py`: 43 passed. No scientific file changed; nothing committed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student.
+## Next action
+- Student: open the PDF (`docs/learning_companion/build/`), skim the contents and Chapter 8, and report anything that
+  reads badly before Volume II is started.
