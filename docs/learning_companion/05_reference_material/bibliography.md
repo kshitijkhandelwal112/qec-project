@@ -1,6 +1,7 @@
 # Bibliography
 
 *Status legend:*
+- **Verified (S5)**: as Verified (S3), checked in session 5 (2026-11-25) by web search of arXiv, DOI/APS, ADS and library records.
 - **Verified (S4)**: as Verified (S3), checked in session 4 (2026-11-25) by web search of arXiv, APS/OSTI, Royal Society, ADS
   and IEEE indexing records.
 - **Verified (S3)**: author, title, journal, volume, pages and year checked against a publisher, arXiv or library
@@ -27,8 +28,13 @@
 | A. Vardy, "The intractability of computing the minimum distance of a code", *IEEE Trans. Inf. Theory* **43**(6), 1757–1766 (1997), doi:10.1109/18.641542 | NP-hardness of classical minimum distance (Chapter 12 §D.7) | **Verified (S4)** (indexing records; full text not read) |
 | D. Gottesman, *Stabilizer Codes and Quantum Error Correction*, PhD thesis, Caltech (1997), arXiv:quant-ph/9705052, doi:10.7907/rzr7-dt72 | Stabilizer formalism (Chapters 6, 9, 11) | **Verified (S3)** (arXiv record and Caltech thesis record) |
 | C. Gidney, "Stim: a fast stabilizer circuit simulator", *Quantum* **5**, 497 (2021), doi:10.22331/q-2021-07-06-497, arXiv:2103.02202 | Stim | **Verified (S3)**; sole author, affiliation Google Inc., Santa Barbara (closes A8) |
-| E. Dennis, A. Kitaev, A. Landahl, J. Preskill, "Topological quantum memory", arXiv:quant-ph/0110143 (2001) | Surface code, thresholds | ID-checked |
-| A. G. Fowler, M. Mariantoni, J. M. Martinis, A. N. Cleland, "Surface codes: Towards practical large-scale quantum computation", arXiv:1208.0928 (2012) | Surface code, syndrome circuits | ID-checked |
+| E. Dennis, A. Kitaev, A. Landahl, J. Preskill, "Topological quantum memory", *J. Math. Phys.* **43**, 4452–4505 (2002), doi:10.1063/1.1499754, arXiv:quant-ph/0110143 | Surface code, repeated measurement, thresholds (Chapters 16–17) | **Verified (S5)** (Caltech PDF, INSPIRE, arXiv records) |
+| A. G. Fowler, M. Mariantoni, J. M. Martinis, A. N. Cleland, "Surface codes: Towards practical large-scale quantum computation", *Phys. Rev. A* **86**, 032324 (2012), doi:10.1103/PhysRevA.86.032324, arXiv:1208.0928 | Surface code, syndrome circuits (Chapters 16–17) | **Verified (S5)** (arXiv, ADS, DOI records) |
+| A. Yu. Kitaev, "Fault-tolerant quantum computation by anyons", *Annals of Physics* **303**, 2–30 (2003), doi:10.1016/S0003-4916(02)00018-0, arXiv:quant-ph/9707021 | Toric code (Chapter 16 §D.1) | **Verified (S5)** (arXiv journal-ref field, Caltech record) |
+| S. B. Bravyi, A. Yu. Kitaev, "Quantum codes on a lattice with boundary", arXiv:quant-ph/9811052 (1998) | Planar code with two kinds of boundary (Chapter 16 §D.1) | **Verified (S5)** for the arXiv record; journal version not checked |
+| H. Bombín, M. A. Martin-Delgado, "Optimal resources for topological two-dimensional stabilizer codes: Comparative study", *Phys. Rev. A* **76**, 012305 (2007), arXiv:quant-ph/0703272 | Qubit cost $n/d^2$ of planar layouts (Chapter 16 §D.1) | **Verified (S5)** (arXiv journal-ref field; ADS). Content: abstract only |
+| Y. Tomita, K. M. Svore, "Low-distance surface codes under realistic quantum noise", *Phys. Rev. A* **90**, 062320 (2014), doi:10.1103/PhysRevA.90.062320, arXiv:1404.3747 | 25-, 17- and 13-qubit distance-3 layouts (Chapter 16 §K) | **Verified (S5)** (APS, arXiv records). That it discusses the hook-avoiding CNOT order is recalled, UNVERIFIED |
+| M. H. Freedman, D. A. Meyer, planar codes with boundaries (1998) | Mentioned in Chapter 16 §D.1 | Recalled; UNVERIFIED (title and venue not checked) |
 | C. Wang, J. Harrington, J. Preskill, "Confinement-Higgs transition in a disordered gauge theory and the accuracy threshold for quantum memory", arXiv:quant-ph/0207088 (2002) | Scaling form used in Phase 9 | ID-checked; formula UNVERIFIED |
 | A. G. Fowler, "Optimal complexity correction of correlated errors in the surface code", arXiv:1310.0863 (2013) | Correlated matching (cited by PyMatching 2.4.0's docstring) | ID-checked |
 | N. Delfosse, N. H. Nickerson, "Almost-linear time decoding algorithm for topological codes", arXiv:1709.06218 (2017) | Union-find decoder | ID-checked |
@@ -82,3 +88,10 @@ Phys. Rev. Lett. 77, 793, Statistical Science 16(2) and Biometrika 26(4); IEEE X
 BSTJ 29(2) 147; library and Wikipedia records of BSTJ 27 and JASA 22(158); Preskill's Ph219 course page; a Cambridge
 University lecture handout (Quantum Computing, Lecture 13) for the Nielsen–Chuang section range. Where two records
 disagreed (Knill–Laflamme), both are reported.
+
+## Sources used for the session-5 checks (2026-11-25)
+
+Caltech PDF and INSPIRE/arXiv records of quant-ph/0110143 (J. Math. Phys. 43, 4452, doi:10.1063/1.1499754); arXiv 1208.0928, the ADS record
+2012PhRvA..86c2324F and the DOI page of Phys. Rev. A 86, 032324; arXiv quant-ph/9707021 (journal-ref Annals Phys. 303, 2–30) and a Caltech
+authors record; arXiv quant-ph/9811052; arXiv quant-ph/0703272 and its ADS record (journal-ref Phys. Rev. A 76, 012305); the APS full-text
+record of Phys. Rev. A 90, 062320 and arXiv 1404.3747. These confirm citations, not content.

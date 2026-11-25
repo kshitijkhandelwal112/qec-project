@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-25 (session 4b).*
+named under "Exact next action". Last updated: 2026-11-25 (session 5).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -14,7 +14,7 @@ named under "Exact next action". Last updated: 2026-11-25 (session 4b).*
 | — | QFF ↔ textbook mapping (user's additional instruction) | **Done (v1)** | `05_reference_material/qff_textbook_mapping.md` |
 | — | Integrated learning roadmap, minimum path for the next review | **Done (v1)** | `LEARNING_ROADMAP.md` |
 | 4 | Volume I (10 chapters) | **Complete draft (session 3): 10 of 10 chapters drafted and verified; QC review done** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`) | `01_volume_foundations/` |
-| 5 | Volume II (Ch 11–19) | **In progress.** Group 1 (Ch 11–13) drafted and verified in session 4; group 2 (Ch 14–15) in session 4b; Ch 16–19 not started | `02_volume_advanced_qec/` |
+| 5 | Volume II (Ch 11–19) | **In progress.** Group 1 (Ch 11–13) drafted and verified in session 4; group 2 (Ch 14–15) in session 4b; group 3 (Ch 16–17) in session 5; Ch 18–19 not started | `02_volume_advanced_qec/` |
 | 6 | Volume III (Ch 20–27) | Not started | `03_volume_experiments/` |
 | 7 | Independent contribution roadmap | Not started (two slots reserved in the learning roadmap) | `04_contribution_roadmap/` |
 | 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); rest not started | `build/` |
@@ -38,7 +38,9 @@ named under "Exact next action". Last updated: 2026-11-25 (session 4b).*
 | 13 | CSS codes, Steane, E5.1 | drafted (session 4) | done | `verify_ch13.py` | all PASS (64) |
 | 14 | Clifford circuits, tableaux, Stim; E6.1, E6.2 | drafted (session 4b) | done | `verify_ch14.py` | all PASS (50) |
 | 15 | Stim's language: detectors, observables, DEM | drafted (session 4b) | done | `verify_ch15.py` | all PASS (49) |
-| 16–27 | Volumes II–III | — | — | — | — |
+| 16 | Rotated surface code: layout, checks, logicals, distance, CNOT order | drafted (session 5) | done | `verify_ch16.py` | all PASS (65) |
+| 17 | Repeated syndrome extraction, detection events, E7.1 | drafted (session 5) | done | `verify_ch17.py` | all PASS (68) |
+| 18–27 | Volumes II–III | — | — | — | — |
 
 "Drafted" = all sections A–K present, every number recomputed by script, repository references checked against
 the source code on 2026-11-25. No chapter has had human expert review.
@@ -49,6 +51,29 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 5 (2026-11-25): Volume II, chapter group 3 (Chapters 16–17, repository Phase 7).**
+- Start: working tree clean at commit `c948f9a` (branch `study`); resume files read (CLAUDE.md order, master prompt, this file).
+- Chapter 16 (layout in the repository's coordinates, commutation proof and the $2(d-1)^2$ overlapping pairs, why each side has one type, counts and $k = 1$, logical
+  operators, a proof of distance $d$ for every odd $d$ by the column argument, the 8 weight-3 $Z$ logicals of $d = 3$, the syndrome circuit, two CNOT-order rules derived and
+  demonstrated (an inconsistent order makes noiseless detectors random), hook shapes, the first round as encoder) and Chapter 17 (why rounds repeat, detector XORs checked
+  against Stim's own conversion, history ⇄ events, 19 single faults in space-time, the phenomenological decoding graphs 40 + 18 (+18 mixed) derived by hand, the E7.1 formulas
+  derived, every E7.1 number re-derived from the CSV/JSON), each with solutions and a script written first: **65 + 68 checks, all PASS**.
+- Wrong at first and fixed after re-deriving (recorded in the chapters): the backward image of $Z_a$ for an $X$-type check ($Z_aX_{\text{supp}}$, not $X_aX_{\text{supp}}$); the
+  Example 17.3 shot count (20,817, not 20,816); the number of reset-noise locations per measure qubit (4, not 3; printed only). Two bugs in my own checks (Stim merges
+  consecutive `CX` lines without `TICK`; an exact float comparison).
+- **Companion finding (elementary; proposal C8, not applied):** the "unexplained ~0.001" of the $X$/$Z$ firing gap in `docs/study/phase7.md` is a position effect. In first-order
+  enumeration with the repository's own functions, the $H$ term is exactly $8p/3$; own-CNOT terms are equal for both types; neighbouring-CNOT terms are equal for checks in equivalent
+  positions ($d = 3$ pair; interior of $d = 7$) but 88 vs 72 $p/15$ for the note's $d = 5$ pair. Found in a scratchpad exploration first, then pinned in `verify_ch17.py`. C9: the note
+  could cite Chapter 16's distance proof for $d \ge 7$.
+- E7.1 re-derived from `results/` (L24): every cell of the log's table matches the CSV; all 240 predictions equal Stim's error model ($4\times10^{-13}$); 232 p-values (SciPy) and
+  Wilson intervals reproduced; no discrepancy found.
+- Citations verified (records only): Dennis et al. (J. Math. Phys. 43, 4452), Fowler et al. (PRA 86, 032324), Kitaev (Ann. Phys. 303, 2), Bravyi–Kitaev (arXiv), Bombín–Martin-Delgado
+  (PRA 76, 012305), Tomita–Svore (PRA 90, 062320). Content claims listed as A13.
+- `qc_volume2.py`: no hard problems; 90 exercises in Chapters 11–17, all paired. Every "Chapter N §D.k" reference from the new files hand-checked against its heading (29, all
+  right). Pandoc: 0 unparsed `$`; scratchpad Tectonic compile of Chapters 16–17 + solutions: 0 missing glyphs (152 overfull warnings, D9).
+- End of session: all 18 scripts re-run: **993 checks, all PASS**, every output byte-identical to the saved one (new scripts also under two random hash seeds). `pytest -q`: 716 passed
+  (64.77 s). `build_report.py --check`: up to date. `git diff` over protected paths (including `docs/study/` and `logs/` before the learning-log entry): empty. Nothing committed.
 
 **Session 4b (2026-11-25): Volume II, chapter group 2 (Chapters 14–15), and open question D8.**
 - Start: working tree clean at commit `3e4b944` (Chapters 11–13 committed by the student).
@@ -169,6 +194,11 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L24 | Facts copied from the repository's logs are re-derived from the raw `results/` files, not trusted | Session 4b found the E6.2 "7 circuits" statement contradicted by its own CSV | Copy the log |
 | L25 | Findings about repository files (log wording, a tolerance in `experiment.summarise`) are recorded as proposals; results files are never edited | Master prompt §17; a results file is a record of what was run | Fix them |
 | L26 | A number in a request that cannot be found in the data is reported as such, not reinterpreted | `CLAUDE.md` "ask before assuming"; the work (D8) did not depend on it | Guess the intended number |
+| L27 | Chapter 16 proves the distance for every odd $d$ (column argument) and uses brute force only as a check ($d = 3$ all Paulis, $d = 5$ one letter) | The repository's study note stops at $d = 5$; a proof covers $d = 7$–11 used in Phase 9 | Brute force only |
+| L28 | CNOT order taught as two derived rules (collision-free layers; consistent interleaving via identity (16.4)), each demonstrated on circuits rebuilt inside the verification script | Explains *why* Stim's schedule works, not only that it does (A10) | Quote A10 only |
+| L29 | Decoding graphs in Chapter 17 drawn for the repository's `twin` model | Its error model splits into two graphs with no hyperedges, so a hand count is possible; `dep` then shows what $Y$ adds | Circuit-level graph (too large to count by hand) |
+| L30 | A pattern found while exploring (the $X$/$Z$ gap's position effect) is labelled an observation, pinned by a check afterwards, and filed as a proposal | Keeps "prediction before run" honest (L11) | Present it as predicted |
+| L31 | Rounds are 0-indexed in formulas ($s_t$, slice $t$) and 1-indexed in words, as in `docs/study/phase7.md` | Matches both Stim's time coordinates and the study note | One convention throughout |
 | L16 | Bibliography checks via web search of publisher/arXiv/library records; a contradiction between two records is reported, not resolved by choice | Master prompt §13 | Choose the more common citation silently |
 
 ## 4a. Gotcha for every future session
@@ -188,17 +218,15 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Volume II, chapter groups 1–2 (Chapters 11–15) are drafted and verified (sessions 4, 4b).** Next authoring step, only when the student
-asks: **chapter group 3 = Chapter 16 (the rotated surface code: layout, checks, logical operators, distance, syndrome circuit and CNOT
-order) and Chapter 17 (repeated syndrome extraction and detection events; E7.1)**, following `SYLLABUS.md` and the A–K structure of
-`02_volume_advanced_qec/ch15_stim_language.md`. Read first: `src/qec/surface.py` (first half: `rotated_layout`, `parity_matrices`,
-`logical_labels`, `stabilizer_code`, `expected_counts`), `docs/study/phase7.md`, entry E7.1 of `logs/experiment_log.md`,
-`tests/test_surface.py`, `scripts/phase7_detection_rates.py`, and this companion's A10 investigation (CNOT order). Write
-`verification/verify_ch16.py` first (decision L11); run `pytest -q tests/test_report.py` after each edit and `verification/qc_volume2.py` at
-the end of the group.
+**Volume II, chapter groups 1–3 (Chapters 11–17) are drafted and verified (sessions 4, 4b, 5).** Next authoring step, only when the student asks: **chapter group 4 =
+Chapter 18 (decoding I: the decoding problem, lookup tables, decoding graphs; E8.1's full-lookup comparison) and Chapter 19 (decoding II: MWPM and union-find; E8.1, E8.2)**,
+following `SYLLABUS.md` and the A–K structure of Chapter 17. Read first: `src/qec/decoders.py` (`Problem`, `LookupDecoder`, `MatchingDecoder`, `UnionFindDecoder`,
+`surface_problems`, `stim_matching`), `docs/study/phase8.md`, entries E8.1–E8.2 of `logs/experiment_log.md` (re-derive from `results/`, L24), `tests/test_decoders.py`, and the
+Sparse Blossom citation (bibliography: verify the *Quantum* version). Write `verification/verify_ch18.py` first (L11); run `pytest -q tests/test_report.py` after each edit and
+`verification/qc_volume2.py` at the end of the group. After Chapter 19, Volume II is complete: then build the Volume II PDF (D7, D9).
 
-Waiting for the student's decision: proposals C4–C5 (`docs/study/phase5.md`), C6 (E6.2 log wording), C7 (tolerance in
-`experiment.summarise`; would need a test first). Open: D7 (Volume II PDF), D9 (overfull boxes not yet assessed).
+Waiting for the student's decision: proposals C4–C5 (`docs/study/phase5.md`), C6 (E6.2 log wording), C7 (tolerance in `experiment.summarise`; would need a test first), C8–C9
+(`docs/study/phase7.md`). Open: D7 (Volume II PDF), D9 (overfull boxes), A13 (content of the new citations).
 
-For the student: study Chapter 14 (⭑ D.5 optional) and Chapter 15. Before reading Chapter 15 §D.3, try to write the six detectors of the
-running example yourself from the circuit; then do Exercise 15.4 by hand.
+For the student: study Chapter 16, then Chapter 17. Before reading Chapter 16 §D.3, draw the $d = 3$ layout from the three rules yourself (Exercise 16.1); before Chapter 17 §D.4,
+predict the events of the first five rows of its table by hand.

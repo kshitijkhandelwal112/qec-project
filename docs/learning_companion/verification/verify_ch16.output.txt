@@ -1,0 +1,70 @@
+PASS | D.2 d = 3: the eight checks and their supports equal the hand table
+PASS | D.2 d = 3: data qubits (2c+1, 2r+1) listed row by row from the top
+PASS | D.2 d = 3: Stim qubit index = x + (2d+1)*(y//2) for all 17 qubits
+PASS | D.2 d = 5: Stim qubit index = x + (2d+1)*(y//2) for all 49 qubits
+PASS | D.2 d = 7: Stim qubit index = x + (2d+1)*(y//2) for all 97 qubits
+PASS | D.3 d = 3: every X/Z overlap is 0 or 2; pairs with overlap 2 = 2(d-1)^2 = 8; H_X H_Z^T = 0 mod 2 | overlap-2 pairs 8
+PASS | D.3 d = 5: every X/Z overlap is 0 or 2; pairs with overlap 2 = 2(d-1)^2 = 32; H_X H_Z^T = 0 mod 2 | overlap-2 pairs 32
+PASS | D.3 d = 7: every X/Z overlap is 0 or 2; pairs with overlap 2 = 2(d-1)^2 = 72; H_X H_Z^T = 0 mod 2 | overlap-2 pairs 72
+PASS | D.3 d = 9: every X/Z overlap is 0 or 2; pairs with overlap 2 = 2(d-1)^2 = 128; H_X H_Z^T = 0 mod 2 | overlap-2 pairs 128
+PASS | D.3 d = 3: each of the 4 excluded side checks would anticommute with an existing check
+PASS | D.3 d = 5: each of the 8 excluded side checks would anticommute with an existing check
+PASS | D.3 d = 7: each of the 12 excluded side checks would anticommute with an existing check
+PASS | D.4 d = 3: 9 data, 4+4 checks (4 squares, 4 side checks), ranks 4, k = 1
+PASS | D.4 d = 5: 25 data, 12+12 checks (16 squares, 8 side checks), ranks 12, k = 1
+PASS | D.4 d = 7: 49 data, 24+24 checks (36 squares, 12 side checks), ranks 24, k = 1
+PASS | D.4 d = 9: 81 data, 40+40 checks (64 squares, 16 side checks), ranks 40, k = 1
+PASS | D.4 d = 11: 121 data, 60+60 checks (100 squares, 20 side checks), ranks 60, k = 1
+PASS | D.4 d = 3: corner qubits in 2 checks, interior in 4, total incidences 4d(d-1) = 24
+PASS | D.4 d = 5: corner qubits in 2 checks, interior in 4, total incidences 4d(d-1) = 80
+PASS | D.4 d = 3: degree table [[2,3,2],[3,4,3],[2,3,2]]
+PASS | D.4 d = 3 via the repository: 8 independent commuting generators, k = 1, distance 3 (stabilizer.distance)
+PASS | D.1 unrotated planar code d = 3: n = 13, 6+6 commuting checks, k = 1 | n = 13
+PASS | D.1 unrotated planar code d = 5: n = 41, 20+20 commuting checks, k = 1 | n = 41
+PASS | D.1 unrotated planar code d = 3: smallest Z-type and X-type logical weights are 3, 3 ([[13,1,3]]) | 3, 3
+PASS | D.5 d = 3: Zbar = top row, Xbar = left column; every row ~ Zbar, every column ~ Xbar; anticommute; not stabilizers
+PASS | D.5 d = 5: Zbar = top row, Xbar = left column; every row ~ Zbar, every column ~ Xbar; anticommute; not stabilizers
+PASS | D.5 d = 7: Zbar = top row, Xbar = left column; every row ~ Zbar, every column ~ Xbar; anticommute; not stabilizers
+PASS | D.5 d = 9: Zbar = top row, Xbar = left column; every row ~ Zbar, every column ~ Xbar; anticommute; not stabilizers
+PASS | D.5 d = 11: Zbar = top row, Xbar = left column; every row ~ Zbar, every column ~ Xbar; anticommute; not stabilizers
+PASS | D.5 d = 3: Z on the left column is detected (by X check (2,0) only)
+PASS | D.5 d = 3 brute force over all 262,144 Pauli strings: smallest nontrivial logical weight 3 | normalizer: 32 x-parts x 32 z-parts; weight-3 nontrivial logicals (any letters): 24
+PASS | D.5 d = 3: exactly 8 Z-type and 8 X-type weight-3 logicals (hand count)
+     the 8 weight-3 Z-type logicals: [[(1, 1), (3, 1), (5, 1)], [(1, 1), (3, 1), (5, 3)], [(1, 3), (3, 3), (5, 1)], [(1, 3), (3, 3), (5, 3)], [(1, 3), (3, 5), (5, 5)], [(1, 5), (3, 3), (5, 1)], [(1, 5), (3, 3), (5, 3)], [(1, 5), (3, 5), (5, 5)]]
+PASS | D.5 d = 3: the 8 weight-3 Z-type logicals are the hand list (3 rows + 5 bent paths)
+PASS | D.5 d = 3: every nontrivial Z-type logical (all 16) meets every column an odd number of times
+PASS | D.5 d = 5: smallest Z-type and X-type logical weights are 5 (search of weights 1..5)
+PASS | Ex 16.2: X(1,1)X(1,3) and X(1,5) both give Z-syndrome {(0,4)}; X(3,3) gives {(2,2),(4,4)}
+PASS | D.6 d = 3: 4 CX layers, each one offset per type (Stim's order), no qubit used twice per layer, 24 CNOTs per round | 24 CNOTs
+PASS | D.6 d = 5: 4 CX layers, each one offset per type (Stim's order), no qubit used twice per layer, 80 CNOTs per round | 80 CNOTs
+PASS | D.6 d = 7: 4 CX layers, each one offset per type (Stim's order), no qubit used twice per layer, 168 CNOTs per round | 168 CNOTs
+PASS | D.6 Stim's layers satisfy oZ = +-oX in every layer
+PASS | D.6 identity: [CX a q; CX q b] = [CX a b; CX q b; CX a q] (a=0, q=1, b=2), and CX a b commutes with CX a q, CX q b
+PASS | D.6 consistency rule: Stim's order and both A10 variants consistent; the reversed Z order is not
+PASS | D.6 rebuilding d = 3 with Stim's order reproduces Stim's noiseless circuit exactly
+PASS | D.6 inconsistent order: Stim reports non-deterministic detectors; all 24 fire at rate ~1/2 without noise | rates 0.486..0.516
+PASS | D.6 d = 3: Z on each measure qubit at the end of the round = Z(ancilla) x (check) at its start
+PASS | D.6 d = 3: hook errors on weight-4 checks: after layer k the fault spreads to the data qubits of layers k+1..4; after layer 2: X type -> pair in a row, Z type -> pair in a column | [('X', 'row'), ('Z', 'column')]
+PASS | D.6 d = 5: hook errors on weight-4 checks: after layer k the fault spreads to the data qubits of layers k+1..4; after layer 2: X type -> pair in a row, Z type -> pair in a column | [('X', 'row'), ('Z', 'column')]
+PASS | D.6 after one noiseless round (12 seeds): Z checks +1, X checks = (-1)^result, logical Z = +1
+PASS | D.6 d = 3 first-round X results: all 16 patterns, each within 5 sigma of 1000 (16,000 shots) | counts 962..1058
+PASS | D.7 d = 3, basis z: checks read from Stim's CNOTs = our layout
+PASS | D.7 d = 3, basis x: checks read from Stim's CNOTs = our layout
+PASS | D.7 d = 5, basis z: checks read from Stim's CNOTs = our layout
+PASS | D.7 d = 5, basis x: checks read from Stim's CNOTs = our layout
+PASS | D.7 d = 3, basis z, 3 rounds: Stim's shortest graph-like logical error has 3 faults
+PASS | D.7 d = 3, basis x, 3 rounds: Stim's shortest graph-like logical error has 3 faults
+PASS | D.7 d = 5, basis z, 5 rounds: Stim's shortest graph-like logical error has 5 faults
+PASS | D.7 d = 5, basis x, 5 rounds: Stim's shortest graph-like logical error has 5 faults
+     observable line: OBSERVABLE_INCLUDE(0) rec[-7] rec[-8] rec[-9]
+PASS | D.7 memory_z observable = the final measurements of the top row (1,1), (3,1), (5,1)
+PASS | Ex 16.4 d = 5: 12 X checks = 8 squares + 4 side checks; 80 CNOTs per round; 49 qubits
+     Ex 16.6 (computed): d = 5 has 52 weight-5 Z-type logical operators
+PASS | Ex 16.6 d = 5: more than the 5 rows (bent paths exist) | 52
+PASS | Ex 16.8 d = 3, 5, 25: d^2 / (2d^2-2d+1) = 9/13, 25/41, 625/1201
+PASS | Ex 16.9 d = 3: Y on (3,3) fires Z checks (2,2), (4,4) and X checks (4,2), (2,4)
+PASS | Ex 16.5 d = 3, 5, 7: the Z checks of each band multiply to Z on the two rows of the band
+PASS | Ex 16.6(b) d = 5: Z(10,2) is on (9,1), (9,3); top row x Z(10,2) passes all X checks and is not a stabilizer
+PASS | Ex 16.11 stabilizer_code(3).stabilizers = X rows of parity_matrices, then Z rows (as labels) | ['XXIIIIIII', 'IXXIXXIII']
+
+All checks passed.

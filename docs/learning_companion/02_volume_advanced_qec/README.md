@@ -11,8 +11,8 @@ read the Phase 7–8 results. Outlines of all chapters: [../SYLLABUS.md](../SYLL
 | 13 | CSS codes and the Steane code (experiment E5.1) | [ch13_css_and_steane.md](ch13_css_and_steane.md) | [solutions/ch13_solutions.md](solutions/ch13_solutions.md) | drafted, verified |
 | 14 | Clifford circuits and stabilizer simulation (tableaux, Stim; E6.1, E6.2) | [ch14_stabilizer_simulation.md](ch14_stabilizer_simulation.md) | [solutions/ch14_solutions.md](solutions/ch14_solutions.md) | drafted, verified |
 | 15 | Stim's language: circuits, noise, detectors, observables, detector error models | [ch15_stim_language.md](ch15_stim_language.md) | [solutions/ch15_solutions.md](solutions/ch15_solutions.md) | drafted, verified |
-| 16 | The rotated surface code | planned | | not started |
-| 17 | Repeated syndrome extraction and detection events | planned | | not started |
+| 16 | The rotated surface code: layout, checks, logical operators, distance, syndrome circuit | [ch16_rotated_surface_code.md](ch16_rotated_surface_code.md) | [solutions/ch16_solutions.md](solutions/ch16_solutions.md) | drafted, verified |
+| 17 | Repeated syndrome extraction and detection events (experiment E7.1) | [ch17_detection_events.md](ch17_detection_events.md) | [solutions/ch17_solutions.md](solutions/ch17_solutions.md) | drafted, verified |
 | 18 | Decoding I: the decoding problem, lookup tables and decoding graphs | planned | | not started |
 | 19 | Decoding II: minimum-weight perfect matching and union-find | planned | | not started |
 
@@ -26,4 +26,4 @@ sections D.1, D.2, … to match the syllabus outline (§11.6 = D.6). Binary rows
 in `src/qec/stabilizer.py`.
 
 **Chapter groups 1 (Chapters 11–13, repository Phase 5) and 2 (Chapters 14–15, Phase 6 and the Stim language of Phases 7–10)
-are complete as drafts (session 4 and 4b).** Suggested study order: 11 → 12 → 13 → 14 → 15; Chapter 14's ⭑ D.5 is optional. Chapter 12 leans on Chapter 3 §D.6–D.7 (rref, null space); redo Exercises 3.5–3.8 first if needed.
+are complete as drafts (session 4 and 4b); group 3 (Chapters 16–17, repository Phase 7) in session 5.** Suggested study order: 11 → 12 → 13 → 14 → 15 → 16 → 17; Chapter 14's ⭑ D.5 is optional. Chapter 12 leans on Chapter 3 §D.6–D.7 (rref, null space); redo Exercises 3.5–3.8 first if needed.

@@ -1,0 +1,75 @@
+PASS | D.1 1 - (1 - 0.01)^4 = 0.0394 (4 dp) | 0.039404
+PASS | D.2 d = 3, r = 3, basis z, p = 0.01: hand XOR formula = Stim's detectors and observable on 2000 shots | 5319 events
+PASS | D.2 d = 3: the Z-check history is the running XOR of its detection events; the X-check history is recovered up to its random first result
+PASS | D.2 noiseless d = 3: first-round X-check results are fair coins (each mean within 0.04 of 1/2) | [0.51, 0.496, 0.5, 0.505]
+PASS | D.2 d = 5, r = 5, basis z, p = 0.01: hand XOR formula = Stim's detectors and observable on 2000 shots | 30908 events
+PASS | D.2 d = 3, r = 4, basis x, p = 0.01: hand XOR formula = Stim's detectors and observable on 2000 shots | 7441 events
+PASS | D.2 d = 5, r = 3, basis x, p = 0.01: hand XOR formula = Stim's detectors and observable on 2000 shots | 18463 events
+PASS | D.3 d = 3, r = 1, basis z: counts = expected_counts; detectors 8; slices [4, 4]; slices 0 and r hold only the Z-type checks
+PASS | D.3 d = 3, r = 1, basis x: counts = expected_counts; detectors 8; slices [4, 4]; slices 0 and r hold only the X-type checks
+PASS | D.3 d = 3, r = 3, basis z: counts = expected_counts; detectors 24; slices [4, 8, 8, 4]; slices 0 and r hold only the Z-type checks
+PASS | D.3 d = 3, r = 3, basis x: counts = expected_counts; detectors 24; slices [4, 8, 8, 4]; slices 0 and r hold only the X-type checks
+PASS | D.3 d = 5, r = 5, basis z: counts = expected_counts; detectors 120; slices ...; slices 0 and r hold only the Z-type checks
+PASS | D.3 d = 5, r = 5, basis x: counts = expected_counts; detectors 120; slices ...; slices 0 and r hold only the X-type checks
+PASS | D.3 d = 7, r = 3, basis z: counts = expected_counts; detectors 144; slices [24, 48, 48, 24]; slices 0 and r hold only the Z-type checks
+PASS | D.3 d = 7, r = 3, basis x: counts = expected_counts; detectors 144; slices [24, 48, 48, 24]; slices 0 and r hold only the X-type checks
+PASS | D.3 d = 9, r = 9, basis z: counts = expected_counts; detectors 720; slices ...; slices 0 and r hold only the Z-type checks
+PASS | D.3 d = 9, r = 9, basis x: counts = expected_counts; detectors 720; slices ...; slices 0 and r hold only the X-type checks
+PASS | D.3 d = 9, r = 9: 81 + 80 qubits, 720 detectors, 801 measurements (phase7 note, question 1)
+PASS | D.4 data noise: 3 locations per data qubit (before rounds 1, 2, 3); measurement noise: 3 per measure qubit and 1 per data qubit (final readout)
+     reset noise locations: measure qubit (2,2): 4, data qubit (3,3): 1
+PASS | D.4 X on data (3,3) before round 2: fires [(2, 2, 1), (4, 4, 1)], observable 0 | got [(2, 2, 1), (4, 4, 1)], 0
+PASS | D.4 Z on data (3,3) before round 2: fires [(2, 4, 1), (4, 2, 1)], observable 0 | got [(2, 4, 1), (4, 2, 1)], 0
+PASS | D.4 Y on data (3,3) before round 2: fires [(2, 2, 1), (2, 4, 1), (4, 2, 1), (4, 4, 1)], observable 0 | got [(2, 2, 1), (2, 4, 1), (4, 2, 1), (4, 4, 1)], 0
+PASS | D.4 X on data (3,3) before round 1: fires [(2, 2, 0), (4, 4, 0)], observable 0 | got [(2, 2, 0), (4, 4, 0)], 0
+PASS | D.4 X on corner (1,1) before round 2: fires [(2, 2, 1)], observable 1 | got [(2, 2, 1)], 1
+PASS | D.4 X on (1,5) before round 2 (phase7 note, question 2): fires [(0, 4, 1)], observable 0 | got [(0, 4, 1)], 0
+PASS | D.4 Z on data (3,3) before round 1: fires [], observable 0 | got [], 0
+PASS | D.4 Z-check (2,2) result flipped in round 1: fires [(2, 2, 0), (2, 2, 1)], observable 0 | got [(2, 2, 0), (2, 2, 1)], 0
+PASS | D.4 Z-check (2,2) result flipped in round 2: fires [(2, 2, 1), (2, 2, 2)], observable 0 | got [(2, 2, 1), (2, 2, 2)], 0
+PASS | D.4 Z-check (2,2) result flipped in round 3: fires [(2, 2, 2), (2, 2, 3)], observable 0 | got [(2, 2, 2), (2, 2, 3)], 0
+PASS | D.4 X-check (4,2) result flipped in round 1: fires [(4, 2, 1)], observable 0 | got [(4, 2, 1)], 0
+PASS | D.4 X-check (4,2) result flipped in round 2: fires [(4, 2, 1), (4, 2, 2)], observable 0 | got [(4, 2, 1), (4, 2, 2)], 0
+PASS | D.4 X-check (4,2) result flipped in round 3: fires [(4, 2, 2)], observable 0 | got [(4, 2, 2)], 0
+PASS | D.4 final readout of (3,1) flipped: fires [(2, 2, 3)], observable 1 | got [(2, 2, 3)], 1
+PASS | D.4 final readout of (3,3) flipped: fires [(2, 2, 3), (4, 4, 3)], observable 0 | got [(2, 2, 3), (4, 4, 3)], 0
+PASS | D.4 reset flip of data (3,3) at the start: fires [(2, 2, 0), (4, 4, 0)], observable 0 | got [(2, 2, 0), (4, 4, 0)], 0
+PASS | D.4 reset flip of measure qubit (2,2) at the start: fires [(2, 2, 0), (2, 2, 1)], observable 0 | got [(2, 2, 0), (2, 2, 1)], 0
+PASS | D.4 reset flip of measure qubit (2,2) after round 1: fires [(2, 2, 1), (2, 2, 2)], observable 0 | got [(2, 2, 1), (2, 2, 2)], 0
+PASS | D.4 Example 17.1: X on (3,3) before round 2 + (0,4) flipped in round 3: fires [(0, 4, 2), (0, 4, 3), (2, 2, 1), (4, 4, 1)], observable 0 | got [(0, 4, 2), (0, 4, 3), (2, 2, 1), (4, 4, 1)], 0
+PASS | D.4 the same fault through surface.with_fault + run_once gives the same detectors
+     twin d=3 r=3: [(('X', 'space'), 14), (('X', 'time'), 4), (('Z', 'space'), 28), (('Z', 'time'), 12)] sizes [(('X', 1), 8), (('X', 2), 10), (('Z', 1), 16), (('Z', 2), 24)]
+     dep  d=3 r=3: [(('X', 'space'), 14), (('X', 'time'), 4), (('XZ', 'mixed'), 18), (('Z', 'space'), 28), (('Z', 'time'), 12)] sizes [(('X', 1), 8), (('X', 2), 10), (('XZ', 2), 8), (('XZ', 3), 8), (('XZ', 4), 2), (('Z', 1), 16), (('Z', 2), 24)]
+PASS | D.4 twin model, d = 3, r = 3: Z-type graph 28 space + 12 time = 40; X-type graph 14 space + 4 time = 18; nothing mixed; 58 in all
+PASS | D.4 twin model: every mechanism fires 1 or 2 detectors
+PASS | D.4 dep model, d = 3, r = 3: the same 58 plus 18 mixed (Y) mechanisms: 8 with 2 detectors, 8 with 3, 2 with 4
+PASS | D.6 arm data, d = 3, p = 0.01: formula = surface.detection_probabilities for all 24 detectors (1e-12)
+PASS | D.6 arm measure, d = 3, p = 0.01: formula = surface.detection_probabilities for all 24 detectors (1e-12)
+PASS | D.6 arm reset, d = 3, p = 0.01: formula = surface.detection_probabilities for all 24 detectors (1e-12)
+PASS | D.6 E7.1 CSV: 240 points
+PASS | D.6 E7.1: every data/measure/reset prediction in the CSV equals the hand formula (abs. error < 1e-12) | max 0.0e+00
+PASS | D.6 E7.1: every prediction (all 240) equals Stim's own error model (rel. error < 1e-10) | max 3.8e-13
+PASS | D.6 E7.1 log table (10 rows: shots, events, largest |z|, smallest p-value, misses, prediction range) = CSV
+PASS | D.6 E7.1: the 8 never-firing points fired 0 times in 8 x 100,000 shots
+PASS | D.6 E7.1: 58,161,218 shots; smallest p-value 0.0090 > 0.01/240 = 4.2e-5; 7 of 232 intervals miss; 11.6 expected; P(>= 7 misses) = 0.95 | P(>=7) = 0.9473
+PASS | D.6 E7.1: the repository's binomial_tail gives the same P(>= 7 misses)
+PASS | D.6 E7.1: all 232 p-values (scipy, rel. 1e-6) and Wilson intervals (own formula, abs. 1e-12) reproduced | p 1.6e-09, Wilson 6.9e-18
+PASS | D.6 phase7 note example: d = 5 (2,2,1), data arm p = 0.01: 2607/100000, Wilson 0.02510..0.02708, prediction 0.026138
+PASS | D.6 E7.1 JSON: mean/smallest/largest exact probabilities (4 circuits) = Stim's error model (1e-12)
+PASS | D.6 phase7 note table of exact values (average, X-type square, Z-type square at t = 1) | [(3, 0.001, (4, 2, 1), (2, 2, 1), ('0.0123', '0.0181', '0.0155')), (5, 0.001, (4, 2, 1), (2, 2, 1), ('0.0140', '0.0191', '0.0155')), (5, 0.01, (4, 2, 1), (2, 2, 1), ('0.1231', '0.1621', '0.1358'))]
+PASS | D.6 expected detection events per shot, d = 5, r = 3: 72 x mean = 1.01 (p = 0.001) and 8.86 (p = 0.01) | 1.0090, 8.8646
+     first order, units of p/15 (H, own CNOTs, other CNOTs): {'d5 X(4,2)': (40, 64, 88), 'd5 Z(2,2)': (0, 64, 72), 'd7 X(6,4)': (40, 64, 112), 'd7 Z(6,6)': (0, 64, 112)}
+PASS | D.6 gates only, p = 0.001: the H term of an X-type square is 8p/3 = 40 p/15 at first order; Z-type squares have none
+PASS | D.6 interior of d = 7: X(6,4) and Z(6,6) get the same own-CNOT and other-CNOT terms, so the gap is the H term only
+PASS | D.6 d = 5 pair of the phase7 note: own-CNOT terms equal (64 p/15); other-CNOT terms 88 vs 72 p/15 -> extra 16 p/15 = 0.00107 from position
+PASS | D.6 d = 3 (gates only, p = 0.001): X(4,2) and Z(2,2) differ only by the H term: (40, 64, 72) vs (0, 64, 72) p/15; exact gap 0.0026 | exact gap 0.002613
+PASS | D.6 exact gap at d = 5 (gates only, p = 0.001) is 0.0037 (phase7 note), first-order gap 56 p/15 = 0.00373 | 0.003655
+PASS | Ex 17.4 measurement flips only, p = 0.01: middle-slice detector fires with 2p(1-p) = 0.0198
+PASS | Ex 17.5 reset arm, t = 0, p = 0.001: weight 2 -> odd(p,3) = 0.002994; weight 4 -> odd(p,5) = 0.004980
+PASS | Example 17.3: ceil(1000 / odd(0.01, 5)) = 20817 -> clamped to 100,000; CSV row d = 5 (2,2,3): 100,000 shots, 4,732 events
+PASS | Example 17.3: measure arm, p = 0.01, t = 3, weight 4: odd(p, 5) = 0.04804
+     Ex 17.10 row: rate 0.04732, z -1.064, p-value 0.2905, Wilson [0.04602, 0.04865], disagrees False
+PASS | Ex 17.10 the Example 17.3 row: z = -1.06, p-value 0.29 (> 4.2e-5, agrees), interval contains the prediction
+PASS | Ex 17.11 d = 5: X on (5,5) before round 2 fires (4,4,1), (6,6,1); no observable flip
+
+All checks passed.

@@ -1044,3 +1044,26 @@ _Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_compani
 - Permission needed for C4–C5 (`docs/study/phase5.md`), C6 (E6.2 log note), C7 (tolerance in `experiment.summarise`).
 ## Next action
 - Student: study Chapter 15 §D.3 and write the six detectors of the running example yourself before reading them.
+
+# 2026-11-25, Study session 5 (learning companion: Volume II, Chapters 16–17)
+_Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_companion_master.md`); not a build phase._
+
+## What was done
+- Wrote Chapter 16 (rotated surface code: layout in the repository's coordinates, why checks commute, counts and k = 1, logical
+  operators, a proof of distance d for every odd d, the syndrome circuit, two rules for the CNOT order, hook errors, the first round
+  as encoder) and Chapter 17 (repeated rounds, detectors as XORs, syndrome history vs detection events, single faults in space-time,
+  phenomenological decoding graphs, E7.1 derived and re-derived from the raw CSV), each with solutions and a verification script
+  written first.
+- Finding (elementary, proposal only): the "unexplained" part of the X/Z detector-firing gap in docs/study/phase7.md is a position
+  effect; for checks in equivalent positions the whole gap is the H-gate term 8p/3 (first-order enumeration). Proposals C8–C9 for
+  docs/study/phase7.md recorded, not applied.
+- Six surface-code citations verified (records only). No scientific file, result or study note changed; nothing committed.
+## Verified (real output)
+- 133 new checks (65 + 68); all 993 companion checks PASS on re-run, every saved output byte-identical.
+- `pytest -q` -> 716 passed (64.77 s); `python scripts/build_report.py --check` -> REPORT.md is up to date.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- C8–C9 (docs/study/phase7.md) await permission, as do C4–C7. A13: content claims of the new citations are unread.
+## Next action
+- Student: do Exercise 16.1 (draw the d = 3 layout from its three rules) before reading Chapter 16 §D.3.
