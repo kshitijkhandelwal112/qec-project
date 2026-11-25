@@ -5,3 +5,9 @@ __pycache__/
 scratch/
 *.egg-info/
 .DS_Store
+# Qiskit Fall Fest reference material (local only)
+/Qiskit_fest_notes/
+
+# Generated learning companion PDFs
+/docs/learning_companion/**/*.pdf
+.obsidian/
