@@ -1,0 +1,58 @@
+PASS | D.1 X3: own matching weight = lookup's lightest weight = PyMatching's correction weight, all 16 syndromes
+PASS | D.1 Z3: own matching weight = lookup's lightest weight = PyMatching's correction weight, all 16 syndromes
+PASS | D.1 X5: own matching weight = lookup's lightest weight = PyMatching's correction weight, all 4096 syndromes
+PASS | D.1 Z5: own matching weight = lookup's lightest weight = PyMatching's correction weight, all 4096 syndromes
+PASS | D.1 defects A, C, D: the four pairings cost 2, 2, 3, 3 (A-C+D-b, A-D+C-b, C-D+A-b, all to boundary) | {'AC+Db': np.int64(2), 'AD+Cb': np.int64(2), 'CD+Ab': np.int64(3), 'Ab+Cb+Db': np.int64(3)}
+PASS | D.1 pairings with boundary: I(3) = 4, I(12) = 140,152; perfect matchings of 12 points: 11!! = 10,395
+PASS | D.1 syndrome A,C,D: lookup {3,7}, PyMatching {4,6}; they differ by the X check {3,4,6,7} (same class)
+PASS | D.1 X3: MWPM and lookup flip the logical the same way on every syndrome
+PASS | D.1 Z3: MWPM and lookup flip the logical the same way on every syndrome
+PASS | D.1 X5: MWPM and lookup flip the logical the same way on every syndrome
+PASS | D.1 Z5: MWPM and lookup flip the logical the same way on every syndrome
+PASS | D.2 d = 3 code capacity (p = 0.03): 7 mechanisms: five q = 0.02, two 2q(1-q) = 0.0392; two flip the observable
+PASS | D.2 weights: w(0.02) = ln 49 = 3.892, w(0.0392) = 3.199: the merged edge is cheaper
+PASS | D.2 two merged edges become cheaper than one single edge when q > 0.228, i.e. p > 0.342 | q* = 0.22816, p* = 0.34223
+PASS | D.2 Stim-weighted matching = lookup on all 16 syndromes for p <= 0.33, differs for p = 0.35, 0.36 | {0.001: 0, 0.1: 0, 0.3: 0, 0.33: 0, 0.35: 1, 0.36: 1}
+PASS | D.2 Example 15.3 made systematic: events D0, D2 -> matched together (one measurement error, weight ln(0.98/0.02) = 3.89 < 2 ln(0.99/0.01) = 9.19); observable not flipped
+PASS | D.2 a mechanism with P > 1/2 would get a negative weight: w(0.6) = -0.405
+PASS | D.3 a lone defect (A) is matched to the boundary: MWPM flips one of the A-boundary qubits 0, 1
+PASS | D.3 8 of 16 syndromes have an odd number of defects (impossible without a boundary)
+     d = 3, r = 3, p = 0.001 circuit: 24 detectors, 78 edges, 286 decomposed DEM entries
+PASS | D.4 the circuit-level matching graph has the 24 detectors of the circuit; no events -> no flip
+     illustration only: 10 failures in 20,000 shots (d = 3, r = 3, p = 0.001)
+PASS | D.4 count_stim_failures reproduces the same count with the same seed and one batch
+     d = 11, r = 11, p = 0.001: 1320 detectors, 22.5 expected detection events per shot
+PASS | D.1 scale: d = 11, r = 11, p = 0.001 has 1320 detectors and 22.5 expected detection events per shot | 22.51
+PASS | Example 19.2: w(0.24) = 1.153 > 2 w(0.3648) = 1.109
+PASS | Example 19.3: leading term 1.678e-3, full prediction 1.731e-3
+PASS | D.5 union-find on A, C, D returns {0,3,4} (hand trace); residual {0,4,7} is a logical
+PASS | D.5 union-find X3: fails on the 18 minimum-weight pairs plus exactly {3,7}, {3,8}, {4,6} (syndrome A, C, D) | [[3, 7], [3, 8], [4, 6]]
+PASS | D.5 union-find Z3: its failing pairs are exactly the 18 minimum-weight failing pairs
+PASS | D.5 union-find counts: X3 = 0,0,21,49,63,63,35,15,9,1; Z3 N_2 = 18; X5 N_3 = 473, N_4 = 5103; Z5 N_3 = 452
+PASS | D.5 union-find corrects every error of weight <= (d-1)/2 (d = 3, 5, both letters)
+PASS | D.5 peeling explains the syndrome exactly on all 16 / 4096 syndromes (both letters, d = 3, 5)
+PASS | D.5 union-find, Pauli errors d = 3: N_2 = 153 = 3*21 + 3*18 + 36
+PASS | D.6 E8.1 CSV: 81 rows (A 27, B 36, C 18)
+PASS | D.6 E8.1: all 81 predictions = exact rates from the failing counts recomputed here (rel. < 1e-12) | max 0.0e+00
+PASS | D.6 E8.1: 181,021,936 sampled errors (78,035,564 + 94,301,067 + 8,685,305) and 637,366,875 verdicts
+PASS | D.6 E8.1: MWPM judged 0 shots differently from the lookup in every row; MWPM counts = lookup counts
+PASS | D.6 E8.1: 4 of 81 intervals miss, all in arm C, three of them at p = 0.1 (the log's caveat 2) | [('C', 'union-find', '0.02'), ('C', 'lookup', '0.1'), ('C', 'MWPM', '0.1'), ('C', 'union-find', '0.1')]
+PASS | D.6 E8.1: smallest p-value 0.0099 > the series thresholds 0.001/9 = 1.1e-4 and 0.001/6 = 1.7e-4
+PASS | D.6 E8.1: all 81 p-values (SciPy, rel. 1e-6) and Wilson intervals (own formula, abs. 1e-12) reproduced | p 4.5e-08, Wilson 6.9e-18
+PASS | D.6 E8.1: every count in the log's three tables (24 rows) = CSV
+PASS | D.6 E8.1 ratios: 1.166, 1.558, 1.014, 1.009, 1.091, 1.016 | [1.1658, 1.5576, 1.0139, 1.009, 1.0905, 1.0163]
+PASS | D.6 break-even p: 0.0753, 0.0646, 0.0899, 0.0828, 0.0777, 0.0826, 0.0676 | [0.07528, 0.0646, 0.08985, 0.08278, 0.07771, 0.08262, 0.06764]
+PASS | D.6 E8.1 JSON summary: PASS, 0 disagree, 4 misses (4.05 expected), 0 MWPM differences
+PASS | D.6 E8.2: 18 rows; predictions = N_w q^w (1-q)^(9-w), q = 2p/3 (rel. < 1e-12); 336,170,970 shots; smallest p-value 0.014; 1 miss (Z basis, p = 0.001); P(>= 1 miss) = 0.603 | max rel 0.0e+00
+PASS | D.6 E8.2: six spot counts of the log's table = CSV
+PASS | D.6 d = 5, p = 0.01: Stim-weighted matching predicts the lookup's logical flip on all 4096 syndromes
+PASS | Ex 19.5 I(4) = 10, I(6) = 76, I(12) = 140,152
+PASS | Ex 19.6 four defects: 10 pairings, minimum 2 reached only by A-C + B-D; lookup gives {3, 5} | [np.int64(2), np.int64(3), np.int64(3), np.int64(3), np.int64(3), np.int64(4), np.int64(4), np.int64(4), np.int64(4), np.int64(4)]
+PASS | Ex 19.8 union-find: defect C alone -> {6}; defects B, D -> {5} | [6], [5]
+PASS | Ex 19.9 union-find failing pairs: X (21) and Z (18) overlap in 3, union 36 -> 3*21 + 3*18 + 36 = 153
+PASS | Ex 19.10 paired split: 964 + 583 = 1547, 964 + 16 = 980, 583 + 16 = 599; sampled ratio 1.579
+     Ex 19.10 stats.paired_ratio_interval: [1.518, 1.641]
+PASS | Ex 19.10 the paired 95% interval for the ratio contains the exact 1.558 | [1.518, 1.641]
+PASS | Ex 19.7 q* = 0.22816, p* = 0.34223
+
+All checks passed.

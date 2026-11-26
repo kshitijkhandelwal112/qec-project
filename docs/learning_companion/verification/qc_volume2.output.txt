@@ -5,8 +5,10 @@ Ch 14: 12 exercises, 12 solutions
 Ch 15: 12 exercises, 12 solutions
 Ch 16: 13 exercises, 13 solutions
 Ch 17: 12 exercises, 12 solutions
-names checked: 170
-equation tags in Volumes I-II: 122
+Ch 18: 12 exercises, 12 solutions
+Ch 19: 12 exercises, 12 solutions
+names checked: 213
+equation tags in Volumes I-II: 128
 
 No HARD problems.
 

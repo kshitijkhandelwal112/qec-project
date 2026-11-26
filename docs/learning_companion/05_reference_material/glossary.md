@@ -1,6 +1,6 @@
 # Glossary
 
-*Version 1.6 (2026-11-25; Chapter 16–17 terms added and provisional entries confirmed, session 5). Terms in alphabetical order, with the chapter that defines them ([Ch n]) or the project
+*Version 1.7 (2026-11-26; Chapter 18–19 terms added and provisional entries confirmed, session 6). Terms in alphabetical order, with the chapter that defines them ([Ch n]) or the project
 explanation ([PE §n]). Terms from chapters not yet written are given a short provisional definition, marked
 (prov.), to be checked when the chapter is written.*
 
@@ -15,6 +15,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Binary symmetric channel BSC($p$) | Each bit flips independently with probability $p$ | [Ch 1 §D.4] |
 | Binomial distribution | $P(W = w) = \binom nw p^w(1-p)^{n-w}$, number of successes in $n$ independent trials | [Ch 1 §D.2] |
 | Block error | Decoded codeword differs from the sent codeword | [Ch 2], [Ch 4] |
+| Blossom algorithm | Edmonds' polynomial-time algorithm for maximum (weighted) matching in general graphs; shrinks odd cycles ("blossoms"); Sparse Blossom is the variant in PyMatching 2 | [Ch 19 §D.4] |
 | Bonferroni correction | Compare each of $m$ p-values with $\alpha/m$; by the union bound the chance of any false alarm is at most $\alpha$ | [Ch 10 §D.4], [Ch 21] |
 | Bootstrap | Estimate uncertainty by recomputing an estimate on resampled data | [Ch 22], [PE §3.2] |
 | Boundary (surface code) | A side of the patch. Top and bottom carry $X$-type side checks, left and right $Z$-type ones; $\bar Z$ (a row) runs from the left to the right side, $\bar X$ (a column) from top to bottom. A fault next to a side can fire a single detector ("paired with the boundary") | [Ch 16 §D.3], [Ch 17 §D.4] |
@@ -34,14 +35,16 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Confidence interval (95%) | Range from a recipe that contains the true value in 95% of repetitions | [Ch 1 §D.7] |
 | Conjugate transpose $A^\dagger$ | Transpose and complex-conjugate every entry | [Ch 6 §D.1] |
 | Conjugation $UPU^\dagger$ | The error after gate $U$ equivalent to error $P$ before it | [Ch 6 §D.7] |
-| Correlated matching | PyMatching variant (two passes) that exploits the link between X and Z errors | [Ch 24], [PE §4.2] |
+| Correlated matching | PyMatching variant (two passes) that exploits the link between X and Z errors | [Ch 15 §D.6], [Ch 19 §D.4], [Ch 24], [PE §4.2] |
 | Coset (of a code) | Set of all errors with the same syndrome; any two differ by a codeword | [Ch 4 §D.3] |
 | Coset leader | A minimum-weight error in a coset, stored by the lookup decoder | [Ch 4 §D.7] |
 | Coverage | Fraction of repeated experiments whose interval contains the true value | [Ch 1, Ex. 1.13] |
 | Crossing | Error rate at which the logical-error curves of two distances meet | [Ch 22], [PE §4.1] |
 | CSS code | Stabilizer code whose checks are all-$X$ (rows of $H_X$) or all-$Z$ (rows of $H_Z$); valid iff $H_XH_Z^T = 0$; $k = n - \operatorname{rank}H_X - \operatorname{rank}H_Z$, $d = \min(d_X, d_Z)$ | [Ch 13 §D.1–D.2] |
-| Decoder | Classical algorithm from syndrome (or detection events) to a correction | [Ch 2], [Ch 18] |
-| Degenerate code | Different correctable errors share a syndrome because they differ by a stabilizer, so one correction fixes all of them | [Ch 9 §D.5] |
+| Decoder | Classical algorithm from syndrome (or detection events) to a correction (or a predicted observable flip); succeeds iff the residual is a stabilizer | [Ch 2], [Ch 18 §D.1] |
+| Decoding graph | One node per check (or detector) plus a boundary node, one edge per qubit (or error mechanism); a syndrome is the set of odd-degree nodes of the error's edges | [Ch 17 §D.4], [Ch 18 §D.4] |
+| Defect | A fired check (or detection event) seen as a node of the decoding graph | [Ch 19 §D.1] |
+| Degenerate code | Different correctable errors share a syndrome because they differ by a stabilizer, so one correction fixes all of them | [Ch 9 §D.5], [Ch 18 §D.2] |
 | Density matrix $\rho$ | $\sum_k q_k\lvert\psi_k\rangle\langle\psi_k\rvert$; describes a random mixture of states; diagonal = Z-basis probabilities | [Ch 7 §D.5] |
 | DEP / TWIN | Phase 10's reduced noise models: linked / independent X and Z errors with equal rates | [Ch 20], [PE §3.3] |
 | Depolarizing noise (repo convention) | With probability $p$, apply X, Y or Z, each with $p/3$; flips a given readout with $2p/3$; fully mixing at $p = 3/4$ | [Ch 7 §D.2–D.5] |
@@ -51,6 +54,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Discretisation of errors | Measuring the syndrome turns any single-qubit error into one Pauli on that qubit, with probability $\lvert c_P\rvert^2$; so correcting $X, Y, Z$ suffices | [Ch 9 §D.6] |
 | Distance (quantum code) | Smallest weight of a logical operator; $[[n,k,d]]$ notation. Three-qubit code: 1 (3 against bit flips only); Shor code: 3 | [Ch 8 §D.5], [Ch 9 §D.3] |
 | Dot product mod 2 | Parity of the overlap of two bit vectors | [Ch 3 §D.3] |
+| Edge weight $\log\frac{1-P}{P}$ | Weight of an error mechanism of probability $P$; minimising the total weight maximises the probability of the error set | [Ch 19 §D.2] |
 | Eigenvector / eigenvalue | $Av = \lambda v$ with $v \ne 0$; Paulis have eigenvalues $\pm1$ only | [Ch 6 §D.3], QFF P1 §3.5 |
 | Encoding | Map from information to a codeword (classical) or code state (quantum) | [Ch 2], [Ch 8] |
 | Error pattern | List of which bits (qubits) were hit by an error | [Ch 1 §D.2] |
@@ -83,11 +87,13 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Logical qubit | Protected qubit stored in many physical qubits | [PE §1.4], [Ch 8] |
 | Majority vote | Output the value held by more than half of the copies | [Ch 2 §D.2] |
 | Maximally mixed state $I/2$ | Gives 50/50 results in every basis; depolarizing(3/4) sends every qubit state there | [Ch 7 §D.5] |
+| Maximum-likelihood (degenerate) decoding | Pick, for each syndrome, the logical class of largest total probability; optimal. Differs from minimum weight for $d = 5$ above $p \approx 0.026$ (bit flips) | [Ch 18 §D.2] |
 | McNemar's test | Paired test using only the samples where exactly one of two methods fails | [Ch 24], [PE §4.2] |
 | Measurement record; `rec[-k]` | The list of all measurement results in circuit order; `rec[-k]` is the $k$-th most recent at the line where it appears | [Ch 15 §D.2] |
 | Memory experiment | Store a known logical state, run rounds of error correction, check it at the end; in Stim: reset the data, $r$ rounds of checks, read the data in the same basis | [Ch 17 §D.1], [PE §3.1] |
+| Minimum-weight decoder | Returns a lightest correction with the given syndrome; the most likely error under independent noise with $p < \frac12$. Lookup and equal-weight MWPM are both minimum weight | [Ch 18 §D.2–D.3] |
 | Monte Carlo simulation | Estimating a probability by repeating a random experiment many times | [Ch 1 §D.5] |
-| MWPM | Minimum-weight perfect matching: pair detection events with minimum total weight | [Ch 19] |
+| MWPM | Minimum-weight perfect matching: pair defects with each other or the boundary at minimum total path weight; with equal weights it is a minimum-weight decoder (Theorem 19.1), with weights $\log\frac{1-P}{P}$ it finds the most likely set of errors | [Ch 19 §D.1–D.2] |
 | $[[n,k,d]]$ | Quantum code with $n$ physical qubits, $k$ logical qubits, distance $d$ | [Ch 11 §D.8] |
 | No-cloning theorem | An unknown quantum state cannot be copied | [Ch 5 §5.9], QFF P3 §1.5 |
 | Noise model | Assumption stating which Pauli errors occur where, and how often; every simulated result is conditional on it | [Ch 7 §D.1] |
@@ -95,6 +101,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Null space | All $x$ with $Ax = 0$; has $2^{n - \mathrm{rank}}$ elements over GF(2) | [Ch 3 §D.7] |
 | Observable (Stim) | Set of measurements whose XOR is the logical value, reported as a flip relative to the noiseless circuit; a decoder predicts it | [Ch 15 §D.3] |
 | Paired comparison | Two methods evaluated on exactly the same samples | [Ch 24] |
+| Pairing (with boundary) | Split of the defects into pairs and singletons matched to the boundary; there are $I(k)$ of them (involution numbers) | [Ch 19 §D.1] |
 | Parity check | XOR of a subset of bits; 0 for every codeword | [Ch 2 §D.7], [Ch 3] |
 | Parity-check matrix $H$ | Rows are parity checks; codewords satisfy $Hc = 0$ | [Ch 4 §D.2] |
 | Pauli channel | Applies $I, X, Y, Z$ with probabilities $p_I, p_X, p_Y, p_Z$; stored in the repository as a dict | [Ch 7 §D.2] |
@@ -102,6 +109,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Pauli group $\mathcal P_n$ | All $i^c P_0\otimes\cdots\otimes P_{n-1}$; $4^{n+1}$ elements; closed under products; any two elements commute or anticommute | [Ch 11 §D.2] |
 | Pauli operators $X, Y, Z$ | Bit flip, both ($Y = iXZ$), phase flip; the error basis of QEC | [Ch 6 §D.2] |
 | Pauli string | Tensor product of single-qubit Paulis, written as a label such as `"ZZI"` (letter $q$ on qubit $q$) | [Ch 6 §D.4] |
+| Peeling | Building a correction from a spanning tree of a cluster, from the leaves inwards: a defect leaf flips its edge and passes its parity to the parent | [Ch 19 §D.5] |
 | Per-shot / per-round rate | Failures per experiment of $d$ rounds / converted via $s = \frac12(1-(1-2e)^d)$ | [Ch 22], [PE §3.1] |
 | Perfect code | Uses every syndrome for a correctable error; Hamming codes are perfect | [Ch 4 §D.7] |
 | Phase-flip code | Bit-flip code in the $\lvert\pm\rangle$ basis: checks `XXI`, `IXX`; corrects one $Z$, blind to $X$ | [Ch 9 §D.1] |
@@ -139,7 +147,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Transversal gate | Gate applied qubit by qubit to a code block; $H^{\otimes7}$ is a logical Hadamard of the Steane code | [Ch 13 §D.3] |
 | Two-qubit depolarizing($p$) | One of the 15 non-identity two-qubit Paulis with $p/15$ each; each qubit sees depolarizing($4p/5$) but the two are correlated | [Ch 7 §D.6] |
 | Union bound | $\Pr(A_1\cup\dots\cup A_m) \le \sum_i \Pr(A_i)$; the reason Bonferroni works | [Ch 10 §D.4] |
-| Union-find decoder | Fast decoder growing clusters around detection events, then peeling a correction (prov.) | [Ch 19] |
+| Union-find decoder | Grows clusters around defects by half edges until each is even or touches the boundary, merging clusters on fully grown edges, then peels a spanning tree; almost-linear time (published version); the repository's simplified version is not always minimum weight | [Ch 19 §D.5] |
 | Unitary | $U^\dagger U = I$; every gate is unitary and can be undone | [Ch 6 §D.1] |
 | Unrotated planar code | The other flat surface-code layout: $d^2 + (d-1)^2$ data qubits, $[[13,1,3]]$ for $d = 3$ | [Ch 16 §D.1] |
 | Wald interval | $\hat p \pm 1.96\sqrt{\hat p(1-\hat p)/n}$; fails when failures are rare | [Ch 1 §D.7] |

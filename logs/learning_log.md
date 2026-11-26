@@ -1067,3 +1067,26 @@ _Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_compani
 - C8–C9 (docs/study/phase7.md) await permission, as do C4–C7. A13: content claims of the new citations are unread.
 ## Next action
 - Student: do Exercise 16.1 (draw the d = 3 layout from its three rules) before reading Chapter 16 §D.3.
+
+# 2026-11-26, Study session 6 (learning companion: Volume II, Chapters 18–19 and Volume II review)
+_Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_companion_master.md`); not a build phase._
+
+## What was done
+- Resumed after a usage-limit interruption from the unrun `verify_ch18.py`; nothing repeated.
+- Wrote Chapter 18 (the decoding problem: every decoder fails on half the patterns; minimum weight vs most likely class;
+  lookup tables and their cost; decoding graphs; separate X/Z decoding, 18 / 144 / 132) and Chapter 19 (matching equals the
+  lightest correction, checked with an own matcher; weights log((1-P)/P); boundaries; PyMatching; union-find traced by hand;
+  E8.1 and E8.2 re-derived from results/; trade-offs), each with solutions and a verification script written first.
+- Volume II quality-control review and completion report (self-review; no expert has read the volume).
+- Findings recorded as proposals only: maximum likelihood vs minimum weight quantified (C11); journal citations for the Phase 8
+  note (C10); a trap in `decoders.break_even`'s default bound (C12). No scientific file, result or study note changed.
+## Verified (real output)
+- 105 new checks (53 + 52); all 1,098 companion checks PASS on re-run, every saved output byte-identical.
+- `pytest -q` -> 716 passed (65.66 s); `python scripts/build_report.py --check` -> REPORT.md is up to date.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- B8 (which union-find simplification costs accuracy), B9 (ML = MW at d = 3 for every p?); A13–A14 (content of citations);
+  proposals C4–C12 await permission; D7/D9 (Volume II PDF).
+## Next action
+- Student: before reading Chapter 18 §D.5, find the 18 failing pairs from the 8 weight-3 logicals yourself.

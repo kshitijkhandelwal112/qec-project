@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-25 (session 5).*
+named under "Exact next action". Last updated: 2026-11-26 (session 6).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -14,7 +14,7 @@ named under "Exact next action". Last updated: 2026-11-25 (session 5).*
 | — | QFF ↔ textbook mapping (user's additional instruction) | **Done (v1)** | `05_reference_material/qff_textbook_mapping.md` |
 | — | Integrated learning roadmap, minimum path for the next review | **Done (v1)** | `LEARNING_ROADMAP.md` |
 | 4 | Volume I (10 chapters) | **Complete draft (session 3): 10 of 10 chapters drafted and verified; QC review done** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`) | `01_volume_foundations/` |
-| 5 | Volume II (Ch 11–19) | **In progress.** Group 1 (Ch 11–13) drafted and verified in session 4; group 2 (Ch 14–15) in session 4b; group 3 (Ch 16–17) in session 5; Ch 18–19 not started | `02_volume_advanced_qec/` |
+| 5 | Volume II (Ch 11–19) | **Complete draft (session 6): 9 of 9 chapters drafted and verified; QC review done** (`02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`). Groups: Ch 11–13 (session 4), 14–15 (4b), 16–17 (5), 18–19 (6) | `02_volume_advanced_qec/` |
 | 6 | Volume III (Ch 20–27) | Not started | `03_volume_experiments/` |
 | 7 | Independent contribution roadmap | Not started (two slots reserved in the learning roadmap) | `04_contribution_roadmap/` |
 | 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); rest not started | `build/` |
@@ -40,7 +40,9 @@ named under "Exact next action". Last updated: 2026-11-25 (session 5).*
 | 15 | Stim's language: detectors, observables, DEM | drafted (session 4b) | done | `verify_ch15.py` | all PASS (49) |
 | 16 | Rotated surface code: layout, checks, logicals, distance, CNOT order | drafted (session 5) | done | `verify_ch16.py` | all PASS (65) |
 | 17 | Repeated syndrome extraction, detection events, E7.1 | drafted (session 5) | done | `verify_ch17.py` | all PASS (68) |
-| 18–27 | Volumes II–III | — | — | — | — |
+| 18 | Decoding I: problem, degeneracy, lookup tables, decoding graphs | drafted (session 6) | done | `verify_ch18.py` | all PASS (53) |
+| 19 | Decoding II: MWPM, weights, union-find; E8.1, E8.2 | drafted (session 6) | done | `verify_ch19.py` | all PASS (52) |
+| 20–27 | Volume III | — | — | — | — |
 
 "Drafted" = all sections A–K present, every number recomputed by script, repository references checked against
 the source code on 2026-11-25. No chapter has had human expert review.
@@ -51,6 +53,29 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 6 (2026-11-26): Volume II, chapter group 4 (Chapters 18–19, repository Phase 8), and the Volume II QC review.**
+- Start: working tree clean at commit `6241271` (Chapters 16–17 committed by the student) apart from `verification/verify_ch18.py`, written just before a usage-limit
+  interruption and not yet run. Resumed from it; nothing repeated.
+- Chapter 18 (the decoding problem; Theorem 18.1, every decoder fails on half the patterns; complement symmetry; minimum weight vs most likely class; lookup tables and their
+  cost; decoding graphs; separate X/Z decoding: 18, 144, 132) and Chapter 19 (Theorem 19.1, matching = lightest correction, checked with my own matcher; weights
+  $\log\frac{1-P}{P}$ and the $p = 0.342$ crossing; boundaries; PyMatching and ⭑ blossom; union-find traced by hand; E8.1/E8.2 re-derived; trade-offs), each with solutions and a
+  script written first: **53 + 52 checks, all PASS**.
+- Wrong at first and fixed after re-deriving (recorded in the chapters): Exercise 18.8's crossing (0.0263 → 0.0264); detection events per $d = 11$ shot (20 → 22.5); Example
+  18.3's "two in three" (61.5%). Bugs in my own checks: `break_even`'s default upper bound, a reused variable, a three-value return unpacked as two.
+- **Companion findings (elementary; proposals only):** (1) maximum-likelihood decoding equals minimum weight for $d = 3$ on a grid of $p$, and for $d = 5$ first differs at
+  $p = 0.0264$ (one weight-5 pattern against 40 of weight 6); C11, B9. (2) The repository's union-find fails on exactly 3 extra weight-2 patterns at $d = 3$, all with syndrome
+  $A, C, D$; the hand trace points at the peeling root; B8. (3) `decoders.break_even`'s default `high=0.5` always raises for one-letter code-capacity rates (rate(0.5) = 0.5
+  exactly); C12.
+- E8.1/E8.2 re-derived from `results/` (L24): every prediction, total, miss, p-value, Wilson interval and log-table cell matches; no discrepancy.
+- Citations verified (records only): Edmonds 1965; Delfosse–Nickerson (*Quantum* 5, 595); Sparse Blossom (*Quantum* 9, 1600; closes the session-4 note); Bravyi–Suchara–Vargo
+  (PRA 90, 032326). Content claims listed as A14.
+- **Volume II QC review** (`02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`): 9 chapters, 114 exercises, all paired; `qc_volume2.py` no hard problems (213 names, 128
+  equation tags); all cross-references from Chapters 18–19 hand-checked (0 wrong); every forward promise into Chapters 11–19 delivered; 33 references to Volume III
+  topic-consistent; census of recalled/UNVERIFIED claims (report §6); whole-volume compile: one missing glyph (ℓ in a code block) fixed, 482 overfull warnings (D9).
+- End of session: all 20 scripts re-run: **1,098 checks, all PASS**, every output byte-identical (new scripts also under two random hash seeds). `pytest -q`: 716 passed
+  (65.66 s). `build_report.py --check`: up to date. `git diff` over protected paths (including `docs/study/` and `logs/` before the learning-log entry): empty.
+  Nothing committed.
 
 **Session 5 (2026-11-25): Volume II, chapter group 3 (Chapters 16–17, repository Phase 7).**
 - Start: working tree clean at commit `c948f9a` (branch `study`); resume files read (CLAUDE.md order, master prompt, this file).
@@ -199,6 +224,10 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L29 | Decoding graphs in Chapter 17 drawn for the repository's `twin` model | Its error model splits into two graphs with no hyperedges, so a hand count is possible; `dep` then shows what $Y$ adds | Circuit-level graph (too large to count by hand) |
 | L30 | A pattern found while exploring (the $X$/$Z$ gap's position effect) is labelled an observation, pinned by a check afterwards, and filed as a proposal | Keeps "prediction before run" honest (L11) | Present it as predicted |
 | L31 | Rounds are 0-indexed in formulas ($s_t$, slice $t$) and 1-indexed in words, as in `docs/study/phase7.md` | Matches both Stim's time coordinates and the study note | One convention throughout |
+| L32 | Chapter 18 quantifies minimum weight vs maximum likelihood with the repository's `class_weights`, outside the decoders, and labels it "computed, not predicted" | The study note states the distinction without numbers; the scratchpad exploration came before the check (L30) | Mention the distinction only |
+| L33 | Theorem 19.1 is checked with an independent matcher (BFS + subset DP) written in the verification script, not only against PyMatching | A check of PyMatching by PyMatching would prove little | Trust PyMatching |
+| L34 | Union-find is taught on the repository's simplified version, traced by hand, with the published algorithm's differences stated and the cause of the gap left open (B8) | The student must be able to read E8.1; the published algorithm was not run here | Describe only the published algorithm |
+| L35 | The Volume II review is a self-review; the completion report says so in its first paragraph and lists what no script can check | Honesty about the main missing safeguard | Present the QC as independent |
 | L16 | Bibliography checks via web search of publisher/arXiv/library records; a contradiction between two records is reported, not resolved by choice | Master prompt §13 | Choose the more common citation silently |
 
 ## 4a. Gotcha for every future session
@@ -218,15 +247,17 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Volume II, chapter groups 1–3 (Chapters 11–17) are drafted and verified (sessions 4, 4b, 5).** Next authoring step, only when the student asks: **chapter group 4 =
-Chapter 18 (decoding I: the decoding problem, lookup tables, decoding graphs; E8.1's full-lookup comparison) and Chapter 19 (decoding II: MWPM and union-find; E8.1, E8.2)**,
-following `SYLLABUS.md` and the A–K structure of Chapter 17. Read first: `src/qec/decoders.py` (`Problem`, `LookupDecoder`, `MatchingDecoder`, `UnionFindDecoder`,
-`surface_problems`, `stim_matching`), `docs/study/phase8.md`, entries E8.1–E8.2 of `logs/experiment_log.md` (re-derive from `results/`, L24), `tests/test_decoders.py`, and the
-Sparse Blossom citation (bibliography: verify the *Quantum* version). Write `verification/verify_ch18.py` first (L11); run `pytest -q tests/test_report.py` after each edit and
-`verification/qc_volume2.py` at the end of the group. After Chapter 19, Volume II is complete: then build the Volume II PDF (D7, D9).
+**Volumes I and II (Chapters 1–19) are complete as drafts, each with a QC review** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`,
+`02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`). **Do not start Volume III until the student asks.** When they do: Volume III, chapter group 1 = Chapter 20 (noise models
+revisited: code capacity, phenomenological, circuit level; DEP and TWIN) and Chapter 21 (Monte Carlo statistics for rare failures; exact bounds, E9.1), following `SYLLABUS.md` and the
+A–K structure of Chapter 19. Read first: `docs/noise_models.md`, `surface.noise_model_circuit` and `surface.uncorrelated_twin`, `decoders.fault_list` / `fault_set_terms` /
+`failure_bounds`, `docs/study/phase9.md`, entry E9.1 of `logs/experiment_log.md` (re-derive from `results/`, L24), `tests/test_decoders.py` part H and the E9.1 tests. Write
+`verification/verify_ch20.py` first (L11). A new `qc_volume3.py` will be needed (copy-and-adapt, L20).
 
-Waiting for the student's decision: proposals C4–C5 (`docs/study/phase5.md`), C6 (E6.2 log wording), C7 (tolerance in `experiment.summarise`; would need a test first), C8–C9
-(`docs/study/phase7.md`). Open: D7 (Volume II PDF), D9 (overfull boxes), A13 (content of the new citations).
+Possible earlier step, only if asked: build a Volume II PDF (D7, D9).
 
-For the student: study Chapter 16, then Chapter 17. Before reading Chapter 16 §D.3, draw the $d = 3$ layout from the three rules yourself (Exercise 16.1); before Chapter 17 §D.4,
-predict the events of the first five rows of its table by hand.
+Waiting for the student's decision: proposals C4–C5 (`docs/study/phase5.md`), C6 (E6.2 log wording), C7 (tolerance in `experiment.summarise`; test first), C8–C9 (`docs/study/phase7.md`),
+C10–C11 (`docs/study/phase8.md`), C12 (`decoders.break_even` default; test first). Open: A13–A14 (content of citations), B8–B9, D7, D9.
+
+For the student: study Chapters 18–19 after 16–17. Before reading Chapter 18 §D.5, try to find the 18 failing pairs from the 8 weight-3 logicals yourself; before Chapter 19 §D.5, run
+union-find by hand on defects $A, C, D$.
