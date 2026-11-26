@@ -1,0 +1,29 @@
+PASS | D.1 qec.reproduce lists 27 steps: quick and full tiers have 22 each; full swaps 4 redraw/report steps for 4 that sample again; plus the planted-bug step | full only: ['phase10_compare', 'phase10_pilot', 'phase9_pilot', 'phase9_threshold']
+     seeded steps in the quick tier (14): ['phase1_classical_mc', 'phase3_channel_statistics', 'phase3_calibration', 'phase4_logical_error', 'phase5_steane', 'phase6_stim_codes', 'phase6_random_clifford', 'phase7_detection_rates', 'phase8_decoders', 'phase8_stim_matching', 'phase9_bootstrap_calibration', 'phase10_exact', 'phase10_followup', 'phase10_crosscheck']
+PASS | D.1 phase9_low_p_check (half Sinter, no seed) is judged by its pass rule, not cell by cell: seeded = False
+PASS | D.1 a reproduction inside the repository: E10.3 part C's plain counts equal E9.3's seeded counts at 352 of 352 points (same seeds)
+PASS | D.1 a replication inside the repository: E1.1 was re-run with another seed (results/phase1_classical_mc_seed20261112.json exists)
+PASS | D.1 independent-code cross-checks exist only for parts (tests/test_qiskit_crosscheck.py, tests/test_stim_crosscheck.py); no outside confirmation
+PASS | D.2 all 23 results JSON files record git_commit, git_dirty and seed; git_dirty is False in every one
+PASS | D.2 every recorded commit exists in this repository's history and is an ancestor of HEAD | 18 distinct commits
+PASS | D.2 versions are recorded with each run (e.g. E9.3: stim 1.16.0, pymatching 2.4.0, sinter 1.16.0) | {'numpy': '2.5.4', 'scipy': '1.18.1', 'matplotlib': '3.11.2', 'stim': '1.16.0', 'pymatching': '2.4.0', 'sinter': '1.16.0'}
+PASS | D.2 'dirty' means uncommitted changes under src/, scripts/ or pyproject.toml only (provenance.CODE_PATHS): edits to tests/, docs/ or results/ do not make a run dirty (computed, not predicted)
+PASS | D.2 compare_csv: last-digit float differences 'agree to rounding'; a count differing by one and a rate differing in the 4th digit 'differ'; the seconds column is ignored | agrees to rounding, differs, differs
+PASS | D.2 a reproduction refuses to write into results/, figures/, src/ or docs/ (even the companion folder) | ['results', 'figures/x', 'src', 'docs/learning_companion']
+PASS | D.3 scripts/mutation_check.py plants 140 bugs, one at a time, in 17 library files (most in decoders.py: 24) | {'decoders.py': 24, 'threshold.py': 19, 'surface.py': 18, 'reproduce.py': 16, 'report.py': 15}
+PASS | D.3 Phase 11 added 31 of them (report.py 15 + reproduce.py 16): 109 at the end of Phase 10 (D10.19) + 31 = 140
+PASS | D.3 every planted bug's 'exact text to replace' still occurs in the current library file (the check is not stale) | 0 stale
+PASS | D.3 pytest collects 716 tests in 23 test files | [('tests/test_surface.py', 120), ('tests/test_decoders.py', 111), ('tests/test_threshold.py', 60), ('tests/test_reproduce.py', 49)]
+PASS | D.4 docs/report_template.md: 48 lines contain holes, 88 distinct named holes, all filled by build_context | 88 distinct holes, 93 openings
+PASS | D.4 rebuilding the report from results/ and the logs gives REPORT.md character for character
+PASS | D.4 render refuses a hole it has no text for
+PASS | D.4 the report's E10.3 sentence: R = 4.09 at p = 0.003, Z, d = 11 comes from the CSV row (2,009 / 491)
+PASS | D.5 a defect the suite does not catch (C7): summarise counts a point with expected 1 - 1e-16 as 'random' (21 random points, not 20) | points_with_random_outcome = 21
+     E6.2 rows with 'expected' within 1e-9 of 0 or 1 but counted as random: 6
+PASS | D.5 the C7 effect in real data: E6.2 has 6 such rows (293 'random' points where 287 have a random outcome)
+PASS | D.5 the suite also passes with decoders.break_even's default bound that always fails for bit-flip rates (C12): the test passes high=0.4
+PASS | Ex 26.5 0.97^140 = 0.014
+PASS | Ex 26.6 1 - (1 - 1e-6)^716 = 7.2e-4
+PASS | D.3 record of the real run: '140 of 140 planted bugs were caught', 140 CAUGHT lines, no MISSED; reproduction 'All 4 steps OK'
+
+All checks passed.

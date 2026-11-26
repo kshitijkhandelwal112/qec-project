@@ -3,8 +3,11 @@ Ch 21: 12 exercises, 12 solutions
 Ch 22: 12 exercises, 12 solutions
 Ch 23: 11 exercises, 11 solutions
 Ch 24: 11 exercises, 11 solutions
-names checked: 81
-equation tags in Volumes I-III: 146
+Ch 25: 11 exercises, 11 solutions
+Ch 26: 10 exercises, 10 solutions
+Ch 27: 10 exercises, 10 solutions
+names checked: 102
+equation tags in Volumes I-III: 147
 
 No HARD problems.
 

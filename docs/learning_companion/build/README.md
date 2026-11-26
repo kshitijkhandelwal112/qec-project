@@ -1,4 +1,4 @@
-# Build output: the Volume I and Volume II PDFs
+# Build output: the Volume I, II and III PDFs
 
 The Markdown files of the companion are the **source of truth**. The PDF is generated from them and is git-ignored
 (`/docs/learning_companion/**/*.pdf` in the repository's `.gitignore`). If the PDF and the Markdown disagree, rebuild.
@@ -154,3 +154,63 @@ strips combining marks (PDF text extraction fuses the bar of $\bar X$ with the p
    contents). The statement under "Result of the first verified build" above that the front matter is numbered i, ii, … holds for the cover and the
    contents only.
 
+---
+
+# Volume III PDF (Chapters 20–27)
+
+**QEC_Volume_III_Noise_Thresholds_Experiments.pdf** (in this folder after a build; git-ignored like the others) has the same parts and design as Volumes I–II:
+- a cover;
+- contents with page numbers (front matter numbered i, ii, …);
+- "How to use this volume", which also states what the volume does **not** claim (no threshold estimate, no novelty, no hardware result; Chapter 27's designs are plans);
+- Chapters 20–27 (numbered 20–27, pages from 1);
+- Appendix A, solutions; Appendix B, the glossary (all three volumes); Appendix C, the bibliography.
+
+PDF bookmarks mirror the contents.
+
+## How to build and check
+
+```bash
+python3 docs/learning_companion/build/volume3/build_volume3.py            # writes the PDF here (about 7 s once Tectonic's cache is warm)
+python3 docs/learning_companion/build/volume3/check_volume3_pdf.py        # compares the PDF with the sources; writes volume3/check_report.txt
+```
+
+The Volume III scripts are a **copy-and-adapt** of the Volume II scripts (decision L36). None of the Volume I or Volume II files is changed. Like Volume II's, the build reads
+`volume1/preamble.tex` at build time (replacing only the PDF metadata, and adding the superscript mapping below) and imports the code-block sizing and helpers from `build_volume1.py`.
+
+## What the Volume III build adds to Volume II's presentation rules
+
+All presentation-only; no sentence, number, equation or claim of the sources is changed or dropped (checked by H3).
+
+| Rule | Why |
+|---|---|
+| Chapter counter starts at 20; references with N = 20–27 become links | Chapters are numbered through all three volumes |
+| References into Volume II (N = 11–19) get the marker **(Vol. II)**, as Volume I references get **(Vol. I)**; links to Volume II chapter files print as "label (Volume II, Chapter N)" | Three separate PDFs; no cross-PDF links |
+| A section range "§D.2–D.3" takes one marker after the range; a marker already written in the source is not repeated; a marker that the source wrapped onto the next line is joined to the reference's line first | Volume III's sources write "(Vol. I)" themselves 26 times. The first build printed "(Vol. I) (Vol. I)" in 20 places and "§D.2 (Vol. I)–D.3 (Vol. I)" in one |
+| Superscript digits ⁰ ⁴–⁹ are mapped to `\textsuperscript` | TeX Gyre Pagella has ¹ ² ³ but not the others; Example 24.3's "1.06×10⁸" was a missing glyph in the first build |
+| The title page uses `\par\vspace` instead of `\\[2mm]` for its two-line subtitle | The post-processor reads `\[...\]` as display maths; the first build stopped with "Missing $ inserted" |
+
+## Checks (`check_volume3_pdf.py`)
+
+The same HARD checks H1–H13 and SOFT checks S1–S7 as Volume II, with Volume III's numbers. H12 is extended:
+- it counts **(Vol. I)** and **(Vol. II)** markers separately against the references in the sources;
+- it fails on any doubled marker or any marker inside a section range (added after the first build).
+
+## Result of the first verified build (2026-11-26, companion session 13)
+
+- **143 pages** (A4); 253 bookmarks; Chapters 20–27 on PDF pages 10–104 (printed 1–95); Appendix A from PDF page 105, glossary from 117, bibliography from 135.
+- `check_volume3_pdf.py`: **no HARD problems**.
+  - Source coverage: 2,367 source items found; 19 equation tags; exercises/solutions 12/12, 12/12, 12/12, 11/11, 11/11, 11/11, 10/10, 10/10.
+  - Links and markers: 403 link annotations, 0 dangling; 72 in-volume reference links for 72 references; 28 "(Vol. I)" markers for 28 Volume I references and 32 "(Vol. II)" for 32 Volume II references; 0 doubled.
+  - Typesetting: **0 missing glyphs; 1 overfull box (4.9 pt)**; nothing clipped; contents page numbers match.
+- **SOFT notes (5), all looked at:**
+  - 2 code lines confirmed by eye (S5): the label column of the ASCII summaries of Chapters 25 and 26 is extracted out of order by PDFKit; both lines are complete on PDF pages 77 and 88;
+  - 1 one-word extraction difference and 1 URL broken across lines, both in the bibliography;
+  - 1 overfull table header (the χ²/dof column of Chapter 23's headline-rule table, PDF page 49): no visible overlap.
+- **Pages inspected visually** (rendered with `pdftool.swift`, looked at by the authoring AI; PDF page numbers, final build or one with only the marker fix after it):
+  - front matter and chapter pages: 1 (cover), 2 (contents), 8 ("How to use this volume"), 14 ((20.2)–(20.3), "(Vol. II)" markers, the ⋆ marker), 17 (Chapter 20's worked examples and ASCII summary), 28 (E3.2 table and the underbraced (21.5)), 49 (Chapter 23's headline table with the overfull header), 62 (paired-count table, (24.3)–(24.4)), 72 (Chapter 25's git-evidence and H0–H5 tables), 77 and 88 (ASCII summaries of Chapters 25–26), 98 (Chapter 27's design and outcome tables);
+  - appendices: 105 (Appendix A), 117 (glossary), 135 (bibliography).
+- **Remaining cosmetic issues:**
+  - 6 of 17 code blocks are set at 5.5–6 pt because their longest line is long: all six are "F. Visual summary" ASCII blocks, legible but small in print (as in Volume II);
+  - the first bibliography page ends with a large gap because the next table row (a long entry) does not fit and moves to the next page;
+  - inline code broken at ", " shows a slightly wider space ("only_first,  only_second") from the ragged-break rule;
+  - a few nested parentheses where a source reference already sits in parentheses ("(Chapter 15 §D.6 (Vol. II))").

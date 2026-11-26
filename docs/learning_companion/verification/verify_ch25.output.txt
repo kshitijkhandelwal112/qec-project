@@ -1,0 +1,49 @@
+PASS | D.1 the plan has three commits: the plan (ee28ed2), amendment 1 (7055e87), amendment 2 (d8d931a) | ['ee28ed2', '7055e87', 'd8d931a']
+PASS | D.1 the plan's commit touches only the plan and the decisions log (no code) | ['docs/experiment_plan.md', 'logs/decisions.md']
+PASS | D.1 commit order: plan -> amendment 1 -> Phase 10 code (e10bfd1) -> E10.1 results (cbee8ee) -> E10.3 code (9033d74) -> amendment 2
+PASS | D.1 tests/test_correlated.py was first committed in e10bfd1, AFTER amendment 1 (which reports what those tests showed)
+PASS | D.1 time stamps: plan -> amendment 1 is 7.7 minutes; amendment 1 -> code 9.4 minutes; code -> E10.1 results 1.8 minutes
+PASS | D.1 both amendments only ADD lines to the plan (50 and 28 insertions, 0 deletions): the original text was not edited | ['50', '0', 'docs/experiment_plan.md'], ['28', '0', 'docs/experiment_plan.md']
+PASS | D.2 E10.3 has 36 part-A rows (18 points x 2 models), 34 part-B rows, 352 part-C rows; 954,000,000 shots
+PASS | D.2 H0 holds: 0 of 18 plain DEP/TWIN Fisher p-values below 0.01/18; smallest 0.021
+PASS | D.2 H1 holds: 0 TWIN shots (of 90,000,000) where the two decoders predict differently
+PASS | D.2 H2: supported at 18 of 18 DEP points (R 1.075 to 2.024)
+PASS | D.2 H3: supported 29, contradicted 4, undecided 1 of 34; every exception at d = 3 (so H3 as written is false) | {'supported': 29, 'contradicted': 4, 'undecided': 1}
+PASS | D.2 H3: all 26 points at d = 5 to 11 supported, R 1.25 to 4.89
+PASS | D.2 H4: supported at 8 of 8 (basis, p): the interval of R at the largest d lies above that at d = 3
+PASS | D.2 (re-reading) H4 also holds with d = 5 instead of d = 3 as the baseline: 8 of 8 | 8 of 8
+PASS | D.2 H5: supported at 1 of 6 per-shot pairs (X, 7-9: 0.00705 -> 0.00840), no estimate in the pre-set window at 5
+PASS | D.3 exact R ranges at d = 3 (CIRCUIT) from the bounds: Z 0.2849-0.2855, 0.5062-0.5137, 0.6708-0.7139; X 0.4263-0.4271, 0.6827-0.6927, 0.8404-0.8934
+PASS | D.3 at p = 0.0002 the failing single faults alone (7.731e-5 Z, 5.154e-5 X) exceed plain matching's whole upper bound (3.152e-5, 3.568e-5)
+PASS | D.3 two-term model 1/R = alpha/p + beta through the exact values at 0.0002 and 0.0005: predicts 0.69 at p = 0.001 (exact 0.67-0.71) and 0.16 at p = 0.0001 (an extrapolation) | alpha 5.151e-04, beta 0.931
+PASS | D.3 sampled change-over at d = 3: Z worse at 0.001-0.003, better at 0.004; X worse at 0.001, undecided at 0.002, better at 0.003 | Z {'0.001': 0.6748847108903867, '0.002': 0.8841064417623964, '0.003': 0.929072049341183, '0.004': 1.0274961176578057}, X {'0.001': 0.8664967653401294, '0.002': 0.9780605528740676, '0.003': 1.0370161062447019, '0.004': 1.0513137303352278}
+PASS | D.3 d = 5 pairs (E10.1 part 2b): plain fooled by 0 pairs at p = 0.001 but 24 (Z) and 300 (X) at 0.004; correlated by 1,253 / 1,109 (Z) and 1,324 / 1,279 (X) of 1.4 million
+PASS | D.4 at p = 0.003 each step of 2 in d multiplies R by Z 1.46, 1.44, 1.51, 1.39 and X 1.38, 1.47, 1.50, 1.56 | {'z': [1.46, 1.44, 1.51, 1.39], 'x': [1.38, 1.47, 1.5, 1.56]}
+     log-linear fit d = 5..11 at p = 0.003: factor per step of 2: Z 1.45, X 1.51
+PASS | D.4 a straight line in log R over d = 5..11 gives a factor of about 1.45 (Z) and 1.51 (X) per step (computed)
+PASS | D.4 at d = 9 and 11, R is larger in the X basis at 5 of 5 points; the intervals are apart at 2 (log: exploratory)
+PASS | D.4 in DEP at d = 5 and 7, R falls monotonically as p rises (1.461 -> 1.252; 2.024 -> 1.475)
+PASS | D.4 smallest correlated count in part B: 491 failures (Z, d = 11, p = 0.003); R there 4.09 (3.75-4.47)
+PASS | D.5 failed redraws of the correlated per-shot estimates: Z 2000, 2000, 963; X 2000, 1998, 0 (rule: fewer than 5% = 100)
+PASS | D.5 at the 5 pairs without an estimate the rough grid crossing lies at or above the window's upper end (Z 0.0076 > 0.007, 0.0086 > 0.0082, 0.0088 = 0.0088; X 0.0077 > 0.007, 0.0083 > 0.0082) | {'z3_5': 0.00761, 'z5_7': 0.00859, 'z7_9': 0.00881, 'x3_5': 0.00766, 'x5_7': 0.00829, 'x7_9': 0.00842}
+PASS | D.5 Z, 7-9: the fitted crossing 0.008800 sits on the window's end 0.0088, and its 'interval' [0.008721, 0.008799] does not even contain it
+PASS | D.5 plain crossings of part C equal E9.3's seeded values exactly (difference 0 at all 12, per shot and per round)
+PASS | D.5 per round (described, not part of H5): correlated crossings higher at 5 of 6 pairs, by 0.00109 to 0.00184
+PASS | D.6 E10.4 part 1: Sinter's correlated decoder 13,333 vs ours 13,335 failures in 5,000,000 shots each; Fisher p 0.995
+PASS | D.6 E10.4 part 2: correlated failing pairs 220 at p = 0.019 and 216 at 0.023 (plain 280 throughout); L rises by 0.031
+PASS | D.6 E10.4 part 2: all 12 sampled counts of E10.3 lie inside the exact bounds for up to 5 faults (smallest p-value 0.93)
+PASS | D.6 E10.5: 0 of 34 disagree (limit 0.01/34); 2 below 0.05 (chance of >= 2: 0.51); smallest 0.0025 at X, d = 7, p = 0.004
+PASS | D.6 a smallest p-value of 0.0025 among 34 independent tests happens in about 8% of runs: 1 - (1 - 0.0025)^34 = 0.082
+PASS | D.6 the low sample: 4,962 plain failures where E9.3's rate predicts 5,189: 3.2 standard deviations low
+PASS | D.6 R at that point is hardly affected: 2.011 in E10.3, 1.950 (1.920-1.981) in E10.4; the E10.3 interval (1.939-2.086) overlaps
+PASS | D.7 Phase 10 sampled about 2.76e9 shots: E10.1 1.789e9 + E10.3 0.954e9 + E10.4 1e7 + Sinter 4e6 (pilot not counted)
+     pilot columns: ['basis', 'distance', 'rounds', 'p', 'decoder', 'shots', 'count', 'discards', 'seconds', 'model', 'rate', 'wilson_low', 'wilson_high']
+PASS | Example 25.3 exact mid-values (Z): R = 0.2852 at 0.0002 and 0.5100 at 0.0005
+     Ex 25.5: alpha 2.965e-04, beta 0.861, R(0.001) 0.864
+PASS | Ex 25.5 X basis two-term model predicts R(0.001) inside the exact range 0.8404-0.8934 (computed) | 0.864
+PASS | Ex 25.6 c from d = 5 and 11 (Z, p = 0.003): 1.444 per step; 'prediction' for d = 13: 5.91 (a hypothesis, not a result) | 1.4444, 5.910
+PASS | Ex 25.7 34 tests at 0.05: P(>= 2) = 0.51, P(>= 5) = 0.026 | 0.0259
+PASS | Ex 25.10 H4 with d = 7 as baseline (6 combinations where a larger d exists): 6 of 6 | 6 of 6
+PASS | Ex 25.9 the closest miss: Z, 7-9 with 963 failed redraws (48%)
+
+All checks passed.

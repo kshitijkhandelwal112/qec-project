@@ -1,0 +1,24 @@
+PASS | D.1 the Phase 10 plan has 12 numbered sections, from 'The question in plain words' to 'Amendments' | ['The question in plain words', 'What is known already, and what would be ours', 'Noise models', 'Decoders', 'Variables', 'Metric and uncertainty', 'Hypotheses and how each is decided', 'The experiments', 'What will be reported whatever happens', 'Known limits before starting', 'Order of work', 'Amendments']
+PASS | D.2 a reusable, reproducible baseline for r = d exists: 440 seeded points (d = 3..11, both bases, 44 p), each with its Stim seed
+PASS | D.3 Phase 9 cost guide (plain, per million shots, p <= 0.012): 0.8, 6.2, 22.7, 59.1, 134.2 core-seconds for d = 3..11
+PASS | D.3 Phase 10 pilot: correlated decoding costs 2.2 to 3.3 times plain decoding
+     cost ~ d^k over d = 5..11: k = 3.88
+PASS | D.3 cost grows roughly like d^3.9 over d = 5..11 (log-log slope 3.88; computed) | 3.88
+PASS | D.3 design A budget (assumed cost x2 for r = 2d): 2 x 88.8 = 177.6 core-s per p and basis; 44 p x 2 bases = 4.3 core-hours (26 min on 10 cores), plus a pilot | 15627 core-s
+PASS | D.3 E9.3 (seeded, per shot) pair-crossing bootstrap sd: 2.1e-5 to 2.8e-5, mean 2.50e-5 | 2.09e-05..2.84e-05, mean 2.50e-05
+PASS | D.4 smallest shift between two independent crossings detectable with alpha = 0.01/6 (two-sided), power 80%: 1.4e-4 (2.3% of 0.0062) | z_a 3.14, delta 1.41e-04
+PASS | D.4 the rule's family-wise false-alarm rate is at most 0.01 (Bonferroni over 6 comparisons); exactly 1 - (1 - 0.01/6)^6 = 0.00996 if independent
+PASS | D.4 power against a shift of 2e-4 (about 3% of the crossing): above 0.99 | 0.9938
+     toy crossings (x = p/p_th): r = d [0.6002, 0.7144, 0.7779]; r = 2d [0.6002, 0.7144, 0.7779]; r = 9 fixed [1.0, 1.0, 1.0]
+PASS | D.5 toy model, exact conversion (A = 0.002): r = d and r = 2d give nearly the same per-shot crossings (within 1%), both near d/(d+2)
+PASS | D.5 toy model: with a fixed r for all d, the per-shot crossing sits at the per-round crossing x = 1 (within 1%)
+PASS | D.5 E9.3's measured per-shot/per-round crossing ratios (0.50, 0.63, 0.70) are below the toy's 0.60, 0.71, 0.78: the toy is not quantitative, which is why design A tests it instead of assuming it | [0.504, 0.631, 0.702]
+     d = 13 (Z, p = 0.003; HYPOTHESIS): plain 7.28e-05, correlated 1.23e-05, shots for 1000 correlated failures 8.11e+07, cost 224 core-s per million, 5.0 core-hours
+PASS | D.6 design B estimate (extrapolated; HYPOTHESIS): at d = 13, p = 0.003 (Z) about 8e-5 plain and 1.3e-5 correlated failures per shot; about 7-8e7 shots for 1000 correlated failures; roughly 4-6 core-hours per (basis, p) | 7.28e-05, 1.23e-05, 8.11e+07, 5.0 h
+PASS | D.6 with about 1000 correlated failures (and 5,900 plain) the relative half-width of R's 95% interval is about 6% (se of log R 0.031) | se 0.0311, half-width 0.063
+PASS | Ex 27.4 cost of one more distance (d = 13) on Phase 9's grid, one sampler, both bases: about 6.5 core-hours (Chapter 23)
+PASS | Ex 27.5 with 4e6 shots per point the detectable shift of D.4 halves to 7.1e-5 (sd scales as 1/sqrt(shots); assumption) | 7.06e-05
+PASS | Ex 27.5 four times the shots costs four times as much: 4 x 4.3 = 17.4 core-hours for design A
+PASS | Ex 27.7 about 420 correlated failures give R's 95% interval about +-10% (plain/correlated ~ 6, both ~ 0.55 x correlated) | 416
+
+All checks passed.

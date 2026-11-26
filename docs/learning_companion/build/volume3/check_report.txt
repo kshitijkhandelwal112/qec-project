@@ -1,0 +1,22 @@
+PDF: QEC_Volume_III_Noise_Thresholds_Experiments.pdf, 143 pages, 595 x 842 pt; outline entries: 253
+Top-level outline: p8 How to use this volume; p10 Noise Models Revisited: Code Capacity, Phenomenological, Circuit Level; DEP and TWIN; p23 Monte Carlo Statistics for Rare Failures: Intervals, Tests, Multiple Comparisons, Exact Bounds; p36 Thresholds: Theory, Finite-Size Crossings, Per Shot vs Per Round, Fits and the Bootstrap; p48 The Phase 9 Investigation, Read Critically; p59 Correlated Errors, Correlated Matching and Paired Comparisons; p70 The Phase 10 Investigation, Read Critically; p83 Reproducibility, Testing and What Evidence Means; p93 Designing Follow-Up Investigations; p105 Solutions to the exercises; p117 Glossary; p135 Bibliography
+H9: chapter numbers printed on the first page of each chapter: 20, 21, 22, 23, 24, 25, 26, 27
+H3: 2367 source items compared; 1 matched with one word differing (S3)
+H3 fallbacks: 1 items matched with spaces removed (S6), 0 table cells matched word by word (S7); both listed for a human look
+H4: 19 equation tags checked
+H5: exercises/solutions per chapter 20: 12/12, 21: 12/12, 22: 12/12, 23: 11/11, 24: 11/11, 25: 11/11, 26: 10/10, 27: 10/10
+H6: 3 LaTeX-like tokens accepted because they occur verbatim in a source code block
+S1 overfull hboxes: 1 in total, 1 wider than 1pt, 0 wider than 5pt
+H10/H11: 403 link annotations, 0 dangling; 72 in-volume references in chapters and solutions, 72 reference links in the whole intermediate document (glossary included)
+H12: doubled markers 0, markers inside a range 0 (both must be 0)
+H12: Volume I references 28, '(Vol. I)' markers 28; Volume II references 32, '(Vol. II)' markers 32
+H13: contents checked for chapters 20, 21, 22, 23, 24, 25, 26, 27
+
+No HARD problems.
+
+SOFT notes (5):
+S5 confirmed by eye (see CONFIRMED_BY_EYE): Ch 25: 'post hoc e10 4 ours sinter s 13'
+S5 confirmed by eye (see CONFIRMED_BY_EYE): Ch 26: 'limits passing tests miss c7 summarise c12 break'
+S3 one word differs (glyph merge or extraction): Bibliography: '1103 physreva 70 052328 arxiv quant ph 0406196'
+S6 found only with spaces removed (word broken across lines, e.g. a URL): Bibliography: 'error correction https www preskill caltech edu ph219'
+S1 overfull 4.9pt at .tex line 3550: '\\(\\chi^2/\\text{dof}\\)'

@@ -1,0 +1,191 @@
+Real runs of two repository commands for Chapter 26 (session 12, 2026-11-26), on commit 249540b.
+Both wrote only outside the repository (reproduction: the session scratchpad; planted bugs: a temporary copy of src/ and tests/).
+git status was saved before and after: the only differences are the companion's own new files created meanwhile, listed at the end
+(the background job's final exit code 1 came from that diff, not from either check).
+
+=== python scripts/reproduce_all.py --only phase3_calibration phase9_bootstrap_calibration phase10_crosscheck report_is_up_to_date --output-dir <scratchpad>/reproduced ===
+4 steps, about 48 s on 10 cores (rough)
+   1. phase3_calibration             run           12 s  E3.2: calibration of the samplers
+   2. phase9_bootstrap_calibration   run           24 s  E9.4: bootstrap intervals on synthetic data
+   3. phase10_crosscheck             run            6 s  E10.5: cross-check (reads saved results, no sampling)
+   4. report_is_up_to_date           check          6 s  REPORT.md against its template and the saved results
+[1/4] phase3_calibration ...
+      OK in 8.3 s, CSV identical   (log: <scratchpad>/reproduced/logs/phase3_calibration.txt)
+[2/4] phase9_bootstrap_calibration ...
+      OK in 17.5 s, CSV identical   (log: <scratchpad>/reproduced/logs/phase9_bootstrap_calibration.txt)
+[3/4] phase10_crosscheck ...
+      OK in 0.2 s, CSV identical   (log: <scratchpad>/reproduced/logs/phase10_crosscheck.txt)
+[4/4] report_is_up_to_date ...
+      OK in 0.1 s   (log: <scratchpad>/reproduced/logs/report_is_up_to_date.txt)
+
+# Reproduction report (quick tier)
+
+Git commit 249540b0505bde1990c38fbe550e92ee1d88fb7b, clean tree.
+
+All 4 steps OK.
+
+| Step | Status | Seconds | Against the saved CSV | Verdict of the new run |
+|---|---|---|---|---|
+| phase3_calibration | OK | 8.3 | identical | CALIBRATED |
+| phase9_bootstrap_calibration | OK | 17.5 | identical | CALIBRATED |
+| phase10_crosscheck | OK | 0.2 | identical | - |
+| report_is_up_to_date | OK | 0.1 | - | - |
+
+written to <scratchpad>/reproduced/reproduce_report.md
+python scripts/reproduce_all.py --only phase3_calibration  phase10_crosscheck  143.41s user 2.49s system 553% cpu 26.337 total
+reproduce exit 0
+
+=== python scripts/mutation_check.py (complete output) ===
+CAUGHT | rref: also clears the pivot row itself | 1 failed, 7 passed in 0.10s
+CAUGHT | wilson_interval: wrong constant in the half-width | 1 failed, 14 passed in 0.99s
+CAUGHT | binomial tails: stop summing far too early | 1 failed, 9 passed in 0.08s
+CAUGHT | Hamming code: one wrong entry in the check matrix | 1 failed, 1 passed in 0.10s
+CAUGHT | count_block_errors: compares with the received word | 1 failed, 19 passed in 0.15s
+CAUGHT | apply_gate: forget to move the axes back | 1 failed, 4 passed in 0.11s
+CAUGHT | sample_bitstrings: reversed qubit order | 1 failed, 21 passed in 0.31s
+CAUGHT | project: forget to renormalise | 1 failed, 17 passed in 0.14s
+CAUGHT | T gate: wrong angle | 1 failed, 237 passed in 20.11s
+CAUGHT | Pauli product: wrong sign for XY | 1 failed, 4 passed in 0.11s
+CAUGHT | paulis_commute: parity inverted | 1 failed, 7 passed in 0.12s
+CAUGHT | depolarizing: p/4 per Pauli instead of p/3 | 1 failed in 0.10s
+CAUGHT | two_qubit_depolarizing: p/16 instead of p/15 | 1 failed, 1 passed in 0.10s
+CAUGHT | has_z: treats X as a phase flip | 1 failed, 17 passed in 0.14s
+CAUGHT | sample_codes: ignores the probabilities | 1 failed, 19 passed in 0.14s
+CAUGHT | summarise: no Bonferroni correction | 1 failed, 2 passed in 0.05s
+CAUGHT | summarise: counts certain outcomes as possible chance misses | 1 failed, 5 passed in 0.08s
+CAUGHT | label_to_xz: Y loses its phase-flip part | 1 failed, 15 passed in 0.15s
+CAUGHT | measure_pauli: probabilities of +1 and -1 swapped | 1 failed, 18 passed, 1 warning in 0.16s
+CAUGHT | syndrome: X and Z parts of the stabilizers swapped | 1 failed, 6 passed in 0.49s
+CAUGHT | decoder table: not the lightest error | 1 failed, 6 passed in 0.50s
+CAUGHT | failure rule: only checks one logical operator | 1 failed, 15 passed in 0.53s
+CAUGHT | Shor encoding: one Hadamard missing | 1 failed, 3 passed in 0.48s
+CAUGHT | ancilla circuit: a CNOT from the wrong qubit | 1 failed, 8 passed in 0.55s
+CAUGHT | commutation_matrix: x and z halves not swapped | 1 failed, 3 passed in 0.10s
+CAUGHT | in_group: always says yes | 1 failed, 8 passed in 0.11s
+CAUGHT | css_check_matrix: accepts checks that anticommute | 1 failed, 16 passed in 0.14s
+CAUGHT | distance: counts stabilizers as logical operators | 1 failed, 13 passed in 0.13s
+CAUGHT | logical_operators: remaining strings are not adjusted | 1 failed, 11 passed in 0.12s
+CAUGHT | Steane encoding: a CNOT to the wrong qubit | 1 failed, 29 passed in 2.57s
+CAUGHT | encode: stored qubit placed on the wrong wire | 1 failed, 2 passed in 0.49s
+CAUGHT | record_distribution: probabilities not multiplied along a branch | 1 failed, 1 passed in 0.10s
+CAUGHT | failed_shots: needs both logical checks to be wrong | 1 failed, 2 passed in 0.85s
+CAUGHT | memory_circuit: logical X paired with Z on the reference | 1 failed, 1 passed in 0.47s
+CAUGHT | table_logical_flips: the two answers swapped | 1 failed, 488 passed, 19 skipped in 24.72s
+CAUGHT | tableau CNOT: sign rule wrong | 1 failed, 1 passed in 0.09s
+CAUGHT | tableau Y gate: sign rule wrong | 1 failed, 15 passed in 0.10s
+CAUGHT | tableau phase rule: Y times something has the wrong sign | 1 failed in 0.09s
+CAUGHT | tableau measurement: certain outcomes always reported as 0 | 1 failed, 1 passed in 0.09s
+CAUGHT | tableau measurement: other rows not updated after a random outcome | 1 failed, 1 passed in 0.09s
+CAUGHT | rotated_layout: X and Z squares swapped | 1 failed, 38 passed in 0.19s
+CAUGHT | rotated_layout: two-qubit X checks on the wrong sides | 1 failed, 38 passed in 0.19s
+CAUGHT | logical_labels: logical Z on a column instead of a row | 1 failed, 38 passed in 0.19s
+CAUGHT | expected_counts: too many detectors | 1 failed in 0.15s
+CAUGHT | circuit_counts: takes Stim's num_qubits as the number of qubits | 1 failed, 3 passed in 0.14s
+CAUGHT | checks_from_circuit: control and target mixed up | 1 failed, 51 passed in 0.32s
+CAUGHT | memory_circuit: p does not reach the reset noise | 1 failed, 89 passed in 0.47s
+CAUGHT | noise_locations: a two-qubit error split into two single ones | 1 failed, 98 passed in 0.94s
+CAUGHT | fault_paulis: two-qubit depolarizing with p/16 | 1 failed, 97 passed in 0.94s
+CAUGHT | with_fault: the error is placed at the end of the circuit | 1 failed, 82 passed in 0.39s
+CAUGHT | run_once: accepts random detectors | 1 failed, 96 passed in 0.94s
+CAUGHT | count_detection_events: only the last batch is counted | 1 failed, 82 passed in 0.40s
+CAUGHT | detection_probabilities: probabilities added, no odd-number rule | 1 failed, 99 passed in 0.93s
+CAUGHT | stabilizer_code: logical X and Z swapped | 1 failed, 184 passed in 15.36s
+CAUGHT | syndrome_index: last check most significant | 1 failed, 1 passed in 0.41s
+CAUGHT | surface_problems: X errors paired with the X checks | 1 failed in 0.41s
+CAUGHT | code_problems: X errors paired with the logical operator made of X | 1 failed, 2 passed in 0.75s
+CAUGHT | LookupDecoder: ties between logical classes never reported | 1 failed, 16 passed in 1.27s
+CAUGHT | MatchingDecoder: checks given to PyMatching in the wrong order | 1 failed, 19 passed in 1.27s
+CAUGHT | UnionFindDecoder: clusters grow a whole edge per step | 1 failed, 30 passed in 1.33s
+CAUGHT | UnionFindDecoder: peeling does not pass the defect to the parent | 1 failed, 20 passed in 1.28s
+CAUGHT | failures: looks at the error only, ignoring the correction | 1 failed, 24 passed in 1.29s
+CAUGHT | failing_counts: counts the successes | 1 failed, 24 passed in 1.28s
+CAUGHT | class_weights: weight of the upper block of qubits forgotten | 1 failed, 30 passed in 1.57s
+CAUGHT | pauli_failures: needs both letters to fail | 1 failed, 65 passed in 4.58s
+CAUGHT | rate_from_counts: wrong power for the unaffected qubits | 1 failed, 36 passed in 3.33s
+CAUGHT | break_even: bisection goes the wrong way | 1 failed, 36 passed in 3.30s
+CAUGHT | count_stim_failures: counts the correct predictions | 1 failed, 94 passed in 6.67s
+CAUGHT | two_sample_p_value: only the lower tail is added | 1 failed, 33 passed in 1.73s
+CAUGHT | evaluate_bounds: the upper bound is tested against the lower one | 1 failed, 8 passed in 0.08s
+CAUGHT | summarise_comparisons: no Bonferroni correction | 1 failed, 10 passed in 0.09s
+CAUGHT | fault_list: flips of the observable dropped | 1 failed, 99 passed in 7.55s
+CAUGHT | fault_number_distribution: the chance of no fault is not reduced | 1 failed, 100 passed in 7.58s
+CAUGHT | fault_set_terms: forgets that the other faults must not happen | 1 failed, 101 passed in 9.05s
+CAUGHT | failure_bounds: upper bound equal to the lower bound | 1 failed, 107 passed in 7.57s
+CAUGHT | per_shot_rate: factor 2 forgotten | 1 failed in 0.60s
+CAUGHT | per_round_rate: simply divides by the number of rounds | 1 failed, 26 passed in 0.60s
+CAUGHT | per_round_sigma: slope without the division by rounds | 1 failed, 30 passed in 0.61s
+CAUGHT | task: the error list is not decomposed | 1 failed, 52 passed in 5.61s
+CAUGHT | sweep_tasks: always three rounds | 1 failed, 52 passed in 5.46s
+CAUGHT | collect: counts the shots that were decoded correctly | 1 failed, 54 passed in 5.95s
+CAUGHT | seeded_sweep: every point uses seed 0 | 1 failed, 51 passed in 5.42s
+CAUGHT | fit_log_curve: points outside the window are used too | 1 failed, 33 passed in 0.61s
+CAUGHT | fit_log_curve: error bars ignored | 1 failed, 33 passed in 0.61s
+CAUGHT | curve_crossing: several crossings accepted | 1 failed, 36 passed in 0.60s
+CAUGHT | scaling_curve: distance to the power nu instead of 1/nu | 1 failed, 44 passed in 3.84s
+CAUGHT | scaling_fit: chi-square adds misfits without squaring | 1 failed, 46 passed in 3.89s
+CAUGHT | bootstrap_counts: nothing is redrawn | 1 failed, 40 passed in 0.60s
+CAUGHT | percentile_interval: wrong percentiles | 1 failed, 42 passed in 0.60s
+CAUGHT | bootstrap_estimates: the per-round conversion is skipped | 1 failed, 48 passed in 4.73s
+CAUGHT | bootstrap_estimates: points outside the window are kept | 1 failed, 49 passed in 5.16s
+CAUGHT | uncorrelated_twin: X part with probability p/3 | 1 failed, 73 passed in 6.59s
+CAUGHT | uncorrelated_twin: repeat blocks are copied unchanged | 1 failed, 73 passed in 6.50s
+CAUGHT | uncorrelated_twin: two-qubit noise is let through | 1 failed, 74 passed in 6.49s
+CAUGHT | noise_model_circuit: the twin is the dep circuit | 1 failed, 73 passed in 6.52s
+CAUGHT | stim_matching: the graph is never prepared for correlations | 1 failed, 83 passed in 7.07s
+CAUGHT | predict: the correlated option is not passed on | 1 failed, 83 passed in 7.19s
+CAUGHT | count_paired_failures: 'only plain' counts every plain failure | 1 failed, 97 passed in 7.88s
+CAUGHT | count_paired_failures: 'only correlated' counts the shared failures | 1 failed, 97 passed in 7.70s
+CAUGHT | fault_set_terms: always the plain decoder | 1 failed, 90 passed in 7.61s
+CAUGHT | failure_bounds: the choice of decoder is not passed on | 1 failed, 90 passed in 7.67s
+CAUGHT | paired_p_value: one-sided | 1 failed, 101 passed in 7.89s
+CAUGHT | paired_ratio_interval: shared failures counted as noise | 1 failed, 104 passed in 7.90s
+CAUGHT | paired_ratio_interval: ratio upside down | 1 failed, 104 passed in 7.86s
+CAUGHT | paired_verdict: the direction is ignored | 1 failed, 112 passed in 9.59s
+CAUGHT | paired_verdict: the limit is ignored | 1 failed, 112 passed in 9.58s
+CAUGHT | task: the choice of Sinter decoder is ignored | 1 failed, 111 passed in 9.08s
+CAUGHT | paired_sweep: every point uses seed 0 | 1 failed, 108 passed in 8.33s
+CAUGHT | paired_sweep: always the circuit model | 1 failed, 108 passed in 8.39s
+CAUGHT | select: every step is taken whatever its tier | 1 failed, 2 passed, 2 skipped in 0.07s
+CAUGHT | select: the planted-bug check is always added | 1 failed, 4 passed, 2 skipped in 0.07s
+CAUGHT | select: unknown step names are not noticed | 1 failed, 6 passed, 2 skipped in 0.07s
+CAUGHT | command: a run writes into the committed results | 1 failed, 8 passed, 2 skipped in 0.07s
+CAUGHT | command: a redraw overwrites the committed figure | 1 failed, 10 passed, 2 skipped in 0.07s
+CAUGHT | check_output_dir: only the folder itself is protected, not what is inside it | 1 failed, 17 passed, 2 skipped in 0.08s
+CAUGHT | compare_csv: a changed count is called identical | 1 failed, 19 passed, 2 skipped in 0.08s
+CAUGHT | compare_csv: integer counts are compared with the tolerance of floats | 1 failed, 22 passed, 2 skipped in 0.09s
+CAUGHT | compare_csv: the tolerance for floats is far too wide | 1 failed, 21 passed, 2 skipped in 0.09s
+CAUGHT | judge: a real difference is accepted as well | 1 failed, 31 passed, 2 skipped in 0.09s
+CAUGHT | stale_files: the raw-count files are left in the output folder | 1 failed, 12 passed, 2 skipped in 0.08s
+CAUGHT | compare_csv: every column is named as changed | 1 failed, 18 passed, 2 skipped in 0.08s
+CAUGHT | compare_csv: timing columns are compared too | 1 failed, 24 passed, 2 skipped in 0.09s
+CAUGHT | judge: an unseeded step must reproduce its counts too | 1 failed, 31 passed, 2 skipped in 0.10s
+CAUGHT | judge: the verdict of the new run is ignored | 1 failed, 33 passed, 2 skipped in 0.10s
+CAUGHT | total_minutes: counts steps instead of minutes | 1 failed, 2 passed, 2 skipped in 0.07s
+CAUGHT | format_shots: scientific notation from a thousand on | 1 failed, 4 passed in 0.06s
+CAUGHT | format_interval: the two ends are swapped | 1 failed, 10 passed in 0.06s
+CAUGHT | markdown_table: a row of the wrong length is accepted | 1 failed, 13 passed in 0.06s
+CAUGHT | milestones: the last phase asked for is dropped | 1 failed, 17 passed in 0.06s
+CAUGHT | milestones: an INCOMPLETE status is not recognised | 1 failed, 16 passed in 0.06s
+CAUGHT | milestone_summary: says nothing is incomplete whatever the log says | 1 failed, 18 passed in 0.06s
+CAUGHT | crossings_table: per shot and per round swapped | 1 failed, 21 passed in 0.06s
+CAUGHT | ratio_table: R rounded to one digit | 1 failed, 22 passed in 0.06s
+CAUGHT | render: a value with a placeholder inside is accepted | 1 failed, 30 passed in 0.07s
+CAUGHT | placeholders: names are repeated and unsorted | 1 failed, 31 passed in 0.07s
+CAUGHT | missing_paths: reports the files that exist | 1 failed, 32 passed in 0.07s
+CAUGHT | missing_paths: patterns with a star are checked as files | 1 failed, 32 passed in 0.07s
+CAUGHT | decoder_table: the ratio is upside down | 1 failed, 24 passed in 0.07s
+CAUGHT | overview: counts all points as disagreeing | 1 failed, 26 passed in 0.07s
+CAUGHT | p10_crossings_table: a missing estimate is shown as the plain one | 1 failed, 25 passed in 0.08s
+140 of 140 planted bugs were caught
+python scripts/mutation_check.py  521.63s user 28.87s system 102% cpu 8:59.31 total
+mutation exit 0
+
+=== git status --short: lines present after the runs but not before ===
+0a1,7
+> ?? docs/learning_companion/03_volume_experiments/ch25_phase10_critical.md
+> ?? docs/learning_companion/03_volume_experiments/ch26_reproducibility_evidence.md
+> ?? docs/learning_companion/03_volume_experiments/solutions/ch25_solutions.md
+> ?? docs/learning_companion/verification/verify_ch25.output.txt
+> ?? docs/learning_companion/verification/verify_ch25.py
+> ?? docs/learning_companion/verification/verify_ch26.output.txt
+> ?? docs/learning_companion/verification/verify_ch26.py

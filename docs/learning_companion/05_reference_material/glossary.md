@@ -1,11 +1,12 @@
 # Glossary
 
-*Version 1.9 (2026-11-26; Chapter 22–24 terms added and provisional entries confirmed, session 11). Previous: 1.8 (Chapters 20–21, session 10); 1.7 (Chapters 18–19, session 6). Terms in alphabetical order, with the chapter that defines them ([Ch n]) or the project
+*Version 2.0 (2026-11-26; Chapter 25–27 terms added; Volume III complete, session 12). Previous: 1.9 (Chapters 22–24, session 11); 1.8 (Chapters 20–21, session 10); 1.7 (Chapters 18–19, session 6). Terms in alphabetical order, with the chapter that defines them ([Ch n]) or the project
 explanation ([PE §n]). Terms from chapters not yet written are given a short provisional definition, marked
 (prov.), to be checked when the chapter is written (none left after session 11).*
 
 | Term | Definition | Where |
 |---|---|---|
+| Amendment (to a plan) | A dated addition to a committed plan, made after something was learned; the original text is not edited (Phase 10: two amendments, 50 and 28 lines added, 0 deleted) | [Ch 25 §D.1] |
 | Ancilla (measure qubit) | Helper qubit used to measure a check without measuring data qubits directly: $\lvert0\rangle$ and CNOTs onto it for Z-type checks, $\lvert+\rangle$ and CNOTs from it for X-type checks; in the surface code, one per check, at even coordinates | [Ch 6 §D.7], [Ch 8 §D.4], [Ch 16 §D.2, §D.6], [PE §8] |
 | Anticommute | $AB = -BA$; two different non-identity Paulis on one qubit do | [Ch 6 §D.2] |
 | Augmented matrix $[A \mid b]$ | Matrix with the right-hand side appended, row-reduced to solve $Ax = b$ | [Ch 3 §D.7] |
@@ -20,6 +21,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Bootstrap | Estimate uncertainty by recomputing an estimate on resampled data. Phase 9 uses the parametric version: every count redrawn as Binomial($n$, $k/n$), the whole estimate repeated 2,000 times, middle 95% kept. Covers sampling noise only; calibrated when the model is right (E9.4) | [Ch 22 §D.7], [PE §3.2] |
 | Boundary (surface code) | A side of the patch. Top and bottom carry $X$-type side checks, left and right $Z$-type ones; $\bar Z$ (a row) runs from the left to the right side, $\bar X$ (a column) from top to bottom. A fault next to a side can fire a single detector ("paired with the boundary") | [Ch 16 §D.3], [Ch 17 §D.4] |
 | Break-even (pseudo-threshold) | Error rate below which one particular code beats an unprotected (qu)bit; not a threshold (Shor code: 0.1049 under code-capacity depolarizing noise) | [Ch 2 §D.4], [Ch 9 §D.8] |
+| Budget rule | A rule written before a pilot that turns measured costs into a run size, with an ordered list of cuts if the estimate exceeds a limit (E10.2: 128 → 80 minutes) | [Ch 27 §D.3] |
 | Check matrix $H = (H_X\|H_Z)$ | One row $(x\|z)$ per stabilizer generator; rank gives $k = n - \operatorname{rank}H$, $H\Lambda H^T = 0$ tests commutation, $s = H\Lambda e^T$ gives syndromes | [Ch 12 §D.4–D.5] |
 | $\chi^2$ per degree of freedom | Sum of squared misfits in standard errors divided by (points − parameters); about 1 for a correct model. E9.3's scaling fits: 41–156 | [Ch 22 §D.6] |
 | Circuit-level noise | Gates, resets and measurements can fail. In the repository: Stim's four noise arguments all set to $p$; 197 noise locations for $d = r = 3$. Waiting measure qubits get no error of their own | [Ch 7 §D.7], [Ch 20 §D.1–D.2] |
@@ -35,6 +37,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Commute | $AB = BA$ | [Ch 6 §D.2] |
 | Concatenation | Building a code by encoding each qubit of an outer code with an inner code (Shor = phase-flip code of bit-flip codes) | [Ch 9 §D.2] |
 | Confidence interval (95%) | Range from a recipe that contains the true value in 95% of repetitions | [Ch 1 §D.7] |
+| Confirm (a result) | Obtain it again with other code or by other people; tests the idea, not only the program. Not done for any repository result | [Ch 26 §D.1] |
 | Conjugate transpose $A^\dagger$ | Transpose and complex-conjugate every entry | [Ch 6 §D.1] |
 | Conjugation $UPU^\dagger$ | The error after gate $U$ equivalent to error $P$ before it | [Ch 6 §D.7] |
 | Control experiment | A run that changes exactly one ingredient and keeps everything else a method could see (TWIN removes the X/Z link only) | [Ch 24 §D.6] |
@@ -54,9 +57,11 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | DEP / TWIN | Phase 10's reduced noise models: data `DEPOLARIZE1(p)` plus measurement flips (DEP), or the same with independent `X_ERROR(2p/3)` and `Z_ERROR(2p/3)` (TWIN). Same marginals, no X/Z link in TWIN; plain matching fails equally often in both (Theorem 20.1) | [Ch 20 §D.5], [PE §3.3] |
 | Depolarizing noise (repo convention) | With probability $p$, apply X, Y or Z, each with $p/3$; flips a given readout with $2p/3$; fully mixing at $p = 3/4$ | [Ch 7 §D.2–D.5] |
 | Destabilizer | Partner row of a tableau, used to make measurements fast (Aaronson–Gottesman) | [Ch 14 §D.4] |
+| Detectable shift | The smallest effect a test finds with a stated power at a stated level; e.g. 1.4e-4 for a crossing with 1e6 shots per point. "No difference detected" means no difference larger than this | [Ch 27 §D.4] |
 | Detector / detection event | Parity (XOR) of measurements that is deterministic without noise, reported relative to its noiseless value / a detector that reported 1; in a memory experiment, "this check changed since the last round" (or disagrees with the start or the final readout) | [Ch 15 §D.3], [Ch 17 §D.2], [PE §3.1] |
 | Detector error model (DEM) | Stim's list of independent error mechanisms `error(P) D.. L..`: probability, detectors fired, observables flipped; mechanisms with equal symptoms are merged, $1-2P = \prod(1-2p_i)$ | [Ch 15 §D.5] |
 | Diagonal (space-time) edge | An edge joining detectors in different places **and** different slices, caused by a fault in the middle of a round; absent from phenomenological noise | [Ch 20 §D.3] |
+| Dirty flag (`git_dirty`) | Whether code under `src/`, `scripts/` or `pyproject.toml` differed from the recorded commit when a run started (`provenance.git_is_dirty`); False in all 23 results files | [Ch 26 §D.2] |
 | Discordant shots | Shots on which exactly one of two decoders fails; the only ones McNemar's test uses | [Ch 24 §D.3–D.4] |
 | Discretisation of errors | Measuring the syndrome turns any single-qubit error into one Pauli on that qubit, with probability $\lvert c_P\rvert^2$; so correcting $X, Y, Z$ suffices | [Ch 9 §D.6] |
 | Distance (quantum code) | Smallest weight of a logical operator; $[[n,k,d]]$ notation. Three-qubit code: 1 (3 against bit flips only); Shor code: 3 | [Ch 8 §D.5], [Ch 9 §D.3] |
@@ -78,6 +83,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Fisher's exact test | Two-sample test of equal rates using the hypergeometric distribution of one sample's failures given the total (`stats.two_sample_p_value`) | [Ch 21 §D.4] |
 | Five-qubit code $[[5,1,3]]$ | Smallest code correcting any single-qubit error; generators are the cyclic shifts of `XZZXI`; not CSS; perfect | [Ch 11 §D.9] |
 | Follow-up rule | Replicate a run if the number of 95% interval misses is improbably large (chance below 1%) | [Ch 10 §D.4], [Ch 21 §D.6] |
+| Generated report | A document whose numbers are filled from the data by code (`REPORT.md` from `docs/report_template.md`, 88 holes); protects numbers, not sentences | [Ch 26 §D.4] |
 | Generator matrix $G$ | Rows form a basis of a linear code; encoding $c = mG$ | [Ch 4 §D.2] |
 | Generators (of a group) | A list whose products give the whole group; $m$ independent commuting self-inverse generators give $2^m$ elements | [Ch 11 §D.3] |
 | GF(2) | The field $\{0,1\}$ with XOR as addition and AND as multiplication | [Ch 3 §D.1] |
@@ -109,6 +115,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Memory experiment | Store a known logical state, run rounds of error correction, check it at the end; in Stim: reset the data, $r$ rounds of checks, read the data in the same basis | [Ch 17 §D.1], [PE §3.1] |
 | Minimum-weight decoder | Returns a lightest correction with the given syndrome; the most likely error under independent noise with $p < \frac12$. Lookup and equal-weight MWPM are both minimum weight | [Ch 18 §D.2–D.3] |
 | Monte Carlo simulation | Estimating a probability by repeating a random experiment many times | [Ch 1 §D.5] |
+| Mutation testing (planted bugs) | Change one line of the library at a time and check that a test fails (`scripts/mutation_check.py`: 140 planted bugs, all caught in session 12); a spot check, not proof | [Ch 14 §D.7], [Ch 26 §D.3] |
 | MWPM | Minimum-weight perfect matching: pair defects with each other or the boundary at minimum total path weight; with equal weights it is a minimum-weight decoder (Theorem 19.1), with weights $\log\frac{1-P}{P}$ it finds the most likely set of errors | [Ch 19 §D.1–D.2] |
 | $[[n,k,d]]$ | Quantum code with $n$ physical qubits, $k$ logical qubits, distance $d$ | [Ch 11 §D.8] |
 | No-cloning theorem | An unknown quantum state cannot be copied | [Ch 5 §5.9], QFF P3 §1.5 |
@@ -117,6 +124,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Normalizer $N(\mathcal S)$ | Pauli operators commuting with every stabilizer (zero syndrome); $4^n/2^m$ strings; the null space of $H\Lambda$ | [Ch 11 §D.7], [Ch 12 §D.6] |
 | Null space | All $x$ with $Ax = 0$; has $2^{n - \mathrm{rank}}$ elements over GF(2) | [Ch 3 §D.7] |
 | Observable (Stim) | Set of measurements whose XOR is the logical value, reported as a flip relative to the noiseless circuit; a decoder predicts it | [Ch 15 §D.3] |
+| Outcome table | A table, written before a run, of what each possible result would mean (Ch 27 design A) | [Ch 27 §D.5] |
 | Pair-crossing estimator | Fit $\log P_L$ as a quadratic in $\log p$ for two distances inside a fixed window and solve where the fits are equal (`threshold.pair_crossing`) | [Ch 22 §D.5] |
 | Paired comparison | Two methods evaluated on exactly the same samples; shots where both fail cancel, so the variance of the difference is about $b + c$ (E10.1: 6.4 times fewer shots than separate samples) | [Ch 24 §D.3] |
 | Pairing (with boundary) | Split of the defects into pairs and singletons matched to the boundary; there are $I(k)$ of them (involution numbers) | [Ch 19 §D.1] |
@@ -136,9 +144,11 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Pilot run | A separate small run whose only job is to choose the settings (here: the fit windows) of the main run by a written rule; its counts are used in no estimate | [Ch 22 §D.8] |
 | Pivot / free column | Columns with / without a leading 1 after row reduction | [Ch 3 §D.6] |
 | Poisson-binomial distribution | Distribution of the number of independent events with unequal probabilities; computed exactly by adding one event at a time (`decoders.fault_number_distribution`) | [Ch 21 §D.8] |
+| Post hoc analysis | An analysis chosen after seeing results; must be labelled exploratory and cannot count as independent confirmation (E10.4, E10.5) | [Ch 25 §D.6] |
 | Power (statistical) | Chance that a test detects a stated deviation; shots needed $n \approx (z_{1-\alpha/2}+z_{1-\beta})^2/(\delta^2P)$ | [Ch 21 §D.9] |
-| Pre-registration (pass rule) | Analysis and success criterion fixed before seeing data | [Ch 10 §D.4], [PE §3.4] |
+| Pre-registration (pass rule) | Analysis and success criterion fixed before seeing data. In the repository: committed before the run; git proves the order of commits, not of writing | [Ch 10 §D.4], [Ch 21 §D.6], [Ch 25 §D.1], [Ch 27 §D.4], [PE §3.4] |
 | Projector $(I \pm P)/2$ | Keeps the part of a state with $P = \pm1$; used to compute Pauli measurements | [Ch 6 §D.6] |
+| Provenance | The record of which code, versions, seed and commit produced a result (`provenance.run_metadata`) | [Ch 26 §D.2] |
 | Quantum Hamming bound | For a non-degenerate code correcting $t$ errors: $\sum_{j\le t}\binom nj3^j\,2^k \le 2^n$; for $t = k = 1$ it forces $n \ge 5$ | [Ch 11 §D.9] |
 | Range p-value | $2\min(\Pr_L(K\le k), \Pr_U(K\ge k))$ for a prediction $L \le P \le U$ (`experiment.evaluate_bounds`) | [Ch 21 §D.3] |
 | Rank | Number of independent rows = number of pivots | [Ch 3 §D.6] |
@@ -146,9 +156,11 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Ratio $R$ (paired) | Failures of plain divided by failures of correlated matching on the same shots, $(a+b)/(a+c)$, with the delta-method interval | [Ch 24 §D.5] |
 | Reduced row echelon form (rref) | Matrix form with leading 1s, each alone in its column | [Ch 3 §D.6] |
 | Repetition code | Encode one bit as $n$ copies; $[n,1,n]$ | [Ch 2] |
+| Replicate (a result) | Run the same code with new random numbers and get numbers within statistical noise (Sinter vs seeded; E10.5) | [Ch 26 §D.1] |
+| Reproduce (a result) | Run the same code with the same seed and get the same numbers (E10.3 part C = E9.3 at 352/352 points; `scripts/reproduce_all.py`) | [Ch 26 §D.1] |
 | Residual error | Error times correction, $R = CE$; always has trivial syndrome; success iff $R$ is a stabilizer | [Ch 8 §D.3] |
 | Scaling fit | One formula for all distances, $P_L = a + bx + cx^2$, $x = (p - p_{th})d^{1/\nu}$ (form UNVERIFIED); assumes all curves meet in one point | [Ch 22 §D.6] |
-| Seed | Starting value of a pseudo-random generator; same seed, same numbers | [Ch 1 §D.9] |
+| Seed | Starting value of a pseudo-random generator; same seed, same numbers. Stored with every seeded result (e.g. each E9.3 point's Stim seed); Sinter takes none | [Ch 1 §D.9], [Ch 26 §D.2] |
 | Shor code | $[[9,1,3]]$ code: six ZZ checks inside three blocks, two six-qubit X checks between blocks; corrects any single-qubit error | [Ch 9] |
 | Shot | One complete run of a simulated experiment | [Ch 1 §D.5], [PE §3.1] |
 | Simulation route | Monte Carlo with every shot on the statevector simulator (random stored state, measured stabilizers, fidelity test); independent of the failure rule | [Ch 10 §D.2] |

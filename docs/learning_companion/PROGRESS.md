@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-26 (session 11).*
+named under "Exact next action". Last updated: 2026-11-26 (session 13).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -15,9 +15,9 @@ named under "Exact next action". Last updated: 2026-11-26 (session 11).*
 | — | Integrated learning roadmap, minimum path for the next review | **Done (v1)** | `LEARNING_ROADMAP.md` |
 | 4 | Volume I (10 chapters) | **Complete draft (session 3): 10 of 10 chapters drafted and verified; QC review done** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`) | `01_volume_foundations/` |
 | 5 | Volume II (Ch 11–19) | **Complete draft (session 6): 9 of 9 chapters drafted and verified; QC review done** (`02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`). Groups: Ch 11–13 (session 4), 14–15 (4b), 16–17 (5), 18–19 (6) | `02_volume_advanced_qec/` |
-| 6 | Volume III (Ch 20–27) | **In progress: Chapters 20–24 drafted and verified** (20–21 session 10; 22–24 session 11; checkpoint, waiting for the student). Chapters 25–27 not started | `03_volume_experiments/` |
+| 6 | Volume III (Ch 20–27) | **Complete draft (session 12): 8 of 8 chapters drafted and verified; QC review done** (`03_volume_experiments/VOLUME_III_COMPLETION_REPORT.md`). Groups: Ch 20–21 (session 10), 22–24 (11), 25–27 (12) | `03_volume_experiments/` |
 | 7 | Independent contribution roadmap | **Preparatory document done (session 8):** `04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (all proposals and open questions, classified, ranked shortlist, recommended first contribution C7). Full roadmap after Volume III | `04_contribution_roadmap/` |
-| 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); **Volume II PDF built and checked (session 7, 2026-11-26)**; Volume III PDF and navigation guide not started | `build/` |
+| 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); Volume II PDF (session 7); **Volume III PDF built and checked (session 13, 2026-11-26: 143 pages, no HARD problems)**. Cross-volume integration and navigation guide **not started (wait for the student)** | `build/` |
 
 ## 2. Chapter status
 
@@ -47,7 +47,9 @@ named under "Exact next action". Last updated: 2026-11-26 (session 11).*
 | 22 | Thresholds: theory, crossings, per shot vs per round, fits, bootstrap, pilot windows | drafted (session 11) | done | `verify_ch22.py` | all PASS (33) |
 | 23 | The Phase 9 investigation, read critically (E9.3) | drafted (session 11) | done | `verify_ch23.py` | all PASS (33) |
 | 24 | Correlated errors, correlated matching, paired comparisons (McNemar, $R$, TWIN) | drafted (session 11) | done | `verify_ch24.py` | all PASS (29) |
-| 25–27 | Volume III | — | — | — | — |
+| 25 | The Phase 10 investigation, read critically (E10.1–E10.5) | drafted (session 12) | done | `verify_ch25.py` | all PASS (44) |
+| 26 | Reproducibility, testing and what evidence means (real planted-bug run and reproduction) | drafted (session 12) | done | `verify_ch26.py` | all PASS (25) |
+| 27 | Designing follow-up investigations (designs for B4 and R at d = 13) | drafted (session 12) | done | `verify_ch27.py` | all PASS (19) |
 
 "Drafted" = all sections A–K present, every number recomputed by script, repository references checked against
 the source code on 2026-11-25. No chapter has had human expert review.
@@ -58,6 +60,40 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 13 (2026-11-26): the Volume III PDF.**
+- New `build/volume3/build_volume3.py` and `check_volume3_pdf.py` (copy-and-adapt of Volume II's; Volume I and II build files unchanged, L36, L48). Output
+  `docs/learning_companion/build/QEC_Volume_III_Noise_Thresholds_Experiments.pdf` (git-ignored): **143 pages**, 253 bookmarks; Chapters 20–27 printed pp. 1–95; Appendices A–C from PDF page 105.
+- **Build problems found and fixed (build only; no source changed):**
+  - the title page's `\\[2mm]` was read as display maths ("Missing $ inserted");
+  - a missing superscript glyph ⁸ (Example 24.3), mapped in the preamble copy;
+  - **20 doubled "(Vol. I) (Vol. I)" markers** and one marker split inside a section range, because Volume III's sources write the marker themselves (the XREF pattern now takes a range and an existing marker; a marker wrapped onto the next line is joined first; a new HARD check guards it).
+- `check_volume3_pdf.py` on the final build: **no HARD problems**.
+  - Coverage: 2,367 source items found; 19 equation tags; exercises/solutions 89/89.
+  - Links and markers: 403 links, 0 dangling; 72/72 in-volume links; 28/28 "(Vol. I)" and 32/32 "(Vol. II)" markers; 0 doubled.
+  - Typesetting: 0 missing glyphs; 1 overfull box (4.9 pt, a table header, no visible overlap). SOFT: 5, all looked at (two ASCII-summary lines confirmed by eye on PDF pp. 77 and 88, L49).
+- **Visual inspection** of 14 rendered pages: cover, contents, front matter, equation pages ((20.2)–(20.3), (21.5), (24.3)–(24.4)), the widest tables (Chapters 23, 25, 27), two ASCII summaries, the three appendices.
+- Remaining cosmetic issues: 6 of 17 code blocks at 5.5–6 pt (the long-line visual summaries); a gap at the end of the first bibliography page; slightly wide spaces at code breaks; a few nested parentheses.
+- No scientific claim, source file, code or data changed. Nothing committed.
+
+**Session 12 (2026-11-26): Volume III, Chapters 25–27, and the Volume III completion review.**
+- Wrote `verification/verify_ch25.py` (44), `verify_ch26.py` (25), `verify_ch27.py` (19) *before* the texts, then `ch25_phase10_critical.md`, `ch26_reproducibility_evidence.md`,
+  `ch27_designing_followups.md` and their solutions. Re-derived from raw files (L24): all H0–H5 verdicts by their written rules, E10.1's exact ranges, E10.4–E10.5, the crossings table, the
+  provenance of all 23 results files. Read-only `git` checks of the Phase 10 plan's history (L45).
+- Real runs (L46): `scripts/mutation_check.py` → **140 of 140 planted bugs caught** (8 min 59 s); `scripts/reproduce_all.py --only` four steps → all OK, three CSVs identical. Both wrote only outside the
+  repository; record in `verification/run_mutation_and_reproduction.output.txt`.
+- Wrong hand predictions, recorded in the chapters: $\Pr(\ge 5 \text{ of } 34)$ (0.093 → 0.026); the full tier's size (22, not more); template holes (88, not 48); Ch 27's cost exponent, crossing-sd range, detectable shift
+  (1.41e-4), $R$'s half-width (±6%, not ±14%). Script bugs fixed: a meaningless slice, a vacuous assert, missing synthetic fields.
+- Computed, not predicted: the dirty flag's scope (`src/`, `scripts/`, `pyproject.toml`); H4 also holds with $d = 5$ and $d = 7$ baselines; the log-linear growth factors 1.45/1.51.
+- **Volume III completion review:** `03_volume_experiments/VOLUME_III_COMPLETION_REPORT.md`. Results:
+  - `qc_volume3.py`: 8 chapters, 89 exercises, 102 names, 147 tags, no hard problems, 0 soft notes;
+  - all 56 forward references from Volumes I–II resolved by topic;
+  - no overclaiming language;
+  - one path-test false positive fixed (a phrase joining the words scripts and plots with a slash read as a missing path; reworded).
+- New open question A17; no new documentation errors found in the repository (two observations recorded in the chapters). Glossary v2.0; opportunities v1.3.
+- End of session: all 28 companion scripts re-run under random hash seeds, every output byte-identical to the saved one: **1,341 checks, all PASS** (1,253 + 88).
+  `pytest -q`: first run 715 passed, 1 failed (the path test caught my own PROGRESS.md note quoting a slash-joined phrase); after rewording, **716 passed** (64.14 s).
+  `build_report.py --check`: up to date. `git diff HEAD` over all protected paths: **empty** (this session changed nothing outside the companion folder). Nothing committed.
 
 **Session 11 (2026-11-26): C13–C14 notes; Volume III, Chapters 22–24.**
 - C13–C14 applied at the student's request: dated correction notes appended below the plan in the docstring of `scripts/phase3_calibration.py` and below E3.2's plan table in
@@ -317,6 +353,11 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L42 | C13–C14 corrections were applied, at the student's explicit request, as dated notes *appended* below the original plan in both places that hold it (script docstring and experiment log); the plan text and all code are unchanged (parsed code compared) | A pre-registered plan is a historical record; the student asked for notes, not a rewrite | Rewrite the plan; or annotate only the log |
 | L43 | Chapters 22 and 24 teach the methods of Phases 9 and 10; Chapters 23 and 25 read the results critically. Chapter 24 uses E10.1/E10.3 only as illustrations, leaving H0–H5 and the growth of $R$ to Chapter 25 | Follows the syllabus split; avoids judging results before the methods are known | One chapter per phase |
 | L44 | A reading of a figure is checked against the numbers behind it before it is written (Ch 23: the scaling-fit residuals corrected a wrong reading) | A figure can be misread; the CSV cannot | Describe the figure by eye |
+| L45 | Chapter 25 checks process claims ("plan before code") with read-only `git` commands and reports what git cannot show (writing order, outside timestamps) | A critical reading must test the evidence for pre-registration too | Take the plan's word for it |
+| L46 | Chapter 26 runs two repository commands for real (planted-bug check; a four-step reproduction), writing only outside the repository, with `git status` compared before and after and the full output saved as a record | "140 of 140" should be shown, not quoted | Quote `project-state.md` |
+| L47 | Chapter 27's designs are plans only: costs are measured costs times stated assumptions, predictions come from a stated toy model or are labelled HYPOTHESIS, and nothing was run | The student decides which follow-up to do; a plan must not look like a result | Run a pilot to make the design concrete |
+| L48 | The Volume III PDF build is a copy-and-adapt of Volume II's (L36); Volume I and II build files unchanged. Volume III's own rules: "(Vol. II)" markers; a marker already in the source (or wrapped onto the next line) is not repeated; a section range takes one marker; missing superscript digits mapped in the preamble copy | Volume III's sources write markers themselves, which Volume II's sources never did | Edit the sources to remove their markers (rejected: L38, sources are the truth) |
+| L49 | Text-extraction artefacts are accepted only after the page is rendered and looked at, and are listed in the checker's CONFIRMED_BY_EYE with the reason (two ASCII-summary lines) | A HARD check may be waived only with evidence | Loosen the matcher |
 | L16 | Bibliography checks via web search of publisher/arXiv/library records; a contradiction between two records is reported, not resolved by choice | Master prompt §13 | Choose the more common citation silently |
 
 ## 4a. Gotcha for every future session
@@ -336,18 +377,14 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Volumes I and II are complete drafts with PDFs. Volume III, Chapters 20–24 are drafted and verified (sessions 10–11); this is a checkpoint.**
-**Do not start Chapter 25 until the student asks.** When they do: Chapter 25 (the Phase 10 investigation read critically: the plan and its amendments, H0–H5 and their verdicts, the
-$d = 3$ exception exactly, the growth of $R$, crossings outside the windows, E10.4–E10.5) and then Chapters 26–27, following `SYLLABUS.md` and the A–K structure of Chapter 24. Read first:
-`docs/experiment_plan.md` (with its marked amendments), entries E10.1–E10.5 of `logs/experiment_log.md` (re-derive from `results/`, L24), the Phase 10 decisions D10.x in
-`logs/decisions.md`, `docs/study/phase10.md`, `scripts/phase10_followup.py`, `scripts/phase10_crosscheck.py`, and open questions A4–A5, B2–B3, R1, R3, R12, C16. Write
-`verification/verify_ch25.py` first (L11); run `qc_volume3.py` after.
+**Volumes I, II and III are complete drafts, each with a QC review and a checked PDF** (`docs/learning_companion/build/`: Volume I 188 pages, Volume II 186, Volume III 143).
+**Stopped after the Volume III PDF, as the student asked (session 13). Do not start cross-volume integration (Stage 8: navigation guide) or the full contribution roadmap (Stage 7) until the student asks.**
+When they do: Stage 8 first (a navigation guide across the three volumes and PDFs; decide on D10, the two Volume I PDF defects), then Stage 7 (revisit §7 of the consolidated document with Chapter 27's designs).
 
-After editing any Volume II source: `python3 docs/learning_companion/build/volume2/build_volume2.py` then `check_volume2_pdf.py`. A `build/volume3/` (copy-and-adapt, L36) is needed only when
-the student asks for a Volume III PDF.
+Rebuild after editing sources: the build script of the volume, then its checker (`docs/learning_companion/build/volume1/build_volume1.py`, `docs/learning_companion/build/volume2/build_volume2.py`, `docs/learning_companion/build/volume3/build_volume3.py`, each with its `check_volume*_pdf.py` next to it).
 
-**Planning resource:** `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (version 1.2). Revisit its §7 after Volume III.
+**Planning resource:** `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (version 1.3).
 
-Waiting for the student's decision: D10; proposals C1–C12, C15–C16 and AUD-1–4, AUD-7. Done: C13–C14 (dated notes, session 11). Open: A12–A16, B8–B9.
+Waiting for the student's decision: D10; proposals C1–C12, C15–C16 and AUD-1–4, AUD-7. Open: A3–A5, A12–A17, B1, B3–B5, B8–B9.
 
-For the student: study Chapters 22–24. Before reading Chapter 23 §D.4, write down your own three reasons why E9.3 claims no threshold; before Chapter 24 §D.5, derive (24.5) yourself.
+For the student: study Volume III from its PDF. Minimum path for interpreting the project: Chapters 21 → 22 → 23 → 24 → 25. Before reading Chapter 25 §D.2, apply H3's rule to the eight $d = 3$ rows yourself (Exercise 25.4).

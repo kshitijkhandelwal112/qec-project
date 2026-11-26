@@ -1189,3 +1189,46 @@ _Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
 - C16 wording; A3/A16 (scaling form and recalled claims); whether to start Chapter 25.
 ## Next action
 - Student: before reading Chapter 23 §D.4, write down your own three reasons why E9.3 claims no threshold.
+
+# 2026-11-26, Study session 12 (learning companion: Volume III, Chapters 25–27, and the Volume III review)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- Wrote Chapter 25 (Phase 10 read critically: the plan and its amendments checked against git, H0–H5 re-applied, the
+  distance-3 exception, growth of R as observation with the mechanism as hypothesis, why the crossings were not re-estimated,
+  E10.4–E10.5, limits; no novelty claimed), Chapter 26 (reproduce/replicate/confirm, provenance, planted bugs, the generated
+  report, what 716 passing tests do not show) and Chapter 27 (designing follow-ups: plan anatomy, controls, budgets, pass rules,
+  a worked design for B4 and an estimate for R at d = 13; plans only), with solutions.
+- Ran two repository commands for real, writing only outside the repository: the planted-bug check (140 of 140 caught) and a
+  four-step reproduction (all OK, three CSVs identical).
+- Wrote the Volume III completion review (03_volume_experiments/VOLUME_III_COMPLETION_REPORT.md). Stopped before the Volume III
+  PDF and the final cross-volume integration, as asked.
+## Verified (real output)
+- `verify_ch25.py` 44, `verify_ch26.py` 25, `verify_ch27.py` 19 PASS; all 28 companion scripts 1,341 PASS, outputs byte-identical;
+  `qc_volume3.py` no hard problems; `pytest -q` 716 passed (after one path-test fix in my own note); `build_report.py --check`
+  up to date; nothing outside the companion folder changed; nothing committed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- A17 (recalled claims of Ch 26–27); the literature check A5 before any claim about Phase 10; when to build the Volume III PDF.
+## Next action
+- Student: do Exercise 25.4 (apply H3's rule to the eight d = 3 rows) before reading Chapter 25 §D.2.
+
+# 2026-11-26, Study session 13 (learning companion: the Volume III PDF)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- Built and checked the Volume III PDF (Chapters 20–27, solutions, glossary, bibliography) with new copy-and-adapt scripts
+  `docs/learning_companion/build/volume3/build_volume3.py` and `check_volume3_pdf.py`; the Volume I and II builds are unchanged.
+- Found and fixed in the build only (no source changed): a title-page line break read as maths; a missing superscript glyph;
+  20 doubled "(Vol. I)" markers caused by markers the Volume III sources already contain (the checker now fails on any doubling).
+- Inspected 14 rendered pages (cover, contents, equations, the widest tables, ASCII summaries, appendices).
+## Verified (real output)
+- `check_volume3_pdf.py`: no HARD problems; 143 pages; 2,367 source items found; 89/89 exercises and solutions; 0 missing glyphs;
+  1 overfull box (4.9 pt); 0 dangling links; markers 28/28 (Vol. I) and 32/32 (Vol. II). Nothing committed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- Whether to fix the small-font visual summaries (6 of 17 code blocks at 5.5–6 pt) in all three PDFs; D10 for Volume I.
+## Next action
+- Student: open the Volume III PDF and do Exercise 25.4 before reading Chapter 25 §D.2.

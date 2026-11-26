@@ -1,0 +1,9 @@
+{
+  "pdf": "QEC_Volume_III_Noise_Thresholds_Experiments.pdf",
+  "built": "2026-11-26T14:17:47",
+  "source_commit": "249540b",
+  "companion_uncommitted_changes": true,
+  "pandoc": "pandoc 3.13",
+  "tectonic": "Tectonic 0.17.0",
+  "work_dir": "/var/folders/rh/h72jtfbj6hxb7g6kfd8q7hmh0000gn/T/qec_vol3_o8ch42ev"
+}
