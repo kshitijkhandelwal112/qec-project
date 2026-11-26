@@ -1,9 +1,9 @@
 {
   "pdf": "QEC_Volume_I_Foundations.pdf",
-  "built": "2026-11-25T20:50:07",
-  "source_commit": "b8e7f78",
+  "built": "2026-11-26T18:41:51",
+  "source_commit": "b88a991",
   "companion_uncommitted_changes": true,
   "pandoc": "pandoc 3.13",
   "tectonic": "Tectonic 0.17.0",
-  "work_dir": "/var/folders/rh/h72jtfbj6hxb7g6kfd8q7hmh0000gn/T/qec_vol1_thdcivb4"
+  "work_dir": "/var/folders/rh/h72jtfbj6hxb7g6kfd8q7hmh0000gn/T/qec_vol1_knrp_wni"
 }

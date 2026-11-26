@@ -194,7 +194,8 @@ under realistic noise there is no formula, so the repository *estimates* failure
 failures. (Notation warning: from here on, $n$ is the **number of shots**, not the number of bits. The
 repository uses `shots` for it.)
 
-The natural estimate of the unknown failure probability $p_L$ ("L" for logical) is the observed
+The natural estimate of the unknown failure probability $p_L$ ("L" for logical; from Chapter 2 on the book writes
+the same quantity as $P_L$) is the observed
 fraction:
 
 $$

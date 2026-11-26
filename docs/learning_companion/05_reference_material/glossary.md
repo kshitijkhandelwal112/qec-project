@@ -1,6 +1,6 @@
 # Glossary
 
-*Version 2.0 (2026-11-26; Chapter 25–27 terms added; Volume III complete, session 12). Previous: 1.9 (Chapters 22–24, session 11); 1.8 (Chapters 20–21, session 10); 1.7 (Chapters 18–19, session 6). Terms in alphabetical order, with the chapter that defines them ([Ch n]) or the project
+*Version 2.2 (2026-11-26, session 15: entry "Trace" added). Version 2.1 (2026-11-26, integration session 14: the duplicate entry "Per-shot / per-round rate" merged into "Per shot / per round"; no definition changed). Version 2.0 (2026-11-26; Chapter 25–27 terms added; Volume III complete, session 12). Previous: 1.9 (Chapters 22–24, session 11); 1.8 (Chapters 20–21, session 10); 1.7 (Chapters 18–19, session 6). Terms in alphabetical order, with the chapter that defines them ([Ch n]) or the project
 explanation ([PE §n]). Terms from chapters not yet written are given a short provisional definition, marked
 (prov.), to be checked when the chapter is written (none left after session 11).*
 
@@ -136,8 +136,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Pauli operators $X, Y, Z$ | Bit flip, both ($Y = iXZ$), phase flip; the error basis of QEC | [Ch 6 §D.2] |
 | Pauli string | Tensor product of single-qubit Paulis, written as a label such as `"ZZI"` (letter $q$ on qubit $q$) | [Ch 6 §D.4] |
 | Peeling | Building a correction from a spanning tree of a cluster, from the leaves inwards: a defect leaf flips its edge and passes its parity to the parent | [Ch 19 §D.5] |
-| Per shot / per round | Failure rate of a whole $d$-round experiment ($s$) or of one round ($e$), related by $s = \frac12(1-(1-2e)^d)$; $e$ is a convention because first and last rounds differ | [Ch 22 §D.4] |
-| Per-shot / per-round rate | Failures per experiment of $d$ rounds / converted via $s = \frac12(1-(1-2e)^d)$ | [Ch 22], [PE §3.1] |
+| Per shot / per round | Failure rate of a whole $d$-round experiment ($s$) or of one round ($e$), related by $s = \frac12(1-(1-2e)^d)$; $e$ is a convention because first and last rounds differ | [Ch 22 §D.4], [PE §3.1] |
 | Perfect code | Uses every syndrome for a correctable error; Hamming codes are perfect | [Ch 4 §D.7] |
 | Phase-flip code | Bit-flip code in the $\lvert\pm\rangle$ basis: checks `XXI`, `IXX`; corrects one $Z$, blind to $X$ | [Ch 9 §D.1] |
 | Phenomenological noise | Data errors before each round plus measurement errors; gates perfect. Its decoding graphs have space-like and time-like edges only | [Ch 7], [Ch 17 §D.4], [Ch 20 §D.1] |
@@ -181,6 +180,7 @@ explanation ([PE §n]). Terms from chapters not yet written are given a short pr
 | Threshold | Error rate below which growing the code without limit makes the logical error rate go to zero; depends on code family, decoder and noise model. Phase 9 claims none (D9.16) | [Ch 22 §D.1], [Ch 23 §D.4], [PE §3.1] |
 | Time slice | The $t$ coordinate of a detector: $t = 0$ first round, $1\le t\le r-1$ comparisons of consecutive rounds, $t = r$ the final readout | [Ch 15 §D.7], [Ch 17 §D.3] |
 | Toric code | Kitaev's surface code on a grid wrapped around a torus, without boundaries | [Ch 16 §D.1] |
+| Trace $\operatorname{tr} M$ | Sum of the diagonal entries of a square matrix; the same in every basis. The trace of a projector is the dimension of the space it projects onto ($\operatorname{tr}\Pi_{\text{code}} = 2$ for the three-qubit code); every non-identity Pauli string has trace 0 | [Ch 8 §D.1], [Ch 11 §D.5] |
 | Transversal gate | Gate applied qubit by qubit to a code block; $H^{\otimes7}$ is a logical Hadamard of the Steane code | [Ch 13 §D.3] |
 | Two-qubit depolarizing($p$) | One of the 15 non-identity two-qubit Paulis with $p/15$ each; each qubit sees depolarizing($4p/5$) but the two are correlated | [Ch 7 §D.6] |
 | Union bound | $\Pr(A_1\cup\dots\cup A_m) \le \sum_i \Pr(A_i)$; the reason Bonferroni works | [Ch 10 §D.4] |

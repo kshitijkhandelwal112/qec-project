@@ -1402,43 +1402,42 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
  [7]
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/b/n' will be
-(Font)              scaled to size 17.28pt on input line 253.
+(Font)              scaled to size 17.28pt on input line 252.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/b/n' will be
-(Font)              scaled to size 14.4pt on input line 281.
- [1
-
+(Font)              scaled to size 14.4pt on input line 280.
+ [8
 
 ]
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/m/it' will be
-(Font)              scaled to size 10.95pt on input line 330.
+(Font)              scaled to size 10.95pt on input line 329.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/it' will be
-(Font)              scaled to size 9.63605pt on input line 330.
- [2]
+(Font)              scaled to size 9.63605pt on input line 329.
+ [9]
 Chapter 1.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/b/n' will be
-(Font)              scaled to size 12.0pt on input line 335.
+(Font)              scaled to size 12.0pt on input line 334.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/b/sc' will be
-(Font)              scaled to size 12.0pt on input line 335.
+(Font)              scaled to size 12.0pt on input line 334.
 [1
 
 
 ]
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/m/n' will be
-(Font)              scaled to size 8.103pt on input line 455.
+(Font)              scaled to size 8.103pt on input line 454.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/m/n' will be
-(Font)              scaled to size 6.0225pt on input line 455.
+(Font)              scaled to size 6.0225pt on input line 454.
  [2]
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 517.
+(Font)              scaled to size 10.95pt on input line 516.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/m/n' will be
-(Font)              scaled to size 8.103pt on input line 517.
+(Font)              scaled to size 8.103pt on input line 516.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/m/n' will be
-(Font)              scaled to size 6.0225pt on input line 517.
+(Font)              scaled to size 6.0225pt on input line 516.
  [3]
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 568.
+(Font)              scaled to size 9.0pt on input line 567.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/n' will be
-(Font)              scaled to size 7.92004pt on input line 570.
+(Font)              scaled to size 7.92004pt on input line 569.
  [4] [5]
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(1)/m/n' will be
 (Font)              scaled to size 12.0pt on input line 735.
@@ -1506,7 +1505,7 @@ LaTeX Font Info:    Font shape `TU/Menlo(0)/b/n' will be
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/it' will be
 (Font)              scaled to size 7.04004pt on input line 938.
  [9] [10] [11] [12]
-Underfull \hbox (badness 1205) in paragraph at lines 1277--1286
+Underfull \hbox (badness 1205) in paragraph at lines 1299--1308
 []\TU/texgyrepagella(2)/b/n/10.95 Wilson interval: \TU/texgyrepagella(2)/m/n/10
 .95 E. B. Wilson (1927), \TU/texgyrepagella(2)/m/it/10.95 Journal of the Americ
 an Statistical Association\TU/texgyrepagella(2)/m/n/10.95 .
@@ -1515,7 +1514,7 @@ an Statistical Association\TU/texgyrepagella(2)/m/n/10.95 .
 [13]
 Chapter 2.
 
-Underfull \hbox (badness 4266) in paragraph at lines 1366--1370
+Underfull \hbox (badness 4266) in paragraph at lines 1388--1392
 []\TU/texgyrepagella(2)/b/n/10.95 Explain \TU/texgyrepagella(2)/m/n/10.95 why, 
 at small $[]$, the failure probability of an $[]$-bit code behaves like
  []
@@ -1523,16 +1522,16 @@ at small $[]$, the failure probability of an $[]$-bit code behaves like
 [14
 
 ] [15]
-Underfull \hbox (badness 1831) in paragraph at lines 1511--1515
+Underfull \hbox (badness 1831) in paragraph at lines 1533--1537
 []\TU/texgyrepagella(2)/m/n/10.95 the same expression. (DERIVED; confirmed in \
 TU/Menlo(0)/m/n/10.95 verification/verify_session1.py \TU/texgyrepagella(2)/m/n
 /10.95 by
  []
 
 LaTeX Font Info:    Font shape `TU/ZapfDingbats(0)/m/n' will be
-(Font)              scaled to size 9.50221pt on input line 1529.
+(Font)              scaled to size 9.50221pt on input line 1551.
 [16]
-Underfull \hbox (badness 2452) in paragraph at lines 1618--1640
+Underfull \hbox (badness 2452) in paragraph at lines 1640--1662
 []\TU/texgyrepagella(2)/b/n/10.95 Fault mechanisms. \TU/texgyrepagella(2)/m/n/1
 0.95 Under circuit-level noise a \TU/texgyrepagella(2)/m/it/10.95 single \TU/te
 xgyrepagella(2)/m/n/10.95 fault inside the syndrome-
@@ -1545,18 +1544,18 @@ _1_repetition_codes.png Graphic file (type bmp)
 petition_codes.png>
  [18] [19] [20]
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 1879.
+(Font)              scaled to size 7.0pt on input line 1906.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/n' will be
-(Font)              scaled to size 6.16003pt on input line 1882.
+(Font)              scaled to size 6.16003pt on input line 1909.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/b/n' will be
-(Font)              scaled to size 6.16003pt on input line 1883.
+(Font)              scaled to size 6.16003pt on input line 1910.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/it' will be
-(Font)              scaled to size 6.16003pt on input line 1888.
+(Font)              scaled to size 6.16003pt on input line 1915.
  [21] [22]
 LaTeX Font Info:    Font shape `TU/Menlo(0)/b/n' will be
-(Font)              scaled to size 9.63605pt on input line 2012.
+(Font)              scaled to size 9.63605pt on input line 2039.
  [23] [24]
-Underfull \hbox (badness 6461) in paragraph at lines 2179--2182
+Underfull \hbox (badness 6461) in paragraph at lines 2216--2219
 []\TU/texgyrepagella(2)/m/n/10.95 Repository: \TU/Menlo(0)/m/n/10.95 docs/study
 /phase1.md\TU/texgyrepagella(2)/m/n/10.95 , \TU/Menlo(0)/m/n/10.95 src/qec/clas
 sical.py\TU/texgyrepagella(2)/m/n/10.95 , E1.1–E1.3 in \TU/Menlo(0)/m/n/10.95 l
@@ -1567,19 +1566,19 @@ ogs/
 Chapter 3.
 
 LaTeX Font Warning: Font shape `TU/ZapfDingbats(0)/m/it' undefined
-(Font)              using `TU/ZapfDingbats(0)/m/n' instead on input line 2233.
+(Font)              using `TU/ZapfDingbats(0)/m/n' instead on input line 2270.
 
 [26
 
 ] [27] [28] [29]
-Underfull \hbox (badness 1072) in paragraph at lines 2617--2619
+Underfull \hbox (badness 1072) in paragraph at lines 2654--2656
 \TU/texgyrepagella(2)/m/n/10.95 The Hamming(7,4) parity-check matrix used in th
 e repository (\TU/Menlo(0)/m/n/10.95 classical.hamming_7_4\TU/texgyrepagella(2)
 /m/n/10.95 ,
  []
 
 [30] [31] [32] [33]
-Underfull \hbox (badness 1635) in paragraph at lines 2937--2940
+Underfull \hbox (badness 1635) in paragraph at lines 2983--2986
 []\TU/texgyrepagella(2)/m/n/10.95 Repository: \TU/Menlo(0)/m/n/10.95 src/qec/gf
 2.py\TU/texgyrepagella(2)/m/n/10.95 , \TU/Menlo(0)/m/n/10.95 tests/test_gf2.py\
 TU/texgyrepagella(2)/m/n/10.95 , \TU/Menlo(0)/m/n/10.95 docs/study/phase0.md \T
@@ -1589,7 +1588,7 @@ U/texgyrepagella(2)/m/n/10.95 (Part A,
 [34] [35]
 Chapter 4.
 LaTeX Font Info:    Font shape `TU/ZapfDingbats(0)/m/it' will be
-(Font)              scaled to size 9.50221pt on input line 2984.
+(Font)              scaled to size 9.50221pt on input line 3030.
 [36
 
 ] [37] [38] [39] [40] [41] [42] [43] [44] [45]
@@ -1597,7 +1596,7 @@ Chapter 5.
 [46
 
 ] [47] [48] [49] [50]
-Underfull \hbox (badness 2213) in paragraph at lines 4143--4145
+Underfull \hbox (badness 2213) in paragraph at lines 4217--4219
 []\TU/texgyrepagella(2)/m/n/10.95 In Stim: \TU/Menlo(0)/m/n/10.95 t.x(0) \TU/te
 xgyrepagella(2)/m/n/10.95 then \TU/Menlo(0)/m/n/10.95 t.state_vector() \TU/texg
 yrepagella(2)/m/n/10.95 has its 1 at index 1; \TU/Menlo(0)/m/n/10.95 t.state_ve
@@ -1610,18 +1609,18 @@ Chapter 6.
 
 ] [57] [58] [59]
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/b/it' will be
-(Font)              scaled to size 10.95pt on input line 4761.
+(Font)              scaled to size 10.95pt on input line 4845.
  [60] [61] [62]
 LaTeX Font Info:    Font shape `TU/Menlo(0)/b/n' will be
-(Font)              scaled to size 7.92004pt on input line 5000.
+(Font)              scaled to size 7.92004pt on input line 5084.
 
-Underfull \hbox (badness 10000) in paragraph at lines 5007--5010
+Underfull \hbox (badness 10000) in paragraph at lines 5091--5094
 []\TU/texgyrepagella(2)/m/n/10.95 and \TU/Menlo(0)/m/n/10.95 tests/test_pauli.p
 y::test_commutation_rule_matches_matrices_for_all_two_
  []
 
 [63] [64]
-Underfull \hbox (badness 3849) in paragraph at lines 5185--5189
+Underfull \hbox (badness 3849) in paragraph at lines 5269--5273
 \TU/texgyrepagella(2)/m/n/10.95 This is \TU/Menlo(0)/m/n/10.95 tests/test_gates
 .py::test_cnot_copies_x_forward_and_z_backward\TU/texgyrepagella(2)/m/n/10.95 ,
  and the
@@ -1629,41 +1628,41 @@ Underfull \hbox (badness 3849) in paragraph at lines 5185--5189
 
 [65] [66] [67] [68] [69]
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 5543.
+(Font)              scaled to size 6.0pt on input line 5627.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/n' will be
-(Font)              scaled to size 5.28003pt on input line 5546.
+(Font)              scaled to size 5.28003pt on input line 5630.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/b/n' will be
-(Font)              scaled to size 5.28003pt on input line 5547.
+(Font)              scaled to size 5.28003pt on input line 5631.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/it' will be
-(Font)              scaled to size 5.28003pt on input line 5552.
+(Font)              scaled to size 5.28003pt on input line 5636.
  [70]
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(1)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 5599.
+(Font)              scaled to size 7.0pt on input line 5683.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(1)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 5599.
+(Font)              scaled to size 5.0pt on input line 5683.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 5599.
+(Font)              scaled to size 7.0pt on input line 5683.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 5599.
+(Font)              scaled to size 5.0pt on input line 5683.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00064pt on input line 5599.
+(Font)              scaled to size 7.00064pt on input line 5683.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00046pt on input line 5599.
+(Font)              scaled to size 5.00046pt on input line 5683.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 5599.
+(Font)              scaled to size 6.99925pt on input line 5683.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 5599.
+(Font)              scaled to size 4.99947pt on input line 5683.
  [71] [72] [73] [74] [75] [76] [77]
 Chapter 7.
 [78
 
 ] [79]
-Overfull \hbox (11.27657pt too wide) in paragraph at lines 6284--6284
+Overfull \hbox (11.27657pt too wide) in paragraph at lines 6395--6395
 []|\TU/texgyrepagella(2)/m/n/10.95 depolarizing($[]$)|  
  []
 
 
-Overfull \hbox (4.80804pt too wide) in paragraph at lines 6289--6298
+Overfull \hbox (4.80804pt too wide) in paragraph at lines 6400--6409
 []\TU/texgyrepagella(2)/b/n/10.95 The depolarizing convention (important). \TU/
 texgyrepagella(2)/m/n/10.95 In this repository, the parameter $[]$ of depolariz
 ing($[]$)
@@ -1671,81 +1670,86 @@ ing($[]$)
 
 [80]
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/b/n' will be
-(Font)              scaled to size 10.95pt on input line 6365.
+(Font)              scaled to size 10.95pt on input line 6476.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/b/n' will be
-(Font)              scaled to size 8.103pt on input line 6365.
+(Font)              scaled to size 8.103pt on input line 6476.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/b/n' will be
-(Font)              scaled to size 6.0225pt on input line 6365.
+(Font)              scaled to size 6.0225pt on input line 6476.
  [81]
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/b/n' will be
-(Font)              scaled to size 12.0pt on input line 6438.
+(Font)              scaled to size 12.0pt on input line 6549.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/b/n' will be
-(Font)              scaled to size 8.0pt on input line 6438.
+(Font)              scaled to size 8.0pt on input line 6549.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/b/n' will be
-(Font)              scaled to size 6.0pt on input line 6438.
+(Font)              scaled to size 6.0pt on input line 6549.
  [82] [83]
-Underfull \hbox (badness 1558) in paragraph at lines 6592--6599
+Underfull \hbox (badness 1558) in paragraph at lines 6703--6710
 \TU/texgyrepagella(2)/m/n/10.95 Two \TU/texgyrepagella(2)/m/it/10.95 independen
 t \TU/texgyrepagella(2)/m/n/10.95 depolarizing($[][][][]$) channels with the sa
 me marginals would give
  []
 
 
-Underfull \hbox (badness 2671) in paragraph at lines 6592--6599
+Underfull \hbox (badness 2671) in paragraph at lines 6703--6710
 $[][][][][][][][] [] [][][][][][]$\TU/texgyrepagella(2)/m/n/10.95 , six times l
 ess. Likewise “both qubits hit” has probability
  []
 
 [84]
-Overfull \hbox (11.62741pt too wide) in paragraph at lines 6669--6669
+Overfull \hbox (11.62741pt too wide) in paragraph at lines 6787--6787
 []|\TU/texgyrepagella(2)/b/n/10.95 Phenomenological|  
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 6681--6688
+Underfull \hbox (badness 10000) in paragraph at lines 6799--6806
 \TU/Menlo(0)/m/n/10.95 round_data_depolarization\TU/texgyrepagella(2)/m/n/10.95
  , \TU/Menlo(0)/m/n/10.95 before_measure_flip_probability\TU/texgyrepagella(2)/
 m/n/10.95 , \TU/Menlo(0)/m/n/10.95 after_reset_flip_
  []
 
 [85] [86] [87] [88]
+Underfull \hbox (badness 1092) in paragraph at lines 7083--7087
+[]\TU/texgyrepagella(2)/m/n/10.95 The exact two-sided p-value is 0.029 (0.0285 
+unrounded; recomputed with \TU/Menlo(0)/m/n/10.95 stats.
+ []
+
 LaTeX Font Info:    Font shape `TU/texgyrepagella(2)/m/n' will be
-(Font)              scaled to size 6.5pt on input line 6947.
+(Font)              scaled to size 6.5pt on input line 7098.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/n' will be
-(Font)              scaled to size 5.72003pt on input line 6949.
-LaTeX Font Info:    Calculating math sizes for size <6.5> on input line 6966.
+(Font)              scaled to size 5.72003pt on input line 7100.
+LaTeX Font Info:    Calculating math sizes for size <6.5> on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.5pt on input line 6966.
+(Font)              scaled to size 6.5pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(1)/m/n' will be
-(Font)              scaled to size 4.54997pt on input line 6966.
+(Font)              scaled to size 4.54997pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(1)/m/n' will be
-(Font)              scaled to size 3.25pt on input line 6966.
+(Font)              scaled to size 3.25pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/m/n' will be
-(Font)              scaled to size 6.5pt on input line 6966.
+(Font)              scaled to size 6.5pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/m/n' will be
-(Font)              scaled to size 4.54997pt on input line 6966.
+(Font)              scaled to size 4.54997pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/m/n' will be
-(Font)              scaled to size 3.25pt on input line 6966.
+(Font)              scaled to size 3.25pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.5006pt on input line 6966.
+(Font)              scaled to size 6.5006pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(2)/m/n' will be
-(Font)              scaled to size 4.55038pt on input line 6966.
+(Font)              scaled to size 4.55038pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(2)/m/n' will be
-(Font)              scaled to size 3.25029pt on input line 6966.
+(Font)              scaled to size 3.25029pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.4993pt on input line 6966.
+(Font)              scaled to size 6.4993pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.54948pt on input line 6966.
+(Font)              scaled to size 4.54948pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella-math.otf(3)/m/n' will be
-(Font)              scaled to size 3.24965pt on input line 6966.
+(Font)              scaled to size 3.24965pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/b/n' will be
-(Font)              scaled to size 6.5pt on input line 6966.
+(Font)              scaled to size 6.5pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/b/n' will be
-(Font)              scaled to size 4.54997pt on input line 6966.
+(Font)              scaled to size 4.54997pt on input line 7117.
 LaTeX Font Info:    Font shape `TU/texgyrepagella(1)/b/n' will be
-(Font)              scaled to size 3.25pt on input line 6966.
- [89] [90] [91] [92]
-Underfull \hbox (badness 2073) in paragraph at lines 7269--7274
+(Font)              scaled to size 3.25pt on input line 7117.
+[89] [90] [91] [92]
+Underfull \hbox (badness 2073) in paragraph at lines 7448--7453
 []\TU/texgyrepagella(2)/m/n/10.95 Dennis, Kitaev, Landahl and Preskill (2002), 
 arXiv:quant-ph/0110143, and Fowler,
  []
@@ -1756,116 +1760,117 @@ Chapter 8.
 
 ] [96] [97] [98] [99] [100]
 LaTeX Font Info:    Font shape `TU/Menlo(0)/b/n' will be
-(Font)              scaled to size 5.72003pt on input line 7833.
+(Font)              scaled to size 5.72003pt on input line 8041.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/it' will be
-(Font)              scaled to size 5.72003pt on input line 7834.
- [101] [102] [103] [104]
-Underfull \hbox (badness 10000) in paragraph at lines 8194--8213
+(Font)              scaled to size 5.72003pt on input line 8042.
+ [101] [102] [103] [104] [105]
+Underfull \hbox (badness 10000) in paragraph at lines 8402--8421
 \TU/Menlo(0)/m/n/10.95 qubit_encoding_by_hand \TU/texgyrepagella(2)/m/n/10.95 (
 8.1), \TU/Menlo(0)/m/n/10.95 test_encoded_states_are_plus_one_eigenstates_of_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 8194--8213
+Underfull \hbox (badness 10000) in paragraph at lines 8402--8421
 \TU/Menlo(0)/m/n/10.95 every_stabilizer \TU/texgyrepagella(2)/m/n/10.95 (D.2), 
 \TU/Menlo(0)/m/n/10.95 test_logical_operators_act_as_x_and_z_on_the_encoded_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 8194--8213
+Underfull \hbox (badness 10000) in paragraph at lines 8402--8421
 \TU/Menlo(0)/m/n/10.95 gives_the_same_syndrome_as_direct_measurement \TU/texgyr
 epagella(2)/m/n/10.95 (D.4), \TU/Menlo(0)/m/n/10.95 test_three_qubit_code_
  []
 
 
-Underfull \hbox (badness 4205) in paragraph at lines 8194--8213
+Underfull \hbox (badness 4205) in paragraph at lines 8402--8421
 \TU/Menlo(0)/m/n/10.95 phase_flips \TU/texgyrepagella(2)/m/n/10.95 (D.7), \TU/M
 enlo(0)/m/n/10.95 test_three_qubit_code_under_bit_flips_is_3p2_minus_2p3 \TU/te
 xgyrepagella(2)/m/n/10.95 (8.7),
  []
 
-[105] [106]
-Overfull \hbox (8.95792pt too wide) in paragraph at lines 8358--8362
+[106] [107]
+Overfull \hbox (8.95792pt too wide) in paragraph at lines 8574--8578
 []\TU/texgyrepagella(2)/m/n/10.95 Observed rate $[] [] [][][][][][][][]$. Stand
 ard error at the prediction: $[] []$
  []
 
-[107] [108] [109] [110] [111]
-Underfull \hbox (badness 10000) in paragraph at lines 8726--8731
+[108] [109] [110] [111]
+Underfull \hbox (badness 10000) in paragraph at lines 8968--8973
 []\TU/texgyrepagella(2)/m/n/10.95 Repository: \TU/Menlo(0)/m/n/10.95 src/qec/co
 des.py\TU/texgyrepagella(2)/m/n/10.95 ; \TU/Menlo(0)/m/n/10.95 tests/test_codes
 .py\TU/texgyrepagella(2)/m/n/10.95 ; \TU/Menlo(0)/m/n/10.95 docs/study/phase4.m
 d\TU/texgyrepagella(2)/m/n/10.95 ;
  []
 
-[112] [113]
+[112] [113] [114]
 Chapter 9.
-[114
+[115
 
-] [115] [116] [117] [118] [119] [120] [121] [122] [123] [124] [125]
-[126] [127] [128] [129] [130]
+] [116] [117] [118] [119] [120] [121] [122] [123] [124] [125] [126]
+[127] [128] [129] [130] [131]
 Chapter 10.
 
-Underfull \hbox (badness 2096) in paragraph at lines 10053--10058
+Underfull \hbox (badness 2096) in paragraph at lines 10344--10349
 \TU/texgyrepagella(2)/m/n/10.95 Pauli channel from its failing patterns, and ex
 plain how \TU/Menlo(0)/m/n/10.95 StabilizerCode.exact_
  []
 
-[131
+[132
 
-] [132] [133] [134] [135] [136] [137]
-Underfull \hbox (badness 1742) in paragraph at lines 10579--10586
+] [133] [134] [135] [136] [137] [138]
+Underfull \hbox (badness 1742) in paragraph at lines 10918--10925
 []\TU/texgyrepagella(2)/b/n/10.95 The result (SIMULATED; \TU/Menlo(0)/b/n/10.95
  results/phase4_recheck_shor_p0005.csv\TU/texgyrepagella(2)/b/n/10.95 , commit 
 \TU/Menlo(0)/b/n/10.95 d49f816\TU/texgyrepagella(2)/b/n/10.95 ,
  []
 
 
-Underfull \hbox (badness 3514) in paragraph at lines 10579--10586
+Underfull \hbox (badness 3514) in paragraph at lines 10918--10925
 \TU/texgyrepagella(2)/b/n/10.95 library unchanged since \TU/Menlo(0)/b/n/10.95 
 3c5da78\TU/texgyrepagella(2)/b/n/10.95 ). \TU/texgyrepagella(2)/m/n/10.95 19,16
 9 failures against 19,218.5 expected: $[] []$
  []
 
 
-Underfull \hbox (badness 1048) in paragraph at lines 10579--10586
+Underfull \hbox (badness 1048) in paragraph at lines 10918--10925
 $[][][][][][] [] [][][][][][][][][][][][][][] [] [][][][][]$\TU/texgyrepagella(
 2)/m/n/10.95 , exact p-value 0.725 (all recomputed; verified). The
  []
 
-[138] [139] [140] [141] [142] [143] [144] [145]
+[139] [140] [141] [142] [143] [144] [145] [146] [147]
 Appendix A.
-[146
+[148
 
 ]
-Underfull \hbox (badness 5460) in paragraph at lines 11153--11164
+Underfull \hbox (badness 5460) in paragraph at lines 11568--11579
 $[][][][][][][]$\TU/texgyrepagella(2)/m/n/10.95 . Half-width $[] [][][][][][][]
 [][][][][][][][][] [] [][][][][][] []$
  []
 
-[147] [148] [149] [150] [151] [152] [153] [154] [155]
-Overfull \hbox (7.03221pt too wide) in paragraph at lines 11883--11891
+[149] [150] [151] [152] [153] [154] [155] [156] [157]
+Overfull \hbox (7.03221pt too wide) in paragraph at lines 12317--12325
 []\TU/texgyrepagella(2)/b/n/10.95 7.6 $[]$ \TU/texgyrepagella(2)/m/n/10.95 The 
 expectation of an observable $[]$ after the channel is $[]  [][] [][] [][][][][
 ][] [] [][] [][] [][][][][] [][] []$
  []
 
-[156] [157] [158] [159] [160] [161] [162]
-Overfull \hbox (29.83438pt too wide) in paragraph at lines 12497--12503
+[158] [159] [160] [161] [162] [163] [164]
+Overfull \hbox (29.83438pt too wide) in paragraph at lines 12940--12946
 []\TU/texgyrepagella(2)/b/n/10.95 10.9 \TU/texgyrepagella(2)/m/n/10.95 Expected
  $[][][][][][][][][][] [] [][][][][][][] [] [][][] [] [][][][][][][][]$. Standa
 rd deviation $[] []$
  []
 
-[163] [164]
+[165] [166]
 Appendix B.
-[165
+[167
 
-] [166] [167] [168] [169] [170] [171] [172] [173]
+] [168] [169] [170] [171] [172] [173] [174] [175] [176] [177] [178]
+[179] [180] [181] [182] [183] [184] [185] [186] [187]
 Appendix C.
-[174
+[188
 
-] [175] [176] [177] [178]
+] [189] [190] [191] [192] [193] [194] [195] [196]
 
 Package caption Warning: Unused \captionsetup[table] on input line 86.
 See the caption package documentation for explanation.
@@ -1875,4 +1880,4 @@ See the caption package documentation for explanation.
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
  )
-Output written on volume1.xdv (188 pages, 5045108 bytes).
+Output written on volume1.xdv (206 pages, 5350436 bytes).

@@ -122,9 +122,25 @@ $$
 \tag{8.2}
 $$
 
-(Exercise 8.5 asks you to check the middle equality; verified numerically.) The trace of a projector is the dimension
-of the space it projects onto, and $2^{3-2}$ anticipates the general rule of Chapter 11: $n$ qubits and $r$
-independent checks leave a code space of dimension $2^{n-r}$.
+(Exercise 8.5 asks you to check the middle equality; verified numerically.)
+
+**The trace (new notation).** The **trace** of a square matrix $M$, written $\operatorname{tr} M$, is the sum of its
+diagonal entries. For a projector, the trace counts the dimension of the space it projects onto. In (8.2),
+$\Pi_{\text{code}}$ is diagonal in the basis $\lvert000\rangle, \lvert001\rangle, \dots, \lvert111\rangle$, with 1 at
+$\lvert000\rangle$ and $\lvert111\rangle$ and 0 everywhere else, so $\operatorname{tr}\Pi_{\text{code}} = 1 + 1 = 2$: two
+basis states survive, so the code space is two-dimensional. In general a projector need not be diagonal in the basis you
+happen to use, but its trace is still the dimension of its space. This rests on a fact your linear algebra course will prove: the
+trace is the same in every basis, and in a basis built from the space's own vectors the projector is diagonal with 1s and
+0s.
+
+> *Worked mini-example (one qubit).* $\operatorname{tr} I = 1 + 1 = 2$ and $\operatorname{tr} Z = 1 + (-1) = 0$. The
+> projector onto $\lvert0\rangle$ is $\frac{I+Z}{2} = \begin{pmatrix}1&0\\0&0\end{pmatrix}$, trace 1: a one-dimensional
+> space. The projector onto $\lvert+\rangle$ is $\frac{I+X}{2} = \frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$. It is not
+> diagonal, yet its trace is $\frac12 + \frac12 = 1$, again the dimension of the space it projects onto (the line through
+> $\lvert+\rangle$). (DERIVED; all values checked in `docs/learning_companion/verification/verify_ch08.py`.)
+
+The value $2 = 2^{3-2}$ anticipates the general rule of Chapter 11: $n$ qubits and $r$ independent checks leave a code
+space of dimension $2^{n-r}$.
 
 **The other three "rooms".** The eight basis states split into four pairs according to the two check values, written
 as syndrome bits $b = (1 - m)/2$ (bit 1 for eigenvalue $-1$; the repository's convention, Chapter 6 §D.3):
@@ -827,7 +843,8 @@ single-qubit error.
 
 ### Verification record
 
-All checks in `docs/learning_companion/verification/verify_ch08.py` (76 checks, all PASS on 2026-11-25; deterministic;
+All checks in `docs/learning_companion/verification/verify_ch08.py` (76 checks, all PASS on 2026-11-25; 81 since 2026-11-26, when five checks for the trace paragraph of D.1 were added before
+that paragraph was written; deterministic;
 output saved next to the script). The script was written before the text. Five of its first hand predictions were
 wrong and were corrected only after recomputing by hand: the odd-Z probability at $p = 0.1$ (0.1745, not 0.1787); the
 Y-table under bit flips (it fails on every non-identity X pattern, so $1 - (1-p)^3 = 0.271$; the draft had wrongly

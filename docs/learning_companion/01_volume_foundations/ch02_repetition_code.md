@@ -250,6 +250,9 @@ a low-rate code (one logical qubit per $2d^2-1$ physical qubits), chosen for oth
 
 ### D.7 The repetition code as parity checks
 
+*Numbering.* In this chapter the bits are numbered 1, 2, 3 ($b_1, b_2, b_3$); in the Python code below, NumPy column 0 is
+bit 1. From Chapter 6 on, qubits are numbered from 0, as in the repository, so these checks become $Z_0Z_1$ and $Z_1Z_2$.
+
 Majority vote reads all the bits. The quantum version cannot do that (reading qubits destroys their
 superposition; Chapter 5). So here is a second way to decode the 3-bit code that never looks at the
 bits' *values*, only at whether they *agree*:

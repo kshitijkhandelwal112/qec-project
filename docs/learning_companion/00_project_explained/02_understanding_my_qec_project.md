@@ -5,6 +5,13 @@ reading the repository (see [01_repository_audit.md](01_repository_audit.md)). E
 below is copied from `REPORT.md` or a file in `results/`, or recomputed by
 `verification/verify_session1.py` (run today, all checks passed). Evidence labels:*
 
+*Integration note (2026-11-26, session 14): the three-qubit code's checks are now written with qubits numbered from 0
+($Z_0Z_1$, $Z_1Z_2$), as in the repository and in Chapters 6–8 (they were written 1-based in v1); §5's "~1%" now carries
+its UNVERIFIED label, as §4.3 already did; §4.2 Level 1 now limits "every code of size 5 or bigger" to the simulated
+sizes 5–11; §7.4 item 7 and §7.5 now separate the exact $d = 3$ failure count (DERIVED) from the HYPOTHESIS about why
+PyMatching is fooled (approved by the student, session 15). No number or conclusion changed. Cross-volume status:
+[../CROSS_VOLUME_INTEGRATION_REPORT.md](../CROSS_VOLUME_INTEGRATION_REPORT.md).*
+
 | Label | Meaning |
 |---|---|
 | **ESTABLISHED** | Standard result in textbooks or papers. Where I name a source, the bibliographic details are UNVERIFIED unless I say otherwise. |
@@ -104,12 +111,13 @@ QEC uses three tricks, each taught in Volume I:
    $(\alpha|0\rangle + \beta|1\rangle)^{\otimes 3}$, which no-cloning forbids). It is one
    entangled state of three qubits, made with two CNOT gates, which no-cloning allows.
 2. **Measure only questions whose answers carry no information about the data.** Instead of
-   reading each qubit, the code asks "do qubits 1 and 2 agree?" and "do qubits 2 and 3 agree?".
+   reading each qubit, the code asks "do qubits 0 and 1 agree?" and "do qubits 1 and 2 agree?"
+   (qubits numbered from 0, as in the repository and the book from Chapter 6 on).
    These are **parity checks**. For *both* $|000\rangle$ and $|111\rangle$ the answer is "yes,
    they agree", so the answer reveals nothing about $\alpha$ and $\beta$, and measuring it does not
    disturb the superposition. If one qubit has flipped, the pattern of answers (the **syndrome**)
    says which one, again without revealing $\alpha,\beta$. In the language of operators, the
-   checks are measurements of $Z_1Z_2$ and $Z_2Z_3$ **[Ch 6, Ch 8]**.
+   checks are measurements of $Z_0Z_1$ and $Z_1Z_2$ (`ZZI` and `IZZ`) **[Ch 6, Ch 8]**.
 3. **Measuring the syndrome discretises the error.** A small continuous error is a
    superposition of "no error" and "a full Pauli error" (X, Y or Z). Measuring the syndrome forces
    the state to choose one branch: either nothing happened, or a definite Pauli error happened,
@@ -475,7 +483,8 @@ A **Y** error is a bit flip and a phase flip at the same time, so it disturbs bo
 checks. The standard decoder solves the "bit-flip puzzle" and the "phase-flip puzzle" separately
 and never notices that a clue in one puzzle explains a clue in the other. **Correlated matching**
 looks for such shared clues. In the simulations it made **fewer** mistakes than the standard
-decoder for every code of size 5 or bigger, and the bigger the code, the bigger the advantage (up
+decoder for every simulated code from size 5 to size 11 (the largest simulated; larger codes were not tested), and
+the bigger the code, the bigger the advantage (up
 to about 4–5 times fewer failures at size 11). For the smallest code (size 3) at low noise it was
 actually **worse**, because certain single faults fool it. A control experiment, where bit flips
 and phase flips were made unrelated on purpose, showed that the advantage disappears when there is
@@ -603,7 +612,7 @@ windows chosen after seeing the data would make it exploratory.
 | Learning existing QEC theory | Partly: the *AI* applied it; the study notes summarise it. You have not yet studied it (this companion's purpose). | |
 | Implementing known algorithms | Yes: GF(2) algebra, statevector and tableau simulators, lookup and union-find decoders, statistics. Stim and PyMatching provide the heavy tools. | Implementations of textbook algorithms, by AI. |
 | Building and validating simulation software | Yes, carefully: tests first, exact predictions, two independent samplers, planted-bug check (140 of 140 caught on 2026-11-13). | The strongest part of the project. |
-| Reproducing established results | Yes: small-code formulas, break-even points, MWPM = lookup, a crossing region near the recalled ~1%. | Reproduction, not discovery. |
+| Reproducing established results | Yes: small-code formulas, break-even points, MWPM = lookup, a crossing region near the recalled ~1% (the ~1% itself is UNVERIFIED, A1; see §4.3). | Reproduction, not discovery. |
 | Investigating a specific hypothesis | Yes: Phase 10 had five pre-registered hypotheses with decision rules; Phase 9 had a pre-registered rule. | Genuinely research-style method. |
 | Obtaining an observation | Yes: the size of $R$ by distance; the $d = 3$ exception with its exact cause; the DEP/TWIN control; the drifting crossings. | New *to this repository*. |
 | Demonstrating scientific novelty | **No.** No literature search was done; the report claims nothing new to the field. Several of these effects are plausibly known to specialists (UNVERIFIED either way). | Do not claim novelty. |
@@ -736,7 +745,7 @@ accurate, and "the Stim simulator" alone is always safe.)*
    QEC vs mitigation (QFF Part 2, §5.3).
 2. **Why QEC is hard (1 slide).** No-cloning, measurement collapse, continuous errors; the three
    tricks (entangled redundancy, parity checks, discretisation by syndrome measurement).
-3. **3-qubit code demo (1 slide).** $\alpha|000\rangle + \beta|111\rangle$; checks $Z_1Z_2, Z_2Z_3$;
+3. **3-qubit code demo (1 slide).** $\alpha|000\rangle + \beta|111\rangle$; checks $Z_0Z_1, Z_1Z_2$;
    syndrome table; logical error $3p^2 - 2p^3$ vs $p$; plot `figures/phase4_logical_error.png`
    (simulated points on the exact curve, E4.1).
 4. **Surface code (1 slide).** $d \times d$ data grid, X and Z checks on alternating squares,
@@ -746,8 +755,9 @@ accurate, and "the Stim simulator" alone is always safe.)*
    pre-registered pass rules; two independent samplers; exact bounds at $d=3$.
 6. **Result 1 (1 slide).** Phase 9 figure; crossings 0.0062 → 0.0078 per shot, 0.0123 → 0.0103 per
    round; scaling fit rejected; no threshold claimed, and why that is the honest conclusion.
-7. **Result 2 (1 slide).** Phase 10 table/figure; $R$ grows with $d$ to 4–5; $d=3$ exception with its
-   exact cause; DEP/TWIN control.
+7. **Result 2 (1 slide).** Phase 10 table/figure; $R$ grows with $d$ to 4–5; the $d=3$ exception, whose
+   failure count is accounted for exactly by 6 single faults (DERIVED, E10.1), while *why* PyMatching is fooled by
+   them is a HYPOTHESIS; DEP/TWIN control.
 8. **Limitations and ownership (1 slide).** AI-built; simulation only; Pauli noise; one seed; $d \le 11$;
    literature comparisons unverified; **what I have personally verified so far** (keep this list
    honest and current).
@@ -782,8 +792,10 @@ pass rules. Phase 9 (1.28×10⁹ shots): neighbouring-distance crossings at $p$ 
 shot and 0.0123–0.0103 per round (Z basis), still drifting with distance; a single scaling fit is
 rejected ($\chi^2/\text{dof} \approx 86$); no threshold value is claimed. Phase 10 (9.54×10⁸ shots):
 correlated matching reduces failures by a factor $R$ of 1.25–4.89 at all 26 points with $d \ge 5$,
-increasing with distance; at $d = 3$ and small $p$ it is worse ($R = 0.67$ at $p = 0.001$, Z basis),
-explained exactly by 6 of 219 single faults that defeat it; under data-qubit noise the gain vanishes
+increasing with distance; at $d = 3$ and small $p$ it is worse ($R = 0.67$ at $p = 0.001$, Z basis).
+That deficit is accounted for exactly by 6 of 219 single faults on which it fails (exact enumeration, E10.1; only one of
+the six flips the logical observable, the other five are false alarms); *why* PyMatching's second pass is fooled by them
+is a HYPOTHESIS, not derived. Under data-qubit noise the gain vanishes
 when the X–Z correlation is removed (0 differing predictions in 9×10⁷ shots).
 
 **Limitations.** Pauli noise, one-parameter circuit noise, memory experiments, $d \le 11$, rounds

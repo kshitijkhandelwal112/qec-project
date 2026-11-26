@@ -1,6 +1,6 @@
 # Claude Project Context: QEC Repository and Learning Companion
 
-*Last updated: 2026-11-26 (after companion session 8). Purpose: standing context for new Claude conversations in the student's Claude Project. This is
+*Last updated: 2026-11-26 (after companion session 14, cross-volume integration). Purpose: standing context for new Claude conversations in the student's Claude Project. This is
 not a textbook chapter. Sections 1–4 are **history**, sections 5–7 are **current status**, and section 9 is **instructions**. When this file and the
 repository disagree, the repository wins: check `docs/learning_companion/PROGRESS.md`.*
 
@@ -106,7 +106,7 @@ record. Solutions are in separate files.
 | Markdown chapters and `solutions/` | The editable source of truth (readable in Obsidian/GitHub) |
 | `docs/learning_companion/LEARNING_ROADMAP.md` | Week-by-week plan at 3–5 h/week, interleaving chapters, QFF readings and repository activities; includes a "minimum path" for a Builder Club review |
 | `docs/learning_companion/05_reference_material/qff_textbook_mapping.md` | Maps each QFF section to chapters as Required / Supplementary / Optional / Skip |
-| `docs/learning_companion/verification/` | One script per chapter, written **before** the text; recomputes every number with the repository's functions and independent code. 28 scripts, **1,341 checks**, all passing, with outputs saved |
+| `docs/learning_companion/verification/` | One script per chapter, written **before** the text; recomputes every number with the repository's functions and independent code. 28 scripts, **1,341 checks**, all passing, with outputs saved (session 12). Plus `qc_integration.py` (session 14), which checks references, links, QFF section numbers and repository names across all companion files |
 | QC scripts and completion reports | Structure, exercise/solution pairing, path and cross-reference checks; a written QC review per finished volume |
 | `docs/learning_companion/build/` | Pandoc + Tectonic PDF pipeline, with a checker per volume (`check_volume1_pdf.py`, `check_volume2_pdf.py`, `check_volume3_pdf.py`) that compares the PDF text with the sources |
 | Reference material | Glossary, bibliography (citation records verified by web search where marked), open questions, and this file |
@@ -122,12 +122,11 @@ Checked against `docs/learning_companion/PROGRESS.md` and the files themselves:
 | **Volume II** (Ch 11–19) | Drafted, verified, QC review done (`docs/learning_companion/02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`); **PDF built and checked** (186 pages, no hard problems) |
 | **Volume III** (Ch 20–27) | **Complete draft with QC review** (sessions 10–12; `docs/learning_companion/03_volume_experiments/VOLUME_III_COMPLETION_REPORT.md`). C13–C14 were applied as dated notes to the E3.2 plan (session 11). PDF built and checked (session 13, 143 pages) |
 | Contribution planning | Preparatory document done: `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md`. The full roadmap comes after Volume III |
-| Volume III PDF, final navigation guide | Volume III PDF built and checked (session 13); navigation guide not started, waits for the student's request |
+| Cross-volume integration (Stage 8) | **Done (session 14):** `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md`, `docs/learning_companion/CROSS_VOLUME_INTEGRATION_REPORT.md`, `docs/learning_companion/05_reference_material/QFF_STUDY_GUIDE.md`, `docs/learning_companion/05_reference_material/UNRESOLVED_ISSUES_INDEX.md`; navigation errors fixed; session 15: approved decisions applied (Volume I build fix, Chapter 14 note, notation notes, project-explanation wording) and all three PDFs rebuilt and checked |
 | Student's own study | **Not yet begun in earnest** (exams first). No exercises have been answered by the student so far |
 
-So **all 27 chapters exist as drafts, each volume with a QC review and a checked PDF; the companion is not finished** (cross-volume integration and the full contribution roadmap are pending, and no human expert has reviewed it). The PDFs are git-ignored build outputs (`docs/learning_companion/build/README.md` explains how to
-rebuild them). Some companion work of the latest sessions (Chapters 25–27, the Volume III review and PDF build scripts) may not yet be committed; `git status`
-shows the current state.
+So **all 27 chapters exist as drafts, each volume with a QC review and a checked PDF, and the volumes are integrated with a navigation guide; the companion is not finished** (the full contribution roadmap is pending, and no human expert has reviewed it). The PDFs are git-ignored build outputs (`docs/learning_companion/build/README.md` explains how to
+rebuild them). Work up to session 13 is committed (commit `b88a991`); the session-14 integration work is not committed until the student asks. `git status` shows the current state.
 
 **Proposals waiting for the student's decision** (none applied, by rule): documentation corrections to study notes and logs (C1–C6, C8–C11), two small code
 issues in `src/` (C7, C12), stale statements in `project-state.md` and `README.md` (audit items), and two presentation defects of the Volume I PDF (D10).
@@ -188,6 +187,7 @@ editing results. Each chapter's "substantial independent exercise" is practice f
 | `PLAN.md` | The original build plan (history; not instructions for study) |
 | `prompts/learning_companion_master.md` | Master prompt that defines the companion |
 | `docs/learning_companion/PROGRESS.md` | **Single source of truth for companion status** and the exact next action |
+| `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` | Where to start; chapter-by-chapter prerequisites, repository files, QFF sections; learning paths and checkpoints |
 | `docs/learning_companion/00_project_explained/02_understanding_my_qec_project.md` | Beginner-friendly explanation of the whole project, with presentation-ready summaries |
 | `docs/learning_companion/00_project_explained/01_repository_audit.md` | Audit of the repository at the start of the companion |
 | `docs/learning_companion/SYLLABUS.md`, `docs/learning_companion/LEARNING_ROADMAP.md` | Chapter plan; study plan with QFF integration |
@@ -209,7 +209,7 @@ The "minimum path for the next Builder Club review" in the learning roadmap give
 
 Update the "Last updated" line, plus:
 - **section 7** whenever a volume, PDF or roadmap stage changes;
-- the **chapter count** (currently 19 of 27);
+- the **chapter count** (currently 27 of 27);
 - the **check counts** (716 tests, 1,341 companion checks);
 - **section 10** when a contribution is attempted, finished or abandoned;
 - **section 1** when the student's knowledge or priorities change (exams over, linear algebra taken, chapters actually studied).

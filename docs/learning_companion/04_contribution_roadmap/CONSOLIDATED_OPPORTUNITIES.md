@@ -1,6 +1,6 @@
 # Consolidated Opportunities: Proposals, Open Questions and Possible Contributions
 
-*Version 1.3 (2026-11-26, companion session 12: Volume III complete; A17 and EX 25.11, 26.10, 27.10 added; worked designs for B4 and R3/B3 in Chapter 27). Version 1.2 (session 11: C13–C14 applied as dated notes at the student's request; C16, A16 and EX 22.12, 23.11, 24.11 added from Chapters 22–24). Version 1.1: session 10. Version 1: session 8. A planning resource, **not permission to implement anything**. Compiled by Claude (Opus 5.5) from the
+*Version 1.5 (2026-11-26, session 15: D10 done at the student's request; C1–C12, C15, C16, AUD-1–4 and AUD-7 carried forward unchanged to the contribution roadmap). Version 1.4 (2026-11-26, integration session 14: T2 marked resolved, T5 updated to three volumes, §7 updated; every item is also listed by category in `docs/learning_companion/05_reference_material/UNRESOLVED_ISSUES_INDEX.md`, with the new companion items D11–D16). Version 1.3 (2026-11-26, companion session 12: Volume III complete; A17 and EX 25.11, 26.10, 27.10 added; worked designs for B4 and R3/B3 in Chapter 27). Version 1.2 (session 11: C13–C14 applied as dated notes at the student's request; C16, A16 and EX 22.12, 23.11, 24.11 added from Chapters 22–24). Version 1.1: session 10. Version 1: session 8. A planning resource, **not permission to implement anything**. Compiled by Claude (Opus 5.5) from the
 companion's records and the repository's own reports. Nothing listed here has been applied to the scientific code, tests, study notes or experiment
 data. Every scientific conclusion and experimental result of the repository stays as it is.*
 
@@ -802,7 +802,7 @@ These change the learning companion, not the repository. They are useful, but th
 - **What.** In the Volume I PDF, lists written directly under a line of text are merged into the paragraph (12 places), and "How to use this volume" is numbered 1, like Chapter 1.
 - **Where.** `docs/learning_companion/build/volume1/build_volume1.py`.
 - **Evidence.** Found while building Volume II; `docs/learning_companion/build/README.md` (section "Found in Volume I's PDF").
-- **Status.** Confirmed.
+- **Status.** **Done (session 15)**: ported to the Volume I build, PDF rebuilt and checked (41 lists, not 12).
 - **Why it helps.** Readability of the printed Volume I.
 - **Prerequisites / difficulty.** Python; the Volume II build shows the fix. Difficulty 1.
 - **Independent?** Yes (a good warm-up in reading someone else's build script).
@@ -851,10 +851,10 @@ Every field of the other entries is given here in table form (Status = evidence 
 | ID | What | Where | Evidence | Status | Why it helps | Prerequisites / difficulty | Independent? | How to verify | Novelty |
 |---|---|---|---|---|---|---|---|---|---|
 | T1 | 9 of 38 Volume II code blocks print at ≤ 6 pt (long lines in "Visual summary" blocks and the decoding-graph diagram); the sources could be reflowed | Chapters 11–19, section F; Chapter 18 §D.4 | `docs/learning_companion/build/README.md` (Volume II result) | Confirmed | Legibility in print | Markdown; 1 | Yes | Rebuild; the block sizes chosen by the build rise above 6 pt; `check_volume2_pdf.py` passes | None |
-| T2 | 33 forward references from Volume II to Chapters 20–26 are pending | Volume II chapters | Volume II completion report §4 | Confirmed (all topic-consistent) | The references resolve only when Volume III exists | Volume III; — | — (authoring task) | A Volume III QC script resolves them all | None |
+| T2 | 33 forward references from Volume II to Chapters 20–26 are pending | Volume II chapters | Volume II completion report §4 | **Resolved** (session 12: Volume III delivers all 56 forward references from Volumes I–II; Volume III report §4) | The references resolve only when Volume III exists | Volume III; — | — (authoring task) | A Volume III QC script resolves them all | None |
 | T3 | "Concatenation gives a threshold" is labelled ESTABLISHED without a citation | Volume I, Chapter 9 | Volume I completion report §7 | Confirmed | An ESTABLISHED label should name a verified source | Chapter 22 (Volume III); 1 | Yes | A verified reference added, with its record checked | None |
-| T4 | Two linear-algebra facts used without proof (trace of a projector = dimension; orthogonality of syndrome "rooms") could become ⭑ boxes | Chapter 8, (8.2); Chapter 9 §D.6 | Volume I completion report §7 | Confirmed | Closes the only prerequisite gaps found in Volume I | First-year linear algebra; 2 | Yes | The proof in the box, checked numerically in a verify script | None |
-| T5 | No human expert has reviewed either volume; both reviews are self-reviews | Both completion reports | Volume I report §8; Volume II report §8 | Confirmed | Independent review is the main missing safeguard against reasoning errors | QEC background (reviewer); — | — (needs another person) | A review report; or your own list of anything unclear while studying | None |
+| T4 | Two linear-algebra facts used without proof (trace of a projector = dimension; orthogonality of syndrome "rooms") could become ⭑ boxes | Chapter 8, (8.2); Chapter 9 §D.6 | Volume I completion report §7 | Partly addressed (session 15: the trace and its projector fact explained in Chapter 8 §D.1; the orthogonality fact remains) | Closes the only prerequisite gaps found in Volume I | First-year linear algebra; 2 | Yes | The proof in the box, checked numerically in a verify script | None |
+| T5 | No human expert has reviewed any of the three volumes; all three reviews are self-reviews | The three completion reports | Volume I report §8; Volume II report §8; Volume III report §8 | Confirmed | Independent review is the main missing safeguard against reasoning errors | QEC background (reviewer); — | — (needs another person) | A review report; or your own list of anything unclear while studying | None |
 
 ---
 
@@ -906,7 +906,7 @@ repository contributions once done well, because they provide an *independent* c
 | R4–R8, R13 | Re-check against the Phase 9–11 code you will then have read | Chapter 26 (reproducibility, testing) |
 | C7, C12, B7, B8 | Record outcomes if you have done them; promote finished ones to "done" | Your own progress |
 | Shortlist (section 3) | Re-rank the advanced list with Volume III knowledge; add Volume III's own substantial exercises (listed in §6 since session 12) | Volume III is now complete (session 12); this revisit is part of the full roadmap (Stage 7), not yet done |
-| T2, T3 | Resolve the forward references and add the missing threshold citation | Written in Volume III |
+| T2, T3 | T2 resolved (session 12). T3: add the missing threshold citation | Chapter 22 §K now holds the threshold-theorem references; Chapter 9's sentence still cites none |
 
 ---
 

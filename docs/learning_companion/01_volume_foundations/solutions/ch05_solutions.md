@@ -9,7 +9,7 @@ gives the same probabilities: same physical state. $|-\rangle$ differs from $|+\
 **5.2** (Model answer.) "A majority vote needs the values of the copies, but measuring a qubit forces it into
 $|0\rangle$ or $|1\rangle$ and erases the amplitudes $\alpha$ and $\beta$ that we are trying to protect. Worse, we cannot make
 the copies in the first place, because unknown quantum states cannot be cloned. Quantum codes therefore spread
-the qubit over an entangled state and measure only parities, like 'do qubits 1 and 2 agree?', which have the
+the qubit over an entangled state and measure only parities, like 'do the first two qubits agree?', which have the
 same answer for every encoded state and so reveal the error without revealing the data."
 
 **5.3** $\frac{1}{\sqrt2}(|00\rangle + |01\rangle) = |0\rangle\otimes\frac{1}{\sqrt2}(|0\rangle+|1\rangle) = |0\rangle|+\rangle$: a product

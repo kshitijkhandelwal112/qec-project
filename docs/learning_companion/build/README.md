@@ -146,7 +146,7 @@ strips combining marks (PDF text extraction fuses the bar of $\bar X$ with the p
 - Known cosmetic issues: 9 of 38 code blocks are set at 6 pt or smaller because their longest line is long (the same sizing rule as Volume I; the
   ASCII summaries "F. Visual summary" and the decoding-graph diagram are the main cases); legible, but small in print.
 
-## Found in Volume I's PDF while building Volume II (not fixed; Volume I's build was left unchanged)
+## Found in Volume I's PDF while building Volume II (fixed in session 15, see "Rebuild of all three PDFs" at the end)
 
 1. **Lists written directly under a line of text are merged into the paragraph** (12 places in Volume I's sources, e.g. "Main concepts." and
    "Readiness checklist." blocks). The Volume II rule above would fix it.
@@ -214,3 +214,40 @@ The same HARD checks H1–H13 and SOFT checks S1–S7 as Volume II, with Volume 
   - the first bibliography page ends with a large gap because the next table row (a long entry) does not fit and moves to the next page;
   - inline code broken at ", " shows a slightly wider space ("only_first,  only_second") from the ragged-break rule;
   - a few nested parentheses where a source reference already sits in parentheses ("(Chapter 15 §D.6 (Vol. II))").
+
+---
+
+# Rebuild of all three PDFs (2026-11-26, integration session 15)
+
+**Why.** The student approved fixing the two Volume I defects above (open item D10) and rebuilding all three PDFs, whose
+glossary and bibliography appendices were older than their sources (D11). Sources changed since the previous builds, all
+presentation or navigation text: the glossary (one duplicate entry merged; Volume II and III terms already added in
+earlier sessions), the bibliography (Volume III entries), Chapter 1 (one clause on $p_L$/$P_L$), Chapter 2 (a numbering
+note in §D.7), Chapter 14 (a prerequisite note under §D.5 and one clause in its header), solution 5.2 (numbering-neutral
+wording). No number, equation or claim changed.
+
+**Volume I build change** (`volume1/build_volume1.py`, transformation 8 in its docstring; ported from the Volume II
+build): a blank line before a list written directly under a paragraph line, and removal of pandoc's early
+`\mainmatter` before "How to use this volume". Before building, the old and new `transform` were run on every Volume I
+source: the new one inserts **41** blank lines (the earlier "12 places" was an undercount) and leaves every non-blank line
+identical. All 41 were looked at: each is a real list (summaries, readiness checklists, enumerations) that Obsidian and
+GitHub already show as a list. The Volume II and III builds import only `code_size`, `git_info` and `run` from the Volume
+I script, which were not changed.
+
+| | Volume I | Volume II | Volume III |
+|---|---|---|---|
+| Pages (before → after) | 188 → **204** (the glossary appendix has grown with the terms of Volumes II–III; lists now take their own lines) | 186 → **192** | 143 → **143** |
+| Checker | **No HARD problems**; 3,095 source items found | **No HARD problems**; 2,785 source items; links 85/85; "(Vol. I)" 92/92 | **No HARD problems**; 2,366 source items; links 72/72; markers 28/28 and 32/32, 0 doubled |
+| SOFT notes | 13, the same kinds as the first build (four long inline formulas into the margin, overfull boxes, one eye-confirmed and one one-word extraction difference) | 10: the 9 of session 7 plus one one-word extraction difference in the bibliography (a DOI wrapped across lines; entry complete on the page) | 5, the same as session 13 |
+| Front matter | "How to use this volume" now on page **viii** (was 1); Chapter 1 starts at page 1 | unchanged (roman) | unchanged (roman) |
+
+**Pages looked at** (rendered with `pdftool.swift`, looked at by the authoring AI): Volume I PDF pages 9 (front matter,
+page viii), 22 (Chapter 1's summary lists and checklist, now real lists), 29 (Chapter 2 §D.7 with the numbering note);
+Volume II PDF pages 65 (Chapter 14 §D.5 with the prerequisite note) and 189 (the bibliography entry behind the new SOFT
+note).
+
+**Second rebuild, same day (session 15, after the trace was added).** Sources changed: Chapter 8 §D.1 (trace paragraph and
+worked mini-example), Chapter 11 §B (one table cell), glossary (entry "Trace"). All three PDFs rebuilt; every checker **no
+HARD problems**: Volume I 206 pages, 3,099 source items, 13 SOFT notes (same kinds); Volume II 192 pages, 2,786 items, links
+85/85, "(Vol. I)" 92/92, 10 SOFT; Volume III 143 pages, 2,367 items, links 72/72, markers 28/28 and 32/32, 5 SOFT. Page looked
+at: Volume I PDF page 108 (the trace paragraph and both matrices of the mini-example typeset correctly).

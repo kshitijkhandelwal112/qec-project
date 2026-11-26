@@ -1,6 +1,6 @@
-PDF: QEC_Volume_I_Foundations.pdf, 188 pages, 595 x 842 pt; outline entries: 323
-Top-level outline: p9 How to use this volume; p11 Errors as Random Events: Probability, the Binary Symmetric Channel, and Estimating a Failure Rate; p24 The Repetition Code: Redundancy, Majority Vote and the First Logical Error Rate; p36 Arithmetic with Bits: GF(2), Binary Vectors and Matrices; p46 Classical Linear Codes: Parity Checks, Generator Matrices, Syndromes, Distance and the Hamming Code; p56 Qubits for Error Correction: States, Measurement and Many-Qubit Notation; p66 Gates and Pauli Operators: the Algebra of Quantum Errors; p88 Quantum Noise: Pauli Channels, Depolarizing Noise and Noise Models; p105 The Three-Qubit Bit-Flip Code; p124 Phase Flips, the Shor Nine-Qubit Code, and Why Correcting Pauli Errors Is Enough; p141 Measuring a Logical Error Rate: From Exact Counting to Monte Carlo (Experiment E4.1, Read Critically); p156 Solutions to the exercises; p175 Glossary; p184 Bibliography
-H3: 2990 source items compared; 1 matched with one word differing (listed under S3 for a human look)
+PDF: QEC_Volume_I_Foundations.pdf, 206 pages, 595 x 842 pt; outline entries: 327
+Top-level outline: p9 How to use this volume; p11 Errors as Random Events: Probability, the Binary Symmetric Channel, and Estimating a Failure Rate; p24 The Repetition Code: Redundancy, Majority Vote and the First Logical Error Rate; p36 Arithmetic with Bits: GF(2), Binary Vectors and Matrices; p46 Classical Linear Codes: Parity Checks, Generator Matrices, Syndromes, Distance and the Hamming Code; p56 Qubits for Error Correction: States, Measurement and Many-Qubit Notation; p66 Gates and Pauli Operators: the Algebra of Quantum Errors; p88 Quantum Noise: Pauli Channels, Depolarizing Noise and Noise Models; p105 The Three-Qubit Bit-Flip Code; p125 Phase Flips, the Shor Nine-Qubit Code, and Why Correcting Pauli Errors Is Enough; p142 Measuring a Logical Error Rate: From Exact Counting to Monte Carlo (Experiment E4.1, Read Critically); p158 Solutions to the exercises; p177 Glossary; p198 Bibliography
+H3: 3099 source items compared; 1 matched with one word differing (listed under S3 for a human look)
 H4 Ch 1: 13 tags checked
 H4 Ch 2: 5 tags checked
 H4 Ch 3: 4 tags checked
@@ -19,13 +19,13 @@ SOFT notes (13):
 S5 confirmed by eye (see CONFIRMED_BY_EYE): Ch 6: 'check diagonal entries only and contribute giving i'
 S3 one word differs (glyph merge or extraction): Ch 8: 'the repository s choices are xxx and zii'
 S4 into the margin, page 90: text from x=70.4 to 530.2 pt (text block 70.9-524.4, paper 0-595): 'The depolarizing convention (important). In this repository, the parameter 𝑝 of '
-S4 into the margin, page 117: text from x=70.4 to 533.3 pt (text block 70.9-524.4, paper 0-595): '• Observed rate ̂𝑝 = 0.019892. Standard error at the prediction: √0.0198009 × 0.9'
-S4 into the margin, page 166: text from x=70.4 to 531.4 pt (text block 70.9-524.4, paper 0-595): '7.6 ⋆ The expectation of an observable 𝐴 after the channel is tr(𝐴 ∑𝑃 𝑝𝑃𝑃𝜌𝑃) = ∑'
-S4 into the margin, page 173: text from x=69.2 to 554.1 pt (text block 70.9-524.4, paper 0-595): '10.9 Expected 60,000,000×3.20308×10−4 = 19,218.5. Standard deviation √19,218.5 ×'
-S1 overfull 29.8pt at .tex line 12497
-S1 overfull 11.6pt at .tex line 6669
-S1 overfull 11.3pt at .tex line 6284
-S1 overfull 9.0pt at .tex line 8358
-S1 overfull 7.0pt at .tex line 11883
-S1 overfull 4.8pt at .tex line 6289
+S4 into the margin, page 118: text from x=70.4 to 533.3 pt (text block 70.9-524.4, paper 0-595): '• Observed rate ̂𝑝 = 0.019892. Standard error at the prediction: √0.0198009 × 0.9'
+S4 into the margin, page 168: text from x=70.4 to 531.4 pt (text block 70.9-524.4, paper 0-595): '7.6 ⋆ The expectation of an observable 𝐴 after the channel is tr(𝐴 ∑𝑃 𝑝𝑃𝑃𝜌𝑃) = ∑'
+S4 into the margin, page 175: text from x=69.2 to 554.1 pt (text block 70.9-524.4, paper 0-595): '10.9 Expected 60,000,000×3.20308×10−4 = 19,218.5. Standard deviation √19,218.5 ×'
+S1 overfull 29.8pt at .tex line 12940
+S1 overfull 11.6pt at .tex line 6787
+S1 overfull 11.3pt at .tex line 6395
+S1 overfull 9.0pt at .tex line 8574
+S1 overfull 7.0pt at .tex line 12317
+S1 overfull 4.8pt at .tex line 6400
 S1 overfull 4.7pt at .tex line 854

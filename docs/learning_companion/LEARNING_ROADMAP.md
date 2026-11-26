@@ -4,6 +4,13 @@
 [SYLLABUS.md](SYLLABUS.md); the section-by-section QFF mapping is in
 [05_reference_material/qff_textbook_mapping.md](05_reference_material/qff_textbook_mapping.md).*
 
+*Version 1.1 (2026-11-26, integration session 14). Now that all three volumes exist, the chapter-by-chapter
+navigation, the verified prerequisite chains and the learning paths through Volumes II–III are in
+[MASTER_NAVIGATION_GUIDE.md](MASTER_NAVIGATION_GUIDE.md); this file keeps the week-by-week Volume I plan. Corrected in
+v1.1: the minimum path now includes four sections that Chapter 8's prerequisite table names (it skipped them);
+Checkpoint B numbers qubits from 0, like the book; Unit 14 points to the existing contribution shortlist; the
+statistics unit no longer places McNemar's test in Chapter 21 (it is in Chapter 24).*
+
 ## Where to start (today)
 
 1. Read [00_project_explained/02_understanding_my_qec_project.md](00_project_explained/02_understanding_my_qec_project.md),
@@ -58,7 +65,7 @@ needed), use Track B as light reading on days when you do not want to do maths.
 | 11 | **Ch 9** §9.1–9.5 (phase flips, Shor code) | (Supplementary: P1 §4.4, P2 §2.3 rotations) | `codes.shor_code()`; `count_failing_patterns_by_weight()` | Why is the Shor code's logical X a product of Z's? |
 | 12 | **Ch 9** §9.6–9.8 (discretisation, break-even) | (Supplementary: P2 §6.1, §6.8) | `codes.pseudo_threshold` | Explain "break-even is not a threshold" |
 | 13 | **Ch 10** Measuring a logical error rate | — | E4.1 table in `logs/experiment_log.md`; E4.2 | Explain E4.1's caveat 1 and how E4.2 resolved it |
-| 14 | Review, Volume I exercises you skipped | — | **First contribution** (roadmap item A1/B1, to be written in Stage 7) | **Checkpoint C** (below) |
+| 14 | Review, Volume I exercises you skipped | — | **First contribution** (candidates: [04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md](04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md) §3; the full roadmap is the next stage) | **Checkpoint C** (below) |
 
 ### Checkpoint A (after Unit 4): classical error correction
 
@@ -69,7 +76,7 @@ code. If you cannot do two of these, repeat the weakest chapter's exercises befo
 
 ### Checkpoint B (after Unit 10): the three-qubit code = minimum for a project review
 
-At a whiteboard, in 10 minutes: encoding circuit; why measuring $Z_1Z_2$ and $Z_2Z_3$ does not
+At a whiteboard, in 10 minutes: encoding circuit; why measuring $Z_0Z_1$ and $Z_1Z_2$ does not
 collapse $\alpha\lvert000\rangle+\beta\lvert111\rangle$; syndrome table; derivation of $3p^2-2p^3$;
 why the code is useless against phase flips; one sentence on what experiment E4.1 checked. Record
 yourself or explain it to a friend.
@@ -82,7 +89,11 @@ of the break-even point 0.1049 and its conditions, and a critique of E4.1 (what 
 
 ---
 
-## Volumes II and III (outline schedule; refined when those volumes are written)
+## Volumes II and III (outline schedule)
+
+*Written before Volumes II–III existed. The unit numbers below remain a reasonable pace; the verified prerequisite
+chains, the learning paths and the checkpoints for these chapters are in
+[MASTER_NAVIGATION_GUIDE.md](MASTER_NAVIGATION_GUIDE.md) §B, §E and §G.*
 
 | Units | Chapters | QFF supplementary | Milestone |
 |---|---|---|---|
@@ -92,7 +103,7 @@ of the break-even point 0.1049 and its conditions, and a critique of E4.1 (what 
 | 21–23 | Ch 16 (surface code), Ch 17 (detection events) | P2 §4.2 (Hadamards reverse a CNOT) | Draw $d=3$ code with checks and logicals |
 | 24–26 | Ch 18–19 (decoders) | — | Explain MWPM on a small example; **Checkpoint D** |
 | 27 | Ch 20 (noise models) | — | — |
-| 28–29 | Ch 21 (statistics) | — | McNemar and Wilson by hand |
+| 28–29 | Ch 21 (statistics) | — | Wilson, exact binomial and Fisher by hand (McNemar follows in Ch 24) |
 | 30–32 | Ch 22–23 (thresholds, Phase 9) | P4 §8.7 Homework 2 (classical "when does correction stop working") | Present Phase 9 at Level 3 |
 | 33–35 | Ch 24–25 (correlated matching, Phase 10) | — | Present Phase 10 at Level 3 |
 | 36–37 | Ch 26–27 (reproducibility, follow-ups) | — | Second, larger contribution |
@@ -110,7 +121,10 @@ If the review is in about 8–12 weeks and you can give about 4 h/week (32–48 
 else:
 
 1. Project explanation: sections 1, 2, 4 (Levels 1 and 2 only), 5 and 7 (about 3 h).
-2. Book Chapters 1, 2, 5 (§5.5–5.9), 6 (§6.2–6.6), 7 (§7.1–7.3, 7.7), 8 (all) (about 25–30 h).
+2. Book Chapters 1, 2, 3 (§D.1–D.4), 4 (§D.1–D.3, §D.7), 5 (§5.5–5.9), 6 (§6.2–6.7), 7 (§7.1–7.4, 7.7), 8 (all)
+   (about 30–36 h). Chapter 8's prerequisite table uses Chapter 4 §D.3 and §D.7 (syndromes, lookup decoding, which
+   need Chapter 3's matrix–vector products), Chapter 6 §D.7 (CNOT propagation, for the ancilla circuit) and Chapter 7
+   §D.4 (error weights); v1 of this list skipped them.
 3. QFF Required list items 1–9 from the mapping (about 8 h), interleaved as in the table above.
 4. Reach **Checkpoint B**.
 5. One small personal contribution you can defend line by line: an independent Monte Carlo of the

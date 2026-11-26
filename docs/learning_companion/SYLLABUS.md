@@ -281,13 +281,35 @@ from the cost guide · 27.4 Writing a pass rule · 27.5 Worked design: rounds �
 
 | Item | Contents | Status |
 |---|---|---|
-| A. Mathematics refresher | Complex numbers, vectors, matrices, eigenvalues: short recaps with pointers into QFF Part 1 | planned |
-| B. Python for this repository | NumPy arrays, `uint8` pitfalls, random generators and seeds, reading the tests | planned |
-| C. Solutions | One file per chapter, in each volume's `solutions/` folder | written with each chapter |
-| Glossary | `05_reference_material/glossary.md` | started |
-| Bibliography | `05_reference_material/bibliography.md` | started |
-| QFF mapping | `05_reference_material/qff_textbook_mapping.md` | written |
-| Open questions | `05_reference_material/open_questions.md` | started |
+| ~~A. Mathematics refresher~~, ~~B. Python for this repository~~ | Replaced by the mapping below (session 15, the student's decision): every planned topic is already taught | not written, by decision (D13) |
+| C. Solutions | One file per chapter, in each volume's `solutions/` folder | written with each chapter (27 files) |
+| Glossary | `05_reference_material/glossary.md` | v2.1, all 27 chapters |
+| Bibliography | `05_reference_material/bibliography.md` | updated through Volume III; verification status per entry |
+| QFF mapping | `05_reference_material/qff_textbook_mapping.md` | v1.1; study sequence in `05_reference_material/QFF_STUDY_GUIDE.md` |
+| Open questions | `05_reference_material/open_questions.md` | living; index in `05_reference_material/UNRESOLVED_ISSUES_INDEX.md` |
+
+### Refresher material: where the planned appendix topics are taught
+
+*Replaces the planned Appendices A and B (decision of 2026-11-26, open item D13). Inspected in session 15; details in
+[CROSS_VOLUME_INTEGRATION_REPORT.md](CROSS_VOLUME_INTEGRATION_REPORT.md) §11. In the PDFs, "Appendix A/B/C" means
+solutions, glossary and bibliography.*
+
+| Topic | Where to learn or revise it |
+|---|---|
+| Complex numbers, phase | QFF P1 §2.1; Chapter 5 §D.1, §D.4 |
+| Vectors, kets, inner products, Born rule | QFF P1 §2.2–2.4, §2.7; Chapter 5 §D.1–D.2 |
+| Matrices acting on vectors; matrix products | QFF P1 §3.1; Chapter 6 §D.1; over GF(2): Chapter 3 §D.4 |
+| Eigenvalues and eigenvectors | QFF P1 §3.5–3.6; Chapter 6 §D.3 |
+| Tensor products | QFF P1 §5.2; Chapter 5 §D.5 |
+| Unitary vs Hermitian; projectors $(I \pm P)/2$ | QFF P1 §3.7; Chapter 6 §D.1, §D.3, §D.6 |
+| **Trace** (sum of the diagonal; trace of a projector = dimension of its space) | Chapter 8 §D.1 (definition and worked mini-example); Chapter 11 §D.5 (traces of Pauli strings) |
+| Rank, null space, linear independence (mod 2) | Chapter 3 §D.6–D.8; Chapter 12 §D.5–D.6 |
+| Formula sheet for quick revision | QFF P1 §6.4 |
+| NumPy arrays and dtypes | assumed background (basic Python and NumPy); every chapter's code examples |
+| `uint8` arithmetic pitfalls | Chapter 3 §G ("A NumPy pitfall the repository met") |
+| Random generators and seeds | Chapter 1 §D.9 and Example 1.4; Chapter 26 §D.2 |
+| Reading the repository's tests | every chapter's §G; Chapter 26 §D.3 |
+| Running the code (`.venv`, `pytest -q`) | [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md) Unit 0; [MASTER_NAVIGATION_GUIDE.md](MASTER_NAVIGATION_GUIDE.md) §C, Step 0 |
 
 ---
 
@@ -339,6 +361,18 @@ flowchart TD
 Two shortcuts are allowed: **Chapter 14 (stabilizer simulation) can be read at L1 only** (its ⭑
 sections are optional), and **Chapters 1, 21 and 26 form a statistics track** that can be read in
 parallel with the QEC chapters.
+
+> **Integration correction (2026-11-26, session 14).** This graph was planned before the chapters were written. The
+> chapters' own prerequisite tables (section B) were compared with it, and two statements above are too strong:
+> - the "statistics track" holds only for **Chapter 21 §D.1–D.7** (they need Chapters 1, 7 and 10). Chapter 21 §D.8
+>   needs Chapters 15, 19 and 20, and **Chapter 26 needs Chapters 21, 23 and 25**, so it cannot be read early;
+> - Chapter 14 at L1 is enough for Chapters 15–17, but they cite §D.2, §D.5, §D.6 and §D.7 (Chapter 15: §D.5–D.7;
+>   Chapter 16: §D.2, §D.5, §D.6; Chapter 17: §D.5–D.6; Chapter 26: §D.7). §D.5 is marked ⭑ (optional), yet Chapters
+>   15–17 all use its **result**: a measurement in a Clifford circuit is either certain or 50/50. Read that theorem
+>   statement even on an L1 pass; its proof can wait.
+>
+> The graph also leaves out edges that the chapters use (e.g. 10 → 13, 14, 17, 18, 19; 14, 15 → 16; 20 → 21, 24;
+> 23, 25 → 26). The verified prerequisite chains are in [MASTER_NAVIGATION_GUIDE.md](MASTER_NAVIGATION_GUIDE.md) §B.
 
 ---
 

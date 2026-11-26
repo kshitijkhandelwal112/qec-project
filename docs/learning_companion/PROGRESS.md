@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-26 (session 13).*
+named under "Exact next action". Last updated: 2026-11-26 (session 15).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -17,7 +17,7 @@ named under "Exact next action". Last updated: 2026-11-26 (session 13).*
 | 5 | Volume II (Ch 11–19) | **Complete draft (session 6): 9 of 9 chapters drafted and verified; QC review done** (`02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`). Groups: Ch 11–13 (session 4), 14–15 (4b), 16–17 (5), 18–19 (6) | `02_volume_advanced_qec/` |
 | 6 | Volume III (Ch 20–27) | **Complete draft (session 12): 8 of 8 chapters drafted and verified; QC review done** (`03_volume_experiments/VOLUME_III_COMPLETION_REPORT.md`). Groups: Ch 20–21 (session 10), 22–24 (11), 25–27 (12) | `03_volume_experiments/` |
 | 7 | Independent contribution roadmap | **Preparatory document done (session 8):** `04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (all proposals and open questions, classified, ranked shortlist, recommended first contribution C7). Full roadmap after Volume III | `04_contribution_roadmap/` |
-| 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); Volume II PDF (session 7); **Volume III PDF built and checked (session 13, 2026-11-26: 143 pages, no HARD problems)**. Cross-volume integration and navigation guide **not started (wait for the student)** | `build/` |
+| 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); Volume II PDF (session 7); **Volume III PDF built and checked (session 13, 2026-11-26: 143 pages, no HARD problems)**. **Cross-volume integration and navigation guide done (session 14):** `MASTER_NAVIGATION_GUIDE.md`, `CROSS_VOLUME_INTEGRATION_REPORT.md`, `05_reference_material/QFF_STUDY_GUIDE.md`, `05_reference_material/UNRESOLVED_ISSUES_INDEX.md`. **Session 15: the student's decisions applied; Volume I build fixed (D10); all three PDFs rebuilt and checked (204, 192, 143 pages, no HARD problems). D13 and D17 approved and applied; PDFs rebuilt again. **Stage 8 complete** | `build/`, top level, `05_reference_material/` |
 
 ## 2. Chapter status
 
@@ -30,7 +30,7 @@ named under "Exact next action". Last updated: 2026-11-26 (session 13).*
 | 5 | Qubits for QEC | drafted; §D.6 and §F corrected in session 2 | done | `verify_ch05.py` | all PASS |
 | 6 | Gates and Pauli operators | drafted | done | `verify_ch06.py` | all PASS (78) |
 | 7 | Quantum noise | drafted | done | `verify_ch07.py` | all PASS (53) |
-| 8 | Three-qubit code | drafted (session 3) | done | `verify_ch08.py` | all PASS (76) |
+| 8 | Three-qubit code | drafted (session 3); trace paragraph added (session 15) | done | `verify_ch08.py` | all PASS (81) |
 | 9 | Shor code | drafted (session 3) | done | `verify_ch09.py` | all PASS (87) |
 | 10 | Measuring a logical error rate (E4.1) | drafted (session 3) | done | `verify_ch10.py` | all PASS (57) |
 | 11 | Stabilizer formalism | drafted (session 4) | done | `verify_ch11.py` | all PASS (80) |
@@ -60,6 +60,45 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 15 (2026-11-26): finishing Stage 8 with the student's six decisions.**
+- Applied (approved): Volume I build transformation 8 (D10: 41 lists, not 12; front matter now viii); Chapter 14 prerequisite note
+  for Theorem 14.1 (D16); project explanation §7.4–§7.5 separate the exact $d = 3$ count from the HYPOTHESIS about PyMatching (N14);
+  notation kept and explained where it occurs (D4: Chapter 1, Chapter 2 §D.7, solution 5.2). Repository proposals carried forward to
+  Stage 3, not implemented.
+- Inspected, not written: Appendices A and B (D13). Everything planned is taught in chapters or QFF Required sections except the
+  **trace** (new D17: used from Chapter 8 (8.2), defined only in Chapter 11 §D.5; Chapter 11 §B cites a QFF section that does not
+  mention it). Proposals in `CROSS_VOLUME_INTEGRATION_REPORT.md` §11 wait for approval. One wording of my own proposal corrected
+  before it was recorded (the projector/trace fact needs basis independence).
+- Before building, the old and new Volume I `transform` were compared on every Volume I source (non-blank lines identical; 41
+  insertions, each looked at). PDFs rebuilt: Volume I 204 pages, Volume II 192, Volume III 143; every checker **no HARD problems**;
+  five pages looked at (`build/README.md`, last section).
+- Later in the session (approved): D13 (mapping table replaces the planned appendices) and D17 (trace defined in Chapter 8 §D.1 with a
+  worked mini-example; five checks added to `verify_ch08.py` first, now 81; Chapter 11 §B corrected; glossary v2.2). All three PDFs
+  rebuilt again (206, 192, 143 pages; no HARD problems; Volume I page 108 looked at).
+- Re-run, outputs byte-identical to the saved ones: `verify_session1.py`, `verify_ch01_ch02_solutions.py`, `verify_ch05.py`,
+  `verify_ch14.py`, `qc_volume1/2/3.py`. End-of-session checks: see the learning log. Nothing committed.
+
+**Session 14 (2026-11-26): cross-volume integration and navigation (master prompt Stage 8; the student's "Stage 2").**
+- New: `MASTER_NAVIGATION_GUIDE.md` (overview, 27-row navigation table with prerequisites extracted from every chapter's section B,
+  learning order, minimum path, complete path, postponable sections, checkpoints A–I); `CROSS_VOLUME_INTEGRATION_REPORT.md`;
+  `05_reference_material/QFF_STUDY_GUIDE.md`; `05_reference_material/UNRESOLVED_ISSUES_INDEX.md`; `verification/qc_integration.py`
+  (read-only checker over all companion Markdown files) and its saved output.
+- Fixed (documentation/navigation only; report §3, N1–N8): QFF mapping v1.1 (a wrong Chapter 1 reference, twice; two false "the book
+  cites it" statements; Homework 2 described as a contrast, not a threshold analogue, after reading it in full); roadmap v1.1 (minimum
+  path now includes the four sections Chapter 8 uses; Checkpoint B 0-based; stale pointer; McNemar's chapter); project explanation
+  (0-based three-qubit checks; "~1%" labelled UNVERIFIED; "every code of size 5 or bigger" limited to the simulated 5–11); syllabus
+  correction note (statistics track, Chapter 14 at L1, missing edges; appendix statuses); glossary v2.1 (duplicate merged); stale
+  status in README, project context, consolidated document (v1.4: T2 resolved, T5), open questions (D2, D4, D5 notes; D11–D16 added).
+- Found by my own checks before they reached the text: the guide's first "lighter" list contradicted later chapters' citations
+  (Chapter 9 §D.8, 14 §D.7, 21 §D.9; Chapter 20 §D.6 is cited by 25 §D.7); Chapter 10 §D.1/§D.5 need Chapter 9; a role misassignment
+  of three QFF sections; an unsupported "complete" for the bibliography. All corrected.
+- Verification (real output, report §8): `qc_integration.py` 0 HARD, 0 SOFT (79 files, 1,372 references, 235 links, 388 QFF
+  references, 180 repository names), output deterministic; `qc_volume1/2/3.py` byte-identical to saved outputs; `pytest -q`
+  716 passed (65.09 s); path test 43 passed; `build_report.py --check` up to date; `git diff` over all protected paths empty. Chapter
+  verification scripts not re-run (no chapter changed); PDFs not rebuilt. Nothing committed.
+- Waiting for the student: D10 + D11 (Volume I build change, then rebuild all PDFs), D13 (Appendices A/B), D16 (one sentence in
+  Chapter 14), N14 (pitch wording), D4 (notation), repository proposals.
 
 **Session 13 (2026-11-26): the Volume III PDF.**
 - New `build/volume3/build_volume3.py` and `check_volume3_pdf.py` (copy-and-adapt of Volume II's; Volume I and II build files unchanged, L36, L48). Output
@@ -358,6 +397,11 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L47 | Chapter 27's designs are plans only: costs are measured costs times stated assumptions, predictions come from a stated toy model or are labelled HYPOTHESIS, and nothing was run | The student decides which follow-up to do; a plan must not look like a result | Run a pilot to make the design concrete |
 | L48 | The Volume III PDF build is a copy-and-adapt of Volume II's (L36); Volume I and II build files unchanged. Volume III's own rules: "(Vol. II)" markers; a marker already in the source (or wrapped onto the next line) is not repeated; a section range takes one marker; missing superscript digits mapped in the preamble copy | Volume III's sources write markers themselves, which Volume II's sources never did | Edit the sources to remove their markers (rejected: L38, sources are the truth) |
 | L49 | Text-extraction artefacts are accepted only after the page is rendered and looked at, and are listed in the checker's CONFIRMED_BY_EYE with the reason (two ASCII-summary lines) | A HARD check may be waived only with evidence | Loosen the matcher |
+| L50 | Navigation prerequisites are taken from the chapters' own section B tables (extracted by script), not from the syllabus graph; where the two disagree, the syllabus gets a dated correction note and its v1 text is kept | The tables are what each chapter actually uses; the syllabus is a historical plan | Redraw the syllabus graph |
+| L51 | At integration, only demonstrable navigation/documentation errors are fixed; anything that edits a chapter source (D4, D16), a build script (D10) or the wording of a scientific claim beyond aligning it with its own evidence label (N14) is proposed | The student's instruction; chapter sources back verified scripts and PDFs | Fix everything found |
+| L52 | A claim that overstates the tested range (N5(c)) or omits a label the same document gives elsewhere (N5(b)) counts as demonstrable and is fixed | It aligns the text with its own evidence; no conclusion changes | Propose it |
+| L53 | The Volume I build was changed (D10) only after comparing the old and new `transform` on every source (non-blank lines identical) and after checking that the Volume II/III builds import nothing from the changed functions | L36 kept the Volume I build fixed; the student approved the change; the comparison shows it is presentation-only | Rebuild and compare PDFs only |
+| L54 | Appendices A and B are not written when the inspection shows their topics already taught; the single real gap (the trace) is closed where it is first used, by proposal | The student's instruction; avoids redundant material | Write the appendices as planned |
 | L16 | Bibliography checks via web search of publisher/arXiv/library records; a contradiction between two records is reported, not resolved by choice | Master prompt §13 | Choose the more common citation silently |
 
 ## 4a. Gotcha for every future session
@@ -377,14 +421,16 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Volumes I, II and III are complete drafts, each with a QC review and a checked PDF** (`docs/learning_companion/build/`: Volume I 188 pages, Volume II 186, Volume III 143).
-**Stopped after the Volume III PDF, as the student asked (session 13). Do not start cross-volume integration (Stage 8: navigation guide) or the full contribution roadmap (Stage 7) until the student asks.**
-When they do: Stage 8 first (a navigation guide across the three volumes and PDFs; decide on D10, the two Volume I PDF defects), then Stage 7 (revisit §7 of the consolidated document with Chapter 27's designs).
+**Stage 8 (the student's "Stage 2") is complete** (session 15): three volumes with QC reviews; navigation guide; integration report
+(final status in its §12); QFF study guide; unresolved-issues index; three rebuilt, checked PDFs. No decision is pending for Stage 8.
 
-Rebuild after editing sources: the build script of the volume, then its checker (`docs/learning_companion/build/volume1/build_volume1.py`, `docs/learning_companion/build/volume2/build_volume2.py`, `docs/learning_companion/build/volume3/build_volume3.py`, each with its `check_volume*_pdf.py` next to it).
+**Do not start Stage 3 (the independent-contribution roadmap; master prompt Stage 7) until the student explicitly asks.** When
+they do, follow `docs/learning_companion/CROSS_VOLUME_INTEGRATION_REPORT.md` §10 and the carry-forward list in its §12; the
+repository proposals C1–C12, C15, C16, AUD-1–4, AUD-7 are evaluated there, not implemented before.
 
-**Planning resource:** `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (version 1.3).
+After editing any companion Markdown file: `python docs/learning_companion/verification/qc_integration.py` (project `.venv`) and
+`pytest -q tests/test_report.py`. After editing a chapter: its `verify_*` script and the volume's QC script, then rebuild that
+volume's PDF with its build script and checker (folders `docs/learning_companion/build/volume1/`, `docs/learning_companion/build/volume2/`,
+`docs/learning_companion/build/volume3/`).
 
-Waiting for the student's decision: D10; proposals C1–C12, C15–C16 and AUD-1–4, AUD-7. Open: A3–A5, A12–A17, B1, B3–B5, B8–B9.
-
-For the student: study Volume III from its PDF. Minimum path for interpreting the project: Chapters 21 → 22 → 23 → 24 → 25. Before reading Chapter 25 §D.2, apply H3's rule to the eight $d = 3$ rows yourself (Exercise 25.4).
+For the student: begin with `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` §C, Step 0.

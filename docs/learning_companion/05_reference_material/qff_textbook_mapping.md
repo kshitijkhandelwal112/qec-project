@@ -9,6 +9,14 @@ in full. The interactive widgets and slide images were not run or viewed.*
 *Section numbers are the notes' own numbers (e.g. "P1 §2.7" = Part 1, section 2.7). Chapter numbers
 refer to [../SYLLABUS.md](../SYLLABUS.md).*
 
+*Version 1.1 (2026-11-26, integration session 14). Corrections made after checking every reference in this file
+with `docs/learning_companion/verification/qc_integration.py` and by reading the chapters: one section reference
+(Chapter 1's "at least one error" formula is in §D.3, not "§1.5"), two false statements that a chapter cites a QFF
+topic (Stern–Gerlach in Chapter 5; teleportation in Chapter 8: neither chapter mentions it), and the description of
+P4 §8.7 Homework 2 (read in full this session). A section reference "Ch N §N.k" here equals the chapter's own §D.k for
+Chapters 5–27; Chapters 1–4 number their sections differently. The study sequence that combines both resources is in
+[QFF_STUDY_GUIDE.md](QFF_STUDY_GUIDE.md).*
+
 ## How to use this mapping
 
 - You do **not** need to finish the QFF notes before starting the textbook. Most of the notes
@@ -51,7 +59,7 @@ Everything else in the notes is Supplementary, Optional or Skip for this project
 | QFF section | Content (from headings/text) | QEC relevance | Role | First | Book chapter | Follow-up |
 |---|---|---|---|---|---|---|
 | §0 Overview, 0.1 "three steps", 0.2–0.4 guest lectures (why QC; history; quantum simulation) | Motivation, history | None directly | Optional | — | — | — |
-| §1.1–1.5 Stern–Gerlach | Physical origin of the qubit; sequential measurements | Intuition: measurement disturbs; Z then X then Z gives random results again | Optional (1.3 Experiment C is a nice illustration of "measurement destroys information") | QFF only | Ch 5 §5.2 cites it | — |
+| §1.1–1.5 Stern–Gerlach | Physical origin of the qubit; sequential measurements | Intuition: measurement disturbs; Z then X then Z gives random results again | Optional (1.3 Experiment C is a nice illustration of "measurement destroys information") | QFF only | Background for Ch 5 §5.2 (the book does not cite it) | — |
 | §1.6 Four lessons; §1.7 What is a qubit; §1.8 Three quantum ideas | Summary of what a qubit is | Background | Supplementary (15 min) | QFF → Book | Ch 5 | — |
 | §2.1 Complex numbers; phase | $e^{i\theta}$, modulus 1 | Phases in states; Pauli phases $\pm i$ | **Required** | QFF → Book | Ch 5, Ch 6 §6.4 | Book Ch 5 ex. 1 |
 | §2.2 Vectors, bases, kets; X basis | $\lvert\pm\rangle$, orthonormal bases | X-basis experiments, phase-flip code | **Required** | QFF → Book | Ch 5 §5.3 | — |
@@ -88,7 +96,7 @@ Everything else in the notes is Supplementary, Optional or Skip for this project
 | §4.2 Equivalent two-qubit circuits: Hadamards reverse a CNOT | $(H\otimes H)\,\mathrm{CNOT}\,(H\otimes H)$ = reversed CNOT | Explains why an X-type check uses H on the ancilla and CNOTs *from* it | Supplementary (read with Ch 16) | Book → QFF | Ch 6 §6.7, Ch 16 §16.6 | — |
 | §4.3 Universality | Clifford + T | Clifford circuits alone are not universal, yet are what QEC simulation uses | Supplementary (short) | Book → QFF | Ch 14 | — |
 | §4.4 Transpilation, toy chip | Mapping to hardware | Not used | Skip/Postpone | — | — | — |
-| §5.1 Noise: why answers are wrong; $0.97^n$ | Errors compound | Motivation; the same "at least one error" formula as Ch 1 §1.5 | **Required** (short) | QFF → Book | Ch 1 §1.5 | — |
+| §5.1 Noise: why answers are wrong; $0.97^n$ | Errors compound | Motivation; the same "at least one error" formula as Ch 1 §D.3, equation (1.5) | **Required** (short) | QFF → Book | Ch 1 §D.3 | — |
 | §5.2 Inside a quantum computer | Hardware | Context | Optional | — | — | — |
 | §5.3 Utility vs advantage; **error mitigation vs error correction** | Regimes | Motivation for QEC | **Required** (the mitigation/correction subsection); rest Optional | QFF → Book | Project explanation §1 | — |
 | §5.4–5.7 Machine comparison, roadmap, access, 120-qubit simulation | Hardware/industry | Not used | Skip/Postpone | — | — | — |
@@ -106,7 +114,7 @@ Everything else in the notes is Supplementary, Optional or Skip for this project
 | §1.2–1.4 Bell basis; Bell measurement = Bell circuit backwards | Measuring two qubits jointly | **A Bell measurement measures $XX$ and $ZZ$ together**: the first example of measuring stabilizers | Supplementary (good bridge) | Book → QFF | Ch 11 §11.3 | — |
 | **§1.5 No-cloning** | Cloning $\lvert0\rangle,\lvert1\rangle$ is easy, general states impossible | Why QEC cannot copy | **Required** | QFF → Book | Ch 5 §5.9, Ch 8 | — |
 | §1.6 Entanglement swapping | Protocol | Not needed | Skip/Postpone | — | — | — |
-| §2 Teleportation (2.1–2.8) | Protocol; Bob applies Pauli corrections from Alice's measurement results | Conceptual cousin of "measure syndrome, apply Pauli correction"; not needed | Optional (2.4 is a nice analogy) | — | Ch 8 §8.3 mentions it | — |
+| §2 Teleportation (2.1–2.8) | Protocol; Bob applies Pauli corrections from Alice's measurement results | Conceptual cousin of "measure syndrome, apply Pauli correction"; not needed | Optional (2.4 is a nice analogy) | — | Analogy for Ch 8 §8.3 (the book does not mention teleportation) | — |
 | §3 Superdense coding | Protocol | Not needed | Skip/Postpone | — | — | — |
 | §4.1–4.3 Oracles; making $f$ reversible ($\lvert x\rangle\lvert y\rangle \mapsto \lvert x\rangle\lvert y\oplus f(x)\rangle$) | Computing a function into an extra qubit | **Same pattern as computing a parity into an ancilla** (syndrome extraction with CNOTs) | Supplementary | Book → QFF | Ch 8 §8.4 | — |
 | §4.4 Quantum parallelism | Algorithms | Not needed | Optional | — | — | — |
@@ -129,7 +137,7 @@ Everything else in the notes is Supplementary, Optional or Skip for this project
 | §7 Classical crypto and BB84 | QKD | Not needed | Skip/Postpone | — | — | — |
 | **§8.3 F2: error correction by comparing parities** | Classical parity checks and binary search to locate an error; two errors in a block cancel | **Directly related to Ch 2–4**: parity checks locate errors; even numbers of errors are invisible to a parity | Supplementary (read after Ch 4) | Book → QFF | Ch 4 | Compare with Hamming(7,4): one 3-bit syndrome vs 4 announced parities |
 | §8.4 Privacy amplification | QKD | Not needed | Skip/Postpone | — | — | — |
-| §8.7 Homework 2: "When does error correction stop working?" | Raising the flip probability until parity correction fails | **A classical analogue of a threshold** | Supplementary (read with Ch 22) | Book → QFF | Ch 22 §22.1 | — |
+| §8.7 Homework 2: "When does error correction stop working?" | Raising the flip probability from 2% to 40%: the parity routine keeps removing differences up to about 30%; what fails first (about 11%) is the key's *secrecy*, because too many parity bits are announced | A *contrast* with a QEC threshold, not an analogue: the limit there is an information-leakage budget, not error suppression that stops improving with code size. Useful practice in reading "when does it stop working?" carefully | Supplementary (read with Ch 22) | Book → QFF | Ch 22 §22.1 | — |
 | §9 Recap, problems, formula sheet, glossary, sources | Reference | — | Optional | — | — | — |
 
 ---

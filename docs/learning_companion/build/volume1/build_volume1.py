@@ -23,6 +23,11 @@ Transformations applied to the Markdown (presentation only; no wording is change
      A bare "Chapter N" is not linked, because in references it often means another book's chapter.
   6. Each code block is wrapped in a font-size group chosen from its longest line, so that it fits the page.
   7. The one image path is made absolute.
+  8. (Added 2026-11-26, integration session 15, open item D10; ported from the Volume II build.) Lists written directly
+     under a line of text (no blank line; Obsidian shows them as lists, pandoc would merge them into the paragraph) get
+     a blank line before their first item. Only items starting with "- ", "* " or "1. " that follow a paragraph line
+     are affected. At the LaTeX level, pandoc's early \\mainmatter before "How to use this volume" is removed, so the
+     front matter keeps roman page numbers (the build's own \\mainmatter before Chapter 1 remains).
 """
 
 import argparse
@@ -170,7 +175,17 @@ def transform(text, current_dir, *, chapter=None, short=None, heading_shift=0, i
     out, in_code, block, fence = [], False, [], ""
     lines = text.split("\n")
     first_heading_done = False
+    kind = None                               # transformation 8: kind of the current block since the last blank line
     for line in lines:
+        if not in_code:
+            if not line.strip():
+                kind = None
+            elif kind is None:
+                kind = "list" if re.match(r"^\s*([-*+]|\d+[.)])\s", line) else (
+                    "other" if line.startswith(("#", "$$", "```", "~~~", "|")) else "para")
+            elif kind == "para" and re.match(r"^(- |\* |1\. )", line):
+                out.append("")                # transformation 8: the list starts here
+                kind = "list"
         if not in_code and re.match(r"^\s*(```|~~~)", line):
             in_code, fence, block = True, line, []
             continue
@@ -366,6 +381,12 @@ def main():
         return ("\\begin{equation*}\\adjustbox{max width=\\dimexpr\\linewidth-" + reserve + "\\relax}{$\\displaystyle "
                 + body.strip() + "$}" + "".join(tags) + "\\end{equation*}")
     src_tex = re.sub(r"\\\[(.*?)\\\]", display, src_tex, flags=re.S)
+    # Transformation 8 (LaTeX level): pandoc's template starts \mainmatter right after the contents, so "How to use this
+    # volume" restarted arabic page numbers at 1. Remove that first \mainmatter; the build's own one before Chapter 1 stays.
+    first = src_tex.find("\\mainmatter\n\\chapter*{How to use this volume}")
+    if first < 0:
+        raise SystemExit("expected pandoc's \\mainmatter before 'How to use this volume' (transformation 8)")
+    src_tex = src_tex[:first] + src_tex[first + len("\\mainmatter\n"):]
     tex.write_text(src_tex)
     # pandoc's template puts \tableofcontents inside the front matter already (after include-before-body).
     log = work / "tectonic.log"

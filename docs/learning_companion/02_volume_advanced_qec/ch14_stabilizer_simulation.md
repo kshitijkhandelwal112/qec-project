@@ -2,7 +2,8 @@
 
 *Volume II, Chapter 14. Version 1 (2026-11-25). Status: drafted and checked. Estimated study time: 5–7 hours.
 Target levels: L1 for the whole chapter (explain why Clifford circuits can be simulated efficiently and what Stim
-does); L2/L3 for D.2–D.4 (derive the conjugation tables and run a tableau by hand); ⭑ D.5 is optional.*
+does); L2/L3 for D.2–D.4 (derive the conjugation tables and run a tableau by hand); ⭑ D.5 is optional, except the statement of Theorem 14.1,
+which Chapters 15–17 use.*
 
 *Section numbering.* The syllabus outline numbers this chapter's topics 14.1–14.7; here they are D.1–D.7 in the same
 order (§14.5 is the optional ⭑ section D.5).
@@ -205,6 +206,11 @@ all 4 one-qubit Paulis under each one-qubit gate and all 16 two-qubit Paulis und
 $O(n^2)$ bits.
 
 ### D.5 ⭑ Measurement in the tableau (optional)
+
+> **Prerequisite note (added 2026-11-26, integration).** The *proof* and the tableau update below are optional, but the
+> **statement of Theorem 14.1** is not: Chapters 15, 16 and 17 use it (a measurement in a Clifford circuit is either
+> certain or a fair coin flip, so all possible records are equally likely). On a first, L1 reading, read the theorem
+> and the "Consequence" paragraph, and skip the rest.
 
 **Theorem 14.1 (DERIVED; ESTABLISHED).** *Let $|\psi\rangle$ be a stabilizer state with stabilizer group $\mathcal S$, and measure
 $Z_a$ (qubit $a$ in the 0/1 basis).*

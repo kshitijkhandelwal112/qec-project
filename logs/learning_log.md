@@ -1232,3 +1232,63 @@ _Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
 - Whether to fix the small-font visual summaries (6 of 17 code blocks at 5.5–6 pt) in all three PDFs; D10 for Volume I.
 ## Next action
 - Student: open the Volume III PDF and do Exercise 25.4 before reading Chapter 25 §D.2.
+
+# 2026-11-26, Study session 14 (learning companion: cross-volume integration and navigation)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- Audited the three volumes together with a new read-only checker (`docs/learning_companion/verification/qc_integration.py`) over all
+  79 companion Markdown files, plus extraction of every chapter's prerequisite table and targeted reading.
+- New: `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md`, `docs/learning_companion/CROSS_VOLUME_INTEGRATION_REPORT.md`,
+  `docs/learning_companion/05_reference_material/QFF_STUDY_GUIDE.md`, `docs/learning_companion/05_reference_material/UNRESOLVED_ISSUES_INDEX.md`.
+- Fixed navigation/documentation errors only (report §3): QFF mapping (wrong reference, two false "cites" statements, Homework 2),
+  roadmap minimum path and Checkpoint B, project explanation (0-based checks, one missing UNVERIFIED label, one range overstatement),
+  syllabus dependency note, glossary duplicate, stale status lines.
+## Verified (real output)
+- `qc_integration.py`: 0 HARD, 0 SOFT. `qc_volume1/2/3.py`: byte-identical to saved outputs. `pytest -q`: 716 passed (65.09 s).
+  `build_report.py --check`: up to date. `git diff` over protected paths: empty before this entry. Nothing committed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- Decisions in the integration report §9: D10 + D11 (PDF rebuild), D13 (Appendices A/B), D16 (Chapter 14 pointer), N14 (pitch wording), D4.
+## Next action
+- Student: open `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` and do §C Step 0 (project explanation §1, §2, §7.1–7.3; run `pytest -q`).
+
+# 2026-11-26, Study session 15 (learning companion: finishing Stage 8 with the student's decisions)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- Applied the student's approved decisions: Volume I build fix (41 lists; roman front matter); all three PDFs rebuilt; Chapter 14
+  prerequisite note for Theorem 14.1; project-explanation wording separating the exact d = 3 count from the PyMatching HYPOTHESIS;
+  notation kept and explained where it occurs (Chapters 1, 2; solution 5.2). Repository proposals carried forward to Stage 3.
+- Inspected the planned Appendices A and B: covered elsewhere except the trace (new D17). Proposals in the integration report §11.
+## Verified (real output)
+- PDF checkers: no HARD problems (204, 192, 143 pages); five pages looked at. Affected verify/QC scripts: outputs byte-identical.
+  `qc_integration.py` 0 HARD; `pytest -q` 716 passed; `build_report.py --check` up to date; protected-path diff empty. Nothing committed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- D13 (no Appendices A/B; pointer table) and D17 (define the trace in Chapter 8 §D.1; correct Chapter 11 §B) wait for approval.
+## Next action
+- Student: decide D13 and D17; then start studying with `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` §C, Step 0.
+
+# 2026-11-26, Study session 15, part 2 (learning companion: Stage 8 completed)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- D13 (approved): no Appendices A/B; a mapping table in `docs/learning_companion/SYLLABUS.md` points every planned topic, the trace
+  included, to the chapter or QFF section that teaches it.
+- D17 (approved): the trace defined in Chapter 8 §D.1 with a worked mini-example (five checks written first in `verify_ch08.py`,
+  now 81); Chapter 11's prerequisite source corrected; glossary entry "Trace".
+- All three PDFs rebuilt and checked; PROGRESS, integration report (§12: completion and carry-forward), index updated.
+## Verified (real output)
+- `verify_ch08.py` 81 PASS; `verify_ch11.py`, `qc_volume1/2/3.py` identical to saved outputs; `qc_integration.py` 0 HARD, 0 SOFT;
+  PDF checkers no HARD problems (206, 192, 143 pages); `pytest -q` 716 passed (65.36 s); `build_report.py --check` up to date;
+  `git diff` over code, tests, scripts, results, figures, notebooks, study notes, plans and reports: empty. Nothing committed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- Carried forward to Stage 3: repository proposals C1–C12, C15, C16, AUD-1–4, AUD-7; scientific questions B1–B4, B8, B9; literature
+  checks A1–A5 (A5 first), A7, A9, A11–A17.
+## Next action
+- Student: begin studying with `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` §C, Step 0. Ask for Stage 3 when ready.

@@ -382,6 +382,28 @@ check("E4.1 arm B at p=0.01: 3,355,705 shots = ceil(1000/2.98e-4)",
       int(rB[0.01]["shots"]) == 3355705 == math.ceil(1000 / (3 * 0.01**2 - 2 * 0.01**3)))
 check("E4.1 arm A total shots 750,000", sum(int(r["shots"]) for r in arms["A"]) == 750000)
 
+# --- Session 15 (2026-11-26): the trace paragraph and its worked mini-example added to D.1 (open item D17). Written before the text.
+I2 = np.eye(2)
+Zm = np.diag([1.0, -1.0])
+Xm = np.array([[0.0, 1.0], [1.0, 0.0]])
+check("trace: tr I = 2, tr Z = 0, tr X = 0",
+      np.trace(I2) == 2 and np.trace(Zm) == 0 and np.trace(Xm) == 0)
+P0 = (I2 + Zm) / 2
+check("trace: (I+Z)/2 = diag(1, 0) = |0><0|, a projector of trace 1",
+      np.allclose(P0, np.diag([1.0, 0.0])) and np.allclose(P0 @ P0, P0) and np.trace(P0) == 1)
+Pp = (I2 + Xm) / 2
+check("trace: (I+X)/2 = [[1/2,1/2],[1/2,1/2]] = |+><+|, a projector, not diagonal, trace 1/2 + 1/2 = 1",
+      np.allclose(Pp, 0.5 * np.ones((2, 2))) and np.allclose(Pp @ Pp, Pp) and np.isclose(np.trace(Pp), 1.0)
+      and np.allclose(Pp, np.outer([1, 1], [1, 1]) / 2))
+Pi = (np.eye(8) + P("ZZI")) / 2 @ ((np.eye(8) + P("IZZ")) / 2)
+check("trace: Pi_code is diagonal with 1 at |000> and |111> (indices 0 and 7), 0 elsewhere; tr = 2 = rank",
+      np.allclose(Pi, np.diag([1, 0, 0, 0, 0, 0, 0, 1])) and np.isclose(np.trace(Pi), 2.0)
+      and np.linalg.matrix_rank(Pi) == 2)
+rng_t = np.random.default_rng(15)
+Q, _ = np.linalg.qr(rng_t.normal(size=(8, 8)) + 1j * rng_t.normal(size=(8, 8)))
+check("trace: does not depend on the basis (tr(U Pi U^dagger) = 2 for a random unitary U)",
+      np.isclose(np.trace(Q @ Pi @ Q.conj().T).real, 2.0))
+
 print()
 print("FAILED:" if bad else "All checks passed.", *bad, sep="\n  " if bad else "")
 sys.exit(1 if bad else 0)

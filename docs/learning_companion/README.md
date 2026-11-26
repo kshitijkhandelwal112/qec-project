@@ -6,28 +6,35 @@ Started 2026-11-25. Written by Claude (Opus 5.5) from the master prompt in
 
 ## Start here
 
-1. **[LEARNING_ROADMAP.md](LEARNING_ROADMAP.md)**: where to begin, the week-by-week plan, how the
-   Qiskit Fall Fest notes fit in, and the minimum path for the next project review.
+1. **[MASTER_NAVIGATION_GUIDE.md](MASTER_NAVIGATION_GUIDE.md)**: what each volume and chapter contains, what it needs,
+   the learning paths (minimum and complete), what can wait, and the checkpoints. Begin with its §C (learning order).
 2. **[00_project_explained/02_understanding_my_qec_project.md](00_project_explained/02_understanding_my_qec_project.md)**:
-   what the repository actually investigated and found, at three levels of detail, with
-   presentation-ready summaries.
-3. **[01_volume_foundations/](01_volume_foundations/)**: the textbook, Volume I.
+   what the repository actually investigated and found, at three levels of detail, with presentation-ready
+   summaries. Read §1, §2 and §7.1–7.3 first.
+3. **[LEARNING_ROADMAP.md](LEARNING_ROADMAP.md)**: the week-by-week plan for Volume I, with Checkpoints A–C.
+4. **[05_reference_material/QFF_STUDY_GUIDE.md](05_reference_material/QFF_STUDY_GUIDE.md)**: how your Qiskit Fall Fest
+   notes and the book fit together.
 
 ## Contents
 
+*Status as of 2026-11-26 (integration session 14). "Draft" means written and checked by its author, an AI; no human
+expert has reviewed any part.*
+
 | Folder / file | What it is | Status |
 |---|---|---|
-| [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md) | Integrated study plan (book + QFF notes + repository) | v1 |
-| [SYLLABUS.md](SYLLABUS.md) | Table of contents of all three volumes, dependencies, difficulty, gap analysis | v1 |
+| [MASTER_NAVIGATION_GUIDE.md](MASTER_NAVIGATION_GUIDE.md) | Chapter-by-chapter navigation, learning paths, checkpoints | v1 |
+| [CROSS_VOLUME_INTEGRATION_REPORT.md](CROSS_VOLUME_INTEGRATION_REPORT.md) | Cross-volume consistency audit: what was checked, fixed, and what waits for a decision | v1 |
+| [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md) | Integrated study plan (book + QFF notes + repository), Volume I in weekly units | v1.1 |
+| [SYLLABUS.md](SYLLABUS.md) | Table of contents of all three volumes, dependencies (with a dated correction), difficulty, gap analysis | v1 + correction note |
 | [PROGRESS.md](PROGRESS.md) | What is done, verified, open; the exact next action | live |
-| `00_project_explained/` | Repository audit; the project explanation | v1 |
-| `01_volume_foundations/` | Volume I: probability, classical codes, qubits, Paulis, noise, 3-qubit and Shor codes, measuring logical error rates | complete draft (10 chapters), QC-reviewed; see its completion report |
-| `02_volume_advanced_qec/` | Volume II: stabilizers, CSS, simulation, surface code, decoders | not started |
-| `03_volume_experiments/` | Volume III: noise models, statistics, thresholds, Phases 9–10, follow-ups | not started |
-| `04_contribution_roadmap/` | Independent contribution roadmap (Stage 7) | not started |
-| `05_reference_material/` | QFF mapping, glossary, bibliography, open questions | started |
-| `verification/` | Scripts that recompute every number the companion states, with their output | live |
-| `build/` | Generated PDFs (git-ignored) | none yet |
+| `00_project_explained/` | Repository audit; the project explanation | v1 (+ integration note) |
+| `01_volume_foundations/` | Volume I, Chapters 1–10: probability, classical codes, qubits, Paulis, noise, three-qubit and Shor codes, measuring logical error rates | complete draft, QC-reviewed, PDF built |
+| `02_volume_advanced_qec/` | Volume II, Chapters 11–19: stabilizers, check matrices, CSS, simulation and Stim, surface code, detection events, decoders | complete draft, QC-reviewed, PDF built |
+| `03_volume_experiments/` | Volume III, Chapters 20–27: noise models, statistics, thresholds, Phases 9–10 read critically, reproducibility, follow-ups | complete draft, QC-reviewed, PDF built |
+| `04_contribution_roadmap/` | Consolidated opportunities (planning resource, v1.4); the full independent-contribution roadmap is the next stage | preparatory document done |
+| `05_reference_material/` | Glossary, bibliography, open questions, unresolved-issues index, QFF mapping and study guide, project context | live |
+| `verification/` | Scripts that recompute every number the companion states, with their output; QC scripts per volume and across volumes | live |
+| `build/` | Generated PDFs of the three volumes (git-ignored) and their build and check scripts | three PDFs; rebuild pending (open item D11) |
 
 ## Conventions used in every document
 

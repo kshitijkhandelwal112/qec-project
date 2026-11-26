@@ -77,5 +77,10 @@ PASS | Example 8.2: arm E p=0.01 SE 1.393e-4, z = 0.65
 PASS | E4.1 arm E at p=0.01: 19892 failures, rate 0.019892, prediction 0.019801
 PASS | E4.1 arm B at p=0.01: 3,355,705 shots = ceil(1000/2.98e-4)
 PASS | E4.1 arm A total shots 750,000
+PASS | trace: tr I = 2, tr Z = 0, tr X = 0
+PASS | trace: (I+Z)/2 = diag(1, 0) = |0><0|, a projector of trace 1
+PASS | trace: (I+X)/2 = [[1/2,1/2],[1/2,1/2]] = |+><+|, a projector, not diagonal, trace 1/2 + 1/2 = 1
+PASS | trace: Pi_code is diagonal with 1 at |000> and |111> (indices 0 and 7), 0 elsewhere; tr = 2 = rank
+PASS | trace: does not depend on the basis (tr(U Pi U^dagger) = 2 for a random unitary U)
 
 All checks passed.
