@@ -1,0 +1,25 @@
+PDF: QEC_Volume_II_Stabilizer_Surface_Decoding.pdf, 186 pages, 595 x 842 pt; outline entries: 282
+Top-level outline: p8 How to use this volume; p10 The Stabilizer Formalism: Describing a Code by Its Checks; p29 Paulis as Bits: Check Matrices and the Symplectic Product; p43 CSS Codes and the Steane Code; p60 Clifford Circuits and Stabilizer Simulation (Tableaux, Stim); p75 Stim's Language: Circuits, Noise, Detectors, Observables and Detector Error Models; p90 The Rotated Surface Code: Layout, Checks, Logical Operators, Distance and the Syndrome Circuit; p106 Repeated Syndrome Extraction and Detection Events (Experiment E7.1); p122 Decoding I: The Decoding Problem, Lookup Tables and Decoding Graphs; p135 Decoding II: Minimum-Weight Perfect Matching and Union-Find (Experiments E8.1, E8.2); p150 Solutions to the exercises; p166 Glossary; p179 Bibliography
+H9: chapter numbers printed on the first page of each chapter: 11, 12, 13, 14, 15, 16, 17, 18, 19
+H3: 2738 source items compared; 2 matched with one word differing (S3)
+H3 fallbacks: 1 items matched with spaces removed (S6), 4 table cells matched word by word (S7); both listed for a human look
+H4: 51 equation tags checked
+H5: exercises/solutions per chapter 11: 14/14, 12: 14/14, 13: 13/13, 14: 12/12, 15: 12/12, 16: 13/13, 17: 12/12, 18: 12/12, 19: 12/12
+H6: 5 LaTeX-like tokens accepted because they occur verbatim in a source code block
+S1 overfull hboxes: 1 in total, 1 wider than 1pt, 0 wider than 5pt
+H10/H11: 455 link annotations, 0 dangling; 85 in-volume references in chapters and solutions, 85 reference links in the whole intermediate document (glossary included)
+H12: 92 Volume I references in chapters and solutions; 92 '(Vol. I)' markers in the PDF
+H13: contents checked for chapters 11, 12, 13, 14, 15, 16, 17, 18, 19
+
+No HARD problems.
+
+SOFT notes (9):
+S3 one word differs (glyph merge or extraction): Ch 19: 'd 3 example defects a c d mwpm'
+S3 one word differs (glyph merge or extraction): Ch 19: 'e8 1 lookup mwpm on 181 021 936'
+S6 found only with spaces removed (word broken across lines, e.g. a URL): Bibliography: 'error correction https www preskill caltech edu ph219'
+S7 table cell found word by word but not in order (wrapped cell extracted after its row): Ch 13: '3 878 4 382'
+S7 table cell found word by word but not in order (wrapped cell extracted after its row): Ch 13: '1 488 1 643'
+S7 table cell found word by word but not in order (wrapped cell extracted after its row): Ch 13: '5 961 6 267'
+S7 table cell found word by word but not in order (wrapped cell extracted after its row): Ch 13: '0 03400 0 03471'
+S4 into the margin, page 139: text from x=70.4 to 529.0 pt (text block 70.9-524.4, paper 0-595): '• decoders.MatchingDecoder(problem): PyMatching from the check matrix (pymatchin'
+S1 overfull 4.6pt at .tex line 10258: '  \\texttt{\\hyphenchar\\font=-1\\relax{}decoders.\\hskip0pt plus 3em\\penalty0\\hskip0pt plus -3'

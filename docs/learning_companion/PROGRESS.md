@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-26 (session 6).*
+named under "Exact next action". Last updated: 2026-11-26 (session 8).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -16,8 +16,8 @@ named under "Exact next action". Last updated: 2026-11-26 (session 6).*
 | 4 | Volume I (10 chapters) | **Complete draft (session 3): 10 of 10 chapters drafted and verified; QC review done** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`) | `01_volume_foundations/` |
 | 5 | Volume II (Ch 11–19) | **Complete draft (session 6): 9 of 9 chapters drafted and verified; QC review done** (`02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`). Groups: Ch 11–13 (session 4), 14–15 (4b), 16–17 (5), 18–19 (6) | `02_volume_advanced_qec/` |
 | 6 | Volume III (Ch 20–27) | Not started | `03_volume_experiments/` |
-| 7 | Independent contribution roadmap | Not started (two slots reserved in the learning roadmap) | `04_contribution_roadmap/` |
-| 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); rest not started | `build/` |
+| 7 | Independent contribution roadmap | **Preparatory document done (session 8):** `04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (all proposals and open questions, classified, ranked shortlist, recommended first contribution C7). Full roadmap after Volume III | `04_contribution_roadmap/` |
+| 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); **Volume II PDF built and checked (session 7, 2026-11-26)**; Volume III PDF and navigation guide not started | `build/` |
 
 ## 2. Chapter status
 
@@ -53,6 +53,39 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 8 (2026-11-26): consolidated opportunities.**
+- Wrote `04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md`: every proposal and open question from the open questions (A1–A14, B1–B9, C1–C12, D1–D10), the
+  audit's stale statements (AUD-1–8), `REPORT.md` §6, `project-state.md` §7–8 and `logs/decisions.md`, classified into seven categories. New identifiers only for items
+  without one: R1–R13 (recorded by the repository about itself) and T1–T5 (textbook-only). Each open item has description, files, evidence, status, usefulness,
+  prerequisites and difficulty, independence, verification and novelty. Ranked shortlist (3 + 3 + 3); recommended first contribution: **C7**.
+- Re-checked today rather than copied: AUD-1–4 and AUD-7 still present; the `experiment.summarise` condition (C7) unchanged; `break_even` signature and its call
+  sites (C12). One proposal strengthened: AUD-7's qualifier can say "derived for odd *d*, tested at *d* = 3, 5" (repository test plan C; Chapters 18–19).
+- Checks: all 71 identifiers present (script in the session); every detailed entry has all nine fields; `pytest -q tests/test_report.py` passes (it first caught a
+  table cell whose text contained "docs" followed by a slash, read as a path); Pandoc: 0 unparsed `$`. Nothing applied to code, tests, study notes or data; nothing committed.
+
+**Session 7 (2026-11-26): the Volume II PDF.**
+- Start: working tree clean at commit `42c27c3` (Chapters 18–19 committed by the student).
+- New build `build/volume2/build_volume2.py` and checker `build/volume2/check_volume2_pdf.py`, copy-and-adapt of Volume I's (L36); Volume I's
+  scripts, preamble and PDF untouched. Output `docs/learning_companion/build/QEC_Volume_II_Stabilizer_Surface_Decoding.pdf` (git-ignored), 186 pages,
+  282 bookmarks, chapters numbered 11–19, front matter in roman numerals, solutions/glossary/bibliography as appendices A–C.
+- Cross-volume references: 85 in-volume references are links; all 92 Volume I references carry "(Vol. I)" (front matter explains it).
+- Overflow investigation: the 482 overfull warnings reported in session 6 came from a smoke test without the pipeline; the first real build had 38.
+  Build-level fixes (no source text changed): content-based table column widths (the E5.1 table's columns overlapped), smaller font only for tables
+  whose minimum widths do not fit, ragged break points and no hyphenation in inline code, a break after "arXiv:". Result: **1 overfull box (4.6 pt)**.
+- Readability defects found by looking at pages and fixed in the build: 59 lists written directly under a line of text were merged into
+  paragraphs (pandoc needs a blank line); the front matter was numbered 1 like Chapter 11. Two of my own first fixes were wrong and replaced: plain
+  stretch in inline code opened gaps inside identifiers; a DOI break rule printed raw LaTeX inside pandoc's `\url{}`; and a regex replacement read
+  `\a` as a bell character. All three were caught by the checker or by looking at the page.
+- `check_volume2_pdf.py`: **no HARD problems** (H1–H13: outline order, 2,738 source items, 51 tags, exercise = solution counts, no raw LaTeX, nothing
+  clipped, no missing glyph or undefined reference, chapter numbers, no dangling links, cross-reference links, Volume I markers, contents). 9 SOFT notes,
+  each looked at on its page. Checker refinements, each recorded in its code: combining marks stripped (fused $\bar X$), code spans paired, H6
+  exemption for tokens that occur in source code blocks, S6/S7 fallbacks reported for a human look.
+- Visual inspection of 18 representative pages, 12 of them on the final build and 6 on an earlier build of the session (list in `build/README.md`). Remaining cosmetic issue: 9 of 38 code blocks at 6 pt or smaller.
+- Found in the **Volume I PDF** (not fixed): the same merged-list defect (12 places) and front-matter page 1 (D10, proposal).
+- Only companion documentation changed besides the build: the Volume II README's "all checks passing on" date (2026-11-25 → 2026-11-26), build README,
+  open questions D7/D9/D10, the completion report's PDF item, this file. `pytest -q`, `build_report.py --check`, protected-path diff: see the end-of-session
+  line in the learning log. Nothing committed.
 
 **Session 6 (2026-11-26): Volume II, chapter group 4 (Chapters 18–19, repository Phase 8), and the Volume II QC review.**
 - Start: working tree clean at commit `6241271` (Chapters 16–17 committed by the student) apart from `verification/verify_ch18.py`, written just before a usage-limit
@@ -228,6 +261,9 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L33 | Theorem 19.1 is checked with an independent matcher (BFS + subset DP) written in the verification script, not only against PyMatching | A check of PyMatching by PyMatching would prove little | Trust PyMatching |
 | L34 | Union-find is taught on the repository's simplified version, traced by hand, with the published algorithm's differences stated and the cause of the gap left open (B8) | The student must be able to read E8.1; the published algorithm was not run here | Describe only the published algorithm |
 | L35 | The Volume II review is a self-review; the completion report says so in its first paragraph and lists what no script can check | Honesty about the main missing safeguard | Present the QC as independent |
+| L36 | The Volume II PDF build is a copy-and-adapt of Volume I's, which is left unchanged; it reads Volume I's preamble and imports its helpers | A volume-specific build that already produced a checked PDF should not change under it; reuse keeps the design identical | Generalise `build_volume1.py` into one parameterised script |
+| L37 | Cross-volume references get a visible "(Vol. I)" marker, not a cross-PDF link | Remote PDF links behave differently in different readers; chapter numbers already run through both volumes | GoToR links into the Volume I PDF |
+| L38 | PDF readability problems are fixed in the build (list blank lines, table widths, code breaks, page numbering), never by editing the chapters | User's instruction; the Markdown stays the source of truth for Obsidian and GitHub | Edit the sources |
 | L16 | Bibliography checks via web search of publisher/arXiv/library records; a contradiction between two records is reported, not resolved by choice | Master prompt §13 | Choose the more common citation silently |
 
 ## 4a. Gotcha for every future session
@@ -247,17 +283,22 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Volumes I and II (Chapters 1–19) are complete as drafts, each with a QC review** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`,
-`02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`). **Do not start Volume III until the student asks.** When they do: Volume III, chapter group 1 = Chapter 20 (noise models
-revisited: code capacity, phenomenological, circuit level; DEP and TWIN) and Chapter 21 (Monte Carlo statistics for rare failures; exact bounds, E9.1), following `SYLLABUS.md` and the
-A–K structure of Chapter 19. Read first: `docs/noise_models.md`, `surface.noise_model_circuit` and `surface.uncorrelated_twin`, `decoders.fault_list` / `fault_set_terms` /
-`failure_bounds`, `docs/study/phase9.md`, entry E9.1 of `logs/experiment_log.md` (re-derive from `results/`, L24), `tests/test_decoders.py` part H and the E9.1 tests. Write
-`verification/verify_ch20.py` first (L11). A new `qc_volume3.py` will be needed (copy-and-adapt, L20).
+**Volumes I and II are complete as drafts, each with a QC review, and both PDFs are built and checked** (`docs/learning_companion/build/README.md`).
+**Do not start Volume III until the student asks.** When they do: Volume III, chapter group 1 = Chapter 20 (noise models revisited) and Chapter 21 (Monte
+Carlo statistics for rare failures; exact bounds, E9.1), following `SYLLABUS.md` and the A–K structure of Chapter 19. Read first: `docs/noise_models.md`,
+`surface.noise_model_circuit` and `surface.uncorrelated_twin`, `decoders.fault_list` / `fault_set_terms` / `failure_bounds`, `docs/study/phase9.md`, entry E9.1
+of `logs/experiment_log.md` (re-derive from `results/`, L24), `tests/test_decoders.py` part H. Write `verification/verify_ch20.py` first (L11). A new
+`qc_volume3.py` and later a `build/volume3/` will be needed (copy-and-adapt, L20, L36).
 
-Possible earlier step, only if asked: build a Volume II PDF (D7, D9).
+After editing any Volume II source: `python3 docs/learning_companion/build/volume2/build_volume2.py` then `check_volume2_pdf.py`.
 
-Waiting for the student's decision: proposals C4–C5 (`docs/study/phase5.md`), C6 (E6.2 log wording), C7 (tolerance in `experiment.summarise`; test first), C8–C9 (`docs/study/phase7.md`),
-C10–C11 (`docs/study/phase8.md`), C12 (`decoders.break_even` default; test first). Open: A13–A14 (content of citations), B8–B9, D7, D9.
+**Planning resource:** `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md`. When the full contribution roadmap is written after
+Volume III, revisit (its §7): A1–A5 and AUD-8 (literature behind the threshold claims); B1–B6 and R1, R2, R3, R9, R10, R12 (experimental extensions: re-rank, and
+write a pre-registered plan for at most one or two); R4–R8 and R13 (against the Phase 9–11 code read in Chapter 26); the outcomes of C7, C12, B7, B8 if attempted;
+the advanced shortlist; T2 and T3 (Volume III forward references and the missing threshold citation).
 
-For the student: study Chapters 18–19 after 16–17. Before reading Chapter 18 §D.5, try to find the 18 failing pairs from the 8 weight-3 logicals yourself; before Chapter 19 §D.5, run
-union-find by hand on defects $A, C, D$.
+Waiting for the student's decision: D10 (port two build fixes to the Volume I PDF build); proposals C1–C12 and AUD-1–4, AUD-7 (all collected with evidence in the consolidated document) (study notes, E6.2 log, two code changes that need a
+test first). Open: A13–A14 (content of citations), B8–B9.
+
+For the student: open the Volume II PDF and study Chapters 16–19; before reading Chapter 18 §D.5, find the 18 failing pairs from the 8 weight-3 logicals
+yourself.

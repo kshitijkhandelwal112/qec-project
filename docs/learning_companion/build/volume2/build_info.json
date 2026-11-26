@@ -1,0 +1,9 @@
+{
+  "pdf": "QEC_Volume_II_Stabilizer_Surface_Decoding.pdf",
+  "built": "2026-11-26T09:04:44",
+  "source_commit": "42c27c3",
+  "companion_uncommitted_changes": true,
+  "pandoc": "pandoc 3.13",
+  "tectonic": "Tectonic 0.17.0",
+  "work_dir": "/var/folders/rh/h72jtfbj6hxb7g6kfd8q7hmh0000gn/T/qec_vol2_msnxgwlw"
+}

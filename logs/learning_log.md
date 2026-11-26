@@ -1090,3 +1090,61 @@ _Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_compani
   proposals C4–C12 await permission; D7/D9 (Volume II PDF).
 ## Next action
 - Student: before reading Chapter 18 §D.5, find the 18 failing pairs from the 8 weight-3 logicals yourself.
+
+# 2026-11-26, Study session 7 (learning companion: Volume II PDF)
+_Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_companion_master.md`); not a build phase._
+
+## What was done
+- Built the Volume II PDF (Chapters 11–19, solutions, glossary, bibliography; chapters numbered 11–19; clickable contents and
+  bookmarks) with a new copy-and-adapt build in `docs/learning_companion/build/volume2/`; Volume I's build left unchanged.
+- References into Volume I are marked "(Vol. I)" (92 of them); references inside Volume II are links (85).
+- Investigated the "482 overfull lines": an artefact of the earlier smoke test; the real build had 38, now 1 (4.6 pt) after
+  build-level fixes (table widths from contents, ragged breaks in inline code). Looking at pages also found 59 lists merged into
+  paragraphs and a front-matter page numbered 1; both fixed in the build. No chapter text changed.
+- New checker `check_volume2_pdf.py` (completeness, order, exercise = solution counts, glyphs, references, links, Volume I markers,
+  contents pages). Found that the Volume I PDF has the merged-list and page-1 defects too (D10, proposal, not fixed).
+## Verified (real output)
+- `check_volume2_pdf.py`: no HARD problems; 9 SOFT notes, each looked at on its page; 18 pages inspected visually (12 on the final build).
+- `pytest -q` -> 716 passed (65.83 s); `python scripts/build_report.py --check` -> REPORT.md is up to date.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- D10 (fix the Volume I PDF's two presentation defects with the Volume II rules?); C4–C12 proposals; A13–A14; B8–B9.
+## Next action
+- Student: open QEC_Volume_II_Stabilizer_Surface_Decoding.pdf and read Chapter 16 §D.6 in print; mark anything that reads badly.
+
+# 2026-11-26, Study session 8 (learning companion: consolidated opportunities)
+_Entry written by Claude (Opus 5.5) in authoring mode (`prompts/learning_companion_master.md`); not a build phase._
+
+## What was done
+- Wrote `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md`: all proposals and open questions found
+  so far (C1–C12, D10, A1–A14, B1–B9, the audit's stale statements, and 13 open items the repository records about itself, now
+  R1–R13), each classified, with evidence, status, difficulty, independence and a verification method. Ranked shortlist and a
+  recommended first contribution: C7 (the missing tolerance in `experiment.summarise`).
+- Re-checked the cheap claims today (stale lines in `project-state.md`, the `summarise` condition, `break_even` call sites).
+- Planning only: nothing applied to code, tests, study notes or data; nothing committed.
+## Verified (real output)
+- All 71 identifiers present; every detailed entry has all nine fields; `pytest -q tests/test_report.py` -> 43 passed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- Which shortlist item to attempt first; permission questions C1–C12, AUD items, D10 remain open.
+## Next action
+- Student: read section 3 of the consolidated document and decide whether C7 will be your first contribution; if so, write the
+  failing test first.
+
+# 2026-11-26, Study session 9 (learning companion: Claude Project context document)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- Wrote `docs/learning_companion/05_reference_material/CLAUDE_PROJECT_CONTEXT.md`, a standing context file for the student's Claude
+  Project: background, the original project and what it does and does not claim, why the companion exists, its structure and
+  workflow, verified progress (Volumes I–II drafted, reviewed and in PDF; Volume III not started), integrity rules, contribution
+  plan, navigation, long-term plan, instructions for future chats, and what to keep updated.
+- Facts checked against the repository (commit dates, test and check counts, PDF page counts, REPORT numbers). Nothing else changed.
+## Verified (real output)
+- `pytest -q tests/test_report.py` -> 43 passed.
+## What the student got right or wrong
+- Nothing to record.
+## Next action
+- Student: upload the context file to the Claude Project's knowledge, together with PROGRESS.md.

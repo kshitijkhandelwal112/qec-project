@@ -1,4 +1,4 @@
-# Build output: the Volume I PDF
+# Build output: the Volume I and Volume II PDFs
 
 The Markdown files of the companion are the **source of truth**. The PDF is generated from them and is git-ignored
 (`/docs/learning_companion/**/*.pdf` in the repository's `.gitignore`). If the PDF and the Markdown disagree, rebuild.
@@ -83,3 +83,74 @@ page; inline code may break after `_ / . ( [ ,`; an over-wide displayed equation
 (only if it is wider); `$… = $` is read as `$… =$`; `\|` in table maths is printed as a single bar. **No sentence, number, equation or claim is changed or dropped**;
 `check_volume1_pdf.py` checks every paragraph, table row, code line, heading, equation tag and exercise number of
 the sources against the PDF text.
+
+---
+
+# Volume II PDF (Chapters 11–19)
+
+**QEC_Volume_II_Stabilizer_Surface_Decoding.pdf** (in this folder after a build; git-ignored like Volume I's) has the same parts and
+design as Volume I: cover; contents with page numbers (front matter numbered i, ii, …); "How to use this volume"; Chapters 11–19
+(numbered 11–19, pages from 1); Appendix A, solutions; Appendix B, the glossary (both volumes); Appendix C, the bibliography. PDF
+bookmarks mirror the contents.
+
+## How to build and check
+
+```bash
+python3 docs/learning_companion/build/volume2/build_volume2.py            # writes the PDF here (about 10 s once Tectonic's cache is warm)
+python3 docs/learning_companion/build/volume2/check_volume2_pdf.py        # compares the PDF with the sources; writes volume2/check_report.txt
+```
+
+The Volume II scripts are a **copy-and-adapt** of the Volume I scripts (decision L36): `build_volume1.py`, `check_volume1_pdf.py`,
+`preamble.tex` and `pdftool.swift` are not changed. The Volume II build reads `volume1/preamble.tex` at build time (only the PDF title metadata
+is replaced) and imports the code-block sizing and helpers from `build_volume1.py`, so the two volumes look the same.
+
+## What the Volume II build adds to Volume I's presentation rules
+
+All presentation-only; no sentence, number, equation or claim of the sources is changed or dropped (checked by H3 below).
+
+| Rule | Why |
+|---|---|
+| Chapter counter starts at 11 | Chapters are numbered through both volumes |
+| "Chapter N §…/Example/Exercise" with N = 11–19 become links; with N = 1–10 they get the marker **(Vol. I)** | Volume I is a separate PDF; cross-PDF links are not used. A bare "Chapter N" is not changed (it may name another book's chapter); the front matter explains the numbering |
+| A blank line before a list that is written directly under a line of text (only items starting "- ", "* ", "1. " after a paragraph line) | Pandoc otherwise merges such lists into the paragraph ("Main concepts. - … - …"); 59 lists in Volume II. Sentences that merely wrap onto a line starting "(b)" or "+ 8,685,305" stay text |
+| Pipe-table column widths follow the contents (each column at least as wide as its longest unbreakable word; the rest shared by content); \small or \footnotesize only if the minimum widths do not fit | The sources' equal `---` separators gave equal columns, which made the E5.1 table's columns overlap |
+| "Ragged" break points in inline code (stretch only at the end of a line); no hyphenation in inline code; a break allowed after "arXiv:" | A paragraph starting with a long code call ran 24 pt into the margin; a first attempt with plain stretch opened gaps inside identifiers and was replaced |
+| pandoc's early `\mainmatter` removed | Otherwise "How to use this volume" is numbered 1, like Chapter 11 |
+
+## Checks (`check_volume2_pdf.py`)
+
+HARD (H1–H8 as Volume I, adapted, plus new ones): outline order of Chapters 11–19, solutions, glossary, bibliography (H1); every heading,
+paragraph, list item, table cell and code line found in the page text (H2/H3); equation tags (H4); exercise numbers in Appendix A **and
+exercise count = solution count per chapter** (H5); no raw LaTeX, except tokens that occur verbatim in a source code block (H6); nothing clipped
+(H7); no missing glyph, undefined or multiply defined reference (H8); **printed chapter numbers 11–19** (H9); **no dangling link** (H10);
+**every in-volume cross-reference is a link** (H11); **every Volume I reference carries "(Vol. I)"** (H12); **contents page numbers** (H13).
+SOFT: overfull boxes with a source snippet (S1), near-empty pages (S2), one-word differences (S3), margin overhang (S4), items confirmed by eye
+(S5), words found only with spaces removed, e.g. a URL broken across lines (S6), wrapped table cells found word by word (S7). The text comparison
+strips combining marks (PDF text extraction fuses the bar of $\bar X$ with the preceding word) and pairs inline-code spans left to right.
+
+## Result of the first verified build (2026-11-26)
+
+- 186 pages (A4); 282 bookmarks; Chapters 11–19 on PDF pages 10–149; Appendix A from page 150.
+- `check_volume2_pdf.py`: **no HARD problems**. 2,738 source items found; 51 equation tags; exercises/solutions 14/14, 14/14, 13/13, 12/12,
+  12/12, 13/13, 12/12, 12/12, 12/12; 85 in-volume reference links; 92 "(Vol. I)" markers for 92 Volume I references; 0 dangling links; 0 missing
+  glyphs; **1 overfull box (4.6 pt)**, down from 38 in the first build and 482 in the earlier smoke test without this pipeline.
+- SOFT notes (9), all looked at on the page: 2 one-word differences (✓ and ≡ in Chapter 19's summary block), 1 URL broken across lines (Preskill,
+  bibliography), 4 wrapped table cells in Chapter 13's E5.1 table (page 51), 1 list item that starts with code and reaches 4.6 pt into the
+  margin (page 139).
+- Pages inspected visually (rendered with `pdftool.swift`, looked at by the authoring AI; printed page numbers):
+  - *on the final build* (12 pages): contents i; "How to use this volume" vii; Chapter 11 p. 4 ("(i)/(ii)/(iii)" list); Chapter 13 p. 42 (E5.1 table);
+    Chapter 15 pp. 71 (lists, inline code, equations) and 73 (circuit code block); Chapter 18 p. 118 (decoding-graph diagram, lists); Chapter 19
+    pp. 130 (lists starting with code) and 135 (visual summary, ✓/≡); Appendix A p. 141; glossary p. 157; bibliography p. 175;
+  - *on an earlier build of the same session* (6 pages; changes made afterwards affect only inline-code line breaks and front-matter page numbers): cover; the
+    first page of Chapter 11 and pp. 3, 5 (equations (11.1)–(11.5)); Chapter 16 p. 84 (layout diagram); Chapter 17 p. 104 (E7.1 table).
+- Known cosmetic issues: 9 of 38 code blocks are set at 6 pt or smaller because their longest line is long (the same sizing rule as Volume I; the
+  ASCII summaries "F. Visual summary" and the decoding-graph diagram are the main cases); legible, but small in print.
+
+## Found in Volume I's PDF while building Volume II (not fixed; Volume I's build was left unchanged)
+
+1. **Lists written directly under a line of text are merged into the paragraph** (12 places in Volume I's sources, e.g. "Main concepts." and
+   "Readiness checklist." blocks). The Volume II rule above would fix it.
+2. **"How to use this volume" is numbered 1**, the same number as Chapter 1's first page (pandoc's template starts `\mainmatter` after the
+   contents). The statement under "Result of the first verified build" above that the front matter is numbered i, ii, … holds for the cover and the
+   contents only.
+

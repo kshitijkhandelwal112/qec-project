@@ -17,7 +17,7 @@ read the Phase 7–8 results. Outlines of all chapters: [../SYLLABUS.md](../SYLL
 | 19 | Decoding II: minimum-weight perfect matching and union-find (E8.1, E8.2) | [ch19_matching_and_union_find.md](ch19_matching_and_union_find.md) | [solutions/ch19_solutions.md](solutions/ch19_solutions.md) | drafted, verified |
 
 "Drafted, verified" has the same meaning as in Volume I: sections A–K present, every number recomputed by a script in
-`../verification/` (all checks passing on 2026-11-25), repository references checked against the source. No human expert
+`../verification/` (all checks passing on 2026-11-26), repository references checked against the source. No human expert
 has reviewed the text.
 
 Conventions carried over from Volume I: qubits are numbered from 0 as in the repository (`ZZI` = $Z_0Z_1$); a syndrome

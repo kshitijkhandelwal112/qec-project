@@ -146,8 +146,7 @@ bound, matching as a surface-code decoder. They are cited to verified references
   - C10–C11: `docs/study/phase8.md` (journal citations; quantified minimum weight vs maximum likelihood);
   - C12: `decoders.break_even`'s default bound (a code change, needs a test first).
 - **Open questions:** B8, B9 (above); A13, A14 (content of citations).
-- **D7, the Volume II PDF:** not built. The Volume I pipeline is volume-specific. A scratchpad compile of the whole volume works, with 482 overfull-box warnings (324 wider than
-  20 pt, mostly long table rows and lines, D9). These need the pipeline's code-block and table resizing, which has not been run on Volume II.
+- **D7, the Volume II PDF:** built and checked in session 7 (`docs/learning_companion/build/volume2/`; `QEC_Volume_II_Stabilizer_Surface_Decoding.pdf`, 186 pages): no HARD problems, 1 overfull box (4.6 pt); the 482 warnings reported above came from a smoke test without the pipeline. Remaining cosmetic issue: 9 of 38 code blocks at 6 pt or smaller (D9, closed). Two defects of the Volume I PDF found on the way are recorded as D10 (proposal).
 - No human has studied Volume II yet. Nothing in the learning log records your answers to its exercises.
 
 ## 8. Limits of this review
@@ -164,5 +163,5 @@ bound, matching as a surface-code decoder. They are cited to verified references
 1. **For you (study):** work through Volume II in order. A minimum path for the Phase 7–8 material is Chapters 15 → 16 → 17 → 18 → 19, doing at least the
    "before reading" tasks listed in PROGRESS.md and one substantial exercise (16.13, 17.12, 18.12 or 19.12).
 2. **Decide** on the proposals C4–C12. Each is small; C7 and C12 touch `src/` and need a test written first.
-3. **Before Volume III**, optionally build a Volume II PDF (D7, D9), which also lets you print the volume.
+3. **Before Volume III**, decide on D10 (fixing two presentation defects of the Volume I PDF with the Volume II build rules). The Volume II PDF was built in session 7.
 4. **Volume III** (Chapters 20–27: noise models, statistics, thresholds, Phases 9–10, reproducibility, follow-up work) starts only when you ask.
