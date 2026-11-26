@@ -140,17 +140,16 @@ it. Status per entry: [bibliography.md](bibliography.md).
 
 ## 6. Possible independent contributions
 
-The ranking, prerequisites and acceptance criteria are in CO §3 and §6; the full independent-contribution roadmap is the
-next stage and will re-rank these. Listed here so the index is complete.
+**Decided in session 16:** [../04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md](../04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md)
+gives every item above a disposition (its §3) and replaces CO §3's ranking. The recommended line:
 
-| Level | Items (rank order of CO §3) | Fits the navigation guide's |
-|---|---|---|
-| After Volume I | **C7** (recommended first), C12, B7; alternative: EX 2.11 as an independent cross-check of E1.1 | Minimum path (§D) |
-| After Volume II | B8 (+ EX 19.12), R7 (+ EX 14.12), B9/C11 (+ EX 18.12); alternative: C8 (+ EX 17.12) | Complete path, stages E2–E5 |
-| After Volume III | B4 (design A in Ch 27), B1, R1 (+ EX 25.11); R14 (+ EX 21.12) as a statistics warm-up; R3/B3 only after A5 | Complete path, stages E6–E9 |
+| Level | Recommended | Alternatives and optional items | Checkpoint (navigation guide §G) |
+|---|---|---|---|
+| After Volume I | **P1** (own three-qubit simulation; reproduction), then **C7** (+ C6) | small documentation items | B (P1); B + Chapter 10 §D.1–D.4, C recommended (C7) |
+| After Volume II | **B8** (union-find attribution); C12 right after Chapter 18 | B7, C8, R7, B9/C11, R5, R6, R8, R13 | F (C8: E) |
+| After Volume III | **B1** (H-gate control experiment), with **A5** first as a gate | B4, R14, A1–A4; B6 as a side task | I (R14: G; A5: H) |
 
-Every chapter's substantial exercise (EX 1.13 … EX 27.10) is listed in CO §6, with the ones that can become repository
-contributions marked **→ Repo**.
+Deferred, with reasons in the roadmap's §7.5: B2, B3, B5, R1, R2, R3, R4, R10; not in the roadmap: R9, R12.
 
 ---
 

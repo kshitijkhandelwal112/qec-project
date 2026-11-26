@@ -1,6 +1,6 @@
 # Master Navigation Guide: the QEC Learning Companion
 
-*Version 1, 2026-11-26 (integration session 14). Written by Claude (Opus 5.5). It assumes you have studied **none** of
+*Version 1, 2026-11-26 (integration session 14); session 16: §A, §D and §G point to the contribution roadmap. Written by Claude (Opus 5.5). It assumes you have studied **none** of
 the chapters yet. Its job is to tell you where to start, what each chapter needs and gives, which paths through the
 27 chapters reach which goal, and when to stop and test yourself. It does not repeat the chapters.*
 
@@ -61,7 +61,8 @@ verification record. Solutions are in each volume's `solutions/` folder; try fir
 | [05_reference_material/glossary.md](05_reference_material/glossary.md) | Every term, with the chapter that defines it |
 | [05_reference_material/bibliography.md](05_reference_material/bibliography.md) | Sources, each with its verification status (a verified *record* does not mean the paper was read) |
 | [05_reference_material/UNRESOLVED_ISSUES_INDEX.md](05_reference_material/UNRESOLVED_ISSUES_INDEX.md) | Every open question, proposal and unverified claim, by category |
-| [04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md](04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md) | Possible contributions with evidence and difficulty (the full roadmap is the next stage) |
+| [04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md](04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md) | Which contributions to do, after which checkpoint, how to verify them, and what you may then claim (session 16) |
+| [04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md](04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md) | The evidence catalogue behind the roadmap: every proposal and open question with its evidence and difficulty |
 | [CROSS_VOLUME_INTEGRATION_REPORT.md](CROSS_VOLUME_INTEGRATION_REPORT.md) | What was checked across the volumes, what was fixed, what waits for your decision |
 | [build/README.md](build/README.md) | The three PDFs and how to rebuild them |
 | [verification/README.md](verification/README.md) | The scripts that recompute every number |
@@ -185,14 +186,16 @@ repository experiments, and complete one small contribution you can defend line 
 
 **Effort (estimate):** about 30–45 h for the book items, plus 8–12 h of QFF reading, i.e. roughly 10–14 weeks at 4 h
 per week. This is the syllabus's per-chapter estimate scaled to the sections listed; it is a planning figure, not a
-measurement.
+measurement. The weeks are an illustration only: no weekly pace is assumed, and progress is counted in checkpoints, not
+weeks ([the contribution roadmap](04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md) §1.5).
 
 **What you should then be able to do** (Checkpoint B, [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md)): encoder; why
 measuring $Z_0Z_1$ and $Z_1Z_2$ does not collapse $\alpha\lvert000\rangle + \beta\lvert111\rangle$; syndrome table; the
 derivation of $3p^2 - 2p^3$; why the code is useless against phase flips; one sentence on what E4.1 checked.
 
-**A first contribution on this path.** Which one to do is a decision for the next stage (the independent-contribution
-roadmap). The candidates already identified that need *only* this path are:
+**A first contribution on this path.** *Decided in session 16* (the contribution roadmap, §1 and §5): **P1**, your own three-qubit
+simulation compared with E4.1, at Checkpoint B; then **C7** (+ C6), the minimum viable independent contribution (roadmap §1.2), once
+you also have Chapter 10 §D.1–D.4 (Checkpoint C recommended). What a first Builder Club review can show is in the roadmap's §1.3. The two candidates as first described here:
 - **an independent re-implementation**: your own three-qubit code (Exercise 8.14) or repetition-code experiment
   (Exercise 2.11), written without copying the repository, compared with its saved results (E4.1's three-qubit arms in
   `results/phase4_logical_error.csv`, or E1.1 in `results/phase1_classical_mc.csv`). The roadmap's minimum path item 5
@@ -226,8 +229,8 @@ cite (§B); the rest of each chapter is recommended but not load-bearing.
 | E8. Phase 10 | Ch 24, then 25 | Ch 24 all; Ch 25 all | — |
 | E9. Evidence and next steps | Ch 26, 27 | Ch 26 §D.1–D.3, §D.5; Ch 27 for any contribution that runs an experiment | Ch 26 §D.4 |
 
-**Effort (estimate):** the rest of Volume I about 15–20 h, Volume II 45–65 h, Volume III 35–50 h. At 4 h per week this
-is the better part of a year; with your linear algebra course running alongside, Volume II will go faster in its second
+**Effort (estimate):** the rest of Volume I about 15–20 h, Volume II 45–65 h, Volume III 35–50 h. At 4 h per week (an
+illustration, not an assumed pace) this is the better part of a year; with your linear algebra course running alongside, Volume II will go faster in its second
 half than in its first.
 
 **Repository activities on this path** (all cheap; none runs a long experiment):
@@ -294,6 +297,9 @@ reports are the only human check the companion has.
 | **G** | Ch 23 | Exercise 21.12 or 22.12; Exercise 23.11 (a referee report) | `src/qec/threshold.py` | Exercise 22.10 (one crossing) | Why Phase 9 claims no threshold, with the per-shot and per-round crossings in hand |
 | **H** | Ch 25 | Exercise 25.4 *before* §D.2; then 24.11 or 25.11 | `decoders.count_paired_failures`, `stats.paired_ratio_interval` | Exercise 24.10 ($R$ for one row) | Phase 10 at Level 3: what was compared, the $d = 3$ exception, what the TWIN control shows, what is HYPOTHESIS |
 | **I** | Ch 27 | Exercise 26.10 or 27.10 | `scripts/mutation_check.py` (read, do not run casually: about 9 minutes) | Exercise 26.7 (dry run of the reproduction script) | Reproduce vs replicate vs confirm; what 716 passing tests do not show |
+
+**Contribution gates.** The contribution roadmap ties each contribution to one of these checkpoints: P1 after B, C7 after B plus Chapter 10 §D.1–D.4 (C recommended), B8 (and
+C12) after F, B1 after I (its §10 milestone table). Do not start a contribution before its checkpoint.
 
 **Honest-claim check at every checkpoint.** Before you present anything, say which parts are ESTABLISHED (textbook
 theory), which are the AI-built repository's SIMULATED results, which you have DERIVED or reproduced yourself, and which

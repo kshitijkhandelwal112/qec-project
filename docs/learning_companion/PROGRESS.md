@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-26 (session 15).*
+named under "Exact next action". Last updated: 2026-11-26 (session 16).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -16,7 +16,7 @@ named under "Exact next action". Last updated: 2026-11-26 (session 15).*
 | 4 | Volume I (10 chapters) | **Complete draft (session 3): 10 of 10 chapters drafted and verified; QC review done** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`) | `01_volume_foundations/` |
 | 5 | Volume II (Ch 11–19) | **Complete draft (session 6): 9 of 9 chapters drafted and verified; QC review done** (`02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`). Groups: Ch 11–13 (session 4), 14–15 (4b), 16–17 (5), 18–19 (6) | `02_volume_advanced_qec/` |
 | 6 | Volume III (Ch 20–27) | **Complete draft (session 12): 8 of 8 chapters drafted and verified; QC review done** (`03_volume_experiments/VOLUME_III_COMPLETION_REPORT.md`). Groups: Ch 20–21 (session 10), 22–24 (11), 25–27 (12) | `03_volume_experiments/` |
-| 7 | Independent contribution roadmap | **Preparatory document done (session 8):** `04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (all proposals and open questions, classified, ranked shortlist, recommended first contribution C7). Full roadmap after Volume III | `04_contribution_roadmap/` |
+| 7 | Independent contribution roadmap | **Done and approved (v1.1, session 16; Stage 3 closed):** `04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md` (three levels of commitment: C7 as the minimum viable contribution, a three-month checkpoint with core and extended versions, an optional long-term trajectory; no weekly pace assumed; every open item given a disposition; 11 full entries in three tiers; C7 and C12 evaluated; recommendations P1 → C7, B8, B1 with hints and acceptance criteria; evidence ladder; milestone table). Built on `04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (v1.6; its §3 ranking superseded) | `04_contribution_roadmap/` |
 | 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); Volume II PDF (session 7); **Volume III PDF built and checked (session 13, 2026-11-26: 143 pages, no HARD problems)**. **Cross-volume integration and navigation guide done (session 14):** `MASTER_NAVIGATION_GUIDE.md`, `CROSS_VOLUME_INTEGRATION_REPORT.md`, `05_reference_material/QFF_STUDY_GUIDE.md`, `05_reference_material/UNRESOLVED_ISSUES_INDEX.md`. **Session 15: the student's decisions applied; Volume I build fixed (D10); all three PDFs rebuilt and checked (204, 192, 143 pages, no HARD problems). D13 and D17 approved and applied; PDFs rebuilt again. **Stage 8 complete** | `build/`, top level, `05_reference_material/` |
 
 ## 2. Chapter status
@@ -60,6 +60,28 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 16 (2026-11-26): Stage 7 (the student's "Stage 3"), the independent contribution roadmap.**
+- New: `04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md`. Updated pointers only: the folder README, consolidated document
+  v1.6 (header, a "superseded" note on §3, §7 row), unresolved-issues index §6, navigation guide §A/§D/§G, companion README, learning
+  roadmap v1.2, project context (§7, §10, §12; two stale lines), integration report §10. No chapter, solution, verification script or
+  build file changed, so no chapter script, QC script or PDF was re-run.
+- Re-checked read-only today (scratchpad code, real output in the roadmap §12): C7's effect on E6.2 (293 → 287 random points; 14.65 →
+  14.35 expected misses; tail 0.607 → 0.576; six near-1 values); C12 on the $d = 3$ surface code (256 of 512 fail; rate(0.5) = 0.5;
+  default raises; `high=0.4` gives the pinned 0.07528).
+- New details recorded in the roadmap (not proposals to change code):
+  - (a) the repetition code's break-even is ½ itself, so `high=0.4` also raises there. My first check wrongly expected it to work;
+  - (b) the reproduction judge compares CSV cells and the JSON verdict only (`src/qec/reproduce.py`), so after a C7 fix a regenerated
+    E6.2 summary would differ from the stored JSON without being flagged;
+  - (c) `decoders.fault_set_terms` builds its decoder from the circuit given, so B1's control changes the decoder's weights too (a
+    design decision left to the student).
+- Revision v1.1 (same session; the student approved v1's priorities and asked for it). §1 now has three levels: Level 1 = C7 (+ C6),
+  the minimum viable independent contribution, gated by Checkpoint B plus Chapter 10 §D.1–D.4; Level 2 = a three-month Builder Club
+  checkpoint (core about 20–30 h, extended about 45–70 h: understanding, exercises, verification from raw data, P1 if reached);
+  Level 3 = the optional long-term trajectory. No weekly pace is assumed; §10 lost its cumulative weeks. Pacing sentences in the
+  navigation guide (§D, §E) and the learning roadmap (v1.2 note) are marked as illustrations. Found and fixed (demonstrable,
+  L52): the learning roadmap's minimum path claimed 32–48 h although its items 1–3 alone total 41–47 h.
+- End-of-session checks: see the learning log. Committed with the student's permission (Stage 3 documentation and learning log only).
 
 **Session 15 (2026-11-26): finishing Stage 8 with the student's six decisions.**
 - Applied (approved): Volume I build transformation 8 (D10: 41 lists, not 12; front matter now viii); Chapter 14 prerequisite note
@@ -402,6 +424,11 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L52 | A claim that overstates the tested range (N5(c)) or omits a label the same document gives elsewhere (N5(b)) counts as demonstrable and is fixed | It aligns the text with its own evidence; no conclusion changes | Propose it |
 | L53 | The Volume I build was changed (D10) only after comparing the old and new `transform` on every source (non-blank lines identical) and after checking that the Volume II/III builds import nothing from the changed functions | L36 kept the Volume I build fixed; the student approved the change; the comparison shows it is presentation-only | Rebuild and compare PDFs only |
 | L54 | Appendices A and B are not written when the inspection shows their topics already taught; the single real gap (the trace) is closed where it is first used, by proposal | The student's instruction; avoids redundant material | Write the appendices as planned |
+| L55 | The roadmap supersedes the consolidated document's §3 ranking but leaves its evidence entries unchanged; every open item gets one disposition | One place for decisions, one for evidence; no history rewritten | Rewrite the consolidated document |
+| L56 | An independent reproduction (P1) precedes C7 | C7 was found by Claude; the student's first work should be wholly theirs; P1 is already the minimum path's item 5 | C7 first, as in session 8 |
+| L57 | B1 is recommended over B4 after Volume III | One causal question with one control; exact leading-order answer at $d = 3$; design not written in advance by the AI (B4's is in Chapter 27); builds on C8 | B4 (ranked first in session 8; fully designed in Chapter 27) |
+| L58 | The roadmap states facts about C7/C12 only after re-running them read-only today, and records its own wrong prediction (C12 edge case) | `CLAUDE.md` honesty rules; L24 | Copy the session-4b/6 records |
+| L59 | The roadmap's commitments are stated as levels reached by checkpoints, not as dates or weekly hours; hour figures stay, labelled approximate study hours | The student's instruction: no assumed pace, no promised results by a deadline | Keep the 4 h/week calendar |
 | L16 | Bibliography checks via web search of publisher/arXiv/library records; a contradiction between two records is reported, not resolved by choice | Master prompt §13 | Choose the more common citation silently |
 
 ## 4a. Gotcha for every future session
@@ -421,16 +448,16 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Stage 8 (the student's "Stage 2") is complete** (session 15): three volumes with QC reviews; navigation guide; integration report
-(final status in its §12); QFF study guide; unresolved-issues index; three rebuilt, checked PDFs. No decision is pending for Stage 8.
+**Stage 7 (the student's "Stage 3") is closed** (session 16): `docs/learning_companion/04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md`
+v1.1, approved by the student and committed. The companion's planned stages are all done. **Nothing is to be started by Claude:** no
+contribution (C7, C12 or any investigation) is to be implemented by Claude. When the student starts one, Claude's role is the one in
+the roadmap's §2.2 (hints in order, review after the student writes, real output only).
 
-**Do not start Stage 3 (the independent-contribution roadmap; master prompt Stage 7) until the student explicitly asks.** When
-they do, follow `docs/learning_companion/CROSS_VOLUME_INTEGRATION_REPORT.md` §10 and the carry-forward list in its §12; the
-repository proposals C1–C12, C15, C16, AUD-1–4, AUD-7 are evaluated there, not implemented before.
+The student's first study action after the exams: `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` §C, Step 0 (project
+explanation §1, §2, §7.1–7.3; `pytest -q`; two sentences on what the project is, in the learning log). That is milestone M0 of the
+roadmap, the start of Level 2's core.
 
 After editing any companion Markdown file: `python docs/learning_companion/verification/qc_integration.py` (project `.venv`) and
 `pytest -q tests/test_report.py`. After editing a chapter: its `verify_*` script and the volume's QC script, then rebuild that
 volume's PDF with its build script and checker (folders `docs/learning_companion/build/volume1/`, `docs/learning_companion/build/volume2/`,
 `docs/learning_companion/build/volume3/`).
-
-For the student: begin with `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` §C, Step 0.

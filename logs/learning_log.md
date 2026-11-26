@@ -1292,3 +1292,48 @@ _Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
   checks A1–A5 (A5 first), A7, A9, A11–A17.
 ## Next action
 - Student: begin studying with `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` §C, Step 0. Ask for Stage 3 when ready.
+
+# 2026-11-26, Study session 16 (learning companion: Stage 3, the independent contribution roadmap)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- New `docs/learning_companion/04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md`: every open item (C, AUD, B, R, A, T)
+  given one disposition; 11 full entries in three tiers; C7 and C12 evaluated side by side; recommended line P1 (own three-qubit
+  simulation, Checkpoint B) → C7 + C6 (Checkpoint C) → B8 (Checkpoint F) → B1 (Checkpoint I), with A5 as a gate; hints and
+  acceptance criteria for the three; an evidence ladder for "reproduced / research-worthy / novel / resume"; milestone table tied to
+  the navigation guide's checkpoints (about 230–360 h on the recommended line: more than a year at 4 h/week; a one-year core given).
+- Pointers updated in eight companion documents; the consolidated document's §3 ranking marked superseded (its entries unchanged).
+## Verified (real output)
+- Read-only re-checks: C7 on E6.2 (293 → 287 random points, tail 0.607 → 0.576); C12 on the d = 3 surface code (rate(0.5) = 0.5,
+  default raises, high=0.4 gives the pinned 0.07528). My own wrong prediction: I expected high=0.4 to work for the repetition code;
+  it raises, because that code's break-even is ½ itself (now recorded in the roadmap).
+- `qc_integration.py` 0 HARD, 0 SOFT (80 files); `pytest -q tests/test_report.py` 43 passed; `pytest -q` 716 passed (64.75 s);
+  `build_report.py --check` up to date; `git diff` over code, tests, scripts, results, figures, notebooks, study notes, plans,
+  reports and prompts: empty. Nothing committed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- Approve or change the recommended line; whether to commit the session-16 documents.
+## Next action
+- Student: read the roadmap's §1, §2 and §9 (about 30 minutes), then approve or change the recommended line.
+
+# 2026-11-26, Study session 16, part 2 (learning companion: Stage 3 revised and closed)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- The student approved the roadmap's priorities (C7 first; C12 later) and asked for a revision. Roadmap v1.1, §1: Level 1 = C7 (+ C6),
+  the minimum viable independent contribution (gate: Checkpoint B plus Chapter 10 §D.1–D.4; Checkpoint C recommended); Level 2 = a
+  three-month Builder Club checkpoint with a core (about 20–30 h: Step 0, Checkpoint A, Exercise 2.9 or 4.9 from raw data) and an
+  extended version (about 45–70 h: Checkpoint B, Exercises 8.6 and 8.12, P1); Level 3 = the optional long-term trajectory. No weekly
+  pace is assumed; §10 lost its cumulative weeks and review-by-review targets; every hour figure is approximate.
+- Pacing sentences in the navigation guide and learning roadmap marked as illustrations. Found and fixed: the learning roadmap's
+  minimum path said 32–48 h, but its items 1–3 alone total 41–47 h.
+## Verified (real output)
+- `qc_integration.py` 0 HARD, 0 SOFT (output deterministic); `pytest -q tests/test_report.py` 43 passed; full checks before the
+  commit: see the commit's session record in PROGRESS.md. Stage 3 documentation committed with the student's permission; not pushed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- None for Stage 3. Repository proposals and scientific questions stay open as listed in the roadmap's §3.
+## Next action
+- Student, after the exams: `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` §C, Step 0 (milestone M0).

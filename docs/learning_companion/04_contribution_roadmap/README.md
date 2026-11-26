@@ -1,11 +1,14 @@
 # Independent Contribution Roadmap
 
-The full roadmap (Stage 7 of the master prompt) is written after Volume III.
+**Start here: [INDEPENDENT_CONTRIBUTION_ROADMAP.md](INDEPENDENT_CONTRIBUTION_ROADMAP.md)** (v1.1, session 16, 2026-11-26; Stage 7 of the
+master prompt). It says which contributions to attempt, after which chapters and checkpoints, how each is verified, and what evidence
+you need before calling a result reproduced, research-worthy, novel or resume-worthy. Its §1 separates three levels:
+**Level 1**, C7 as the minimum viable independent contribution after Volume I; **Level 2**, a realistic three-month Builder Club checkpoint
+(core and extended, P1 if reached); **Level 3**, an optional long-term trajectory (C12, B8, A5, B1 and alternatives). No weekly pace is
+assumed. Approved by the student (v1.1, 2026-11-26). A plan only: nothing in it has been implemented.
 
-**Available now:** [CONSOLIDATED_OPPORTUNITIES.md](CONSOLIDATED_OPPORTUNITIES.md) (session 8, 2026-11-26). It collects every proposal, open question and
-possible contribution found so far (C1–C12, D10, A1–A14, B1–B9, the audit's stale statements, and items the repository records about itself, R1–R13).
-For each one it gives a category, the evidence and its status, the difficulty for a first-year student, and how to verify a solution. It ends with a ranked
-shortlist and a recommended first contribution (C7). It is a planning resource, not permission to change anything.
+**Evidence catalogue: [CONSOLIDATED_OPPORTUNITIES.md](CONSOLIDATED_OPPORTUNITIES.md)** (v1.6). Every proposal, defect, open question and
+gap, with its evidence, files, difficulty and verification method. The roadmap uses it as its source; the catalogue's own ranked
+shortlist (§3) is superseded by the roadmap.
 
-The learning roadmap reserves two slots: a first contribution after Volume I (see the shortlist; the independent Monte Carlo of Exercise 2.11 remains an
-alternative, [../LEARNING_ROADMAP.md](../LEARNING_ROADMAP.md), "Minimum path") and a larger one after Volumes II–III.
+Neither document is permission to change the repository. Every change is yours to decide and make (`CLAUDE.md`).

@@ -11,6 +11,11 @@ v1.1: the minimum path now includes four sections that Chapter 8's prerequisite 
 Checkpoint B numbers qubits from 0, like the book; Unit 14 points to the existing contribution shortlist; the
 statistics unit no longer places McNemar's test in Chapter 21 (it is in Chapter 24).*
 
+*Version 1.2 (2026-11-26, session 16): Unit 14 and minimum-path item 5 now point to the contribution roadmap (P1 at Checkpoint B,
+C7 from Checkpoint B plus Chapter 10 §D.1–D.4, Checkpoint C recommended). Same session, at the student's request: no weekly pace is assumed. Read a "unit" as about 4 hours of study,
+however many weeks it takes; the week counts below are illustrations. For a first review with less time than the minimum path
+needs, the contribution roadmap's §1.3 gives a smaller core ([04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md](04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md)).*
+
 ## Where to start (today)
 
 1. Read [00_project_explained/02_understanding_my_qec_project.md](00_project_explained/02_understanding_my_qec_project.md),
@@ -65,7 +70,7 @@ needed), use Track B as light reading on days when you do not want to do maths.
 | 11 | **Ch 9** §9.1–9.5 (phase flips, Shor code) | (Supplementary: P1 §4.4, P2 §2.3 rotations) | `codes.shor_code()`; `count_failing_patterns_by_weight()` | Why is the Shor code's logical X a product of Z's? |
 | 12 | **Ch 9** §9.6–9.8 (discretisation, break-even) | (Supplementary: P2 §6.1, §6.8) | `codes.pseudo_threshold` | Explain "break-even is not a threshold" |
 | 13 | **Ch 10** Measuring a logical error rate | — | E4.1 table in `logs/experiment_log.md`; E4.2 | Explain E4.1's caveat 1 and how E4.2 resolved it |
-| 14 | Review, Volume I exercises you skipped | — | **First contribution** (candidates: [04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md](04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md) §3; the full roadmap is the next stage) | **Checkpoint C** (below) |
+| 14 | Review, Volume I exercises you skipped | — | **First contribution**: C7 (+ C6), as recommended by [04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md](04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md) §8.1 | **Checkpoint C** (below) |
 
 ### Checkpoint A (after Unit 4): classical error correction
 
@@ -117,8 +122,10 @@ near the end of the course.
 
 ## Minimum path for the next Builder Club review
 
-If the review is in about 8–12 weeks and you can give about 4 h/week (32–48 h), do this and nothing
-else:
+If the review is about three months away and you can give about 4 h/week, do this and nothing else. Items 1–3 alone take
+about 41–47 h and P1 (item 5) about 6–10 h more. Version 1 said "8–12 weeks … (32–48 h)", which undercounted its own items
+(corrected in session 16). (This is the *extended* version of the contribution roadmap's three-month checkpoint, §1.3; if you have less time, aim
+for that section's *core* instead.)
 
 1. Project explanation: sections 1, 2, 4 (Levels 1 and 2 only), 5 and 7 (about 3 h).
 2. Book Chapters 1, 2, 3 (§D.1–D.4), 4 (§D.1–D.3, §D.7), 5 (§5.5–5.9), 6 (§6.2–6.7), 7 (§7.1–7.4, 7.7), 8 (all)
@@ -129,8 +136,8 @@ else:
 4. Reach **Checkpoint B**.
 5. One small personal contribution you can defend line by line: an independent Monte Carlo of the
    three-qubit code (or the repetition code) written by you, compared against $3p^2-2p^3$ with Wilson
-   intervals, and compared with the repository's E4.1 arm B. (Detailed spec will be in the
-   contribution roadmap, Stage 7.)
+   intervals, and compared with the repository's E4.1 arm B. (Specification: entry P1 of
+   [04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md](04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md), §5.)
 6. Prepare the 2-minute explanation (project explanation §7.3) in your own words, keeping every
    qualification.
 

@@ -194,7 +194,9 @@ applied (§11, §12). Carried forward to Stage 3: see §12.
 
 ## 10. Next steps for Stage 3 (the independent-contribution roadmap)
 
-The student calls it Stage 3; it is Stage 7 of the master prompt. Not started, as asked.
+The student calls it Stage 3; it is Stage 7 of the master prompt. **Done in session 16** (2026-11-26):
+`docs/learning_companion/04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md` follows items 1–6 below; the session-14 text is
+kept as the record.
 
 1. Start from `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` v1.4 (§3 shortlist, §6
    exercises, §7 items to revisit) and the index's §6.

@@ -1,6 +1,6 @@
 # Consolidated Opportunities: Proposals, Open Questions and Possible Contributions
 
-*Version 1.5 (2026-11-26, session 15: D10 done at the student's request; C1–C12, C15, C16, AUD-1–4 and AUD-7 carried forward unchanged to the contribution roadmap). Version 1.4 (2026-11-26, integration session 14: T2 marked resolved, T5 updated to three volumes, §7 updated; every item is also listed by category in `docs/learning_companion/05_reference_material/UNRESOLVED_ISSUES_INDEX.md`, with the new companion items D11–D16). Version 1.3 (2026-11-26, companion session 12: Volume III complete; A17 and EX 25.11, 26.10, 27.10 added; worked designs for B4 and R3/B3 in Chapter 27). Version 1.2 (session 11: C13–C14 applied as dated notes at the student's request; C16, A16 and EX 22.12, 23.11, 24.11 added from Chapters 22–24). Version 1.1: session 10. Version 1: session 8. A planning resource, **not permission to implement anything**. Compiled by Claude (Opus 5.5) from the
+*Version 1.6 (2026-11-26, session 16: the full roadmap now exists, [INDEPENDENT_CONTRIBUTION_ROADMAP.md](INDEPENDENT_CONTRIBUTION_ROADMAP.md); it **supersedes the ranking of §3** and uses this document as its evidence catalogue. Two details re-checked today and recorded there: C12's repetition-code edge case and C7's effect on the reproduction judge. No entry below was changed). Version 1.5 (2026-11-26, session 15: D10 done at the student's request; C1–C12, C15, C16, AUD-1–4 and AUD-7 carried forward unchanged to the contribution roadmap). Version 1.4 (2026-11-26, integration session 14: T2 marked resolved, T5 updated to three volumes, §7 updated; every item is also listed by category in `docs/learning_companion/05_reference_material/UNRESOLVED_ISSUES_INDEX.md`, with the new companion items D11–D16). Version 1.3 (2026-11-26, companion session 12: Volume III complete; A17 and EX 25.11, 26.10, 27.10 added; worked designs for B4 and R3/B3 in Chapter 27). Version 1.2 (session 11: C13–C14 applied as dated notes at the student's request; C16, A16 and EX 22.12, 23.11, 24.11 added from Chapters 22–24). Version 1.1: session 10. Version 1: session 8. A planning resource, **not permission to implement anything**. Compiled by Claude (Opus 5.5) from the
 companion's records and the repository's own reports. Nothing listed here has been applied to the scientific code, tests, study notes or experiment
 data. Every scientific conclusion and experimental result of the repository stays as it is.*
 
@@ -10,7 +10,7 @@ questions. They are scattered across `../05_reference_material/open_questions.md
 classifies them, says how strong the evidence is, and asks one question of each: *is this something you, a first-year CS student, could do yourself,
 so that the result is genuinely your contribution to an AI-generated repository?*
 
-The full independent-contribution roadmap (Stage 7 of the master prompt) comes after Volume III. Section 7 lists what must be revisited then.
+The full independent-contribution roadmap (Stage 7 of the master prompt) now exists: [INDEPENDENT_CONTRIBUTION_ROADMAP.md](INDEPENDENT_CONTRIBUTION_ROADMAP.md) (session 16). Section 7 lists what it revisited.
 
 ---
 
@@ -146,6 +146,8 @@ Closed items are in section 8. "Tgt" = what the item improves.
 ---
 
 ## 3. Ranked shortlist and recommended first contribution
+
+> **Superseded (session 16).** The ranking below is kept as the session-8 record. The current recommendations, with the reasons for each change, are in [INDEPENDENT_CONTRIBUTION_ROADMAP.md](INDEPENDENT_CONTRIBUTION_ROADMAP.md) §1 and §11 (P1 before C7; C12 after Chapter 18; B7 in Tier 2; B1 recommended over B4; A5 a gate).
 
 The ranking favours tasks where **you** make the decisions: you predict the result, write the test first, implement, and can defend every line. Each item
 also has to be small enough to finish and to verify without trusting an AI's word.
@@ -905,7 +907,7 @@ repository contributions once done well, because they provide an *independent* c
 | R1, R2, R3, R9, R10, R12 | Decide which experimental extension is feasible with available compute | Costs and estimators are Volume III material; `project-state.md` §7 gives costs |
 | R4–R8, R13 | Re-check against the Phase 9–11 code you will then have read | Chapter 26 (reproducibility, testing) |
 | C7, C12, B7, B8 | Record outcomes if you have done them; promote finished ones to "done" | Your own progress |
-| Shortlist (section 3) | Re-rank the advanced list with Volume III knowledge; add Volume III's own substantial exercises (listed in §6 since session 12) | Volume III is now complete (session 12); this revisit is part of the full roadmap (Stage 7), not yet done |
+| Shortlist (section 3) | Re-rank the advanced list with Volume III knowledge; add Volume III's own substantial exercises (listed in §6 since session 12) | **Done (session 16):** [INDEPENDENT_CONTRIBUTION_ROADMAP.md](INDEPENDENT_CONTRIBUTION_ROADMAP.md) |
 | T2, T3 | T2 resolved (session 12). T3: add the missing threshold citation | Chapter 22 §K now holds the threshold-theorem references; Chapter 9's sentence still cites none |
 
 ---

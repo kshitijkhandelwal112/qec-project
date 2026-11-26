@@ -14,6 +14,8 @@ Started 2026-11-25. Written by Claude (Opus 5.5) from the master prompt in
 3. **[LEARNING_ROADMAP.md](LEARNING_ROADMAP.md)**: the week-by-week plan for Volume I, with Checkpoints A–C.
 4. **[05_reference_material/QFF_STUDY_GUIDE.md](05_reference_material/QFF_STUDY_GUIDE.md)**: how your Qiskit Fall Fest
    notes and the book fit together.
+5. **[04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md](04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md)**:
+   when you reach Checkpoint B, which contribution to do first, and the evidence rules for what you may claim.
 
 ## Contents
 
@@ -31,7 +33,7 @@ expert has reviewed any part.*
 | `01_volume_foundations/` | Volume I, Chapters 1–10: probability, classical codes, qubits, Paulis, noise, three-qubit and Shor codes, measuring logical error rates | complete draft, QC-reviewed, PDF built |
 | `02_volume_advanced_qec/` | Volume II, Chapters 11–19: stabilizers, check matrices, CSS, simulation and Stim, surface code, detection events, decoders | complete draft, QC-reviewed, PDF built |
 | `03_volume_experiments/` | Volume III, Chapters 20–27: noise models, statistics, thresholds, Phases 9–10 read critically, reproducibility, follow-ups | complete draft, QC-reviewed, PDF built |
-| `04_contribution_roadmap/` | Consolidated opportunities (planning resource, v1.4); the full independent-contribution roadmap is the next stage | preparatory document done |
+| `04_contribution_roadmap/` | [The independent contribution roadmap](04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md) (what to do, when, how to verify it, what you may claim) and the consolidated opportunities catalogue (v1.6) | roadmap v1 (session 16) |
 | `05_reference_material/` | Glossary, bibliography, open questions, unresolved-issues index, QFF mapping and study guide, project context | live |
 | `verification/` | Scripts that recompute every number the companion states, with their output; QC scripts per volume and across volumes | live |
 | `build/` | Generated PDFs of the three volumes (git-ignored) and their build and check scripts | three PDFs; rebuild pending (open item D11) |

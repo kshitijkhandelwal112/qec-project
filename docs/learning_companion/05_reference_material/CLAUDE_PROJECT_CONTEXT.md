@@ -1,6 +1,6 @@
 # Claude Project Context: QEC Repository and Learning Companion
 
-*Last updated: 2026-11-26 (after companion session 14, cross-volume integration). Purpose: standing context for new Claude conversations in the student's Claude Project. This is
+*Last updated: 2026-11-26 (after companion session 16, contribution roadmap). Purpose: standing context for new Claude conversations in the student's Claude Project. This is
 not a textbook chapter. Sections 1–4 are **history**, sections 5–7 are **current status**, and section 9 is **instructions**. When this file and the
 repository disagree, the repository wins: check `docs/learning_companion/PROGRESS.md`.*
 
@@ -121,12 +121,12 @@ Checked against `docs/learning_companion/PROGRESS.md` and the files themselves:
 | **Volume I** (Ch 1–10) | Drafted, every number verified, QC review done (`docs/learning_companion/01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`); **PDF built and checked** (188 pages) |
 | **Volume II** (Ch 11–19) | Drafted, verified, QC review done (`docs/learning_companion/02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`); **PDF built and checked** (186 pages, no hard problems) |
 | **Volume III** (Ch 20–27) | **Complete draft with QC review** (sessions 10–12; `docs/learning_companion/03_volume_experiments/VOLUME_III_COMPLETION_REPORT.md`). C13–C14 were applied as dated notes to the E3.2 plan (session 11). PDF built and checked (session 13, 143 pages) |
-| Contribution planning | Preparatory document done: `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md`. The full roadmap comes after Volume III |
+| Contribution planning | **Roadmap done (session 16):** `docs/learning_companion/04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md`, built on the evidence catalogue `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (v1.6). **Approved and committed** (v1.1: three levels of commitment, no weekly pace assumed) |
 | Cross-volume integration (Stage 8) | **Done (session 14):** `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md`, `docs/learning_companion/CROSS_VOLUME_INTEGRATION_REPORT.md`, `docs/learning_companion/05_reference_material/QFF_STUDY_GUIDE.md`, `docs/learning_companion/05_reference_material/UNRESOLVED_ISSUES_INDEX.md`; navigation errors fixed; session 15: approved decisions applied (Volume I build fix, Chapter 14 note, notation notes, project-explanation wording) and all three PDFs rebuilt and checked |
 | Student's own study | **Not yet begun in earnest** (exams first). No exercises have been answered by the student so far |
 
-So **all 27 chapters exist as drafts, each volume with a QC review and a checked PDF, and the volumes are integrated with a navigation guide; the companion is not finished** (the full contribution roadmap is pending, and no human expert has reviewed it). The PDFs are git-ignored build outputs (`docs/learning_companion/build/README.md` explains how to
-rebuild them). Work up to session 13 is committed (commit `b88a991`); the session-14 integration work is not committed until the student asks. `git status` shows the current state.
+So **all 27 chapters exist as drafts, each volume with a QC review and a checked PDF, and the volumes are integrated with a navigation guide; the companion is not finished** (the contribution roadmap is approved; what remains is the student's own study, and the full contribution roadmap was pending, and no human expert has reviewed it). The PDFs are git-ignored build outputs (`docs/learning_companion/build/README.md` explains how to
+rebuild them). Work up to session 16 (the contribution roadmap, Stage 3) is committed, with the student's permission; `git log` shows the hash. Nothing is pushed by Claude. `git status` shows the current state.
 
 **Proposals waiting for the student's decision** (none applied, by rule): documentation corrections to study notes and logs (C1–C6, C8–C11), two small code
 issues in `src/` (C7, C12), stale statements in `project-state.md` and `README.md` (audit items), and two presentation defects of the Volume I PDF (D10).
@@ -170,14 +170,18 @@ The student intends to **independently implement, verify, improve or investigate
 and defensible line by line. The planning document is `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md`. It collects every known
 proposal and open question with its evidence, difficulty, verification method and a ranked shortlist.
 
-| Level | Shortlist |
-|---|---|
-| After Volume I | C7 (tolerance bug in `experiment.summarise`), C12 (`break_even` default), B7 (noise-aware lookup table) |
-| After Volume II | B8 (union-find variants), R7 (Stim-independent detection probabilities), B9/C11 (optimal decoding) |
-| After Volume III | B4 (rounds dependence), B1 (X-vs-Z basis gap), R1 (correlated decoder's crossings) |
+| Level | Recommended (roadmap §1) | Alternatives |
+|---|---|---|
+| After Volume I | P1 (own three-qubit simulation, at Checkpoint B), then C7 (+ C6) | small documentation items |
+| After Volume II | B8 (union-find attribution); C12 right after Chapter 18 | B7, C8, R7, B9/C11 |
+| After Volume III | B1 (H-gate control experiment), after the literature check A5 | B4, R14 |
 
-**Recommended first contribution: C7.** It is a confirmed defect that already changed a stored summary, it is fixable test-first, and it can be verified without
-editing results. Each chapter's "substantial independent exercise" is practice for this kind of work.
+The roadmap (`docs/learning_companion/04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md`, session 16, v1.1) separates three levels: C7 as the
+minimum viable independent contribution after Volume I; a three-month Builder Club checkpoint (core and extended); an optional
+long-term trajectory. It assumes no weekly pace and promises no result by a date. It gives every open item a
+disposition, full entries for eleven of them, progressive hints and acceptance criteria for the three recommendations, an evidence
+ladder for what may be claimed, and a milestone table tied to the navigation guide's checkpoints. **No contribution has been attempted
+yet.** C7 is still the recommended first *repository* contribution; P1 comes before it because C7 was found by Claude.
 
 ## 11. Repository navigation
 
@@ -200,7 +204,7 @@ editing results. Each chapter's "substantial independent exercise" is practice f
 Over the Builder Club's possible one-year period, the student plans to:
 1. study Volumes I–II after the exams, alongside second-semester linear algebra;
 2. ask for Volume III when ready;
-3. attempt a first independent contribution (C7 is suggested) and then larger ones;
+3. attempt the contributions of the roadmap in order (P1, C7, then B8 and B1), one at a time, each after its checkpoint;
 4. progressively verify, extend and present the project at periodic reviews.
 
 The "minimum path for the next Builder Club review" in the learning roadmap gives a short version for a review that comes early.
