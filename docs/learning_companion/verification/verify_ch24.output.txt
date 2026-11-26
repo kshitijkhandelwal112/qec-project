@@ -1,0 +1,32 @@
+PASS | D.1 DEP has 18 linked mechanisms (fire Z-type and X-type detectors) = 76 - 58; TWIN has none | DEP 18 of 76, TWIN 0 of 58
+PASS | D.1 each linked mechanism has probability q1 = 3.3344e-4 (Stim's Y component, Chapter 20 (20.2)) | [np.float64(0.000333444519)]
+PASS | D.2 circuit noise, d = 3, Z, p = 0.001: plain matching is fooled by 0 of 219 single faults, correlated by 6 (E10.1)
+PASS | D.2 each of the 6 fires both Z-type and X-type detectors (shapes: #Z, #X, flips observable) | [(1, 2, False), (1, 2, True), (2, 2, False), (2, 2, False), (2, 2, False), (2, 2, False)]
+PASS | D.2 the study note's example shape (1 Z-type, 2 X-type detectors, flips the observable) is among them
+PASS | D.2 X basis: correlated matching is fooled by 4 of 221 single faults
+PASS | D.2 the number depends on p: 2 single faults at p = 0.004 (E10.1 table: 6, 6, 6, 6, 6, 2, 1, 0, 0)
+PASS | D.2 the 6 failing single faults: sum of p_i = 4.00e-4; probability that exactly one of them (and nothing else) happens = 3.37e-4 (E10.1 JSON) | 3.3723e-04
+PASS | D.2 only 1 of the 6 flips the observable: correlated matching is fooled in both directions (computed)
+PASS | D.3 E10.1 DEP p = 0.001 counts: both 8,041, only plain 2,035, only correlated 934; plain 10,076, correlated 8,975
+PASS | D.3 se of log R: paired 0.005730, independent samples 0.0145 (2.53 times larger; 6.4 times the shots for the same precision)
+PASS | D.4 McNemar by hand: z = (2035 - 934)/sqrt(2969) = 20.2; exact p-value equals SciPy's binomtest (rel. 1e-6) and is below 1e-80 | exact 8.993e-93, SciPy 8.993e-93
+PASS | D.4 McNemar ignores the 'both' shots: the p-value is the same with both = 80,410
+PASS | D.4 exact McNemar is conservative: under H0 it rejects at most 5% (simulated with 20 expected discordant shots) | rejection rate 0.0296 [0.0273, 0.0320]
+PASS | D.5 R = 10,076 / 8,975 = 1.1227, 95% interval 1.1101 to 1.1354 (E10.1)
+PASS | D.5 exact range of R from the fault-set bounds: plain lower / correlated upper to plain upper / correlated lower = 1.1121 to 1.1215
+PASS | D.5 study note question 1: with 'both' = 80,410 R becomes 82,445 / 81,344 = 1.0135
+PASS | D.5 simulated sd of log R (4000 experiments) agrees with the delta-method 0.00573 within 5%; coverage 0.94-0.96 | sd 0.00583, coverage 0.9447
+     small counts: 4000 of 4000 with an interval; coverage 0.946
+PASS | D.5 with few failures (about 14 per experiment) the delta interval's coverage is still within 0.92-0.98 (computed) | 0.946
+PASS | D.5 all 422 rows of E10.3: plain = both + only plain, correlated = both + only correlated; R, interval and McNemar p recomputed (1e-9)
+PASS | D.6 E10.1 TWIN: 0 shots where only one decoder fails, at all three p (533,000,000 shots)
+PASS | D.6 plain matching's exact bounds in DEP and TWIN overlap at all three p (Theorem 20.1)
+PASS | D.6 E10.3 part A: in DEP all 18 intervals of R lie above 1 (smallest lower end 1.07) | 1.0717
+PASS | D.6 E10.1 exact R ranges in TWIN contain 1 (0.9985-1.0015, 0.9942-1.0058, 0.9780-1.0225)
+PASS | Ex 24.4 McNemar with 30 vs 12 discordant shots: exact two-sided p = 0.0079; normal z = 2.78 | 0.00792
+PASS | Ex 24.5 both 100, only first 30, only second 12: R = 130/112 = 1.161, interval 1.04 to 1.29 | [1.1607, 1.0447, 1.2896]
+PASS | Ex 24.7 m = 4: p-values 0.125, 0.625, 1, 0.625, 0.125; true rejection probability at 0.05 is 0 (the test can never reject) | [0.125, 0.625, 1.0, 0.625, 0.125]
+PASS | Ex 24.8 at p = 0.01: P(Z part | X part) = 1/2 (DEP) vs 2p/3 = 0.0067 (TWIN): 75 times
+PASS | D.6 sampled TWIN shots without a discordant one: 533,000,000 (E10.1) + 90,000,000 (E10.3) = 623,000,000
+
+All checks passed.

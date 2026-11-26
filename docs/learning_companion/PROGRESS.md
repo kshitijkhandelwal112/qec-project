@@ -2,7 +2,7 @@
 
 *Progress manifest for multi-session work. A fresh Claude session should read, in this order: the repository's
 `CLAUDE.md`; `prompts/learning_companion_master.md` (the task specification); this file; then only the files
-named under "Exact next action". Last updated: 2026-11-26 (session 8).*
+named under "Exact next action". Last updated: 2026-11-26 (session 11).*
 
 ## 1. Stage status (master prompt §18)
 
@@ -15,7 +15,7 @@ named under "Exact next action". Last updated: 2026-11-26 (session 8).*
 | — | Integrated learning roadmap, minimum path for the next review | **Done (v1)** | `LEARNING_ROADMAP.md` |
 | 4 | Volume I (10 chapters) | **Complete draft (session 3): 10 of 10 chapters drafted and verified; QC review done** (`01_volume_foundations/VOLUME_I_COMPLETION_REPORT.md`) | `01_volume_foundations/` |
 | 5 | Volume II (Ch 11–19) | **Complete draft (session 6): 9 of 9 chapters drafted and verified; QC review done** (`02_volume_advanced_qec/VOLUME_II_COMPLETION_REPORT.md`). Groups: Ch 11–13 (session 4), 14–15 (4b), 16–17 (5), 18–19 (6) | `02_volume_advanced_qec/` |
-| 6 | Volume III (Ch 20–27) | Not started | `03_volume_experiments/` |
+| 6 | Volume III (Ch 20–27) | **In progress: Chapters 20–24 drafted and verified** (20–21 session 10; 22–24 session 11; checkpoint, waiting for the student). Chapters 25–27 not started | `03_volume_experiments/` |
 | 7 | Independent contribution roadmap | **Preparatory document done (session 8):** `04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (all proposals and open questions, classified, ranked shortlist, recommended first contribution C7). Full roadmap after Volume III | `04_contribution_roadmap/` |
 | 8 | Final integration, PDFs, navigation guide | Volume I PDF built and checked (2026-11-25); **Volume II PDF built and checked (session 7, 2026-11-26)**; Volume III PDF and navigation guide not started | `build/` |
 
@@ -42,7 +42,12 @@ named under "Exact next action". Last updated: 2026-11-26 (session 8).*
 | 17 | Repeated syndrome extraction, detection events, E7.1 | drafted (session 5) | done | `verify_ch17.py` | all PASS (68) |
 | 18 | Decoding I: problem, degeneracy, lookup tables, decoding graphs | drafted (session 6) | done | `verify_ch18.py` | all PASS (53) |
 | 19 | Decoding II: MWPM, weights, union-find; E8.1, E8.2 | drafted (session 6) | done | `verify_ch19.py` | all PASS (52) |
-| 20–27 | Volume III | — | — | — | — |
+| 20 | Noise models revisited: three levels, Stim's four settings, single faults, mechanisms, DEP/TWIN | drafted (session 10) | done | `verify_ch20.py` | all PASS (28) |
+| 21 | Monte Carlo statistics for rare failures: intervals, tests, multiple comparisons, E3.2, E9.1 exact bounds | drafted (session 10) | done | `verify_ch21.py` | all PASS (32) |
+| 22 | Thresholds: theory, crossings, per shot vs per round, fits, bootstrap, pilot windows | drafted (session 11) | done | `verify_ch22.py` | all PASS (33) |
+| 23 | The Phase 9 investigation, read critically (E9.3) | drafted (session 11) | done | `verify_ch23.py` | all PASS (33) |
+| 24 | Correlated errors, correlated matching, paired comparisons (McNemar, $R$, TWIN) | drafted (session 11) | done | `verify_ch24.py` | all PASS (29) |
+| 25–27 | Volume III | — | — | — | — |
 
 "Drafted" = all sections A–K present, every number recomputed by script, repository references checked against
 the source code on 2026-11-25. No chapter has had human expert review.
@@ -53,6 +58,48 @@ eigenvalue −1, depolarizing $p/3$); file and function names checked by `grep`/
 QFF sections; exercise answers computed by script; citations labelled (recalled ones UNVERIFIED).
 
 ## 3. Verification status
+
+**Session 11 (2026-11-26): C13–C14 notes; Volume III, Chapters 22–24.**
+- C13–C14 applied at the student's request: dated correction notes appended below the plan in the docstring of `scripts/phase3_calibration.py` and below E3.2's plan table in
+  `logs/experiment_log.md`. The original wording is kept, and both notes say they were written after the experiment. The script's code is identical apart from the docstring (checked by
+  comparing the parsed code); `--help` works.
+- Wrote `verification/verify_ch22.py` (33), `verify_ch23.py` (33), `verify_ch24.py` (29) *before* the texts, then `ch22_thresholds.md`, `ch23_phase9_critical.md`,
+  `ch24_correlated_matching_paired.md` and their solutions. Re-derived from raw files (L24):
+  - all 32 pair crossings, the headline scaling fit, E9.4's table, the 8 pilot windows;
+  - all 440 Sinter-vs-seeded Fisher tests;
+  - all 422 E10.3 ratio rows and the E10.1 paired counts.
+- Wrong hand predictions, recorded in the chapters:
+  - `per_round_sigma` slope (0.2591 → 0.2545); χ² limit (1.36 → 1.37);
+  - the unit test's tail (0.032 → 0.0028); Ex 22.4 (0.0345 → 0.0352);
+  - $X$ fails more at 246 → 249 of 250 points; "drift 30 times the width" (16 full widths);
+  - my reading of the scaling-fit panel (corrected from the residuals, L44);
+  - E10.1's `probability_1` (it is the probability of exactly that fault and no other);
+  - Ex 24.4 (0.0080 → 0.0079); Ex 24.5 (1.30 → 1.29).
+- New findings (computed, not predicted), filed as proposals:
+  - **C16**: only 1 of the 6 single faults that fool correlated matching flips the observable; 5 are false alarms.
+  - **A16**: recalled claims in Chapters 22–24.
+  - Also observed: the $X$-basis local slope at $d = 7$ is 2.5 se above $(d+1)/2$; a $1/d$ extrapolation of the per-round crossings is unstable (0.0089 vs 0.0082).
+- Citations verified (S11): Efron (1979), McNemar (1947), Aharonov–Ben-Or arXiv records; Wang–Harrington–Preskill arXiv re-checked (journal not confirmed).
+- `qc_volume3.py`: no hard problems, no soft notes (5 chapters, 81 names). Pandoc: one unparsed `$` fixed (L22). Path test: 43 passed.
+- End of session: all 25 companion scripts re-run under random hash seeds, every output byte-identical to the saved one: **1,253 checks, all PASS** (1,158 + 95).
+  `pytest -q`: 716 passed (66.49 s). `build_report.py --check`: up to date. `git diff` over protected paths: only the two intended C13–C14 notes (`scripts/phase3_calibration.py`
+  docstring +16 lines, `logs/experiment_log.md` +13 lines, no deletions). Nothing committed.
+
+**Session 10 (2026-11-26): Volume III, Chapters 20–21.**
+- Wrote `verification/verify_ch20.py` (28 checks) and `verification/verify_ch21.py` (32 checks) *before* the chapter texts (L11), then
+  `03_volume_experiments/ch20_noise_models.md`, `ch21_monte_carlo_statistics.md` and both solutions files. Re-derived from raw files (L24):
+  E10.3 part A (`results/phase10_compare.csv`), E3.2 (`results/phase3_calibration.csv`, all 6,000 counts), E9.1 (`results/phase9_low_p_check.csv`/`.json`,
+  including one pair of bounds recomputed from all 1.7 million fault triples).
+- Wrong hand predictions, recorded in the chapters: $q_2$ rounding; family-wise error 0.00996 (is 0.00995); follow-up tails (0.038/0.0084; are 0.0118 for 7
+  and 0.0032 for 8 misses); Poisson tail within 2% (is 8.7% too large). Script bugs fixed: one vacuous check (dict vs list), one too-tight tolerance.
+- New findings, filed as proposals only: **C13** (E3.2's false-alarm rate is about 1.1%, not "about 2%"), **C14** (the power remark's "8 standard deviations
+  above the limit" is 5.4σ above the limit), **C15** (optional mechanism-level explanation for `docs/noise_models.md`), **R14** (calibration never repeated at
+  small rates), **A15** (recalled content claims in Ch 20–21). Verdicts and conclusions of E3.2, E9.1, E10.3 unchanged.
+- Citations: Fisher (1922) and Bonferroni (1936) verified by web search (S10; citations only; A12 partly closed).
+- `verification/qc_volume3.py` (new copy-and-adapt): no hard problems, no soft notes; 35 names resolved. Cross-references hand-checked against the headings of
+  Chapters 1, 6, 7, 10, 14–19 (one wording corrected: the "garden of forking paths" is in Chapter 10's references, not its §D.4). Pandoc: no unparsed `$`.
+- End of session: all 22 companion scripts re-run under random hash seeds, every output byte-identical to the saved one: **1,158 checks, all PASS**
+  (1,098 + 60). `pytest -q`: 716 passed (36.51 s). `build_report.py --check`: up to date. `git diff` over all protected paths: empty. Nothing committed.
 
 **Session 8 (2026-11-26): consolidated opportunities.**
 - Wrote `04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md`: every proposal and open question from the open questions (A1–A14, B1–B9, C1–C12, D1–D10), the
@@ -264,6 +311,12 @@ QFF sections; exercise answers computed by script; citations labelled (recalled 
 | L36 | The Volume II PDF build is a copy-and-adapt of Volume I's, which is left unchanged; it reads Volume I's preamble and imports its helpers | A volume-specific build that already produced a checked PDF should not change under it; reuse keeps the design identical | Generalise `build_volume1.py` into one parameterised script |
 | L37 | Cross-volume references get a visible "(Vol. I)" marker, not a cross-PDF link | Remote PDF links behave differently in different readers; chapter numbers already run through both volumes | GoToR links into the Volume I PDF |
 | L38 | PDF readability problems are fixed in the build (list blank lines, table widths, code breaks, page numbering), never by editing the chapters | User's instruction; the Markdown stays the source of truth for Obsidian and GitHub | Edit the sources |
+| L39 | Volume III chapters number their theory sections D.k = syllabus k, like Volume II; `qc_volume3.py` is a new adapted copy of `qc_volume2.py` (L20) | Keeps references resolvable; saved QC outputs of earlier volumes stay valid | Parameterise one QC script |
+| L40 | Chapter 20 explains the TWIN control by a mechanism-level theorem (20.1) and checks it three ways (matching graphs, predictions, E10.3 counts). The Fisher comparison of plain DEP vs plain TWIN is labelled "computed for this chapter, not pre-registered" | The repository states the equality as DERIVED and tested; the companion adds *why*, without presenting its own extra test as part of the repository's plan | Quote the noise document only |
+| L41 | Statements inside a pre-registered plan (E3.2's "about 2%" false-alarm rate and "about 8 standard deviations" power remark) are checked by derivation and simulation; discrepancies filed as proposals C13–C14, with the advice to add a dated note rather than rewrite the plan | A plan is a historical record; the verdict is unaffected | Edit the docstring and log |
+| L42 | C13–C14 corrections were applied, at the student's explicit request, as dated notes *appended* below the original plan in both places that hold it (script docstring and experiment log); the plan text and all code are unchanged (parsed code compared) | A pre-registered plan is a historical record; the student asked for notes, not a rewrite | Rewrite the plan; or annotate only the log |
+| L43 | Chapters 22 and 24 teach the methods of Phases 9 and 10; Chapters 23 and 25 read the results critically. Chapter 24 uses E10.1/E10.3 only as illustrations, leaving H0–H5 and the growth of $R$ to Chapter 25 | Follows the syllabus split; avoids judging results before the methods are known | One chapter per phase |
+| L44 | A reading of a figure is checked against the numbers behind it before it is written (Ch 23: the scaling-fit residuals corrected a wrong reading) | A figure can be misread; the CSV cannot | Describe the figure by eye |
 | L16 | Bibliography checks via web search of publisher/arXiv/library records; a contradiction between two records is reported, not resolved by choice | Master prompt §13 | Choose the more common citation silently |
 
 ## 4a. Gotcha for every future session
@@ -283,22 +336,18 @@ B: open scientific questions about Phases 9–10; C: stale repository docs; D: c
 
 ## 6. Exact next action (for the next session)
 
-**Volumes I and II are complete as drafts, each with a QC review, and both PDFs are built and checked** (`docs/learning_companion/build/README.md`).
-**Do not start Volume III until the student asks.** When they do: Volume III, chapter group 1 = Chapter 20 (noise models revisited) and Chapter 21 (Monte
-Carlo statistics for rare failures; exact bounds, E9.1), following `SYLLABUS.md` and the A–K structure of Chapter 19. Read first: `docs/noise_models.md`,
-`surface.noise_model_circuit` and `surface.uncorrelated_twin`, `decoders.fault_list` / `fault_set_terms` / `failure_bounds`, `docs/study/phase9.md`, entry E9.1
-of `logs/experiment_log.md` (re-derive from `results/`, L24), `tests/test_decoders.py` part H. Write `verification/verify_ch20.py` first (L11). A new
-`qc_volume3.py` and later a `build/volume3/` will be needed (copy-and-adapt, L20, L36).
+**Volumes I and II are complete drafts with PDFs. Volume III, Chapters 20–24 are drafted and verified (sessions 10–11); this is a checkpoint.**
+**Do not start Chapter 25 until the student asks.** When they do: Chapter 25 (the Phase 10 investigation read critically: the plan and its amendments, H0–H5 and their verdicts, the
+$d = 3$ exception exactly, the growth of $R$, crossings outside the windows, E10.4–E10.5) and then Chapters 26–27, following `SYLLABUS.md` and the A–K structure of Chapter 24. Read first:
+`docs/experiment_plan.md` (with its marked amendments), entries E10.1–E10.5 of `logs/experiment_log.md` (re-derive from `results/`, L24), the Phase 10 decisions D10.x in
+`logs/decisions.md`, `docs/study/phase10.md`, `scripts/phase10_followup.py`, `scripts/phase10_crosscheck.py`, and open questions A4–A5, B2–B3, R1, R3, R12, C16. Write
+`verification/verify_ch25.py` first (L11); run `qc_volume3.py` after.
 
-After editing any Volume II source: `python3 docs/learning_companion/build/volume2/build_volume2.py` then `check_volume2_pdf.py`.
+After editing any Volume II source: `python3 docs/learning_companion/build/volume2/build_volume2.py` then `check_volume2_pdf.py`. A `build/volume3/` (copy-and-adapt, L36) is needed only when
+the student asks for a Volume III PDF.
 
-**Planning resource:** `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md`. When the full contribution roadmap is written after
-Volume III, revisit (its §7): A1–A5 and AUD-8 (literature behind the threshold claims); B1–B6 and R1, R2, R3, R9, R10, R12 (experimental extensions: re-rank, and
-write a pre-registered plan for at most one or two); R4–R8 and R13 (against the Phase 9–11 code read in Chapter 26); the outcomes of C7, C12, B7, B8 if attempted;
-the advanced shortlist; T2 and T3 (Volume III forward references and the missing threshold citation).
+**Planning resource:** `docs/learning_companion/04_contribution_roadmap/CONSOLIDATED_OPPORTUNITIES.md` (version 1.2). Revisit its §7 after Volume III.
 
-Waiting for the student's decision: D10 (port two build fixes to the Volume I PDF build); proposals C1–C12 and AUD-1–4, AUD-7 (all collected with evidence in the consolidated document) (study notes, E6.2 log, two code changes that need a
-test first). Open: A13–A14 (content of citations), B8–B9.
+Waiting for the student's decision: D10; proposals C1–C12, C15–C16 and AUD-1–4, AUD-7. Done: C13–C14 (dated notes, session 11). Open: A12–A16, B8–B9.
 
-For the student: open the Volume II PDF and study Chapters 16–19; before reading Chapter 18 §D.5, find the 18 failing pairs from the 8 weight-3 logicals
-yourself.
+For the student: study Chapters 22–24. Before reading Chapter 23 §D.4, write down your own three reasons why E9.3 claims no threshold; before Chapter 24 §D.5, derive (24.5) yourself.

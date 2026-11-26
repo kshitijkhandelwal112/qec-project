@@ -1,6 +1,8 @@
 # Bibliography
 
 *Status legend:*
+- **Verified (S11)**: as Verified (S3), checked in session 11 (2026-11-26) by web search of Project Euclid, Springer, arXiv and repository records.
+- **Verified (S10)**: as Verified (S3), checked in session 10 (2026-11-26) by web search of a repository record (Rothamsted), Zenodo and encyclopedia entries.
 - **Verified (S6)**: as Verified (S3), checked in session 6 (2026-11-26) by web search of arXiv, DOAJ, DOI and library records.
 - **Verified (S5)**: as Verified (S3), checked in session 5 (2026-11-25) by web search of arXiv, DOI/APS, ADS and library records.
 - **Verified (S4)**: as Verified (S3), checked in session 4 (2026-11-25) by web search of arXiv, APS/OSTI, Royal Society, ADS
@@ -36,7 +38,8 @@
 | H. Bombín, M. A. Martin-Delgado, "Optimal resources for topological two-dimensional stabilizer codes: Comparative study", *Phys. Rev. A* **76**, 012305 (2007), arXiv:quant-ph/0703272 | Qubit cost $n/d^2$ of planar layouts (Chapter 16 §D.1) | **Verified (S5)** (arXiv journal-ref field; ADS). Content: abstract only |
 | Y. Tomita, K. M. Svore, "Low-distance surface codes under realistic quantum noise", *Phys. Rev. A* **90**, 062320 (2014), doi:10.1103/PhysRevA.90.062320, arXiv:1404.3747 | 25-, 17- and 13-qubit distance-3 layouts (Chapter 16 §K) | **Verified (S5)** (APS, arXiv records). That it discusses the hook-avoiding CNOT order is recalled, UNVERIFIED |
 | M. H. Freedman, D. A. Meyer, planar codes with boundaries (1998) | Mentioned in Chapter 16 §D.1 | Recalled; UNVERIFIED (title and venue not checked) |
-| C. Wang, J. Harrington, J. Preskill, "Confinement-Higgs transition in a disordered gauge theory and the accuracy threshold for quantum memory", arXiv:quant-ph/0207088 (2002) | Scaling form used in Phase 9 | ID-checked; formula UNVERIFIED |
+| C. Wang, J. Harrington, J. Preskill, "Confinement-Higgs transition in a disordered gauge theory and the accuracy threshold for quantum memory", arXiv:quant-ph/0207088 (2002) | Scaling form used in Phase 9 (Chapters 22–23) | ID-checked; arXiv record re-checked in session 11 (title, authors; Harrington added in v2). The journal version (*Annals of Physics* **303**, 31 (2003)) is recalled and was **not** confirmed. Formula UNVERIFIED (A3) |
+| D. Aharonov, M. Ben-Or, "Fault-tolerant quantum computation with constant error", arXiv:quant-ph/9611025 (1996); STOC 1997; extended version arXiv:quant-ph/9906129 | Threshold theorem (Chapter 22 §D.1) | **Verified (S11)** for the arXiv records and the STOC 1997 venue; journal version not confirmed. Other original threshold proofs (Knill–Laflamme–Zurek, Kitaev): recalled, UNVERIFIED |
 | A. G. Fowler, "Optimal complexity correction of correlated errors in the surface code", arXiv:1310.0863 (2013) | Correlated matching (cited by PyMatching 2.4.0's docstring) | ID-checked |
 | N. Delfosse, N. H. Nickerson, "Almost-linear time decoding algorithm for topological codes", *Quantum* **5**, 595 (2021), doi:10.22331/q-2021-12-02-595, arXiv:1709.06218 | Union-find decoder (Chapter 19 §D.5) | **Verified (S6)** (DOAJ and Caltech records, arXiv). Complexity $O(n\alpha(n))$ and weighted growth as stated in Chapter 19: abstract-level / recalled |
 | O. Higgott, "PyMatching: A Python package for decoding quantum codes with minimum-weight perfect matching", arXiv:2105.13082 (2021) | MWPM software (Chapters 15, 19) | **Verified (S4)** for the arXiv record (sole author; submitted 27 May 2021, revised 12 Jul 2021). No journal version was found; cite the arXiv version |
@@ -65,8 +68,11 @@
 | E. B. Wilson, "Probable inference, the law of succession, and statistical inference", *Journal of the American Statistical Association* **22**(158), 209–212 (1927), doi:10.1080/01621459.1927.10502953 | **Verified (S3)** |
 | C. J. Clopper, E. S. Pearson, "The use of confidence or fiducial limits illustrated in the case of the binomial", *Biometrika* **26**(4), 404–413 (1934), doi:10.2307/2331986 | **Verified (S3)** |
 | L. D. Brown, T. T. Cai, A. DasGupta, "Interval estimation for a binomial proportion", *Statistical Science* **16**(2), 101–133 (2001), doi:10.1214/ss/1009213286 | **Verified (S3)** |
-| C. E. Bonferroni (1936), the usual attribution of the Bonferroni correction (Chapter 10) | Recalled; UNVERIFIED |
+| C. E. Bonferroni, "Teoria statistica delle classi e calcolo delle probabilità", *Pubblicazioni del R. Istituto Superiore di Scienze Economiche e Commerciali di Firenze* **8**, 1–62 (1936) (Chapters 10, 21) | **Verified (S10)** (citation only, via encyclopedia records; no publisher record or DOI found). That its inequalities are the source of the "Bonferroni correction", and who first used them for multiple testing: recalled, UNVERIFIED |
+| R. A. Fisher, "On the interpretation of χ² from contingency tables, and the calculation of P", *Journal of the Royal Statistical Society* **85**(1), 87–94 (1922), doi:10.2307/2340521 (Chapter 21) | **Verified (S10)** (citation). That the exact conditional ("Fisher's exact") test is introduced in this paper: recalled, UNVERIFIED |
 | A. Gelman, E. Loken (2013), "The garden of forking paths" (working paper; Chapter 10) | Recalled; UNVERIFIED |
+| B. Efron, "Bootstrap methods: another look at the jackknife", *Annals of Statistics* **7**(1), 1–26 (1979), doi:10.1214/aos/1176344552 (Chapter 22) | **Verified (S11)** (citation) |
+| Q. McNemar, "Note on the sampling error of the difference between correlated proportions or percentages", *Psychometrika* **12**(2), 153–157 (1947), doi:10.1007/BF02295996 (Chapter 24) | **Verified (S11)** (citation). The exact binomial form of the test used in the repository is a standard variant (recalled) |
 
 ## Software documentation
 
@@ -102,3 +108,11 @@ record of Phys. Rev. A 90, 062320 and arXiv 1404.3747. These confirm citations, 
 ## Sources used for the session-6 checks (2026-11-26)
 
 Canadian Mathematical Society listing and secondary records (NIST, Scilit, ZIB BibTeX) for Edmonds (1965), doi:10.4153/cjm-1965-045-4; DOAJ record of *Quantum* (Dec 2021), Caltech authors record and arXiv 1709.06218 for Delfosse–Nickerson; DOAJ record of *Quantum* (Jan 2025) and arXiv 2303.15933 for Sparse Blossom; arXiv 1405.4883 and the IBM publication record for Bravyi–Suchara–Vargo. These confirm citations, not content.
+
+## Sources used for the session-10 checks (2026-11-26)
+
+Rothamsted repository record and Zenodo record 1449484 (CC0 copy) and the University of Adelaide Fisher collection (handle 2440/15173) for Fisher (1922), doi:10.2307/2340521; Encyclopedia of Mathematics entries "Bonferroni, Carlo Emilio" and "Bonferroni inequalities", the MacTutor biography and Springer's *Concise Encyclopedia of Statistics* entry for Bonferroni (1936), vol. 8, pp. 1–62 (MacTutor notes a common mis-dating of his 1935 paper). These confirm citations, not content.
+
+## Sources used for the session-11 checks (2026-11-26)
+
+Project Euclid record and DOI 10.1214/aos/1176344552 for Efron (1979); Springer record (DOI 10.1007/BF02295996) and RePEc listing for McNemar (1947); arXiv records quant-ph/9611025 and quant-ph/9906129 and the Hebrew University repository entry for Aharonov–Ben-Or; arXiv quant-ph/0207088 (v1 and v2) and a Caltech-hosted PDF for Wang–Harrington–Preskill (journal reference not found in the results). These confirm citations, not content.

@@ -1148,3 +1148,44 @@ _Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
 - Nothing to record.
 ## Next action
 - Student: upload the context file to the Claude Project's knowledge, together with PROGRESS.md.
+
+# 2026-11-26, Study session 10 (learning companion: Volume III, Chapters 20–21)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- Wrote Chapter 20 (noise models revisited: noise locations at three levels, Stim's four settings, single faults inside a round,
+  independent-mechanism decomposition, DEP vs TWIN with Theorem 20.1, what is not modelled) and Chapter 21 (Monte Carlo
+  statistics: binomial model, Wilson vs Clopper–Pearson coverage, exact and range p-values, Fisher, Bonferroni, follow-up rule,
+  E3.2 re-derived with its false-alarm rate and power, E9.1's exact fault-set bounds, shot planning), with solutions.
+- Verification scripts written first; E3.2, E9.1 and E10.3 re-derived from `results/`. New proposals only: C13, C14, C15, R14, A15.
+## Verified (real output)
+- `verify_ch20.py` 28 PASS, `verify_ch21.py` 32 PASS; all 22 companion scripts 1,158 PASS, outputs byte-identical; `qc_volume3.py` no
+  hard problems; `pytest -q` 716 passed; `build_report.py --check` up to date; protected paths unchanged; nothing committed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- C13–C14: how to correct a pre-registered docstring (a dated note?); A15 content claims; whether to start Chapters 22–23.
+## Next action
+- Student: before reading Chapter 20 §D.5, try to prove that plain matching fails equally often in DEP and TWIN.
+
+# 2026-11-26, Study session 11 (learning companion: C13–C14 notes; Volume III, Chapters 22–24)
+_Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
+
+## What was done
+- At the student's request, added dated correction notes for C13 (false-alarm rate about 1.1%, not 2%) and C14 (5.4, not 8,
+  standard deviations above the limit) below E3.2's plan, in the docstring of `scripts/phase3_calibration.py` and in
+  `logs/experiment_log.md`. Original wording kept; code unchanged; no result or verdict changed.
+- Wrote Chapter 22 (thresholds: theorem, fan-out, drift, per shot vs per round, pair crossings, scaling fit, bootstrap, pilot
+  windows), Chapter 23 (E9.3 read critically) and Chapter 24 (correlated matching, paired designs, McNemar, the ratio R, TWIN as a
+  control), with solutions. Verification scripts written first; all Phase 9 crossings, 440 Fisher tests and 422 E10.3 ratios
+  re-derived from `results/`.
+- New proposal C16 (5 of the 6 single faults that fool correlated matching are false alarms); A16 (recalled claims).
+## Verified (real output)
+- `verify_ch22.py` 33, `verify_ch23.py` 33, `verify_ch24.py` 29 PASS; all 25 companion scripts 1,253 PASS, outputs byte-identical;
+  `qc_volume3.py` no hard problems; `pytest -q` 716 passed; `build_report.py --check` up to date; nothing committed.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student in this session.
+## Open questions
+- C16 wording; A3/A16 (scaling form and recalled claims); whether to start Chapter 25.
+## Next action
+- Student: before reading Chapter 23 §D.4, write down your own three reasons why E9.3 claims no threshold.

@@ -1,0 +1,36 @@
+PASS | D.1 headline rule, per_shot: chi2/dof 86.4 > 2 and intervals of 7-9 and 9-11 do not overlap -> no threshold estimate | 7-9 [0.007541, 0.007646], 9-11 [0.007725, 0.007821]
+PASS | D.1 headline rule, per_round: chi2/dof 91.7 > 2 and intervals of 7-9 and 9-11 do not overlap -> no threshold estimate | 7-9 [0.010834, 0.010936], 9-11 [0.010242, 0.010333]
+PASS | D.1 the headline numbers: per shot 0.007167 [0.007159, 0.007174]; per round 0.011206 [0.011198, 0.011214]
+PASS | D.1 either condition alone decides: chi2/dof is 43 times the limit; the 7-9 and 9-11 gap is 0.000079 (per shot)
+PASS | D.2 940 points: 440 fit points per sampler + 60 Sinter-only points for the figure; 1,284,000,000 shots
+PASS | D.2 no figure-only point is used in an estimate
+PASS | D.2 ten points have fewer than 1000 failures, all figure-only (d = 7 at 0.001; d = 9, 11 at 0.001 and 0.002; both bases)
+PASS | D.2 every point used in an estimate has at least 4,469 failures (Z, d = 11, p = 0.005, Sinter) | (4469, 'sinter', 'z', 11, 0.005)
+PASS | D.2 3 failures in 1e7 shots: rate 3.0e-7, Wilson 1.0e-7 to 8.8e-7
+PASS | D.2 scaling-fit residuals are systematic: all 20 d = 3 points below the fit, all d = 5 and d = 7 above, 19 of 20 d = 11 below; largest 15.6 standard errors | {3: '--------------------', 5: '++++++++++++++++++++', 7: '++++++++++++++++++++', 9: '++++++--+-----++++++', 11: '-------------------+'}
+PASS | D.3 Sinter vs seeded, 440 Fisher p-values recomputed: none below 0.01/440 = 2.3e-5; smallest 0.0015; 21 below 0.05 (22 expected); chance of >= 21 is 0.62 | min 0.00149, below 0.05: 21, chance 0.617
+PASS | D.3 figure panel 6: 419 of 440 normalised differences (95.2%) within +-1.96; largest |z| 3.2 | 419, max 3.18
+PASS | D.3 24 pairs of estimates: largest difference 1.98 combined sd (X, per shot, 5-7); one of 24 above 1.96 | [(1.98, 'x', 'per_shot', 'crossing_5_7'), (1.83, 'x', 'per_shot', 'scaling_without_3'), (1.77, 'x', 'per_round', 'crossing_9_11')]
+PASS | D.3 steps per shot: Z +0.00115, +0.00020, +0.00018 (shrinking); X +0.00064, +0.00023, +0.00005 | [0.00115, 0.0002, 0.00018], [0.00064, 0.00023, 5e-05]
+PASS | D.3 steps per round: Z -0.00061, -0.00079, -0.00060 (not shrinking); X -0.00084, -0.00085, -0.00051 | [-0.00061, -0.00079, -0.0006], [-0.00084, -0.00085, -0.00051]
+PASS | D.3 the only overlapping neighbouring intervals: X, per shot, 7-9 and 9-11, in both samples | [('sinter', 'x', 'per_shot', 'crossing_7_9', 'crossing_9_11'), ('seeded', 'x', 'per_shot', 'crossing_7_9', 'crossing_9_11')]
+PASS | D.3 the X basis would still fail the rule on chi2 (41.4), and per round its 7-9 and 9-11 crossings are 0.0005 apart
+PASS | D.3 scaling fits fail everywhere: chi2/dof 41-156 with all five distances, 6-56 without distance 3 | all five 41.4-155.9; without 3 6.2-56.4
+PASS | D.4 HYPOTHESIS range between the last per-shot and per-round crossings: Z 0.0078-0.0103, X 0.0071-0.0093; gap 0.0025 / 0.0023
+PASS | D.4 the drift (0.00153 per shot from 3-5 to 9-11, Z) is 16 times the full width of the 9-11 interval (0.0000958) | computed ratio (drift / one interval width)
+     pilot cost per million shots: {3: 0.8, 5: 6.2, 7: 22.7, 9: 59.1, 11: 134.2}; local exponent 9->11: 4.09
+PASS | D.5 pilot cost per million shots 0.8, 6.2, 22.7, 59.1, 134.2 core-seconds; growth exponent between d = 9 and 11 about 4 | 4.09
+PASS | D.5 extrapolated (HYPOTHESIS) d = 13 cost: about 260 core-seconds per million shots; one more distance on the 44-point grid, two bases, 1e6 shots: about 6 core-hours | 266 cs/1e6, 6.5 core-h
+PASS | D.6 the X basis crosses lower than Z in all 12 Sinter rows, by 0.0001 to 0.0011 | 0.00011..0.00106
+PASS | D.6 pair 3-5 per shot in the seeded sample: X and Z differ by only 0.00001 (within noise)
+PASS | D.6 the X basis fails more often than Z at 249 of 250 Sinter points; the exception, d = 9 at p = 0.001, rests on 16 vs 24 failures | 249 of 250
+PASS | D.6 at d = 3, p = 0.001 the X basis has 11% more failures (8,574 vs 7,730); E9.1's exact lower bounds differ by 13.0-13.2% (p = 0.0002-0.001) | [1.132, 1.1311, 1.1297]
+PASS | Ex 23.8 at p = 0.0074 (Z, Sinter) the per-shot counts rise from d = 3 to 7 and fall from 7 to 11 (34,927 < 40,452 < 40,587 > 39,624 > 37,835) | {3: 34927, 5: 40452, 7: 40587, 9: 39624, 11: 37835}
+PASS | Ex 23.8 per round at p = 0.0074 every larger code is better (below the per-round crossings) | {3: 0.01192, 5: 0.00837, 7: 0.00601, 9: 0.00457, 11: 0.00356}
+PASS | Ex 23.4 P(at least 30 of 440 below 0.05) = 0.055 if all points agree
+PASS | Ex 23.5 toy model with p_th = 0.0103: (9,11) at 0.00843, (11,13) at 0.00872 (data: 0.00777 for (9,11))
+PASS | Ex 23.7 c_inf + A/d through (5,7),(7,9): c_inf 0.00891, predicts 0.01045 for (9,11) (data 0.01029); through (7,9),(9,11): c_inf 0.00819
+PASS | Ex 23.10 X/Z failure ratio at d = 3 (Sinter, all 50 p): between 1.08 and 1.13 | 1.077..1.133
+PASS | Ex 23.9 the seeded counts are reproducible from the stored seeds: Z, d = 11, p = 0.005 seed 2026111292400 (formula seed*1e5 + 92000 + 1000*basis + 100*distance index + p index, basis z = 0, d = 11 index 4, p index 0)
+
+All checks passed.

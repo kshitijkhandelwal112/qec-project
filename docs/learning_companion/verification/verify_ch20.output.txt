@@ -1,0 +1,35 @@
+     level: (noise locations, DEM mechanisms, mechanisms by number of detectors): {'code capacity': (9, 7, {1: 4, 2: 3}), 'DEP': (60, 76, {1: 24, 2: 42, 3: 8, 4: 2}), 'TWIN': (87, 58, {1: 24, 2: 34}), 'circuit': (197, 219, {1: 24, 2: 82, 3: 76, 4: 37})}
+PASS | D.1 noise locations d = 3, r = 3: code capacity 9, DEP 60, TWIN 87, circuit level 197
+PASS | D.1 DEM mechanisms: 7, 76, 58, 219 (agree with Chapters 19, 17, 17, 15)
+PASS | D.1 formula L(d, r) = r[3(d^2-1) + 4d(d-1) + d^2] + 3d^2 - 1 (197 at (3,3), 959 at (5,5)) holds for 4 circuits
+PASS | D.1 circuit level by instruction: DEPOLARIZE1 51 (24 H + 27 data), DEPOLARIZE2 72, X_ERROR 74 (33 measurement + 41 reset) | {'X_ERROR': 74, 'DEPOLARIZE1': 51, 'DEPOLARIZE2': 72}
+PASS | D.1 circuit level: 1,307 single-fault Paulis (51 x 3 + 72 x 15 + 74) collapse to 219 mechanisms
+     sum of DEM mechanism probabilities at p = 0.001: 0.17102 (vs 197 p = 0.197 fault events)
+PASS | D.2 expected fault events per shot at p = 0.001: 197 p = 0.197; the DEM's sum is smaller (harmless faults dropped)
+PASS | D.2 each setting alone: after_clifford 96 (24 + 72), data 27, measurement 33, reset 41 locations (sum 197) | {'after_clifford_depolarization': 96, 'before_round_data_depolarization': 27, 'before_measure_flip_probability': 33, 'after_reset_flip_probability': 41}
+PASS | D.3 (a) IX after the layer-2 CNOT X(4,2)->(3,3), round 2: events (2,2,2), (4,4,1), no flip (diagonal edge) | ([(2, 2, 2), (4, 4, 1)], 0)
+PASS | D.3 (b) hook: X on X(2,4)'s measure qubit after layer 2, round 2: events (0,4,2), (4,4,1), no flip | ([(0, 4, 2), (4, 4, 1)], 0)
+PASS | Example 20.4 X on (3,3) after layer 3: (2,2,2), (4,4,1); after layer 4: (2,2,2), (4,4,2) (space-like) | ([(2, 2, 2), (4, 4, 1)], 0), ([(2, 2, 2), (4, 4, 2)], 0)
+PASS | Ex 20.9 Z on Z(2,2)'s measure qubit after layer 2, round 2: events (2,0,2), (2,4,1), no flip | ([(2, 0, 2), (2, 4, 1)], 0)
+     single-fault Paulis by number of detectors fired: {0: 141, 1: 392, 2: 496, 3: 208, 4: 70}
+PASS | D.3 1,307 single-fault Paulis; 141 fire nothing; the most any single fault fires is 4 detectors (observed) | {0: 141, 1: 392, 2: 496, 3: 208, 4: 70}
+PASS | D.3 Stim's shortest graph-like logical error for this circuit (d = 3, r = 3) has 3 faults (Chapter 16 §D.6)
+PASS | D.4 DEPOLARIZE1(0.03): Stim lists 3 mechanisms, each q1 = (1 - sqrt(1 - 4p/3))/2 = 0.010102 | [0.010102051443364402, 0.010102051443364402, 0.010102051443364402]
+PASS | D.4 DEPOLARIZE2(0.03): Stim lists 15 mechanisms, each q2 = (1 - (1 - 16p/15)^(1/8))/2 = 0.0020286 (> p/15 = 0.002) | 0.002028573
+PASS | D.4 independent q1-mechanisms reproduce depolarizing exactly: P(net X) = q1(1-q1) = p/3, P(I) = (1-q1)^3 + q1^3 = 1-p
+PASS | D.4 fifteen independent q2-mechanisms give P(net I) = 1 - p and p/15 for each of the 15 Paulis (exact convolution)
+PASS | D.5 one qubit: X part 2p/3 in both; both parts p/3 = 0.01 (DEP) vs 4p^2/9 = 0.0004 (TWIN); none 1-p vs (1-2p/3)^2
+PASS | D.5 noise.depolarizing gives X part 2p/3, Z part 2p/3, both p/3 (repository channel)
+PASS | D.5 PyMatching graphs: the Z-type edges of DEP and TWIN are the same set with the same probabilities (to 1e-12) | 40 Z-type edges
+PASS | D.5 the plain matchers of DEP and TWIN give the same prediction on all 20,000 sampled TWIN shots
+PASS | D.5 TWIN: correlated matching predicts exactly as plain matching on all 20,000 shots
+     E10.3: DEP points 18, TWIN points 18; distances ['3', '5', '7']; p [0.012, 0.015, 0.019, 0.023, 0.027, 0.031]
+PASS | D.5 E10.3 DEP: correlated fails less often at 18 of 18 points; plain/correlated from 1.07 to 2.02 | 1.0747..2.0237
+PASS | D.5 E10.3 TWIN: plain and correlated give the same prediction on every shot (only_plain = only_correlated = 0), 90,000,000 shots
+     E10.3 plain DEP vs plain TWIN, Fisher p-values: min 0.021; below 0.05: 1 of 18
+PASS | D.5 E10.3: plain matching's failures in DEP and TWIN agree at every point (Fisher p > 0.01/18), as derived | min p 0.021
+PASS | Ex 20.4 q1 at p = 0.001: 3.3344e-4 (vs p/3 = 3.3333e-4)
+PASS | Ex 20.5 L(7, 7) = 7 [3*48 + 168 + 49] + 146 = 2673 noise locations
+PASS | Ex 20.6 X basis, d = 3, r = 3: also 197 locations, but 221 DEM mechanisms (E9.1's fault list)
+
+All checks passed.

@@ -1,0 +1,40 @@
+PASS | D.1 1000 expected failures -> relative standard error 1/sqrt(1000) = 3.16%
+PASS | D.1 E9.1 seeded, Z, p = 0.001: 30,727 failures -> relative standard error 0.57%
+PASS | D.2 stats.clopper_pearson_interval equals SciPy's beta-quantile formula (5 cases, 1e-9)
+     exact coverage at n = 1000 (Wilson, Clopper-Pearson): {0.001: (0.9198, 0.9811), 0.005: (0.9619, 0.9799), 0.01: (0.9635, 0.9761), 0.05: (0.9504, 0.9581)}
+PASS | D.2 exact coverage at n = 1000: Clopper-Pearson >= 0.95 at p = 0.001, 0.005, 0.01, 0.05; Wilson within 0.90-0.99
+PASS | D.2 Wilson dips below 95% somewhere among these p (it is not 'exact')
+PASS | D.2 at about 1000 expected failures Wilson's exact coverage is 0.945-0.955 (n = 1e6, p = 1e-3; n = 2e7, p = 5e-5) | [0.9483, 0.9482]
+PASS | D.2 Clopper-Pearson is not used by any experiment script or by qec.experiment (only provided in qec.stats, with tests)
+PASS | D.3 E9.1: all 12 bound p-values = 2 min(P(X<=k | lower), P(X>=k | upper)) (SciPy and experiment.evaluate_bounds); smallest 0.44 | smallest 0.4434
+PASS | D.3 E9.1: all 12 Wilson intervals touch the allowed range
+PASS | D.4 E9.1: 6 Sinter-vs-seeded Fisher p-values, stats.two_sample_p_value = SciPy's fisher_exact (1e-6); smallest 0.29 | smallest 0.2867
+PASS | Example 21.2 hand normal approximation: z = -0.85, two-sided p about 0.40, close to Fisher's exact value | normal 0.3963, Fisher 0.3991
+PASS | D.5 E9.1 thresholds 0.01/12 = 8.3e-4 and 0.01/6 = 1.7e-3; exact family-wise error for 12 independent tests 0.00995 <= 0.01
+PASS | D.5 without correction, 12 tests at 0.01 each: family-wise error 1 - 0.99^12 = 0.114
+     E9.1 summary: {'verdict': 'PASS'}
+PASS | D.6 E9.1 follow-up trigger: 0 of 12 intervals miss and 0 of 6 pairs below 0.05 -> chance 1, no follow-up
+PASS | Example 21.3 P(Bin(50, 0.05) >= 7) = 0.0118 (no follow-up); P(>= 8) = 0.0032 (follow-up) | 0.0118, 0.0032
+PASS | D.7 E3.2 table re-derived from the 6,000 counts: mean z, mean z^2 and Wilson misses (98, 95, 107) match the log; pooled 300
+     union bound: per sampler |mean z| 3.47e-04, mean z^2 1.61e-03, misses 1.81e-03; three samplers 0.0113
+PASS | D.7 union bound on E3.2's false-alarm rate (approximations above): about 1.1% | 0.0113
+     simulated false-alarm rate: 67/6000 = 0.0112, 95% interval [0.0088, 0.0142]
+PASS | D.7 simulated false-alarm rate of E3.2's rule for correct samplers is about 1% (95% interval entirely below 2%) | 0.0112 [0.0088, 0.0142]
+     (1.27 - 1.1)/sd = 5.38; (1.27 - 1.0)/sd = 8.54; with the over-dispersed sd: 4.23
+PASS | D.7 power: 1.27 is 8.5 sd above 1.0 but 5.4 sd above the limit 1.1 (4.2 sd with the larger spread of an over-dispersed sampler); detection is essentially certain either way
+PASS | D.8 fault list (Z basis, d = 3, r = 3): 219 faults; C(219,2) = 23,871 pairs; C(219,3) = 1,726,669 triples
+PASS | D.8 own Poisson-binomial P(0..4 faults) = decoders.fault_number_distribution (1e-12)
+     lambda = sum of fault probabilities = 0.17102; P(> 3 faults) = 2.860e-05; Poisson approximation 3.110e-05
+PASS | D.8 P(more than 3 faults) = 2.86e-5 exactly; the Poisson tail with lambda = sum p_i = 0.171 overestimates it (3.11e-5, +8.7%)
+PASS | D.8 0 single faults and 3,483 of 23,871 pairs fool the decoder (Z basis), as pinned in E9.1; 499,413 triples at p = 0.001 (E10.1's table; E9.1's 499,285 is for p = 0.0002) | triples failing 499413
+PASS | D.8 recomputed bounds, Z, p = 0.001: [7.6314e-4, 7.9174e-4] = the CSV's (rel. 1e-9) | [7.631412e-04, 7.917437e-04]
+PASS | D.8 relative width of the bounds: 3.75% (Z) and 3.34% (X) at p = 0.001; 0.16% (Z) at p = 0.0002 (log: 3.3% to 3.7%) | {('z', '0.0002'): 0.0016, ('z', '0.0005'): 0.0098, ('z', '0.001'): 0.0375, ('x', '0.0002'): 0.0014, ('x', '0.0005'): 0.0087, ('x', '0.001'): 0.0334}
+PASS | D.8 at p = 0.001 the pair term is the largest part of the lower bound (pairs > triples > singles = 0) | pairs 6.677e-04, triples 9.544e-05
+PASS | D.9 shots to detect a 3% deviation at P = 7.7e-4 (alpha 0.01/12, power 80%): about 2.5e7 (E9.1 used 4e7) | 2.525e+07
+PASS | D.9 E9.1's expected failures: 4e8 x 3.15e-5 = 12,600 (rel. SE 0.89%); 4e7 x 7.7e-4 = 30,800 (0.57%) (log: 0.6% to 0.9%)
+PASS | Ex 21.5 Clopper-Pearson for 0 failures in n shots: upper limit 1 - 0.025^(1/n); n = 1000 -> 3.68e-3 ('rule of 3.7/n')
+PASS | Ex 21.11 X basis: 221 faults, 0 failing singles, 3,870 of 24,310 failing pairs (= E9.1's JSON)
+PASS | Ex 21.6 shots for P = 1e-5 at 1000 expected failures: 1e8; for P = 1e-6: 1e9
+PASS | Ex 21.7 Wilson for k = 0, n = 1000: upper limit z^2/(n + z^2) = 3.83e-3
+
+All checks passed.

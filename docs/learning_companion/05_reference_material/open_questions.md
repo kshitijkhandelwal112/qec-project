@@ -20,7 +20,9 @@ what is open, why it matters, and who can close it.*
 | A11 | Knill–Laflamme citation: the APS record is *Phys. Rev. A* 55, 900 (1997), but the arXiv page of quant-ph/9604034 gives the journal reference "Phys.Rev.Lett.84:2525-2528,2000" | Chapter 9 §K, bibliography | Open. Probably an arXiv metadata error (the PRL record was not checked), but do not assume it: compare the arXiv text with the PRA paper, and look up PRL 84, 2525 |
 | A13 | Content claims of Chapters 16–17's citations: that Dennis et al. (2002) contains repeated syndrome measurement and the space-time picture in the form used; that Tomita–Svore (2014) discusses the hook-avoiding CNOT order; that Bombín–Martin-Delgado's "optimal $n/d^2 = 1$" planar layout is the rotated code; the parallel Freedman–Meyer work | Chapter 16 §D.1, §K; Chapter 17 §D.1, §K | Read the papers. Nothing in the chapters depends on these: every technical statement is checked by the companion's own scripts |
 | A14 | Content claims of Chapters 18–19's citations and recalled facts: blossom running time $O(n^3)$; Sparse Blossom's sub-microsecond speed (abstract); Delfosse–Nickerson's $O(n\alpha(n))$ and weighted growth (abstract); efficient exact maximum-likelihood decoding (Bravyi–Suchara–Vargo); PyMatching's fault-id tracking; "about 1 µs per round" for real-time decoding | Chapter 18 §D.2; Chapter 19 §D.3–D.5, §D.7 | Read the sources. The chapters' own numbers rest on the companion's scripts, not on these claims |
-| A12 | Content claims for verified citations: e.g. that Peres (1985) contains the quantum repetition idea; that Bonferroni (1936) is the right attribution | Chapter 8 §K, Chapter 10 §K | Read the sources; the citations themselves are verified where the bibliography says so |
+| A12 | Content claims for verified citations: e.g. that Peres (1985) contains the quantum repetition idea; that Bonferroni (1936) is the right attribution | Chapter 8 §K, Chapter 10 §K | Read the sources; the citations themselves are verified where the bibliography says so **Session 10:** the Bonferroni (1936) citation is now verified (S10, via encyclopedia records); who first used the inequality as a multiple-testing correction is still recalled. Fisher (1922) added: citation verified, that the exact test is in this paper is recalled |
+| A16 | Content and recalled claims of Chapters 22–24: that finite-size scaling analyses usually add correction terms for small $d$ (Chapter 23 §D.5); that PyMatching's `enable_correlations` performs the two-pass procedure of Chapter 24 §D.2 (the study note's description; see A4); that Knill–Laflamme–Zurek and Kitaev gave independent threshold proofs; the journal version of Wang–Harrington–Preskill (*Annals of Physics* 303, 31) | Chapter 22 §K, Chapter 23 §D.5, Chapter 24 §D.2 | Read the sources; for A3, read Wang–Harrington–Preskill and check the scaling form |
+| A15 | Content claims of Chapters 20–21: the list of what the noise models omit (leakage, coherent errors, crosstalk, drift) is recalled with no specific source; that Brown–Cai–DasGupta (2001) discuss the oscillating coverage of Wilson's interval; that Fowler et al. (2012) and Dennis et al. (2002) describe circuit-level and phenomenological noise in the form used | Chapter 20 §D.6, §K; Chapter 21 §D.2, §K | Read the sources; for D.6, find a review of hardware noise in surface-code experiments |
 
 ## B. Questions about the repository that the companion could not settle
 
@@ -93,6 +95,28 @@ Session 6 adds three proposals. **None is applied.**
     patterns, and at $p = \frac12$ all patterns are equally likely). So the default `high=0.5` always raises "no crossing", and the repository's own test passes `high=0.4`. A
     docstring note (or a default below 0.5) would prevent the trap the companion fell into. This is a change to the scientific implementation: it needs the student's permission
     and a test written first; no reported number would change.
+
+13. `scripts/phase3_calibration.py` (docstring, "about 2% of the time over all nine checks") and `logs/experiment_log.md` E3.2 ("False alarm" row): the false-alarm
+    rate of E3.2's rule for three correct samplers is about **1.1%**, not 2%. Union bound with normal/chi-square/binomial tails: per sampler $3.5\times10^{-4}$
+    (mean z) + $1.6\times10^{-3}$ (mean z²) + $1.8\times10^{-3}$ (misses); times 3 = 1.13%. A simulation of 6,000 complete calibrations with exact binomial counts
+    gives 67/6000 = 1.12% (95% interval 0.88%–1.42%) (`verify_ch21.py`, Chapter 21 §D.7). "About 2%" is conservative; the verdict CALIBRATED is unaffected.
+    **Applied (session 11, 2026-11-26, at the student's request):** a dated correction note was added below the plan in the docstring of
+    `scripts/phase3_calibration.py` and below the plan table of E3.2 in `logs/experiment_log.md`. The original wording is kept word for word, both notes say they
+    were written after the experiment, and no result, verdict or code changed (the script's code is identical apart from its docstring, checked by comparing the
+    parsed code; `pytest -q` 716 passed).
+14. Same docstring ("mean z^2 would be about 8 standard deviations above the limit") and log ("Power" row): with $\sigma = \sqrt{2/2000} = 0.0316$, 1.27 is 8.5σ
+    above **1.0** but 5.4σ above the **limit 1.1** (4.2σ with an over-dispersed sampler's larger spread). Detection is still essentially certain, so the power
+    conclusion stands; only "above the limit" is inexact (`verify_ch21.py`, Chapter 21 §D.7). **Applied (session 11)** in the same two notes as item 13.
+15. `docs/noise_models.md` ("DERIVED and tested: the fired Z-type detectors together with the logical outcome have the same probabilities in both models"): correct.
+    The companion adds the mechanism-level reason (Chapter 20 Theorem 20.1): Stim represents `DEPOLARIZE1(p)` by three independent mechanisms with
+    $3q_1(1-q_1) = p$, so DEP's X-part edges have probability exactly $2p/3$ and plain matching's Z-type graph is identical in DEP and TWIN (40 equal edges; identical
+    predictions on 20,000 shots; plain DEP vs plain TWIN counts in E10.3 agree, smallest Fisher p 0.021 of 18). An optional one-sentence addition; nothing is wrong.
+
+16. `docs/study/phase10.md`, worked example 3 ("Six of the 219 single faults do this in the Z basis"): the example fault flips the observable and correlated matching
+    misses it. Of the six single faults that fool correlated matching ($d = 3$, $Z$, $p = 0.001$), only **one** flips the observable. On the other **five**, correlated
+    matching predicts a flip that did not happen (a false alarm), so "do this" describes only one of them. Shapes (#Z-type, #X-type detectors, flips): (1,2,True), (1,2,False),
+    4 × (2,2,False) (`verify_ch24.py`; Chapter 24 §D.2, computed, not predicted). Nothing is wrong in the numbers; the sentence could say "fool correlated matching, one
+    of them in this way". Optional wording change; no result changes.
 
 ## D. Companion-internal issues
 

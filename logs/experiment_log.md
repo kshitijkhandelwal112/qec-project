@@ -284,6 +284,19 @@ entry and that script are committed together before the run):
 | Power | if the scatter seen so far (mean z² = 1.27) were real, mean z² would exceed the limit by about 8 standard deviations |
 | If it fails | Phase 3 is marked INCOMPLETE until the cause is found |
 
+> **Correction note, added 2026-11-26, after the experiment.** The plan above is kept word for word as it was fixed
+> before the run; no result, verdict or conclusion of E3.2 changes. Two statements in it are inexact:
+> - *False alarm* (C13): "about 2%" overstates it. For three correct samplers the chance of failing at least one of
+>   the nine checks is about **1.1%**: union bound 1.13% (per sampler 3.5e-4 for mean z, 1.6e-3 for mean z²,
+>   1.8e-3 for the misses), and 67 of 6,000 simulated calibrations with exact binomial counts (1.12%, 95% interval
+>   0.88% to 1.42%). The stated figure was on the safe side.
+> - *Power* (C14): with sd = √(2/2000) = 0.032, a mean z² of 1.27 is about 8.5 standard deviations above **1.0** but
+>   about **5.4 above the limit 1.1** (about 4.2 with the larger spread of an over-dispersed sampler). Detection would
+>   still have been essentially certain.
+>
+> Found by the learning companion (Chapter 21 §D.7; `docs/learning_companion/verification/verify_ch21.py`). The same
+> note was added to the docstring of `scripts/phase3_calibration.py`.
+
 **HYPOTHESIS (before running):** calibrated. Each count comes from independent draws
 of NumPy's default generator, and I could not find a mechanism for extra scatter.
 

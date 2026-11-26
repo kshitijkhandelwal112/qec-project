@@ -1,0 +1,38 @@
+PASS | D.1 exact code-capacity curves of d = 3 and d = 5 cross at 0.0925; below it d = 5 is better | 0.092516
+PASS | D.2 local slope of log P_L against log p between 0.001 and 0.002 is (d+1)/2 (d = 3, 5, 7 within 0.15; 9, 11 within 2 se) | {3: (1.96, 0.02), 5: (2.95, 0.04), 7: (4.03, 0.11), 9: (4.87, 0.3), 11: (5.96, 0.84)}
+PASS | D.2 at p = 0.001 each step in distance divides the failures by 5.8, 7.8, 7.1, 8 (log: 'about 6 to 8') | [5.85, 7.78, 7.08, 8.0]
+PASS | D.2 at p = 0.004 each step divides by less than 2 (1.50, 1.76, 1.86, 1.95) | [1.5, 1.76, 1.86, 1.95]
+PASS | D.3 toy model: per-shot crossings at d/(d+2) of p_th = 0.600, 0.714, 0.778, 0.818
+PASS | D.3 E9.3 (Z, Sinter): per-shot crossings rise 0.00624 -> 0.00777, per-round crossings fall 0.01228 -> 0.01029
+PASS | D.3 per-shot / per-round crossing ratios 0.51, 0.63, 0.70, 0.76 increase with d, as the toy model's direction says (but are below its values: computed, not predicted) | [0.508, 0.634, 0.698, 0.756]
+PASS | D.4 s = (1 - (1-2e)^d)/2 equals the enumeration of all 2^d outcomes (d = 1..5) and threshold.per_shot_rate
+PASS | D.4 study note's example: p = 0.0122, Z, Sinter: 82,563 and 129,969 failures -> per round 0.029192 and 0.029214
+PASS | D.4 s ~ d e - d(d-1) e^2 + ...: d = 3, e = 0.029192 gives 0.0825 (exact 0.082563)
+PASS | D.4 per_round_sigma is the slope (1-2s)^(1/r-1)/r times the per-shot sigma (d = 5, s = 0.13: slope 0.2545)
+PASS | D.5 threshold.pair_crossing on the CSV (Z, Sinter, per shot, 3 vs 5, window 0.005-0.007, 11 points each) = 0.0062425 (JSON) | 0.0062425
+PASS | D.5 own normal-equation fit + root gives the same crossing (to 1e-8) | 0.006242489
+PASS | D.5 all 32 pair-crossing values of E9.3 recomputed from the CSV equal the JSON (1e-12)
+PASS | D.5 Phase 8 test: a quadratic fit over 11 exact points in [0.07, 0.12] finds 0.0925 to within 5e-4
+     estimate names: ['crossing_3_5', 'crossing_5_7', 'crossing_7_9', 'crossing_9_11', 'scaling_all', 'scaling_without_3']
+PASS | D.6 scaling fit recomputed (Z, Sinter, per shot, all five, window 0.005-0.0088): 100 points, p_th 0.007167, nu 1.29, chi2/dof 86.4 (dof 95) | 0.0071666, 1.287, 86.37
+PASS | D.6 for 95 degrees of freedom a good fit has chi2/dof below 1.37 (1% level); 86.4 has p-value 0 to machine precision | 1.368
+PASS | D.6 scaling_fit recovers exact synthetic parameters (E9.4 part B's truth) with chi2 ~ 0
+PASS | D.7 E9.3 interval width = 3.9 bootstrap sd (Z, Sinter, per shot, 3-5: sd 2.51e-5, interval [0.006191, 0.006290]) | 3.92
+PASS | D.7 own 400-redraw bootstrap of that crossing: sd within 15% of E9.3's 2.51e-5 | 2.597e-05
+     E9.4 part A: 400 experiments, 399 with estimate, 382 covered, p 0.590, sd ratio 0.993, bias -1.194e-05 +- 7.3e-06
+     E9.4 part B: 200 experiments, 200 with estimate, 191 covered, p 0.909, sd ratio 1.053, bias 3.801e-08 +- 1.7e-06
+PASS | D.7 E9.4 table re-derived from its CSV: A 382/399 (0.957, p 0.59, sd ratio 0.993); B 191/200 (0.955, p 0.91, 1.053)
+PASS | D.7 the unit test's 'at least 51 of 60': P(Bin(60, 0.95) <= 51) = 0.0028, so getting exactly 51 was unusual (why E9.4 exists) | P(<=51) 0.0028, P(<=50) 0.0007
+PASS | D.8 every pair had exactly one rough crossing per basis in the pilot, and the rule gives the 8 windows of E9.2/E9.3
+PASS | D.8 the main run's fit points do not reuse the pilot's counts (different shots: pilot 1e5 per point, main 1e6)
+PASS | D.8 the fit grid is 0.0050, 0.0052, ..., 0.0136: 44 values
+PASS | Example 22.3 counts at p = 0.0062 (d = 3, 5): Sinter 25,372 / 25,652; seeded 25,628 / 25,318 (the samples disagree on the order)
+PASS | Ex 22.4 per round from per shot: s = 0.2 over d = 7 rounds -> e = 0.0352 (d e = 0.246 would overstate it)
+PASS | Ex 22.5 toy model d x^((d+1)/2) = (d+2) x^((d+3)/2) at d = 11: x = 11/13 = 0.846
+PASS | Ex 22.7 d = 3, e = 0.0292: exact s = 0.082584, two-term approximation 0.082484
+PASS | Ex 22.6 Wilson half-width for 6,200 of 1e6: 1.54e-4 = 1.96 x 7.85e-5
+PASS | Ex 22.9 X basis slopes (computed): 1.97, 2.99 match (d+1)/2; d = 7 gives 4.28 (2.5 se above 4); d = 9, 11 within 2 se | {3: (1.97, 0.02), 5: (2.99, 0.04), 7: (4.28, 0.11), 9: (5.72, 0.36), 11: (5.26, 0.6)}
+PASS | Ex 22.10 X, seeded, per round, pair 5-7 = 0.01071 (E9.3 table)
+PASS | Ex 22.6 bootstrap of one rate: sd of Binomial(1e6, 0.0062)/1e6 = 7.85e-5
+
+All checks passed.

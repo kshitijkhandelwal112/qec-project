@@ -33,6 +33,22 @@ Everything in this block was fixed BEFORE the first real run.
              above the limit here.
   If it fails Phase 3 is marked INCOMPLETE until the cause is found.
 
+CORRECTION NOTE, added 2026-11-26, AFTER the experiment (the plan above is kept
+word for word as it was fixed before the run; no result or verdict changes):
+  False alarm  "about 2%" overstates it. Over the three samplers the chance that
+             a correct sampler set fails at least one of the nine checks is
+             about 1.1%: union bound 1.13% (per sampler 3.5e-4 for mean z,
+             1.6e-3 for mean z^2, 1.8e-3 for the misses), and 67 of 6,000
+             simulated calibrations with exact binomial counts (1.12%, 95%
+             interval 0.88% to 1.42%). The stated figure was on the safe side.
+  Power      1.27 is about 8.5 standard deviations (sd = sqrt(2/2000) = 0.032)
+             above 1.0, but about 5.4 above the limit 1.1 (about 4.2 with the
+             larger spread an over-dispersed sampler would have). Detection
+             would still have been essentially certain.
+  Source: docs/learning_companion/03_volume_experiments/ch21_monte_carlo_statistics.md
+             (section D.7) and docs/learning_companion/verification/verify_ch21.py;
+             proposals C13 and C14 in the companion's open questions.
+
 Usage:
   python scripts/phase3_calibration.py               # run, save, draw
   python scripts/phase3_calibration.py --plot-only   # redraw from the saved CSV
