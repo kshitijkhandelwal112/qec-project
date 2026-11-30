@@ -23,4 +23,4 @@ S7 table cell found word by word but not in order (wrapped cell extracted after 
 S7 table cell found word by word but not in order (wrapped cell extracted after its row): Ch 13: '5 961 6 267'
 S7 table cell found word by word but not in order (wrapped cell extracted after its row): Ch 13: '0 03400 0 03471'
 S4 into the margin, page 139: text from x=70.4 to 529.0 pt (text block 70.9-524.4, paper 0-595): '• decoders.MatchingDecoder(problem): PyMatching from the check matrix (pymatchin'
-S1 overfull 4.6pt at .tex line 10270: '  \\texttt{\\hyphenchar\\font=-1\\relax{}decoders.\\hskip0pt plus 3em\\penalty0\\hskip0pt plus -3'
+S1 overfull 4.6pt at .tex line 10269: '\\item'

@@ -1,11 +1,19 @@
 # Build output: the Volume I, II and III PDFs
 
-The Markdown files of the companion are the **source of truth**. The PDF is generated from them and is git-ignored
-(`/docs/learning_companion/**/*.pdf` in the repository's `.gitignore`). If the PDF and the Markdown disagree, rebuild.
+The Markdown files of the companion are the **source of truth**. The PDFs are generated from them. If a PDF and the
+Markdown disagree, rebuild.
+
+**Which PDFs are in git (since 2026-11-30).** Exactly three files are tracked, the final volumes in this folder:
+`QEC_Volume_I_Foundations.pdf`, `QEC_Volume_II_Stabilizer_Surface_Decoding.pdf` and
+`QEC_Volume_III_Noise_Thresholds_Experiments.pdf`. The repository's `.gitignore` ignores every other PDF under
+`docs/learning_companion/` (`/docs/learning_companion/**/*.pdf`) and re-includes only these three by exact path
+(`!/docs/learning_companion/build/<name>.pdf`). Any other PDF, a `work/` folder from `--keep-work`, `last_build.log` and
+`__pycache__/` stay untracked. A rebuild overwrites the tracked PDFs, so `git status` shows them as modified: commit
+them only together with the sources they were built from, after the checker reports no HARD problems.
 
 ## What gets built
 
-**QEC_Volume_I_Foundations.pdf** (in this folder after a build) has the following parts, in order:
+**QEC_Volume_I_Foundations.pdf** (in this folder; tracked in git) has the following parts, in order:
 
 - a cover page;
 - a table of contents with page numbers;
@@ -88,7 +96,7 @@ the sources against the PDF text.
 
 # Volume II PDF (Chapters 11–19)
 
-**QEC_Volume_II_Stabilizer_Surface_Decoding.pdf** (in this folder after a build; git-ignored like Volume I's) has the same parts and
+**QEC_Volume_II_Stabilizer_Surface_Decoding.pdf** (in this folder; tracked in git like Volume I's) has the same parts and
 design as Volume I: cover; contents with page numbers (front matter numbered i, ii, …); "How to use this volume"; Chapters 11–19
 (numbered 11–19, pages from 1); Appendix A, solutions; Appendix B, the glossary (both volumes); Appendix C, the bibliography. PDF
 bookmarks mirror the contents.
@@ -158,7 +166,7 @@ strips combining marks (PDF text extraction fuses the bar of $\bar X$ with the p
 
 # Volume III PDF (Chapters 20–27)
 
-**QEC_Volume_III_Noise_Thresholds_Experiments.pdf** (in this folder after a build; git-ignored like the others) has the same parts and design as Volumes I–II:
+**QEC_Volume_III_Noise_Thresholds_Experiments.pdf** (in this folder; tracked in git like the others) has the same parts and design as Volumes I–II:
 - a cover;
 - contents with page numbers (front matter numbered i, ii, …);
 - "How to use this volume", which also states what the volume does **not** claim (no threshold estimate, no novelty, no hardware result; Chapter 27's designs are plans);
@@ -251,3 +259,22 @@ worked mini-example), Chapter 11 §B (one table cell), glossary (entry "Trace").
 HARD problems**: Volume I 206 pages, 3,099 source items, 13 SOFT notes (same kinds); Volume II 192 pages, 2,786 items, links
 85/85, "(Vol. I)" 92/92, 10 SOFT; Volume III 143 pages, 2,367 items, links 72/72, markers 28/28 and 32/32, 5 SOFT. Page looked
 at: Volume I PDF page 108 (the trace paragraph and both matrices of the mini-example typeset correctly).
+
+---
+
+# Rebuild for tracking the PDFs in git (2026-11-30)
+
+**Why.** The three PDFs were to be committed, so their stamps should name a commit with no uncommitted changes. The
+previous builds (2026-11-26) say "source commit `b88a991` plus uncommitted changes"; those changes were committed in
+`5cf3ab6`. **No source changed.** All three PDFs were rebuilt from commit `2da40fa`, each from a clean companion tree
+(each build rewrites its own tracked `build_info.json`, which would otherwise mark the next volume as "uncommitted").
+
+**Text compared with the previous PDFs** (page text extracted with `pypdf`): same page counts (206, 192, 143). In each
+volume only two pages differ: the cover and the build line of "How to use this volume", which now read "source commit
+`2da40fa`; built 2026-11-30" with no "uncommitted" note. Every other page's text is identical. The checker reports differ
+only in `.tex` line numbers, shifted by one by the shorter build line.
+
+| | Volume I | Volume II | Volume III |
+|---|---|---|---|
+| Pages | 206 | 192 | 143 |
+| Checker | **No HARD problems**; 3,099 source items | **No HARD problems**; 2,786 source items; links 85/85; "(Vol. I)" 92/92 | **No HARD problems**; 2,367 source items; links 72/72; markers 28/28 and 32/32, 0 doubled |

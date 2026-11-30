@@ -19,4 +19,4 @@ S5 confirmed by eye (see CONFIRMED_BY_EYE): Ch 25: 'post hoc e10 4 ours sinter s
 S5 confirmed by eye (see CONFIRMED_BY_EYE): Ch 26: 'limits passing tests miss c7 summarise c12 break'
 S3 one word differs (glyph merge or extraction): Bibliography: '1103 physreva 70 052328 arxiv quant ph 0406196'
 S6 found only with spaces removed (word broken across lines, e.g. a URL): Bibliography: 'error correction https www preskill caltech edu ph219'
-S1 overfull 4.9pt at .tex line 3550: '\\(\\chi^2/\\text{dof}\\)'
+S1 overfull 4.9pt at .tex line 3549: '\\end{minipage} & \\begin{minipage}[b]{\\linewidth}\\raggedright'

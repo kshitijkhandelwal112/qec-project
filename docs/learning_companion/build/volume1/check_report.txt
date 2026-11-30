@@ -22,10 +22,10 @@ S4 into the margin, page 90: text from x=70.4 to 530.2 pt (text block 70.9-524.4
 S4 into the margin, page 118: text from x=70.4 to 533.3 pt (text block 70.9-524.4, paper 0-595): '• Observed rate ̂𝑝 = 0.019892. Standard error at the prediction: √0.0198009 × 0.9'
 S4 into the margin, page 168: text from x=70.4 to 531.4 pt (text block 70.9-524.4, paper 0-595): '7.6 ⋆ The expectation of an observable 𝐴 after the channel is tr(𝐴 ∑𝑃 𝑝𝑃𝑃𝜌𝑃) = ∑'
 S4 into the margin, page 175: text from x=69.2 to 554.1 pt (text block 70.9-524.4, paper 0-595): '10.9 Expected 60,000,000×3.20308×10−4 = 19,218.5. Standard deviation √19,218.5 ×'
-S1 overfull 29.8pt at .tex line 12940
-S1 overfull 11.6pt at .tex line 6787
-S1 overfull 11.3pt at .tex line 6395
-S1 overfull 9.0pt at .tex line 8574
-S1 overfull 7.0pt at .tex line 12317
-S1 overfull 4.8pt at .tex line 6400
-S1 overfull 4.7pt at .tex line 854
+S1 overfull 29.8pt at .tex line 12939
+S1 overfull 11.6pt at .tex line 6786
+S1 overfull 11.3pt at .tex line 6394
+S1 overfull 9.0pt at .tex line 8573
+S1 overfull 7.0pt at .tex line 12316
+S1 overfull 4.8pt at .tex line 6399
+S1 overfull 4.7pt at .tex line 853
