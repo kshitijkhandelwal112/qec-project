@@ -36,7 +36,7 @@ expert has reviewed any part.*
 | `04_contribution_roadmap/` | [The independent contribution roadmap](04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md) (what to do, when, how to verify it, what you may claim) and the consolidated opportunities catalogue (v1.6) | roadmap v1 (session 16) |
 | `05_reference_material/` | Glossary, bibliography, open questions, unresolved-issues index, QFF mapping and study guide, project context | live |
 | `verification/` | Scripts that recompute every number the companion states, with their output; QC scripts per volume and across volumes | live |
-| `build/` | Generated PDFs of the three volumes (git-ignored) and their build and check scripts | three PDFs; rebuild pending (open item D11) |
+| `build/` | The three volume PDFs, tracked in git and on GitHub: [Volume I](build/QEC_Volume_I_Foundations.pdf), [Volume II](build/QEC_Volume_II_Stabilizer_Surface_Decoding.pdf), [Volume III](build/QEC_Volume_III_Noise_Thresholds_Experiments.pdf); their build and check scripts ([build/README.md](build/README.md)) | all three rebuilt from commit `2da40fa` (2026-11-30), no HARD problems; D11 closed in session 15 |
 
 ## Conventions used in every document
 
