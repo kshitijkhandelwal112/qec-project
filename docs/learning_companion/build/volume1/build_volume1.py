@@ -9,7 +9,7 @@ Run from the repository root:
     python3 docs/learning_companion/build/volume1/build_volume1.py --keep-work # also keep the .md/.tex/.log
 
 Requires: pandoc (3.x) and tectonic on PATH. Python standard library only.
-Output: docs/learning_companion/build/QEC_Volume_I_Foundations.pdf (git-ignored), plus build_info.json.
+Output: docs/learning_companion/build/QEC_Volume_I_Foundations.pdf (tracked in git; see build/README.md), plus build_info.json.
 
 Transformations applied to the Markdown (presentation only; no wording is changed):
   1. Chapter titles lose their "Chapter N." prefix (LaTeX prints "Chapter N" itself; the chapter order guarantees

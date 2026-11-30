@@ -11,7 +11,7 @@ Run from the repository root:
     python3 docs/learning_companion/build/volume3/build_volume3.py --keep-work # also keep the .md/.tex/.log
 
 Requires: pandoc (3.x) and tectonic on PATH. Python standard library only.
-Output: docs/learning_companion/build/QEC_Volume_III_Noise_Thresholds_Experiments.pdf (git-ignored), plus build_info.json.
+Output: docs/learning_companion/build/QEC_Volume_III_Noise_Thresholds_Experiments.pdf (tracked in git; see build/README.md), plus build_info.json.
 
 Transformations (presentation only; no sentence, number, equation or claim is changed or dropped):
   Volume III differences from the Volume II build: chapter counter starts at 20; references into Volume II (N = 11-19)

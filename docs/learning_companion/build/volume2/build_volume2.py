@@ -11,7 +11,7 @@ Run from the repository root:
     python3 docs/learning_companion/build/volume2/build_volume2.py --keep-work # also keep the .md/.tex/.log
 
 Requires: pandoc (3.x) and tectonic on PATH. Python standard library only.
-Output: docs/learning_companion/build/QEC_Volume_II_Stabilizer_Surface_Decoding.pdf (git-ignored), plus build_info.json.
+Output: docs/learning_companion/build/QEC_Volume_II_Stabilizer_Surface_Decoding.pdf (tracked in git; see build/README.md), plus build_info.json.
 
 Transformations (presentation only; no sentence, number, equation or claim is changed or dropped):
   1-4, 6. As in Volume I: chapter titles lose "Chapter N." (LaTeX prints the number; the counter starts at 11); section

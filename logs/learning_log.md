@@ -1337,3 +1337,24 @@ _Entry written by Claude (Opus 5.5) in authoring mode; not a build phase._
 - None for Stage 3. Repository proposals and scientific questions stay open as listed in the roadmap's §3.
 ## Next action
 - Student, after the exams: `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` §C, Step 0 (milestone M0).
+
+# 2026-11-30, Repository session (consolidation and publication preparation)
+_Entry written by Claude (Opus 5.5); repository housekeeping, not a study session and not a build phase._
+
+## What was done
+- `main` fast-forwarded to `study` (no merge commit, no history rewritten; `prototype-v1` still at `b7c7b25`) and pushed.
+- The three Learning Companion PDFs rebuilt from `2da40fa` without source changes (only the cover and build line differ in
+  text) and tracked in git through exact-path exceptions in `.gitignore`; `build/README.md` and the build-script docstrings
+  now say so. A local, untracked notes file is excluded through `.git/info/exclude`.
+- Publication audit: no credentials or private documents in any commit; the Qiskit Fall Fest notes were never committed and
+  no passage from them was copied; every relative link checked. The root `README.md` gained a Learning Companion section and a
+  who-did-what table. Open for the student: a licence, the personal details in the repository, and the companion README's
+  stale "git-ignored" row.
+## Verified (real output)
+- All three PDF checkers: "No HARD problems". Full `pytest -q`: 716 passed. README: 22 links, all to committed files.
+## What the student got right or wrong
+- Nothing to record: no questions were answered by the student. The student has not yet studied the Learning Companion.
+## Open questions
+- None scientific. The repository decisions above stay with the student.
+## Next action
+- Student, after the exams: `docs/learning_companion/MASTER_NAVIGATION_GUIDE.md` §C, Step 0 (milestone M0).
