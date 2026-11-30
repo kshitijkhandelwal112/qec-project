@@ -5,7 +5,35 @@ A repository for simulating, testing, and evaluating quantum error correction co
 > were written by Claude Code (an AI coding assistant) under my direction, following
 > [PLAN.md](PLAN.md). It exists so the project can be demoed and then studied properly
 > by me. It is **not my claimed research**. Everything here is classical simulation;
-> none of it is a hardware result.
+> none of it is a hardware result. The Learning Companion textbook below was also
+> written by AI.
+
+## Learning Companion: a textbook for studying this project
+
+A three-volume textbook (27 chapters, each with exercises and full solutions) that teaches what is needed to understand,
+check and extend this repository, from probability and classical codes up to the Phase 9 and 10 experiments.
+**It was written by Claude (an AI) for my own study, not by me**, and no human expert has reviewed it.
+
+| Volume | Chapters | PDF |
+|---|---|---|
+| I. Foundations | 1–10: probability, classical codes, qubits, Pauli operators, noise, the three-qubit and Shor codes, measuring a logical error rate | [QEC_Volume_I_Foundations.pdf](docs/learning_companion/build/QEC_Volume_I_Foundations.pdf) (206 pages) |
+| II. Stabilizer codes, surface codes and decoding | 11–19: stabilizers, check matrices, CSS codes, stabilizer simulation and Stim, the surface code, detection events, decoders | [QEC_Volume_II_Stabilizer_Surface_Decoding.pdf](docs/learning_companion/build/QEC_Volume_II_Stabilizer_Surface_Decoding.pdf) (192 pages) |
+| III. Noise, thresholds and computational experiments | 20–27: noise models, Monte Carlo statistics, thresholds, a critical reading of Phases 9–10, reproducibility, designing follow-ups | [QEC_Volume_III_Noise_Thresholds_Experiments.pdf](docs/learning_companion/build/QEC_Volume_III_Noise_Thresholds_Experiments.pdf) (143 pages) |
+
+- **[Master navigation guide](docs/learning_companion/MASTER_NAVIGATION_GUIDE.md)**: where to start, what each chapter needs, learning paths and checkpoints.
+- **[Independent contribution roadmap](docs/learning_companion/04_contribution_roadmap/INDEPENDENT_CONTRIBUTION_ROADMAP.md)**: what I plan to contribute myself, in what order, and what evidence I need before claiming it.
+- The Markdown sources are the source of truth; the PDFs are built from them. Overview: [`docs/learning_companion/`](docs/learning_companion/README.md).
+
+### Who did what
+
+| Part | Who did it | Status |
+|---|---|---|
+| **Prototype** (code, tests, experiments, figures, report, study notes; Phases 0–11) | Claude Code, under my direction, following [PLAN.md](PLAN.md) | Done |
+| **Learning Companion** (chapters, exercises, solutions, PDFs) | Claude, from my brief in [`prompts/learning_companion_master.md`](prompts/learning_companion_master.md) | Complete draft of all 27 chapters; no expert review |
+| **Automated verification** | Also written by the AI. Prototype: the pytest suite, a planted-bug check ([`scripts/mutation_check.py`](scripts/mutation_check.py)) and a reproduce-everything script. Companion: scripts that recompute the numbers the chapters state, each with its saved output ([`verification/`](docs/learning_companion/verification/README.md)), and checkers that compare each PDF with its sources | These checks catch inconsistencies and errors in calculation; they do not replace review by an expert |
+| **My role so far** | Choosing the topic, directing both builds through the briefs above, and the approvals recorded in the logs (for example, the contribution roadmap) | Ongoing |
+| **My own learning progress** | Recorded in [`logs/learning_log.md`](logs/learning_log.md) | **Not started yet:** no study session with my own answers has been recorded |
+| **Independent contributions** | Mine, planned in the roadmap. The first items, after Volume I: a small reproduction experiment of my own (P1), then a test-first fix (C7) for an issue the AI found | **None yet:** the roadmap is a plan, and nothing in it has been implemented |
 
 ## Start here
 
@@ -86,12 +114,16 @@ shows saved results again.
 - `docs/` `report_template.md` (the prose of the report), `study/` one study note per phase, `noise_models.md` (which noise model each phase uses), `experiment_plan.md` (the plan of Phase 10, written before its code)
 - `logs/` the experiment log (every run: plan fixed in advance, settings, seed, commit, results, caveats), the learning log (with the real pytest output of each phase) and the decisions log
 - `project-state.md` where things stand, for a fresh session
+- `docs/learning_companion/` the Learning Companion: three volumes of chapters and solutions, the navigation guide, the contribution roadmap, verification scripts, and in `build/` the three PDFs with their build and check scripts
+- `prompts/` the brief the Learning Companion was written from; `CLAUDE.md` instructions for study sessions with Claude Code
 
 ## Limitations
 
 Short version; the report has the full list (section 6). Simulations of Pauli noise only, no hardware. Distances up to 11, memory experiments only.
 Intervals are statistical only; the main runs have one seed and were not replicated. Tests and the planted-bug check are spot checks.
 Literature numbers are recalled and UNVERIFIED unless the report says it checked them. The whole project is AI-built and has had no human review.
+The same holds for the Learning Companion: it is an AI-written draft, its literature references are UNVERIFIED unless its
+bibliography says they were checked, and whether its explanations work for a beginner has not yet been tested on a real reader.
 
 ## Claim labels
 
